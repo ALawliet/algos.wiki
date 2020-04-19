@@ -26,9 +26,9 @@ class Solution:
                 # the cost of match is the cost as if we pretend those chars weren't there
                 # they don't incur a cost because they are the same
                 if word1[r-1] != word2[c-1]:
-                    T[r][c] = min(match, replace, delete, insert) + 1
+                    T[r][c] = min(replace, delete, insert) + 1
                 else:
-                    T[r][c] = match
+                    T[r][c] = match + 0
                     
         # print(T)
         
