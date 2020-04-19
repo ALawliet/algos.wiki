@@ -25,13 +25,13 @@ class Solution:
         
         T = [ [0 for c in range(cols)] for r in range(rows) ]
         
-        if obstacleGrid[0][0] == 0: #
+        if obstacleGrid[0][0] != 1: #
             T[0][0] = 1
         for r in range(1, rows):
-            if obstacleGrid[r][0] == 0: #
+            if obstacleGrid[r][0] != 1: #
                 T[r][0] = T[r-1][0] #
         for c in range(1, cols):
-            if obstacleGrid[0][c] == 0: #
+            if obstacleGrid[0][c] != 1: #
                 T[0][c] = T[0][c-1] #
             
         for r in range(1, rows):
