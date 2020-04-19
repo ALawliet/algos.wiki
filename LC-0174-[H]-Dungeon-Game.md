@@ -1,4 +1,4 @@
-prereq: [Minimum Path Sum](https://github.com/ALawliet/algos/wiki/LC-64-%5BM%5D-Minimum-Path-Sum)
+prereq: [Minimum Path Sum](https://github.com/codewithsenpai/algos/wiki/LC-0064-%5BM%5D-Minimum-Path-Sum)
 
 just like Minimum Path Sum except:
 - we end pad with 1 instead of 0, we survive with at least 1 instead of exhausting the path cost
