@@ -19,8 +19,8 @@ class Solution:
                 # [rep][ins]
                 # [Del]
                 match   = T[r-1][c-1]
-                replace = T[r-1][c-1] + 1 ; insert = T[r][c-1] + 1
-                delete  = T[r-1][c] + 1
+                replace = T[r-1][c-1] ; insert = T[r][c-1]
+                delete  = T[r-1][c]
                 
                 # -1 cause padding
                 # the cost of match is the cost as if we pretend those chars weren't there
