@@ -47,12 +47,12 @@ class Solution:
 
             T = [ [0 for c in range(cols + 1)] for r in range(rows + 1) ]
 
-            if obstacleGrid[rows-1][cols-1] == 0: #
+            if obstacleGrid[rows-1][cols-1] != 1: #
                 T[rows-1][cols-1] = 1
 
             for r in range(rows - 1, -1, -1):
                 for c in range(cols - 1, -1, -1):
-                    if obstacleGrid[r][c] == 0: #
+                    if obstacleGrid[r][c] != 1: #
                         T[r][c] += T[r+1][c] + T[r][c+1]
 
             return T[0][0]
