@@ -1,4 +1,4 @@
-prereq: [Unique Paths](https://github.com/ALawliet/algos/wiki/LC-62-%5BM%5D-Unique-Paths)
+prereq: [Unique Paths](https://github.com/codewithsenpai/algos/wiki/LC-0062-%5BM%5D-Unique-Paths)
 
 just like Unique Paths 1 but with the case that the num paths of an obstacle cell is 0
 
