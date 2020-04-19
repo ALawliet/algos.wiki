@@ -1,7 +1,7 @@
 Welcome to the algos wiki!
 
 ### Dynamic Programming
-* can we solve the overall problem by solving a smaller subproblem?
+* can we solve the overall problem by solving its smaller subproblems first?
 * will this be represented as a 1D array or a 2D table?
 * does it make it any easier if we try iterating backwards instead of forwards?
 * what is the solution that each subproblem cell represents?
