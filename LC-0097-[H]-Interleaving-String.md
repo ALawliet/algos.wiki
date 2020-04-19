@@ -1,13 +1,13 @@
 ```python
 class Solution:
     def isInterleave(self, s1: str, s2: str, s3: str) -> bool:
+        if len(s1) + len(s2) != len(s3):
+            return False
+
         rows = len(s2)
         cols = len(s1)
 
         T = [ [0 for c in range(cols + 1)] for r in range(rows + 1) ]
-
-        if len(s1) + len(s2) != len(s3):
-            return False
         
         T[0][0] = 1
 
