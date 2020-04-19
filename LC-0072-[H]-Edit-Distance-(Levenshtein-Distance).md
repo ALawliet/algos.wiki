@@ -1,3 +1,4 @@
+```python
 class Solution:
     def minDistance(self, word1: str, word2: str) -> int:
         rows = len(word1)
@@ -24,7 +25,7 @@ class Solution:
                 # they don't incur a cost because they are the same
                 T[r][c] = min(match, replace, delete, insert)
                     
-        # print(minDistTable)
+        # print(T)
         
         return T[-1][-1]
     
@@ -39,3 +40,4 @@ f(m,n) = Edit distance between x1...xm and y1...yn
             1 otherwise
 }
 '''
+```
