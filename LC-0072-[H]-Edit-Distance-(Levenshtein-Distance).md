@@ -9,8 +9,10 @@ class Solution:
         T = [ [0 for c in range (cols + 1)] for r in range(rows + 1) ]
         
         # if we compare the empty string and [i][0] or [0][j], it's a +1 insert every time, so we can pre-fill with the index
-        for r in range(rows + 1): T[r][0] = r
-        for c in range(cols + 1): T[0][c] = c
+        for r in range(rows + 1):
+            T[r][0] = r
+        for c in range(cols + 1):
+            T[0][c] = c
                     
         for r in range(1, rows + 1):
             for c in range(1, cols + 1):
@@ -21,9 +23,12 @@ class Solution:
                 delete  = T[r-1][c] + 1
                 
                 # -1 cause padding
-                # the cost of match is the cost as if we pretende those chars weren't there
+                # the cost of match is the cost as if we pretend those chars weren't there
                 # they don't incur a cost because they are the same
-                T[r][c] = min(match, replace, delete, insert)
+                if word1[r-1] != word2[c-1]:
+                    T[r][c] = min(match, replace, delete, insert) + 1
+                else:
+                    T[r][c] = match
                     
         # print(T)
         
