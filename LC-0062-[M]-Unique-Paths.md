@@ -28,7 +28,7 @@ class Solution:
 
         T[rows-1][cols-1] = 1
 
-        for r in range(ros - 1, -1, -1):
+        for r in range(rows - 1, -1, -1):
             for c in range(cols - 1, -1, -1):
                 T[r][c] += T[r+1][c] + T[r][c+1]
 ```
