@@ -36,7 +36,7 @@ class Solution:
             
         for r in range(1, rows):
             for c in range(1, cols):
-                if obstacleGrid[r][c] == 0: #
+                if obstacleGrid[r][c] != 1: #
                     T[r][c] = T[r][c-1] + T[r-1][c]
                 
         return T[-1][-1]
