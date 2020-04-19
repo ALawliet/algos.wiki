@@ -7,4 +7,4 @@ Welcome to the algos wiki!
 * does it make it any easier if we try iterating backwards instead of forwards?
 * what is the solution that each subproblem cell represents?
 * which cell is the final overall solution located?
-* what cells can we prefill because we already know the solution to that subproblem?
+* which cells can we prefill because we already know the solution to that subproblem?
