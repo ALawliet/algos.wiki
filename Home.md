@@ -1,6 +1,7 @@
 Welcome to the algos wiki!
 
 ### Dynamic Programming
+* what are we trying to optimize? a maximum? a minimum? other?
 * can we solve the overall problem by solving its smaller subproblems first?
 * what are the choices we can make at each step and how do they affect the answer to the current subproblem and the other choices to create the recurrence relation?
 * will this be represented as a 1D array or 2D table?
