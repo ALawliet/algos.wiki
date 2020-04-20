@@ -16,8 +16,8 @@ class Solution:
                     
         for r in range(1, rows + 1):
             for c in range(1, cols + 1):
-                # [rep][ins]
-                # [Del]
+                # [replace][insert]
+                # [delete]
                 match   = T[r-1][c-1]
                 replace = T[r-1][c-1] ; insert = T[r][c-1]
                 delete  = T[r-1][c]
