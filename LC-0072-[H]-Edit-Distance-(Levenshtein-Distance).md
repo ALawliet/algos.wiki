@@ -40,8 +40,7 @@ f(m,n) = Edit distance between x1...xm and y1...yn =
     f(m-1,n) + 1
     f(m,n-1) + 1
     f(m-1,n-1) + s
-        s =
-            0 if xm = yn
+        s = 0 if xm = yn
             1 otherwise
 }
 '''
