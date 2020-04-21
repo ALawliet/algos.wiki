@@ -1,0 +1,18 @@
+classic knapsack
+
+the trick here is if we initialize T[0] = 1 (there is only 1 way to make 0, take nothing) but this also gives us the += case when the denom == i
+
+```python
+class Solution:
+    def change(self, amount: int, coins: List[int]) -> int:
+        T = [0] * (amount + 1)
+
+        T[0] = 1
+
+        for denom in coins:
+            for i in range(1, amount + 1):
+                if denom <= i:
+                  T[i] += T[i - denom]
+                
+        return T[-1]
+```
