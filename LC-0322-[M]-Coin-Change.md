@@ -9,8 +9,8 @@ class Solution:
         
         T[0] = 0 # making amount = 0 counts as 0 coins used, not -1
 
-        for i in range(1, amount + 1):
-          for denom in coins:
+        for denom in coins:
+          for i in range(1, amount + 1):
             r = i - denom # remaining
             if r == 0:
               T[i] = 1
@@ -28,8 +28,8 @@ class Solution:
         
         T[0] = 0
 
-        for i in range(1, amount + 1):
-          for denom in coins:
+        for denom in coins:
+          for i in range(1, amount + 1):
             if denom < i:
               T[i] = min(T[i], T[i - denom] + 1)
             
