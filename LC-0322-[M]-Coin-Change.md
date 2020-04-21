@@ -1,6 +1,6 @@
 Coin Change: find min number of coins to make amount
 
-Coin Change 2: find number of ways (combinations) to make account
+Coin Change 2: find number of ways (combinations) to make amount
 
 ```python
 class Solution:
