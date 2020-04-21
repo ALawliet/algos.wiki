@@ -2,6 +2,10 @@ classic knapsack
 
 the trick here is if we initialize T[0] = 1 (there is only 1 way to make 0, take nothing) this also gives us the += case when the denom == i e.g. we can use 5 at index 5
 
+```
+[[1 0 0 0 0 1 0 0 0 0 1]]
+```
+
 ```python
 class Solution:
     def change(self, amount: int, coins: List[int]) -> int:
