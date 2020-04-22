@@ -20,6 +20,7 @@ class Solution:
         while not Q.empty():
             # enter the current level
             level_size = Q.qsize()
+
             level_nodes = []
             
             # range across the level
