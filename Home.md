@@ -1,5 +1,7 @@
 Welcome to the algos wiki!
 
+* sliding window substrings
+
 ### Dynamic Programming
 * what are we trying to optimize? a maximum? a minimum? other?
 * can we solve the overall problem by solving its smaller subproblems first? is there a recursive pattern?
