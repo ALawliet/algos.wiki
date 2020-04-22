@@ -18,10 +18,10 @@ i=2 level_size=2 local_max=3 global_max_pos=4
 2 3 1 1 4
 
   2
-☻--->|
+☻-->|
 === level 1
      4
-  ☻----->|
+  ☻---->|
      3
     ☻->
 === level 2
