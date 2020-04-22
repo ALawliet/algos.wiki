@@ -46,8 +46,6 @@ class Solution:
           jumps += 1
           print(f'jumps={jumps}')
 
-          # i just represents checking each index 1 at a time
-          # check up and inlcuding the current furthest position
           for i in range(start, level_size + 1):
               print(f'start={start} end={level_size + 1}')
               local_max_pos = i + nums[i]
