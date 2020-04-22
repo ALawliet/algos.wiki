@@ -1,0 +1,23 @@
+```
+f(0) = nums[0]
+f(1) = max(num[0], num[1])
+f(i) = max(f(i-2) + nums[i], f(i-1))
+```
+
+```python
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        if not nums: return 0
+        if len(nums) == 1: return nums[0]
+        
+        T = [0] * len(nums)
+        
+        T[0] = nums[0]
+        T[1] = max(nums[0], nums[1])
+        
+        for i in range(2, len(nums)):
+            # max of (g)h(i) or g(h)i
+            T[i] = max(T[i-2] + nums[i], T[i-1])
+            
+        return T[-1]
+```
