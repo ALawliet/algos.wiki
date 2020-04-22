@@ -14,8 +14,7 @@ class Solution:
 
               if len(char_to_counts) > 2:
                 char_to_counts[l_char] -= 1
-                if not char_to_counts[l_char]:
-                  del char_to_counts[l_char]
+                if char_to_counts[l_char] == 0: del char_to_counts[l_char]
                 l += 1
                 
               max_len = max(max_len, r - l + 1)
