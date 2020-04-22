@@ -4,13 +4,13 @@ it's more BFS than greedy, but we do look for the max at each level
 jumps=1
 start=0 end=1
 i=0 level_size=0 local_max=2 global_max_pos=2
-----------------------------------------level
+----------------------------------------level 1
 jumps=2
 start=1 end=3
 i=1 level_size=2 local_max=4 global_max_pos=4
 start=2 end=3
 i=2 level_size=2 local_max=3 global_max_pos=4
-----------------------------------------level
+----------------------------------------level 2
 ```
 
 ```
@@ -19,12 +19,12 @@ i=2 level_size=2 local_max=3 global_max_pos=4
 
     2
 ☻-->|
-=== level 1
+----------------------------------------level 1
         4
   ☻---->|
       3
     ☻->
-=== level 2
+----------------------------------------level 2
 ```
 
 ```python
