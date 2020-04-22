@@ -1,3 +1,5 @@
+it's more BFS than greedy, but we do look for the max at each level
+
 ```
 jumps=1
 start=0 end=1
