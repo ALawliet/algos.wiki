@@ -1,3 +1,5 @@
+this is kind of like the idea of sliding window but modified to expanding from i window
+
 ```
 example where even is longest:
 i=0 | expand odd = a => a | expand even = ab => 
@@ -34,12 +36,12 @@ def expand(l, r):
     l -=1 ; r += 1
   return s[l+1:r]
 
-longest = ''
+longest_str = ''
 for i in range(len(s)):
   odd = expand(i, i)
   even = expand(i, i + 1)
   longest = max(longest, odd, even, key=len)
   print(f'i={i} | expand odd = {s[i]} => {odd} | expand even = {s[i:i+1+1]} => {even}')
 
-print(longest)
+print(longest_str)
 ```
