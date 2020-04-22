@@ -10,13 +10,13 @@ e.g. from 0 we can jump to 1 or 2, the furthest at that point `local_max_pos` we
 jumps=1
 start=0 end=1
 i=0 level_size=0 local_max=2 global_max_pos=2
-----------------------------------------level 1
+--------------------------------------level 1
 jumps=2
 start=1 end=3
 i=1 level_size=2 local_max=4 global_max_pos=4
 start=2 end=3
 i=2 level_size=2 local_max=3 global_max_pos=4
-----------------------------------------level 2
+--------------------------------------level 2
 ```
 
 ```
@@ -25,12 +25,12 @@ i=2 level_size=2 local_max=3 global_max_pos=4
 
     2
 ☻-->|
-----------------------------------------level 1
+--------------------------------------level 1
         4
   ☻---->|
       3
     ☻->
-----------------------------------------level 2
+--------------------------------------level 2
 ```
 
 ```python
@@ -57,7 +57,7 @@ class Solution:
               global_max_pos = max(global_max_pos, local_max_pos)
               start += 1
               print(f'i={i} level_size={level_size} local_max={local_max_pos} global_max_pos={global_max_pos}')
-          print('----------------------------------------level')
+          print(f'--------------------------------------level {jumps}')
 
       return jumps
 ```
