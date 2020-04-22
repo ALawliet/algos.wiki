@@ -4,7 +4,7 @@ each jump represents going to the next level
 
 we go to the next level after we've checked the best max we can get from up to the current position so far (it may have come from a previous step)
 
-e.g. from 0 we can jump to 1 or 2, the furthest at that point `local_max_pos` we can go is 2, but after we find that if we stopped at 1 instead we can jump all the way to 4 after which becomes the `global_max_pos`, then after that we check from 2 and we can only go to 3 `local_max_pos` so it doesn't update the `global_max`, so it's like checking in between from that index up to and including the previously found furthest jump
+e.g. from 0 we can jump to 1 or 2, the furthest at that point `local_max_pos` we can go is 2, but after we find that if we stopped at 1 instead we can jump all the way to 4 after which becomes the `global_max_pos`, then after that we check from 2 and we can only go to 3 `local_max_pos` so it doesn't update the `global_max`, so it's like checking in between from that index up to and including the previously found furthest jump to see if we can do better
 
 ```
 jumps=1
