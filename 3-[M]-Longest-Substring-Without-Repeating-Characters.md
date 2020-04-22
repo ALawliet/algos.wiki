@@ -13,7 +13,7 @@ class Solution:
         for r in range(len(s)):
             char = s[r]
 
-            # only enter the condition to move left window if duplicate was found and it is after or on where we started testing a new substring from l
+            # only enter the condition to move left window pointer if duplicate was found and it is after or on where we started testing a new substring from l
             seenbefore_and_incurrentwindow = char in char_to_lastseenindex and l <= char_to_lastseenindex[char]
             
             if seenbefore_and_incurrentwindow:
