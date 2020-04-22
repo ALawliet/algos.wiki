@@ -1,6 +1,6 @@
 it's more BFS than greedy, but we do look for the max at each level
 
-each jump represents going to the next level
+each jump represents going to the next level after checking the current options
 
 we go to the next level after we've checked the best max we can get from up to the current position so far (it may have come from a previous step)
 
