@@ -48,4 +48,6 @@ class Solution:
                 T[i] += T[i-2]
 
         # print(numpy.matrix(T))
+        
+        return T[-1]
 ```
