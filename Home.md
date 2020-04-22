@@ -1,7 +1,8 @@
 Welcome to the algos wiki!
 
 * sliding window substrings
-* DP in 1D array knapsack-like, counting
+* DP in 1D array knapsack-like
+* DP in 1D array 1 word
 * DP in 2D grid paths
 * DP in 2D with 2 words
 * level-order traversal
