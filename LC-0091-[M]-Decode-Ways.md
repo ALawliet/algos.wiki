@@ -72,7 +72,6 @@ T = [0 for i in range(len(s) + 1)]
 U = [[] for i in range(len(s) + 1)]
   
 T[0] = 1
-U[0] = ''
 if s[0] != '0':
     T[1] = 1
     U[1].append(letters[int(s[0])])
