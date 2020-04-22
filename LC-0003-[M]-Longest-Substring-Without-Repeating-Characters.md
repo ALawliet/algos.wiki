@@ -18,8 +18,8 @@ class Solution:
             
             if seenbefore_and_incurrentwindow:
                 l = char_to_lastseenindex[r_char] + 1 # move past the duplicate so we can check the next substring
-            else:
-                max_len = max(max_len, r - l + 1) # extend the window
+
+            max_len = max(max_len, r - l + 1) # extend the window
 
             char_to_lastseenindex[r_char] = r
 
