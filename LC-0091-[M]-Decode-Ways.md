@@ -1,5 +1,7 @@
 first if statement is a little tricky until you realize at i=2 where s[i-1]='3', because of the +1 padding we actually check T[i-1] (or s-1-1) = T[1] (or s[0]) = include num ways of '2'
 
+T[i] = is the num ways of s up to len i
+
 for the current cell = we add the num ways to make the string 1 indexes before it + 2 indexes before it
 
 ```
