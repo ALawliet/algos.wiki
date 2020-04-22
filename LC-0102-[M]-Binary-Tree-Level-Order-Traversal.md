@@ -22,7 +22,7 @@ class Solution:
             level_size = Q.qsize()
             level_nodes = []
             
-            # iterate across the level
+            # range across the level
             for i in range(level_size):
                 node = Q.get()
 
