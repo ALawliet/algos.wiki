@@ -16,7 +16,7 @@ class Solution:
         T[1] = max(nums[0], nums[1])
         
         for i in range(2, len(nums)):
-            # max of (g)h(i) or g(h)i
+            # at i, choose max of (g)h(i) or g(h)i
             T[i] = max(T[i-2] + nums[i], T[i-1])
             
         return T[-1]
