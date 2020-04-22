@@ -7,8 +7,8 @@ class Solution:
 
           l = 0
           for r in range(len(s)):
-              l_char = s[l]
               r_char = s[r]
+              l_char = s[l]
             
               char_to_counts[r_char] += 1
 
