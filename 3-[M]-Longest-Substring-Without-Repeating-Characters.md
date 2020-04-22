@@ -5,7 +5,7 @@ after seeing "longest" one might think of dynamic programming, but after seeing 
 ```python
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        char_to_lastseenindex = {} # holds the last index of that character so far
+        char_to_lastseenindex = {} # holds the last index of that character seen so far
 
         max_len = 0
         
