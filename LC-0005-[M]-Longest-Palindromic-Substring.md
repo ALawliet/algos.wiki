@@ -1,4 +1,4 @@
-this is kind of like the idea of sliding window but modified to expanding from i window
+this is kind of like the idea of sliding window but modified to expanding window from i
 
 ```
 example where even is longest:
