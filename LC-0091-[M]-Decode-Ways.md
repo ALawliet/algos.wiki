@@ -35,7 +35,8 @@ class Solution:
         T = [0 for i in range(len(s) + 1)]
           
         T[0] = 1
-        T[1] = 1 if s[0] != '0' else 0
+        if s[0] != '0':
+            T[1] = 1
         # print(numpy.matrix(T))
         # 0 1 2 3
         #   2 3 1
