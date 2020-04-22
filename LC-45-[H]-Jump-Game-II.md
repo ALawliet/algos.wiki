@@ -1,10 +1,14 @@
 ```
+jumps=1
 start=0 end=1
 i=0 level_size=0 local_max=2 global_max_pos=2
+----------------------------------------level
+jumps=2
 start=1 end=3
 i=1 level_size=2 local_max=4 global_max_pos=4
 start=2 end=3
 i=2 level_size=2 local_max=3 global_max_pos=4
+----------------------------------------level
 ```
 
 ```python
@@ -32,4 +36,5 @@ class Solution:
               start += 1
               print(f'i={i} level_size={level_size} local_max={local_max_pos} global_max_pos={global_max_pos}')
           print('----------------------------------------level')
+      return jumps
 ```
