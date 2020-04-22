@@ -36,5 +36,6 @@ class Solution:
               start += 1
               print(f'i={i} level_size={level_size} local_max={local_max_pos} global_max_pos={global_max_pos}')
           print('----------------------------------------level')
+
       return jumps
 ```
