@@ -1,3 +1,12 @@
+```
+start=0 end=1
+i=0 level_size=0 local_max=2 global_max_pos=2
+start=1 end=3
+i=1 level_size=2 local_max=4 global_max_pos=4
+start=2 end=3
+i=2 level_size=2 local_max=3 global_max_pos=4
+```
+
 ```python
 class Solution:
     def jump(self, nums: List[int]) -> int:
@@ -6,7 +15,7 @@ class Solution:
       start = 0
 
       while jumps < len(nums) - 1:
-          level_jumps += 1
+          jumps += 1
           # print('start pos', pos)
           level_size = global_max_pos
 
