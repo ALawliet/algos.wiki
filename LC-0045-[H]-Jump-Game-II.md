@@ -42,7 +42,7 @@ class Solution:
       jumps = 0
       start = 0
 
-      while jumps < len(nums) - 1:
+      while global_max_pos < len(nums) - 1:
           level_size = global_max_pos
 
           jumps += 1
