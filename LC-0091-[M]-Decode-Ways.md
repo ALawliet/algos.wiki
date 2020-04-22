@@ -1,3 +1,5 @@
+prereq: [Climbing Stairs](https://github.com/codewithsenpai/algos/wiki/LC-0070-%5BE%5D-Climbing-Stairs)
+
 first if statement is a little tricky until you realize at i=2 where s[i-1]='3', because of the +1 padding we actually check T[i-1] (or s-1-1) = T[1] (or s[0]) = include num ways of '2'
 
 T[i] = is the num ways of s up to len i
