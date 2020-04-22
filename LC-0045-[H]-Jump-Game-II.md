@@ -41,13 +41,10 @@ class Solution:
       start = 0
 
       while jumps < len(nums) - 1:
-          jumps += 1
-          print(f'jumps={jumps}')
-
-          # print('start pos', pos)
           level_size = global_max_pos
 
-          # print('level_size', level_size)
+          jumps += 1
+          print(f'jumps={jumps}')
 
           # i just represents checking each index 1 at a time
           # check up and inlcuding the current furthest position
