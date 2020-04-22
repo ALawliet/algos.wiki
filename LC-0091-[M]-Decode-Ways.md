@@ -25,6 +25,7 @@ i=3 s[i-1]=1 T[i-1]=2 s[i-2:i]=31 T[i-2]=1
 
 ```python
 import numpy
+import string
 
 class Solution:
     def numDecodings(self, s: str) -> int:
@@ -54,4 +55,40 @@ class Solution:
         # print(numpy.matrix(T))
         
         return T[-1]
+```
+
+What if we wanted to print the strings we can make too?
+```python3
+import numpy
+import string
+
+letters = dict()
+for i in range(len(string.ascii_uppercase)):
+  letters[i+1] = string.ascii_uppercase[i]
+
+s = '12'
+
+T = [0 for i in range(len(s) + 1)]
+U = [[] for i in range(len(s) + 1)]
+  
+T[0] = 1
+U[0] = ''
+if s[0] != '0':
+    T[1] = 1
+    U[1].append(letters[int(s[0])])
+
+for i in range(2, len(s) + 1):
+    if s[i-1] != '0':
+        T[i] += T[i-1]
+        U[i] += U[i-1]
+        U[i][0] += letters[int(s[i-1])]
+    if 10 <= int(s[i-2:i]) <= 26:
+        T[i] += T[i-2]
+        U[i] += letters[int(s[i-2:i])]
+
+print(numpy.matrix(T))
+print(numpy.matrix(U))
+print(U[-1])
+
+# => ['AB', 'L']
 ```
