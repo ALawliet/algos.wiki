@@ -1,7 +1,3 @@
-Coin Change: find min number of coins to make amount
-
-Coin Change 2: find number of ways (combinations) to make amount
-
 for coin problems, remember to loop through the denoms, and think about the case not to take when the denom exceeds (or equals) the index
 
 each coin we add we +1
