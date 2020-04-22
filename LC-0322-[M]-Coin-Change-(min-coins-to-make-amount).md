@@ -11,7 +11,7 @@ class Solution:
 
         for denom in coins:
           for i in range(1, amount + 1):
-            r = i - denom # remaining
+            r = i - denom # remaining amount if we took this denom
             if r == 0:
               T[i] = 1
               continue
