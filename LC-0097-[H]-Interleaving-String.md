@@ -22,7 +22,7 @@ class Solution:
         for r in range(1, rows + 1):
           for c in range(1, cols + 1):
             i = r + c
-            if (s2[r-1] == s3[r+c-1] and T[r-1][c] == 1) or (s1[c-1] == s3[i-1] and T[r][c-1] == 1):
+            if (s2[r-1] == s3[i-1] and T[r-1][c] == 1) or (s1[c-1] == s3[i-1] and T[r][c-1] == 1):
               T[r][c] = 1
 
         return bool(T[-1][-1])
