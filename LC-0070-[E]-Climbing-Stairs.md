@@ -8,7 +8,8 @@ class Solution:
         T[1] = 2
     
         for i in range(2, n):
-            T[i] = T[i-1] + T[i-2]
+            T[i] += T[i-1]
+            T[i] += T[i-2]
         
         return T[-1]
 ```
