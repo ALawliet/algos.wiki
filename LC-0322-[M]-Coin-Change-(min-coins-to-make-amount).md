@@ -31,7 +31,7 @@ class Solution:
         for denom in coins:
           for i in range(1, amount + 1):
             if denom < i:
-              T[i] = min(T[i], T[i - denom] + 1)
+              T[i] = min(T[i], T[i-denom] + 1)
             
         return T[-1] if T[-1] != float('inf') else -1
 ```
