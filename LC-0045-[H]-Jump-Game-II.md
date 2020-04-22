@@ -52,6 +52,7 @@ class Solution:
               global_max_pos = max(global_max_pos, local_max_pos)
               start += 1
               print(f'i={i} level_size={level_size} local_max={local_max_pos} global_max_pos={global_max_pos}')
+
           print(f'--------------------------------------level {jumps}')
 
       return jumps
