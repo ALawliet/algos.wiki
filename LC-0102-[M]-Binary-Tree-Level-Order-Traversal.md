@@ -18,10 +18,12 @@ class Solution:
         Q.put(root)
         
         while not Q.empty():
+            # enter the current level
             level_size = Q.qsize()
             level_nodes = []
             
-            for i in range(level_size): # iterate across the level
+            # iterate across the level
+            for i in range(level_size):
                 node = Q.get()
 
                 level_nodes.append(node.val)
