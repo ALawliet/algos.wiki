@@ -1,3 +1,6 @@
+prereq: [Level Order Traversal](https://github.com/codewithsenpai/algos/wiki/LC-0102-%5BM%5D-Binary-Tree-Level-Order-Traversal), [Jump Game](https://github.com/codewithsenpai/algos/wiki/LC-0055-%5BM%5D-Jump-Game)
+***
+
 it's more BFS than greedy, but we do look for the max at each level
 
 each jump represents going to the next level after checking the current options
