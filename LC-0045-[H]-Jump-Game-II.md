@@ -7,14 +7,16 @@ we go to the next level after we've checked the best max we can get from up to t
 e.g. from 0 we can jump to 1 or 2, the furthest at that point `local_max_pos` we can go is 2, but after we find that if we stopped at 1 instead we can jump all the way to 4 after which becomes the `global_max_pos`, then after that we check from 2 and we can only go to 3 `local_max_pos` so it doesn't update the `global_max`, so it's like checking in between from that index up to and including the previously found furthest jump
 
 ```
+#
+
 jumps=1
-start=0 end=1
+start=0 end=0
 i=0 level_size=0 local_max=2 global_max_pos=2
 --------------------------------------level 1
 jumps=2
-start=1 end=3
+start=1 end=2
 i=1 level_size=2 local_max=4 global_max_pos=4
-start=2 end=3
+start=2 end=2
 i=2 level_size=2 local_max=3 global_max_pos=4
 --------------------------------------level 2
 ```
@@ -47,7 +49,7 @@ class Solution:
           print(f'jumps={jumps}')
 
           for i in range(start, level_size + 1):
-              print(f'start={start} end={level_size + 1}')
+              print(f'start={start} end={level_size + 1 - 1}')
               local_max_pos = i + nums[i]
               global_max_pos = max(global_max_pos, local_max_pos)
               start += 1
