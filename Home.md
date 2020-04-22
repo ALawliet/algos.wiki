@@ -1,9 +1,10 @@
 Welcome to the algos wiki!
 
 * sliding window substrings
-* DP in 1d array knapsack-like
+* DP in 1d array knapsack-like, counting
 * DP in 2d grid paths
 * DP in 2d with 2 words
+* level-order traversal
 
 ### Dynamic Programming
 * what are we trying to optimize? a maximum? a minimum? other?
