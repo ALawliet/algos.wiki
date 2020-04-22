@@ -1,3 +1,23 @@
+first if statement is a little tricky until you realize at i=2 where s[i-1]='3', because of the +1 padding we actually check T[i-1] (or s-1-1) = T[1] (or s[0]) = include num ways of '2'
+
+for the current cell = we add the num ways to make the string 1 indexes before it + 2 indexes before it
+
+```
+s = "231"
+i=0: extra base offset. dp[0] = 1
+i=1: # of ways to parse "2" => dp[1] = 1
+i=2: # of ways to parse "23" => "2" and "23", dp[2] = 2
+i=3: # of ways to parse "231" => "2 3 1" and "23 1" => dp[3] = 2
+```
+
+```
+  [[2 3 1]]
+[[1 1 0 0]]
+i=2 s[i-1]=3 T[i-1]=1 s[i-2:i]=23 T[i-2]=1
+i=3 s[i-1]=1 T[i-1]=2 s[i-2:i]=31 T[i-2]=1
+[[1 1 2 2]]
+```
+
 ```python
 import numpy
 
