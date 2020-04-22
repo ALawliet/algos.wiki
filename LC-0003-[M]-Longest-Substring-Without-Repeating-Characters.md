@@ -17,6 +17,7 @@ class Solution:
             seenbefore_and_incurrentwindow = r_char in char_to_lastseenindex and l <= char_to_lastseenindex[r_char]
             if seenbefore_and_incurrentwindow:
                 l = char_to_lastseenindex[r_char] + 1 # move past the duplicate so we can check the next substring
+
             char_to_lastseenindex[r_char] = r
 
             max_len = max(max_len, r - l + 1) # extend the window
