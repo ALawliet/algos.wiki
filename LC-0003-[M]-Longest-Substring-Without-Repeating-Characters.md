@@ -15,13 +15,11 @@ class Solution:
 
             # only enter the condition to move left window pointer if duplicate was found and it is after or on where we started testing a new substring from l
             seenbefore_and_incurrentwindow = r_char in char_to_lastseenindex and l <= char_to_lastseenindex[r_char]
-            
             if seenbefore_and_incurrentwindow:
                 l = char_to_lastseenindex[r_char] + 1 # move past the duplicate so we can check the next substring
+            char_to_lastseenindex[r_char] = r
 
             max_len = max(max_len, r - l + 1) # extend the window
-
-            char_to_lastseenindex[r_char] = r
 
         return max_len
 ```
