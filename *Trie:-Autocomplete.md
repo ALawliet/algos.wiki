@@ -30,12 +30,12 @@ class Solution:
 
     def autocomplete(self, prefix):
         curr = self.trie
-        # get to the end of the prefix
+        # first get to the end of the prefix
         for c in prefix:
             if not c in curr.children:
                 return []
             curr = curr.children[c]
-        # DFS
+        # then DFS
         return self.find_words(curr, prefix)
 
     def find_words(self, node, prefix):
