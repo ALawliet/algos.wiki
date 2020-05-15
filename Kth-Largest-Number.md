@@ -1,0 +1,67 @@
+```python
+'''
+heap build O(n)
+pop: O(klogn)
+
+O(n) + O(klogn)
+
+but it does more work than we need and we might have may as well sorted most of the values by the time we get the answer
+'''
+'''
+partition
+
+is more efficient than heap because it cuts the search space in half
+
+worst case is O(n^2) if we keep choosing the worst pivot every time, but unlikely
+so it's about cutting the search space in half each time:
+T(n) = T(n/2) + (n-1) = asymptotic(2n) linear
+n     1(n-1)
+n/2   1(n/2-1)
+n/4   1(n/4-1)
+n/8   1(n/8-1)
+n/16  1(n/16-1)
+...   n/2^i-1
+0     so depth of this tree is log(n) until we get to 0
+2(n-1) - lg(n) = 2(n-1) = 2n = asymptotic(n)
+
+
+if this were sorted, n - k would us the index of the kth largest item
+so we can use this idea with quickselect
+'''
+
+class Solution(object):
+  def findKthLargest(self, A, k):
+    n = len(A)
+    l = 0
+    r = n - 1
+    while l <= r:
+      p = self.partition(A, l, r)
+      if p == n - k:
+        return A[p]
+      elif p > n - k:
+        # overshot - throw out right and use left
+        r = p - 1
+      elif p < n - k:
+        # undershot - throw out left and use right
+        l = p + 1
+    return -1
+
+  # lomuto's partition
+  def partition(self, A, l, r):
+    pivot = A[r]
+    i = l # temp var for swapping
+    for j in range(l, r):
+      if A[j] <= pivot:
+        A[i], A[j] = A[j], A[i]
+        i += 1
+    # i keeps the furthest we got, r keeps the pivot
+    # so when these swap, we make a sandwich: less < pivot < more
+    # and now the pivot is in it's final position as if it were sorted for use with n - k
+    A[i], A[r] = A[r], A[i]
+    # so if the the pivot r which is now at i is less than n - k
+    # we know that the answer must be to the right of i
+    return i
+
+print(Solution().findKthLargest([5,7,2,3,4,1,6], 3))
+# 5 
+```
