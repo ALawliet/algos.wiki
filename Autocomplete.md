@@ -1,16 +1,15 @@
-```python
-'''
+```
 you are given a prefix and a list of words, return all the words that would match
 'do'
 
 ['dog','dark','cat','door','dodge']
-'''
-
-'''
+```
+```
 use trie, get to the prefix O(k), then DFS to return the words O(n)
 O(k) + O(n)
-'''
+```
 
+```python
 class Node:
     def __init__(self, children, is_word):
         self.children = children
