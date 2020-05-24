@@ -9,6 +9,7 @@ Welcome to the algos wiki!
 * trie: autocomplete
 * binary search
 * quick select partition
+* heap
 
 ### Dynamic Programming
 * what are we trying to optimize? a maximum? a minimum? other?
