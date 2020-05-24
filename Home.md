@@ -7,6 +7,8 @@ Welcome to the algos wiki!
 * DP in 2D with 2 words
 * level-order traversal
 * trie: autocomplete
+* binary search
+* quick select partition
 
 ### Dynamic Programming
 * what are we trying to optimize? a maximum? a minimum? other?
