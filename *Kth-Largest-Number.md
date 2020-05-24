@@ -1,5 +1,7 @@
 very similar to binary search + lomuto's partition
 
+quickselect: https://www.youtube.com/watch?v=hGK_5n81drs
+
 ```python
 '''
 heap build O(n)
