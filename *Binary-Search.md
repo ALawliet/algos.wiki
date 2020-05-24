@@ -1,4 +1,4 @@
-```
+```python
 def binarysearch(A, t):
   l = 0
   r = len(A) - 1
