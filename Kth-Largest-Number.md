@@ -34,6 +34,7 @@ class Solution(object):
     n = len(A)
     l = 0
     r = n - 1
+
     while l <= r:
       p = self.partition(A, l, r)
       if p == n - k:
@@ -44,6 +45,7 @@ class Solution(object):
       elif p < n - k:
         # undershot - throw out left and use right
         l = p + 1
+
     return -1
 
   # lomuto's partition
