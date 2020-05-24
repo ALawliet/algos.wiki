@@ -56,7 +56,7 @@ class Solution(object):
     pivot = A[r]
     i = l # temp var for swapping
     for j in range(l, r):
-      if A[j] <= pivot:
+      if A[j] <= pivot: # for Kth Smallest Number just flip to >=
         A[i], A[j] = A[j], A[i]
         i += 1
     # i keeps the furthest we got, r keeps the pivot
