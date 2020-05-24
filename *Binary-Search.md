@@ -5,6 +5,7 @@ def binarysearch(A, t):
 
   while l <= r:
     m = (l + r) // 2
+
     if A[m] == t:
       return m
     elif A[m] < t:
