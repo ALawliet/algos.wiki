@@ -1,3 +1,5 @@
+very similar to binary search + lomuto's partition
+
 ```python
 '''
 heap build O(n)
@@ -27,8 +29,6 @@ n/16  1(n/16-1)
 
 if this were sorted, n - k would us the index of the kth largest item
 so we can use this idea with quickselect
-
-* similar to binary search
 '''
 
 class Solution(object):
