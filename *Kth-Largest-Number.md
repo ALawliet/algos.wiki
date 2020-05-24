@@ -27,6 +27,8 @@ n/16  1(n/16-1)
 
 if this were sorted, n - k would us the index of the kth largest item
 so we can use this idea with quickselect
+
+* similar to binary search
 '''
 
 class Solution(object):
@@ -37,14 +39,15 @@ class Solution(object):
 
     while l <= r:
       p = self.partition(A, l, r)
+
       if p == n - k:
         return A[p]
-      elif p > n - k:
-        # overshot - throw out right and use left
-        r = p - 1
       elif p < n - k:
         # undershot - throw out left and use right
         l = p + 1
+      elif p > n - k:
+        # overshot - throw out right and use left
+        r = p - 1
 
     return -1
 
