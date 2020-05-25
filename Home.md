@@ -20,3 +20,8 @@ Welcome to the algos wiki!
 * which cell is the final overall solution located?
 * which cells can we prefill because we already know the solution to that subproblem?
 * does it make it any easier if we try iterating backwards instead of forwards?
+
+### Backtracking
+* choice
+* constraints
+* goal
