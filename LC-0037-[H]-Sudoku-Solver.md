@@ -21,9 +21,9 @@ class Solution:
     
     def is_valid(self, board, r, c, num):
         for i in range(9):
-            if board[i][c] == num: return False
-            if board[r][i] == num: return False
-            if board[3 * (r // 3) + i // 3][3 * (c // 3) + i % 3] == num: return False
+            if board[i][c] == num: return False # row is valid
+            if board[r][i] == num: return False # col is valid
+            if board[3 * (r // 3) + i // 3][3 * (c // 3) + i % 3] == num: return False # subgrid is valid
         return True
         
     def helper(self, board):
@@ -32,9 +32,9 @@ class Solution:
                 if board[r][c] == '.':
                     for num in range(1, 9+1):
                         if self.is_valid(board, r, c, str(num)):
-                            board[r][c] = str(num)
-                            if self.helper(board): return True
-                            board[r][c] = '.'
+                            board[r][c] = str(num) # choose
+                            if self.helper(board): return True # recurse
+                            board[r][c] = '.' # unchoose
                     return False
         return True                        
 ```
