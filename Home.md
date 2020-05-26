@@ -26,4 +26,4 @@ Welcome to the algos wiki!
 * template
   * choice - what choice do we make at each call of the function? recursion expresses decision
   * constraints - when do we stop following a certain path? when do we not even go one way?
-  * goal - what is our target? what are we trying to find?
+  * goal (base case) - what is our target? what are we trying to find?
