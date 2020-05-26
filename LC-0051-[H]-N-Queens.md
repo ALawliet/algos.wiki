@@ -18,5 +18,5 @@ class Solution:
             
         result = []
         helper([],[],[])
-        return [ ["."*i + "Q" + "."*(n-i-1) for i in sol] for sol in result]
+        return [ ['.'*c + 'Q' + '.'*(n-c-1) for c in sol] for sol in result]
 ```
