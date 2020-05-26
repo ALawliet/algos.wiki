@@ -1,3 +1,5 @@
+https://leetcode.com/problems/sudoku-solver/discuss/15959/Accepted-Python-solution
+
 - https://www.youtube.com/watch?v=JzONv5kaPJM
 - https://www.youtube.com/watch?v=wWUDo2FkdMc
 
