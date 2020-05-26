@@ -10,13 +10,13 @@ class Solution:
         def helper(cols, rc_sum, rc_dif):
             r = len(cols)
             if r == n:
-                result.append(cols)
+                res.append(cols)
             else:
                 for c in range(n):
                     if c not in cols and r+c not in rc_sum and r-c not in rc_dif: 
                         helper(cols+[c], rc_sum+[r+c], rc_dif+[r-c])  
             
-        result = []
+        res = []
         helper([],[],[])
-        return [ ['.'*c + 'Q' + '.'*(n-c-1) for c in sol] for sol in result]
+        return [ ['.'*c + 'Q' + '.'*(n-c-1) for c in grid] for grid in res]
 ```
