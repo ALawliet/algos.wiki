@@ -1,5 +1,9 @@
 https://www.youtube.com/watch?v=wGbuCyNpxIg
 
+`cols` represents the placements of queens in those columns, so we cannot have another queen in the same column
+
+if we are at `r,c` then if we cannot choose a next `p,q` where `p+q=r+c` or `p-q=r-c`, so we can use this to check diagonals
+
 ```python
 class Solution:
     def solveNQueens(self, n):
