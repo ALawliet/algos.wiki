@@ -22,6 +22,8 @@ Welcome to the algos wiki!
 * does it make it any easier if we try iterating backwards instead of forwards?
 
 ### Backtracking
-* choice
-* constraints
-* goal
+* when there are many decision points that we need to explore
+* template
+  * choice
+  * constraints
+  * goal
