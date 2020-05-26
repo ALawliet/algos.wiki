@@ -21,7 +21,7 @@ class Solution:
     def solveSudoku(self, board: List[List[str]]) -> None:
         self.helper(board)
     
-    def is_valid(self, board, r, c, num):
+    def valid(self, board, r, c, num):
         for i in range(9):
             if board[i][c] == num: return False # row is valid
             if board[r][i] == num: return False # col is valid
@@ -32,9 +32,9 @@ class Solution:
         for r in range(9):
             for c in range(9):
                 if board[r][c] == '.':
-                    for num in range(1, 9+1):
-                        if self.is_valid(board, r, c, str(num)):
-                            board[r][c] = str(num) # choose
+                    for num in map(str, range(1, 9+1)):
+                        if self.valid(board, r, c, num):
+                            board[r][c] = num # choose
                             if self.helper(board): return True # recurse
                             board[r][c] = '.' # unchoose
                     return False
