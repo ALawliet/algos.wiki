@@ -1,4 +1,4 @@
-add a seen cache just for each branch path to get rid of duplicates
+add a seen cache just for each branch/path/level to get rid of duplicates (a global cache won't work because it will throw out permutations)
 
 ```python
 class Solution:
