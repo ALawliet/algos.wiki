@@ -21,8 +21,7 @@ class Solution:
 - Time Complexity
   - # of calls (decision tree) * amount of work/call (code)
 - Space complexity
-  - Explicit (collector) + 
-  - Implicit (stack)
+  - Explicit (collector) + Implicit (stack)
 
 time
 worst case: if it was all letters, 2 branches for each letter * n number of letters = 2^n leaf nodes
