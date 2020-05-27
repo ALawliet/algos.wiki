@@ -21,7 +21,7 @@ class Solution:
         return coll
 ```
 
-or
+or we can skip dupes cause it's sorted
 
 ```python
 class Solution:
