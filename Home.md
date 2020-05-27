@@ -27,3 +27,16 @@ Welcome to the algos wiki!
   * choice - what choice do we make at each call of the function? recursion expresses decision
   * constraints - when do we stop following a certain path? when do we not even go one way?
   * goal (base case) - what is our target? what are we trying to find?
+```python
+driver(decisions):
+  helper(decisions, empty-partial-solution)
+
+helper(decisions, partial-solution):
+  if (no more decisions): # base case
+    print/collect partial-solution
+  else:
+    for (each possible choices):
+      make a choice # add to partial-solution
+      helper(remaining-decisions, partial-solution)
+      unmake choice # if mutable data structure is used
+```
