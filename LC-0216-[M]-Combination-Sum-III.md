@@ -4,7 +4,6 @@ class Solution:
         def helper(target, idx, path):
             if target == 0 and len(path) == k:
                 coll.append(path)
-                return
             elif target < 0:
                 return
             else:
