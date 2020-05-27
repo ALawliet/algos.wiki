@@ -1,17 +1,18 @@
 ```python
 class Solution:
     def letterCasePermutation(self, S: str) -> List[str]:
+        def helper(idx, soFar):
+            if idx == len(S):
+                coll.append(soFar)
+            else:
+                cur = S[idx]
+                if S[idx].isalpha():
+                    helper(idx + 1, soFar + cur.upper())
+                    helper(idx + 1, soFar + cur.lower())
+                elif cur.isdigit():
+                    helper(idx + 1, soFar + cur)
+        
         coll = []
-        self.helper(S, 0, '', coll)
+        helper(0, '')
         return coll
-    
-    def helper(self, input, idx, soFar, coll):
-        if idx == len(input):
-            coll.append(soFar)
-        else:
-            if input[idx].isdigit():
-                self.helper(input, idx + 1, soFar + input[idx], coll)
-            elif input[idx].isalpha():
-                self.helper(input, idx + 1, soFar + input[idx].upper(), coll)
-                self.helper(input, idx + 1, soFar + input[idx].lower(), coll)
 ```
