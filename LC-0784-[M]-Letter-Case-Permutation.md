@@ -16,3 +16,9 @@ class Solution:
         helper(0, '')
         return coll
 ```
+
+- Time Complexity
+  - # of calls * amount of work/call
+- Space complexity
+  - Explicit (collector) + 
+  - Implicit (stack)
