@@ -19,10 +19,16 @@ class Solution:
 
 ```
 - Time Complexity
-  - # of calls * amount of work/call
+  - # of calls (decision tree) * amount of work/call (code)
 - Space complexity
   - Explicit (collector) + 
   - Implicit (stack)
 
-O(2^n+1 * n)
+worst case: if it was all letters, 2 branches for each letter * n number of letters = 2^n leaf nodes
+that just gives the leaves, but everything above that is also 2^n so = 2^n+1
+# of calls = 2^n+1
+
+amount of work for copying strings is soFar + cur = n
+
+O(2^n+1 * n) = O(2^n * n)
 ```
