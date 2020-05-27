@@ -2,7 +2,8 @@
 class Solution:
     def combinationSum3(self, k: int, n: int) -> List[List[int]]:
         def helper(target, idx, path):
-            if target == 0 and len(path) == k:
+            if target == 0:
+              if len(path) == k:
                 coll.append(path)
             elif target < 0:
                 return
