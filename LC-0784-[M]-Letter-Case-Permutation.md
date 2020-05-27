@@ -17,8 +17,10 @@ class Solution:
         return coll
 ```
 
+```
 - Time Complexity
   - # of calls * amount of work/call
 - Space complexity
   - Explicit (collector) + 
   - Implicit (stack)
+```
