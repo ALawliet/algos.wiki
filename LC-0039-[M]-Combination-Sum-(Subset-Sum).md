@@ -18,7 +18,7 @@ class Solution:
         return coll
 ```
 
-but the trick to do it without sorting is to keep track of the index we used so we can scan for any frequency of that first then completely move on to the remaining
+but the trick to do it without double sorting is to keep track of the index we used so we can scan for any frequency of that first then completely move on to the remaining
 ```python
 class Solution:
     def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
