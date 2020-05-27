@@ -4,6 +4,8 @@ HAT
   H, AT
   A, HT
   T, HA
+
+the remaining gets smaller by 1 char at a time
 ```
 
 
