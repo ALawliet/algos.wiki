@@ -24,6 +24,7 @@ class Solution:
   - Explicit (collector) + 
   - Implicit (stack)
 
+time
 worst case: if it was all letters, 2 branches for each letter * n number of letters = 2^n leaf nodes
 that just gives the leaves, but everything above that is also 2^n so = 2^n+1
 # of calls = 2^n+1
@@ -31,4 +32,10 @@ that just gives the leaves, but everything above that is also 2^n so = 2^n+1
 amount of work for copying strings is soFar + cur = n
 
 O(2^n+1 * n) = O(2^n * n)
+
+space
+explicit = 2^n possible strings of size n = 2^n
+implicit = depth of tree and how much space used at each level = n^2
+
+O(2^n * n + n^2)
 ```
