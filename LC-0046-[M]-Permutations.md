@@ -1,6 +1,6 @@
 ```
 HAT
-  cur, prefix + suffix
+  cur, prefix + suffix = remaining
   H, AT
   A, HT
   T, HA
