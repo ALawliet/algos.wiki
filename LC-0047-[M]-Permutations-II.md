@@ -1,4 +1,4 @@
-add a seen cache for each path to get rid of duplicates
+add a seen cache just for each branch path to get rid of duplicates
 
 ```python
 class Solution:
