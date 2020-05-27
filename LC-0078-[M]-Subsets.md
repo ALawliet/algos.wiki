@@ -12,3 +12,14 @@ class Solution:
         helper(0, [])
         return coll
 ```
+
+```
+time:
+each digit we have 2 decisions, so the branching factor is 2, depth of tree is n number of digits, so 2^n
+O(2^n)
+
+space:
+how many possible strings 2^n
+immutable data structure n^2 creating a new string each level
+O(2^n*n + n^2)
+```
