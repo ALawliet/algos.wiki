@@ -27,6 +27,6 @@ class Solution:
         return coll
 ```
 
-````
+```
 O(n!)
 ```
