@@ -16,9 +16,10 @@ class Solution:
                 coll.append(soFar)
             else:
                 for i in range(len(nums)):
-                    prefix, suffix = nums[:i], nums[i+1:]
                     cur = nums[i]
+                    prefix, suffix = nums[:i], nums[i+1:]
                     helper(soFar + [cur], prefix + suffix)
+
         coll = []
         helper([], nums)
         return coll
