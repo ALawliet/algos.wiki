@@ -34,7 +34,7 @@ amount of work for copying strings is soFar + cur = n
 O(2^n+1 * n) = O(2^n * n)
 
 space
-explicit = 2^n possible strings of size n = 2^n
+explicit = 2^n possible strings of size n = 2^n * n
 implicit = depth of tree and how much space used at each level = n^2
 
 O(2^n * n + n^2)
