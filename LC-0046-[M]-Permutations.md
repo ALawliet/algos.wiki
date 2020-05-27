@@ -26,3 +26,7 @@ class Solution:
         helper([], nums)
         return coll
 ```
+
+````
+O(n!)
+```
