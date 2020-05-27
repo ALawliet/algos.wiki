@@ -1,4 +1,4 @@
-add a cache for each path to get rid of duplicates
+add a seen cache for each path to get rid of duplicates
 
 ```python
 class Solution:
@@ -7,13 +7,13 @@ class Solution:
             if not nums:
                 coll.append(soFar)
             else:
-                cache = set()
+                seen = set()
                 for i in range(len(nums)):
                     cur = nums[i]
                     prefix, suffix = nums[:i], nums[i+1:] ; remaining = prefix + suffix
-                    if not cur in cache:
+                    if not cur in seen:
                         helper(soFar + [cur], remaining)
-                        cache.add(cur)
+                        seen.add(cur)
 
         coll = []
         helper([], nums)
