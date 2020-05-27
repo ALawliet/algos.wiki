@@ -37,5 +37,5 @@ space
 explicit = 2^n possible strings of size n = 2^n * n
 implicit = depth of tree and how much space used at each level = n^2
 
-O(2^n * n + n^2)
+O(2^n*n + n^2)
 ```
