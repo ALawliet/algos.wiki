@@ -26,13 +26,13 @@ or we can skip dupes cause it's sorted
 ```python
 class Solution:
     def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
-        def helper(target, idx, path):
+        def helper(target, startidx, path):
             if target == 0:
                 coll.append(path)
             elif target < 0:
                 return
             else:
-                for i in range(idx, len(candidates)):
+                for i in range(startidx, len(candidates)):
                     if i > idx and candidates[i] == candidates[i-1]: continue
                     helper(target - candidates[i], i + 1, path + [candidates[i]])
         
