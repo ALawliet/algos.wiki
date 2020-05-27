@@ -9,6 +9,7 @@ class Solution:
                     prefix, suffix = nums[:i], nums[i+1:]
                     cur = nums[i]
                     helper(prefix + suffix, soFar + [cur])
+
         coll = []
         helper(nums, [])
         return coll
