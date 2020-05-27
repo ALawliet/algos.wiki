@@ -1,4 +1,4 @@
-add a cache for each path
+add a cache for each path to get rid of duplicates
 
 ```python
 class Solution:
