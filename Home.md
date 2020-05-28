@@ -39,4 +39,7 @@ helper(decisions, partial-solution):
       make a choice # add to partial-solution
       helper(remaining-decisions, partial-solution)
       unmake choice # if mutable data structure is used
+
+- if just 2 choices exclude/include then usually call those separately without for loop
+- to skip duplicates some solutions will pass in a start index in for loop
 ```
