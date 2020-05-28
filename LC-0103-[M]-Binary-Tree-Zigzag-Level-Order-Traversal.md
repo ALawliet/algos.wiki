@@ -1,3 +1,5 @@
+toggle `ltr` flag for each level
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
