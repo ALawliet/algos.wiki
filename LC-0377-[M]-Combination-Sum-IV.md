@@ -1,6 +1,6 @@
-* it's actually titled wrong since order matters it's a Permutation Sum
+* it's titled wrong, since order matters it's actually a PERMUTATION sum
 
-just like Coin Change 2 (num ways to make change given unlimited denoms)
+just like Coin Change 2 (num ways to make change given unlimited denoms) but since this one is a PERMUTATION sum and coin change is a COMBINATION sum, the difference is switching the for loops around
 
 ```python
 class Solution:
