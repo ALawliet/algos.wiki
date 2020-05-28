@@ -1,4 +1,4 @@
-toggle left-to-right flag for each level
+toggle a left-to-right flag for each level
 
 ```python
 # Definition for a binary tree node.
