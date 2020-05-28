@@ -10,6 +10,8 @@ Welcome to the algos wiki!
 * binary search
 * quick select partition
 * heap
+* subsets/combinations
+* permutations
 * backtracking
 
 ### Dynamic Programming
