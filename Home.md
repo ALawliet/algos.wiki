@@ -10,6 +10,7 @@ Welcome to the algos wiki!
 * binary search
 * quick select partition
 * heap
+* backtracking
 
 ### Dynamic Programming
 * what are we trying to optimize? a maximum? a minimum? other?
