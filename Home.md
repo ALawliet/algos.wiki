@@ -34,6 +34,8 @@ driver(decisions):
 helper(decisions, partial-solution):
   if (no more decisions): # base case
     print/collect partial-solution
+  elif (hit constraints):
+    return
   else:
     for (each possible choices):
       make a choice # add to partial-solution
