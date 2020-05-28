@@ -25,7 +25,7 @@ Welcome to the algos wiki!
 * when there are many decision points that we need to explore
 * template
   * choice - what choice do we make at each call of the function? recursion expresses decision
-  * constraints - when do we stop following a certain path? when do we not even go one way?
+  * constraints - when do we stop following a certain path? when do we not even go one way? can we optimize by bailing early?
   * goal (base case) - what is our target? what are we trying to find?
 
 each recursive call creates a new branch
