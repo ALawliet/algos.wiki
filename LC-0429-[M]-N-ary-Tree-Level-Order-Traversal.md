@@ -1,3 +1,5 @@
+like a regular level order traversal only difference is a for loop for n nodes instead of just a left and right node
+
 ```python
 """
 # Definition for a Node.
