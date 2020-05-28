@@ -50,3 +50,11 @@ helper(decisions, partial-solution):
 - if just 2 choices exclude/include then usually call those separately without for loop
 - to skip duplicates some solutions will pass in a start index in for loop
 ```
+
+### Trees
+- Tree Traversal
+  - BFS
+  - DFS (preorder, inorder, postorder)
+    - top-down, bottom-up, boundary walk, iterative stack-based
+- Tree Construction
+  - top-down, left-to-right
