@@ -32,9 +32,9 @@ driver(decisions):
   helper(decisions, empty-partial-solution)
 
 helper(decisions, partial-solution):
-  if (no more decisions): # base case
+  if (no more decisions and goal is reached): # base case
     print/collect partial-solution
-  elif (hit constraints):
+  elif (hit constraints e.g. out of bounds, exceeded target amount):
     return
   else:
     for (each possible choices):
