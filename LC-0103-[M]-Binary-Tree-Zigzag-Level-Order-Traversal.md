@@ -31,9 +31,9 @@ class Solution:
                 if node.right:
                     Q.append(node.right)'
 
-            l = list(level)
-            if not ltr: l.reverse()
-            res.append(l)
+            level = list(level)
+            if not ltr: level.reverse()
+            res.append(level)
             ltr = not ltr
 
         return res
