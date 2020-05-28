@@ -1,4 +1,4 @@
-* it's actually titled wrong order matters it's a Permutation Sum
+* it's actually titled wrong since order matters it's a Permutation Sum
 
 just like Coin Change 2 (num ways to make change given unlimited denoms)
 
