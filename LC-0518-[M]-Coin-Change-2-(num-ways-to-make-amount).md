@@ -1,3 +1,5 @@
+* combination sum
+
 classic knapsack
 
 collect the ways as we go through the denoms
