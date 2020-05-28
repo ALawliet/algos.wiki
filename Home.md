@@ -59,3 +59,20 @@ helper(decisions, partial-solution):
     - top-down, bottom-up, boundary walk, iterative stack-based
 - Tree Construction
   - top-down, left-to-right
+
+```python
+# Edge case
+if root is None: return
+
+def dfs(non-null node, additional info from parent):
+  # Base case: Leaf node
+  if node.left is None and node.right is None:
+    # Leaf level processing -> generate answer in global bag
+    return
+
+  # Recursive case: Internal node
+  if node.left is not null:
+    dfs(node.left, additional info)
+  if node.right is not null:
+    dfs(node.right, additional info)
+```
