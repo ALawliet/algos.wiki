@@ -79,7 +79,8 @@ def dfs(non-null node, additional info from parent):
 ```python
 def dfs(node):
     if not node.left and not node.right:
-        update global ans
+        check local ans
+            update global ans
         return local ans
 
     if node.left:
@@ -90,7 +91,6 @@ def dfs(node):
         check right and local val
             
     check local ans
-    update global ans
-
+        update global ans
     return local ans
 ```
