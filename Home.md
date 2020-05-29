@@ -76,4 +76,21 @@ def dfs(non-null node, additional info from parent):
   if node.right is not null:
     dfs(node.right, additional info)
 ```
-- also note bottom-up "inverted-v" DFS e.g. Diameter of a Binary Tree
+```python
+def dfs(node):
+    if not node.left and not node.right:
+        update global ans
+        return local ans
+
+    if node.left:
+        store left = dfs(node.left)
+        check left and local val
+    if node.right:
+        store right bottomup = dfs(node.right)
+        check right and local val
+            
+    check local ans
+    update global ans
+
+    return local ans
+```
