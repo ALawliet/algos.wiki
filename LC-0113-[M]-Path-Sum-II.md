@@ -18,6 +18,7 @@ class Solution:
                 dfs(node.right, slate + [node.val], slatesum + node.val)
             
         if root is None: return []
+        self.global_ans = []
         dfs(root, [], 0)
         return self.global_ans
 ```
