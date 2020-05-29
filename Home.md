@@ -83,7 +83,7 @@ def dfs(node):
         return local ans
 
     if node.left:
-        store left = dfs(node.left)
+        store left bottomup = dfs(node.left)
         check left and local val
     if node.right:
         store right bottomup = dfs(node.right)
