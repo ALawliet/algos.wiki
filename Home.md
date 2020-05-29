@@ -76,4 +76,4 @@ def dfs(non-null node, additional info from parent):
   if node.right is not null:
     dfs(node.right, additional info)
 ```
-- also note bottom-up "inverted-v" dfs e.g. Diameter of a Binary Tree
+- also note bottom-up "inverted-v" DFS e.g. Diameter of a Binary Tree
