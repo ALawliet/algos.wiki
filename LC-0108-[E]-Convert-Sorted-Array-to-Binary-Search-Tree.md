@@ -18,6 +18,4 @@ class Solution:
         
         A = nums
         return helper(0, len(A) - 1)
-        
-        
 ```
