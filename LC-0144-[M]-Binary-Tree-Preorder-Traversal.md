@@ -1,3 +1,5 @@
+it's like level-order with a queue, but just use a stack
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
