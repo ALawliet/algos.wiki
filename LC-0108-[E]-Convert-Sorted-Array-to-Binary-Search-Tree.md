@@ -24,6 +24,8 @@ class Solution:
     
             
 '''
+top-down tree construction
+
             rootnode
             startP  numleft         numright    endP
 Preorder:   x       [Preorder(L)]   [Preorder(R)]
