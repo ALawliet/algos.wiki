@@ -1,5 +1,7 @@
 this is a boundary walk, not top-down or bottom-up, because you have to keep track of the predecessor
 
+when you hit the left bottom, the parent will get the pred as info, then pass it down to the right
+
 ```python
 """
 # Definition for a Node.
