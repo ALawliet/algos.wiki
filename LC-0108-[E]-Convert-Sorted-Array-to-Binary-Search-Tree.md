@@ -6,16 +6,31 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def sortedArrayToBST(self, nums: List[int]) -> TreeNode:
-        def helper(start, end):
-            if start > end: return None # size 0 
-            if start == end: return TreeNode(A[start]) # size 1
-            mid = (start + end) // 2
-            rootnode = TreeNode(A[mid])
-            rootnode.left = helper(start, mid - 1)
-            rootnode.right = helper(mid + 1, end)
+    def buildTree(self, preorder: List[int], inorder: List[int]) -> TreeNode:
+        def helper(P, startP, endP, I, startI, endI):
+            if startP > endP: return None
+            rootnode = TreeNode(P[startP])
+            rootindex = hashmap[P[startP]]
+            numleft = rootindex - startI
+            numright = endI - rootindex
+            rootnode.left = helper(P, startP + 1, startP + numleft, I, startI, rootindex - 1)
+            rootnode.right = helper(P, startP + numleft  +1, endP, I, rootindex + 1, endI)
             return rootnode
         
-        A = nums
-        return helper(0, len(A) - 1)
+        inorder_value_to_index = {}
+        for i in range(len(inorder)):
+            inorder_value_to_index[inorder[i]] = i
+        return helper(preorder, 0, len(preorder) - 1, inorder, 0, len(inorder) - 1)
+    
+            
+'''
+            rootnode
+            startP  numleft         numright    endP
+Preorder:   x       [Preorder(L)]   [Preorder(R)]
+Inorder:    [Inorder(L)]    x           [Inorder(R)]
+            startI numleft  rootindex   numright   endI
+            
+if we lookup x in Inorder, we can find Inorder numleft and numright
+and since Preorder(L) has same length as Inorder(L), if we now Inorder numleft and numright then we also know Preorder numleft and numright
+'''           
 ```
