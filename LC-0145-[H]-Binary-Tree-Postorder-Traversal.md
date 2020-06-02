@@ -28,5 +28,4 @@ then when that is done, the result is the reverse postorder, so just reverse it 
 
 inorder seq => binary search tree iterator, two sum BST, start from smallest and largest and walk towards the middle
 '''
-        
 ```
