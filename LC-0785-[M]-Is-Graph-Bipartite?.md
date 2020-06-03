@@ -1,3 +1,5 @@
+![](https://www.techiedelight.com/wp-content/uploads/2016/11/odd-cycle-BFS.png)
+
 for BFS: draw it as a tree in layers and check if we can find 2 nodes on the same level layer
 
 a graph is not bipartite if we detect a single odd-length cycle starting from some v on any connected component:
