@@ -68,14 +68,14 @@ class Solution:
         visited = set()
         parent = dict() # must track the parent to detect cycles: BFS (cross edges), DFS (back edges)
 
-        number_connected_components = 0
+        num_components = 0
         has_cycle = False
         
         for v in range(n):
             if v not in visited:
-                number_connected_components += 1
+                num_components += 1
 
-                if number_connected_components > 1: # 
+                if num_components > 1: # 
                     has_cycle = True
                     break
 
