@@ -1,3 +1,5 @@
+same algo as Number of Islands
+
 ```python
 from queue import Queue
 
@@ -40,7 +42,6 @@ class Solution:
     
 '''
 DFS/BFS can also be used to find connected components, so screw union-find
-same algo as number of islands
 
 O(n) implicit + O(m) explicit
 where n is the stack/queue push/pop
