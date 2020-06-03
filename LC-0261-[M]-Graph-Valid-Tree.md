@@ -54,10 +54,9 @@ class Solution:
                 if neighbor not in visited:
                     # TREE EDGE
                     parent[neighbor] = node
-                    if dfs(neighbor) == True:
+                    if dfs(neighbor) == True: return True
                         # current parent or some ancestor further up could be a BACK EDGE
                         # => there was a cycle detected in a previous subtree
-                        return True
                 else:
                     if neighbor != parent[node]:
                         # BACK EDGE = cycle detected
