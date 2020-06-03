@@ -1,3 +1,5 @@
+![](https://www.cs.cornell.edu/courses/cs2112/2012sp/lectures/lec24/graph1-classified.png)
+
 similar to [323. Number of Connected Components in an Undirected Graph] with # additions for cycle detection
 
 a valid tree is a connected graph without any cycles
