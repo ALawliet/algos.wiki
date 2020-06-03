@@ -1,3 +1,10 @@
+a graph is not bipartite if we detect a single odd-length cycle starting from some v on any connected component:
+=> a cross edge on the same layer (level distance)
+cross edges on different adj layers are ok
+
+if using DFS
+back edges that go back to the same level to create odd-length cycles means it is not bipartite
+
 ```python
 from queue import Queue
 
@@ -58,7 +65,7 @@ class Solution:
                         
         visited = set()
         parent = dict() # must track the parent to detect cycles: BFS (cross edges), DFS (back edges)
-        number_of_connected_components = 0
+        num_components = 0
         
         distance = dict() # BFS ***
         color = {v: 0 for v in range(n)} # DFS ***
@@ -71,24 +78,14 @@ class Solution:
 
 #         for v in range(n):
 #             if v not in visited:
-                # number_of_connected_components += 1
-#                 # if number_of_connected_components > 1:
-#                 #     return False
+#                 # number_of_connected_components += 1
+#                 # if number_of_connected_components > 1: return False
                 
-#                 if (bfs(v) == False): # ***
-#                     is_bipartite = False
+#                 if (bfs(v) == False): is_bipartite = False
                     
         is_bipartite = not any(bfs(v) == False for v in range(n) if v not in visited)
         # is_bipartite = not any(dfs(v) == False for v in range(n) if v not in visited)
 
         return is_bipartite
-    
-'''
-a graph is not bipartite if we detect a single odd-length cycle starting from some v on any connected component:
-=> a cross edge on the same layer (level distance)
-cross edges on different adj layers are ok
 
-if using DFS
-back edges that go back to the same level to create odd-length cycles means it is not bipartite
-'''
 ```
