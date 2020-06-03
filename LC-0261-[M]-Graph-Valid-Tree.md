@@ -1,3 +1,14 @@
+similar to [323. Number of Connected Components in an Undirected Graph] with # additions for cycle detection
+
+a valid tree is a connected graph without any cycles
+
+in an undirected graph:
+BFS: has tree edges & cross edges (branch-to-branch), where cross edges indicate a cycle
+DFS: has tree edges & back edges (upwards), where back edges indicate a cycle
+
+DFS back edge is a cycle because by definition it means there is a path all the way down from the ancestors to the descendants, then back up to an ancestor
+DFS does not have cross edges because there cannot be an edge from a node in one branch to another branch (cause it goes down instead of across)
+
 ```python
 from queue import Queue
 
@@ -70,16 +81,4 @@ class Solution:
                 # has_cycle = dfs(v)
 
         return not has_cycle
-```
-```
-similar to [323. Number of Connected Components in an Undirected Graph] with # additions for cycle detection
-
-a valid tree is a connected graph without any cycles
-
-in an undirected graph:
-BFS: has tree edges & cross edges (branch-to-branch), where cross edges indicate a cycle
-DFS: has tree edges & back edges (upwards), where back edges indicate a cycle
-
-DFS back edge is a cycle because by definition it means there is a path all the way down from the ancestors to the descendants, then back up to an ancestor
-DFS does not have cross edges because there cannot be an edge from a node in one branch to another branch (cause it goes down instead of across)
 ```
