@@ -39,13 +39,12 @@ class Solution:
                         parent[neighbor] = node 
                         Q.put(neighbor)
                     else:
-                        if node in parent: # now needed for some reason
-                            if neighbor != parent[node]:
-                                # CROSS EDGE = cycle detected
-                                if distance[neighbor] == distance[node]:
-                                    # same-level cross edge = odd-length cycle = not bipartite
-                                    return False
-                                # all cross edges were between vertices in adj layers, so it is bipartite
+                          if neighbor != parent[node]:
+                              # CROSS EDGE = cycle detected
+                              if distance[neighbor] == distance[node]:
+                                  # same-level cross edge = odd-length cycle = not bipartite
+                                  return False
+                              # all cross edges were between vertices in adj layers, so it is bipartite
 
             return True
         
