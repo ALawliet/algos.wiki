@@ -1,8 +1,4 @@
 ```python
-'''
-O(n*m^2) DP
-'''
-
 class Solution(object):
   def findAllConcatenatedWords(self, words):
     wordDict = set(words)
@@ -25,4 +21,7 @@ class Solution(object):
 input = ['cat','cats','dog','catsdog']
 print(Solution().findAllConcatenatedWords(input))
 # ['catsdog']
+```
+```
+O(n*m^2) DP
 ```
