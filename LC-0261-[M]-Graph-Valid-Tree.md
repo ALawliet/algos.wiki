@@ -37,7 +37,6 @@ class Solution:
                     if neighbor not in visited:
                         # TREE EDGE
                         visited.add(neighbor)
-                        # set the parent to the current node
                         parent[neighbor] = node 
                         Q.put(neighbor)
                     else:
