@@ -1,3 +1,5 @@
+"detect a cycle in a graph"
+
 ![](https://www.cs.cornell.edu/courses/cs2112/2012sp/lectures/lec24/graph1-classified.png)
 
 similar to [323. Number of Connected Components in an Undirected Graph] with # edge additions for cycle detection
