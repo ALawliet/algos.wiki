@@ -4,14 +4,14 @@ just with a built-in visited check and neighbor list with the grid
 ```python
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
-        def dfs(grid, r, c):
+        def dfs(r, c):
             # here anything that's not '1' acts as not relevant or visited already
             if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == '1':
                 grid[r][c] = 'v'
-                dfs(grid, r+1, c)
-                dfs(grid, r-1, c)
-                dfs(grid, r, c+1)
-                dfs(grid, r, c-1)
+                dfs(r+1, c)
+                dfs(r-1, c)
+                dfs(r, c+1)
+                dfs(r, c-1)
 
         if not grid: return 0
         num_components = 0
@@ -19,7 +19,7 @@ class Solution:
             for c in range(len(grid[0])):
                 if grid[r][c] == '1':
                     num_components += 1
-                    dfs(grid, r, c)
+                    dfs(r, c)
         return num_components
             
     def numIslands2(self, grid: List[List[str]]) -> int:
