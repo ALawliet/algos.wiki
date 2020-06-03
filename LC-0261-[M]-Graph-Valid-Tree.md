@@ -1,0 +1,85 @@
+```python
+from queue import Queue
+
+class Solution:
+    def validTree(self, n: int, edges: List[List[int]]) -> bool:
+        # the edges are not the neighbors but the connections
+        # so have to use this info to build the adj map of neighbors
+        # python set() is implemented as hashtable with O(1) lookups
+        G = {v: set() for v in range(n)}
+        for v1, v2 in edges:
+            # undirected: if v1 is connected to v2, then v2 is also connected to v1
+            G[v1].add(v2) ; G[v2].add(v1)
+        print(G)
+        
+        def bfs(v):
+            Q = Queue()
+            Q.put(v)
+            visited.add(v)
+
+            while not Q.empty():
+                node = Q.get()
+
+                for neighbor in G[node]:
+                    if neighbor not in visited:
+                        # TREE EDGE
+                        visited.add(neighbor)
+                        # set the parent to the current node
+                        parent[neighbor] = node 
+                        Q.put(neighbor)
+                    else:
+                        if neighbor != parent[node]:
+                            # CROSS EDGE = cycle detected
+                            return True
+
+            return False
+        
+        def dfs(node):
+            visited.add(node)
+
+            for neighbor in G[node]:
+                if neighbor not in visited:
+                    # TREE EDGE
+                    parent[neighbor] = node
+                    if dfs(neighbor) == True:
+                        # current parent or some ancestor further up could be a BACK EDGE
+                        # => there was a cycle detected in a previous subtree
+                        return True
+                else:
+                    if neighbor != parent[node]:
+                        # BACK EDGE = cycle detected
+                        return True
+
+            return False
+                        
+        visited = set()
+        parent = dict() # must track the parent to detect cycles: BFS (cross edges), DFS (back edges)
+
+        number_connected_components = 0
+        has_cycle = False
+        
+        for v in range(n):
+            if v not in visited:
+                number_connected_components += 1
+
+                if number_connected_components > 1:
+                    has_cycle = True
+                    break
+
+                has_cycle = bfs(v)
+                # has_cycle = dfs(v)
+
+        return not has_cycle
+```
+```
+similar to [323. Number of Connected Components in an Undirected Graph] with # additions for cycle detection
+
+a valid tree is a connected graph without any cycles
+
+in an undirected graph:
+BFS: has tree edges & cross edges (branch-to-branch), where cross edges indicate a cycle
+DFS: has tree edges & back edges (upwards), where back edges indicate a cycle
+
+DFS back edge is a cycle because by definition it means there is a path all the way down from the ancestors to the descendants, then back up to an ancestor
+DFS does not have cross edges because there cannot be an edge from a node in one branch to another branch (cause it goes down instead of across)
+```
