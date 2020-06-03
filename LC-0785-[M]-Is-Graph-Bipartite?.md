@@ -4,6 +4,8 @@
 
 for BFS: draw it as a tree in layers and check if we can find 2 nodes on the same level layer
 
+for DFS: is it possible to color a graph in 2 colors such that adjacent vertices are different colors?
+
 a graph is not bipartite if we detect a single odd-length cycle starting from some v on any connected component:
 => a cross edge on the same layer (level distance)
 cross edges on different adj layers are ok
