@@ -1,6 +1,6 @@
 ![](https://www.cs.cornell.edu/courses/cs2112/2012sp/lectures/lec24/graph1-classified.png)
 
-similar to [323. Number of Connected Components in an Undirected Graph] with # additions for cycle detection
+similar to [323. Number of Connected Components in an Undirected Graph] with # edge additions for cycle detection
 
 a valid tree is a connected graph without any cycles
 
@@ -75,7 +75,7 @@ class Solution:
             if v not in visited:
                 number_connected_components += 1
 
-                if number_connected_components > 1:
+                if number_connected_components > 1: # 
                     has_cycle = True
                     break
 
