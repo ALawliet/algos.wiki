@@ -94,3 +94,39 @@ def dfs(node):
         update global ans
     return local ans
 ```
+
+### Graphs
+
+Given: A set of n distinct objects
+
+    Sorting Problem: Sort them
+
+    Combinatorial Enumeration and Search: Enumerate all possible permutations & combinations (possibly filter out those which satisfy some constraints)
+
+    Searching Problem: Search for a given item in the collection.
+
+    Combinatorial Optimization: Find the "best" possible permutation/combination (DP, Greedy, Branch-n-Bound)
+
+    Given a set of n distinct objects (vertices) and m pairwise relationships (edges).
+
+    Topological Sort
+
+Basic Graph Theory Graph representations General graph traversal
+
+    BFS
+        Shortest paths
+    DFS
+        top.sort
+        SCC
+    Both
+        Traversals of undirected and directed graphs
+        Finding connected components
+        Detecting cycles
+        Bipartite
+    Dijkstra
+        Bellman-Ford
+        Floyd-Warshall
+    Prim
+        Kruskal
+        Best-first
+            A*
