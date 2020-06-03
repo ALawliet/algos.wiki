@@ -39,14 +39,12 @@ class Solution:
                 bfs(v)
                 # dfs(v)
         return num_components
-    
-'''
+```
+```
 DFS/BFS can also be used to find connected components, so screw union-find
 
 O(n) implicit + O(m) explicit
 where n is the stack/queue push/pop
 trees m = n - 1
 = O(m+n)
-'''
-        
 ```
