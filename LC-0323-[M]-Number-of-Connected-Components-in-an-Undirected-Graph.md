@@ -9,8 +9,7 @@ class Solution:
         G = {v: set() for v in range(n)}
         for v1, v2 in edges:
             # if v1 is connected to v2, then v2 is also connected to v1
-            G[v1].add(v2)
-            G[v2].add(v1)
+            G[v1].add(v2) ; G[v2].add(v1)
         print(G)
         
         def bfs(v):
