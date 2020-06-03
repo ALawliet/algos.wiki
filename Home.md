@@ -123,3 +123,5 @@ Given: A set of n distinct objects
     - Kruskal
   - Best-first
     - A*
+
+![](https://www.cs.cornell.edu/courses/cs2112/2018fa/lectures/lec_traversals/graph1-classified.png)
