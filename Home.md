@@ -13,7 +13,8 @@ Welcome to the algos wiki!
 * subsets/combinations
 * permutations
 * backtracking
-* tree: level order
+* trees (see below)
+* DFS/BFS with back/cross edges
 
 ### Dynamic Programming
 * what are we trying to optimize? a maximum? a minimum? other?
