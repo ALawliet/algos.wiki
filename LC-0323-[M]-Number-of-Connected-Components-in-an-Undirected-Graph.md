@@ -30,13 +30,13 @@ class Solution:
                     dfs(neighbor)
                         
         visited = set()
-        num_connected_components = 0
+        num_components = 0
         for v in range(n):
             if v not in visited:
-                num_connected_components += 1
+                num_components += 1
                 bfs(v)
                 # dfs(v)
-        return num_connected_components
+        return num_components
     
 '''
 DFS/BFS can also be used to find connected components, so screw union-find
