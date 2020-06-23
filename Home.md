@@ -118,8 +118,9 @@ Given: A set of n distinct objects
   - BFS
     - Shortest paths
   - DFS
-    - top.sort
-    - SCC
+    - Topological Sort
+      - or Kahn's Indegree
+    - Strongly Connected Components
   - Both
     - Traversals of undirected and directed graphs
     - Finding connected components
