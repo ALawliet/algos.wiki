@@ -1,6 +1,6 @@
 we want all nodes going from left to right, assuming there is no cycle
 
-topsort has all nodes in increasing departure time order in linear time
+topsort has all nodes in increasing departure time order in linear time (Kahn's indegree)
 
 can also do DFS on a directed graph to detect a cycle
 
