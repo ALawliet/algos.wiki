@@ -1,3 +1,9 @@
+we want all nodes going from left to right, assuming there is no cycle
+
+topsort has all nodes in increasing departure time order in linear time
+
+can also do DFS on a directed graph to detect a cycle (if there is a back edge)
+
 ```python
 from queue import Queue
 
@@ -29,8 +35,4 @@ class Solution:
         return len(top_sort) == numCourses
 
         # if len(top_sort) != numCourses: return [was only able to partial top sort]
-
-'''
-can also do DFS on a directed graph to detect a cycle (if there is a back edge)
-'''
 ```
