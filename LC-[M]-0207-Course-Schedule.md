@@ -34,5 +34,5 @@ class Solution:
                     
         return len(top_sort) == numCourses
 
-        # if len(top_sort) != numCourses: return [was only able to partial top sort]
+        # if len(top_sort) != numCourses: return # was only able to partial top sort
 ```
