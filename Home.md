@@ -122,6 +122,8 @@ Given: A set of n distinct objects
       - or Kahn's Indegree
     - Strongly Connected Components
       - or Union-Find
+    - Critical components
+      - determine if tree edge connecting node to parent is critical or not
   - Both
     - Traversals of undirected and directed graphs
     - Finding connected components
