@@ -121,6 +121,7 @@ Given: A set of n distinct objects
     - Topological Sort
       - or Kahn's Indegree
     - Strongly Connected Components
+      - or Union-Find
   - Both
     - Traversals of undirected and directed graphs
     - Finding connected components
