@@ -137,4 +137,6 @@ Given: A set of n distinct objects
   - Best-first
     - A*
 
+DAG -> Topological Sort
+
 ![](https://www.cs.cornell.edu/courses/cs2112/2018fa/lectures/lec_traversals/graph1-classified.png)
