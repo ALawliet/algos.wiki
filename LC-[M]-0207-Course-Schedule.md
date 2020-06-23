@@ -2,7 +2,7 @@ we want all nodes going from left to right, assuming there is no cycle
 
 topsort has all nodes in increasing departure time order in linear time
 
-can also do DFS on a directed graph to detect a cycle (if there is a back edge)
+can also do DFS on a directed graph to detect a cycle
 
 ```python
 from queue import Queue
