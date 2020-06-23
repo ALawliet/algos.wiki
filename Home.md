@@ -124,8 +124,8 @@ Given: A set of n distinct objects
     - Traversals of undirected and directed graphs
     - Finding connected components
     - Detecting cycles
-      - BFS: is there a back edge?
-      - DFS: is there a cross edge?
+      - BFS: is there a cross edge?
+      - DFS: is there a back edge?
     - Bipartite
   - Dijkstra
     - Bellman-Ford
