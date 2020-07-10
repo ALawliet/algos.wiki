@@ -1,13 +1,5 @@
 Welcome to the algos wiki!
 
-1. Mon - strings/arrays/sorting, intervals
-2. Tue - recursion/backtracking
-3. Wed - graphs/trees
-4. Thu - stacks/queues/LL, heap/trie/LRU, calculator/parsers, matrix
-5. Fri - DP
-6. Sat - system design, algotrading
-7. Sun - system design, v
-
 * sliding window substrings
 * DP in 1D array knapsack-like
 * DP in 1D array 1 word
