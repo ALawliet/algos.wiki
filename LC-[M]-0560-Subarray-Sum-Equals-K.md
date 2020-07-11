@@ -1,3 +1,8 @@
+(NOT a recursion/backtracking problem but a hashmap!)
+- the TRICK is we can count a way to make k if we were previously able to find sum-k
+- so store a hashmap of sum to count
+- collect result if we find sum-k and update hashmap with counts along the way
+
 ```python
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
