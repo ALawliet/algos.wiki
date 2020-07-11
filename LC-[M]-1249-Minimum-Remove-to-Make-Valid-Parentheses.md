@@ -1,0 +1,19 @@
+```python
+class Solution:
+    def minRemoveToMakeValid(self, s: str) -> str:
+        opens, closes = [], []
+        
+        for i in range(len(s)):
+            if s[i] == '(':
+                opens.append(i)
+            elif s[i] == ')':
+                if len(opens) == 0:
+                    closes.append(i)
+                else:
+                    # valid
+                    opens.pop()        
+        
+        invalids = set(opens + closes)
+
+        return ''.join(s[i] for i in range(len(s)) if i not in invalids)
+```
