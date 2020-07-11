@@ -41,13 +41,13 @@ class Solution(object):
 
     while l <= r:
       p = self.partition(A, l, r)
-      target = n - k
-      if p == target:
+      t = n - k
+      if p == t:
         return A[p]
-      elif p < target:
+      elif p < t:
         # undershot - throw out left and use right
         l = p + 1
-      elif p > target:
+      elif p > t:
         # overshot - throw out right and use left
         r = p - 1
 
