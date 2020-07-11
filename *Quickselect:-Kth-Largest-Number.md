@@ -56,11 +56,11 @@ class Solution(object):
   # lomuto's partition
   def partition(self, A, l, r):
     pivot = A[r]
-    i = l # temp var for swapping
+    i = l # index of smaller number, the temp var for swapping
     for j in range(l, r):
-      if A[j] <= pivot: # for Kth Smallest Number just flip to >=
-        A[i], A[j] = A[j], A[i]
-        i += 1
+      if A[j] <= pivot: # if current element is smaller than or equal to pivot (for Kth Smallest Number just flip to >=)
+        A[i], A[j] = A[j], A[i] # swap
+        i += 1 # increment the smaller number
     # i keeps the furthest we got, r keeps the pivot
     # so when these swap, we make a sandwich: less < pivot < more
     # and now the pivot is in it's final position as if it were sorted for use with n - k
