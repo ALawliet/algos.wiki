@@ -1,3 +1,24 @@
+VISUALIZE
+```python
+def partition(A, l, r):
+  pivot = A[r]
+  i = l
+  print(A)
+  for j in range(l, r):
+    if A[j] <= pivot:
+      print(A, "swap " + "i=" + str(i) + " " + str(A[i]) + ", j=" + str(j) + " " + str(A[j]))
+      A[i], A[j] = A[j], A[i]
+      i += 1
+  print(A, "swap " + "i=" + str(i) + " " + str(A[i]) + ", r=" + str(r) + " " + str(A[r]))
+  A[i], A[r] = A[r], A[i]
+  print(A)
+  return i
+
+arr = [5,2,6,3,1,4]
+print(partition(arr, 0, len(arr)-1))
+```
+
+
 very similar to binary search + lomuto's partition
 
 quickselect: https://www.youtube.com/watch?v=hGK_5n81drs
