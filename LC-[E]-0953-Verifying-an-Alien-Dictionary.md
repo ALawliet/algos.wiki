@@ -1,3 +1,11 @@
+load order into a hashmap
+loop pairs of words
+loop pairs of chars up to shorter word
+check cases:
+1. chars are same
+2. if not same, chars passed or failed by hashmap
+3. if not passed by hashmap, shorter word comes first
+
 ```python
 class Solution:
     def isAlienSorted(self, words, order):
