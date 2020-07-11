@@ -1,5 +1,6 @@
-max heap O(nlogk)
-quickselect O(n^2)
+the classic Kth problem
+- max heap O(nlogk)
+- quickselect O(n^2) but O(n) average
 
 ```python
 from queue import PriorityQueue
