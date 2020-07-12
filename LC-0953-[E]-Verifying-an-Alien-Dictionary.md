@@ -45,8 +45,8 @@ class Solution:
             if not passed:
                 # we exhausted the shorter string, which should have been in the 1st position because blank < any other char
                 if (len(w1) > len(w2)): return False
-            else:
-                continue # to next words
+
+            # to next words
                 
         return True
 ```
