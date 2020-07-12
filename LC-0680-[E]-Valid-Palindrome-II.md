@@ -3,13 +3,18 @@ class Solution:
     def validPalindrome(self, s: str) -> bool:
         i, j = 0, len(s) - 1
         while i < j:
-            if s[i] == s[j]: i += 1 ; j -= 1
-            else: return self.check(s, i+1, j) or self.check(s, i, j-1)
+            if s[i] == s[j]:
+                i += 1 ; j -= 1
+            else:
+                return self.isValid(s, i+1, j) or self.isValid(s, i, j-1)
         return True
     
-    def check(self, s, i, j):
+    def isValid(self, s, i, j):
         while i < j:
-            if s[i] == s[j]: i += 1 ; j -= 1
-            else: return False
+            if s[i] == s[j]:
+                i += 1 ; j -= 1
+            else:
+                return False
         return True
+            
 ```
