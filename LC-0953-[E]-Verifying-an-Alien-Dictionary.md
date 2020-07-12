@@ -35,10 +35,10 @@ class Solution:
                 # if they are not, then we are out of order
                 if (hashmap[c1] > hashmap[c2]):
                     return False
-                else:
-                    # if we are good, skip the rest of chars and go to next word
-                    passed = True
-                    break # to next words
+                
+                # if we are good, skip the rest of chars and go to next word
+                passed = True
+                break # to next words
                     
             # we skipped the chars cuz they were passed, then just continue to the next wrord
             # if we just finished looping thru all the chars of the shorter string, then check the lengths
