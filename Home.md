@@ -16,6 +16,7 @@ Welcome to the algos wiki!
 * trees (see below)
 * DFS/BFS with back/cross edges
 * single bidirectional pass for arrays
+* parentheses in a stack
 
 ### Dynamic Programming
 * what are we trying to optimize? a maximum? a minimum? other?
