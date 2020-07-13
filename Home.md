@@ -15,6 +15,7 @@ Welcome to the algos wiki!
 * backtracking
 * trees (see below)
 * DFS/BFS with back/cross edges
+* single bidirectional pass for arrays
 
 ### Dynamic Programming
 * what are we trying to optimize? a maximum? a minimum? other?
