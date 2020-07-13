@@ -1,0 +1,41 @@
+```python
+from queue import Queue
+
+class Solution:
+    def alienOrder(self, words: List[str]) -> str:
+    
+        # Step 0: create data structures + the indegree of each unique letter to 0.
+        adjlist = defaultdict(set)
+        indegree = Counter({c:0 for word in words for c in word})
+
+        # Step 1: We need to populate adjlist and indegree.
+        # For each pair of adjacent words...
+        for w1, w2 in zip(words, words[1:]):
+            for c1, c2 in zip(w1, w2):
+                if c1 != c2:
+                    if c2 not in adjlist[c1]:
+                        adjlist[c1].add(c2)
+                        indegree[c2] += 1
+                    break
+            else: # Check that second word isn't a prefix of first word cause if abc,abcabc can't find valid ordering
+                if len(w2) < len(w1): return ""
+
+        # Step 2: We need to repeatedly pick off nodes with an indegree of 0.
+        output = []
+        Q = Queue()
+        [Q.put(c) for c in indegree if indegree[c] == 0]   
+        while not Q.empty():
+            c1 = Q.get()
+            output.append(c1)
+            for c2 in adjlist[c1]:
+                indegree[c2] -= 1
+                if indegree[c2] == 0:
+                    Q.put(c2)
+
+        # If not all letters are in output, that means there was a cycle and so
+        # no valid ordering. Return "" as per the problem description.
+        if len(output) < len(indegree): return ""
+        # Otherwise, convert the ordering we found into a string and return it.
+        return "".join(output)
+        
+```
