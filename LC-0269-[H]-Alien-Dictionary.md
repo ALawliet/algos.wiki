@@ -17,7 +17,7 @@ class Solution:
                         adjlist[c1].add(c2)
                         indegree[c2] += 1
                     break
-            else: # Check that second word isn't a prefix of first word cause if abc,abcabc can't find valid ordering
+            else: # Check that second word isn't a prefix of first word cause if abc,ab can't find valid ordering
                 if len(w2) < len(w1): return ""
 
         # Step 2: We need to repeatedly pick off nodes with an indegree of 0.
