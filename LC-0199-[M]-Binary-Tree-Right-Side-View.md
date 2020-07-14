@@ -11,7 +11,7 @@ class Solution:
     def rightSideView(self, root: TreeNode) -> List[int]:
         if not root: return []
         res = []
-        Q = collections.deque([root])
+        Q = deque([root])
         while Q:
             w = len(Q)
             for _ in range(w):
