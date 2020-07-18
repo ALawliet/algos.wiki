@@ -38,7 +38,7 @@ class Solution:
             # if we just finished looping thru all the chars of the shorter string, then check the lengths
             else:
                 # we exhausted the shorter string, which should have been in the 1st position because blank < any other char
-                if (len(w1) > len(w2)): return False
+                if (len(w2) < len(w1)): return False
 
             # to next words
                 
