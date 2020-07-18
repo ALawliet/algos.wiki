@@ -24,7 +24,6 @@ class Solution:
             print(w1, w2)
             
             for c1, c2 in zip(w1, w2):
-                c1, c2 = w1[j], w2[j]
                 print(c1, c2)
                 # if the chars are the same, skip this pair of chars and go to the enxt
                 if (c1 == c2): continue # to next chars
