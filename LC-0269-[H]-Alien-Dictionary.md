@@ -25,12 +25,11 @@ class Solution:
         Q = Queue()
         [Q.put(c) for c in indegree if indegree[c] == 0]   
         while not Q.empty():
-            c1 = Q.get()
-            output.append(c1)
-            for c2 in adjlist[c1]:
-                indegree[c2] -= 1
-                if indegree[c2] == 0:
-                    Q.put(c2)
+            node = Q.get()
+            output.append(node)
+            for neighbor in adjlist[node]:
+                indegree[neighbor] -= 1
+                if indegree[neighbor] == 0: Q.put(neighbor)
 
         # If not all letters are in output, that means there was a cycle and so
         # no valid ordering. Return "" as per the problem description.
