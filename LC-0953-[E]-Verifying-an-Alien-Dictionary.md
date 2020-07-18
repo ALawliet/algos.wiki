@@ -20,12 +20,10 @@ class Solution:
 
         print(hashmap)
             
-        for i in range(len(words)-1):
-            w1, w2 = words[i], words[i+1]
+        for w1, w2 in zip(words, words[1:]):
             print(w1, w2)
             
-            passed = False
-            for j in range(min(len(w1), len(w2))):
+            for c1, c2 in zip(w1, w2):
                 c1, c2 = w1[j], w2[j]
                 print(c1, c2)
                 # if the chars are the same, skip this pair of chars and go to the enxt
