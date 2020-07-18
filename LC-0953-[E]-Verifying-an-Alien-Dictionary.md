@@ -29,12 +29,10 @@ class Solution:
                 c1, c2 = w1[j], w2[j]
                 print(c1, c2)
                 # if the chars are the same, skip this pair of chars and go to the enxt
-                if (c1 == c2): 
-                    continue # to next chars
+                if (c1 == c2): continue # to next chars
                 
                 # if they are not, then we are out of order
-                if (hashmap[c1] > hashmap[c2]):
-                    return False
+                if (hashmap[c1] > hashmap[c2]): return False
                 
                 # else we are good, skip the rest of chars and go to next word
                 break # to next words
