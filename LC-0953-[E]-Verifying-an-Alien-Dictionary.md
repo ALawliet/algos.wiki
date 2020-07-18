@@ -37,12 +37,11 @@ class Solution:
                     return False
                 
                 # else we are good, skip the rest of chars and go to next word
-                passed = True
                 break # to next words
                     
             # we skipped the chars cuz they were passed, then just continue to the next wrord
             # if we just finished looping thru all the chars of the shorter string, then check the lengths
-            if not passed:
+            else:
                 # we exhausted the shorter string, which should have been in the 1st position because blank < any other char
                 if (len(w1) > len(w2)): return False
 
