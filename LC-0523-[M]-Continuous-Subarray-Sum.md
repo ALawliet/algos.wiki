@@ -24,6 +24,8 @@ previous one: sum_j = n*k + modk
 Thus,
 sum_i - sum_j = (m - n) *k
 
+so many traps here : k can be 0, element of the array can be 0, and also a single element is not allowed, at least two continuous elements ..👨🏻‍💻
+
 ```python
 class Solution:
     def checkSubarraySum(self, nums: List[int], k: int) -> bool:
@@ -35,5 +37,3 @@ class Solution:
             if i - psr_to_firstseenindex.setdefault(prefix_sum_remainder, i) >= 2: return True
         return False
 ```
-
-so many traps here : k can be 0, element of the array can be 0, and also a single element is not allowed, at least two continuous elements ..👨🏻‍💻
