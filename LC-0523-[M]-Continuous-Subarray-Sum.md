@@ -1,0 +1,39 @@
+We iterate through the input array exactly once, keeping track of the running sum mod k of the elements in the process. If we find that a running sum value at index j has been previously seen before in some earlier index i in the array, then we know that the sub-array (i,j] contains a desired sum.
+
+cur calculate the prefix sum remainder of input array A
+seen will record the first occurrence of the remainder.
+If we have seen the same remainder before,
+it means the subarray sum if a multiple of k
+
+remainder theorem
+(a+(n*x))%x is same as (a%x)
+For e.g. in case of the array [23,2,6,4,7] the running sum is [23,25,31,35,42] and the remainders are [5,1,1,5,0]. We got remainder 5 at index 0 and at index 3. That means, in between these two indexes we must have added a number which is multiple of the k. Hope this clarifies your doubt :)
+
+When the index difference is greater than 1(at least 2), that actually indicates a subarray with at least 3 items
+the size of array index from i to j should be j-i+1.
+
+    Running sum from first element to index i : sum_i. If we mod k, it will be some format like : sum_i = k * x + modk_1
+    Running sum from first element to index j : sum_j. If we mod k, it will be some format like : sum_j = k * y + modk_2
+
+If they have the same mod, which is modk_1 == modk_2, subtracting these two running sum we get the difference sum_i - sum_j = (x - y) * k = constant * k, and the difference is the sum of elements between index i and j, and the value is a multiple of k.
+
+Suppose sum_i represents the running sum starting from index 0 and ending at i,
+once we find a mod that has been seen, say modk, we have:
+current one: sum_i = m*k + modk
+previous one: sum_j = n*k + modk
+Thus,
+sum_i - sum_j = (m - n) *k
+
+```python
+class Solution:
+    def checkSubarraySum(self, nums: List[int], k: int) -> bool:
+        prefix_sum_remainder = 0
+        psr_to_firstseenindex = {prefix_sum_remainder: -1}
+        for i, x in enumerate(nums):
+            prefix_sum_remainder = (prefix_sum_remainder + x) % k if k else prefix_sum_remainder + x
+            # seen at least 2 index ago
+            if i - psr_to_firstseenindex.setdefault(prefix_sum_remainder, i) >= 2: return True
+        return False
+```
+
+so many traps here : k can be 0, element of the array can be 0, and also a single element is not allowed, at least two continuous elements ..👨🏻‍💻
