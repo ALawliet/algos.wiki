@@ -33,7 +33,7 @@ class Solution:
         sum_to_firstseenindex = {running_sum: -1}
         for i, x in enumerate(nums):
             running_sum += x
-            if k: running_sum = running_sum % k
+            if k: running_sum %= k
             # seen at least 2 index ago
             if i - sum_to_firstseenindex.setdefault(running_sum, i) >= 2: return True
         return False
