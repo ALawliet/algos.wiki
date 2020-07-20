@@ -23,7 +23,7 @@ class Solution:
 def mergeKLists(self, lists):
     if not lists: return 
     if len(lists) == 1: return lists[0]
-    mid = len(lists)//2
+    mid = len(lists) // 2
     l = self.mergeKLists(lists[:mid])
     r = self.mergeKLists(lists[mid:])
     return self.merge(l, r)
