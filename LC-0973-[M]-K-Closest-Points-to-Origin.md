@@ -11,13 +11,13 @@ def distance(x, y):
 class Solution:
     def kClosest(self, points: List[List[int]], K: int) -> List[List[int]]:
         res = []
-        q = PriorityQueue(K+1)
+        Q = PriorityQueue(K+1)
         for point in points:
             x, y = point
-            q.put( (-distance(x, y), point) ) # (priority, data)
-            if q.qsize() > K:
-                q.get()
-        return map(lambda x: x[1], q.queue)
+            Q.put( (-distance(x, y), point) ) # (priority, data)
+            if Q.qsize() > K:
+                Q.get()
+        return map(lambda x: x[1], Q.queue)
                   
         
             
