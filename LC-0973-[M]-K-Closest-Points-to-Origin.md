@@ -10,7 +10,6 @@ def distance(x, y):
 
 class Solution:
     def kClosest(self, points: List[List[int]], K: int) -> List[List[int]]:
-        res = []
         Q = PriorityQueue(K+1)
         for point in points:
             x, y = point
