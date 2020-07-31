@@ -10,7 +10,7 @@ class Solution:
         res = []
         q = PriorityQueue(K+1)
         for point in points:
-            q.put(( -(point[0]**2+point[1]**2), point)) # (priority, data)
+            q.put( (-(point[0]**2+point[1]**2), point) ) # (priority, data)
             while q.qsize() > K:
                 q.get()
         i = 0
