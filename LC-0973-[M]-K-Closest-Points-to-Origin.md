@@ -5,19 +5,19 @@ the classic Kth problem
 ```python
 from queue import PriorityQueue
 
+def distance(x, y):
+    return x**2 + y**2
+
 class Solution:
     def kClosest(self, points: List[List[int]], K: int) -> List[List[int]]:
         res = []
         q = PriorityQueue(K+1)
         for point in points:
-            q.put( (-(point[0]**2+point[1]**2), point) ) # (priority, data)
-            while q.qsize() > K:
+            x, y = point
+            q.put( (-distance(x, y), point) ) # (priority, data)
+            if q.qsize() > K:
                 q.get()
-        i = 0
-        while i < K:
-            res += [q.get()[1]]
-            i += 1
-        return(res)
+        return list(map(lambda x: x[1], list(q.queue)))
                   
         
             
