@@ -1,5 +1,5 @@
 the classic Kth problem
-- max heap O(nlogk)
+- max heap O(nlogk): pop largest => smallest remain
 - quickselect O(n^2) but O(n) average
 
 ```python
