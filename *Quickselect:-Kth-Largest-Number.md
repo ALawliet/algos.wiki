@@ -1,3 +1,35 @@
+```
+class Solution:
+    def findKthLargest(self, A: List[int], k: int) -> int:
+        n = len(A)
+        l = 0
+        r = n - 1
+        
+        while l <= r:
+            p = self.partition(A, l, r)
+            T = n - k
+            if p == T:
+                return A[p]
+            elif p < T:
+                l = p + 1
+            elif p > T:
+                r = p - 1
+        
+        return -1
+    
+    def partition(self, A, l, r):
+        pivot = A[r]
+        i = l
+        for j in range(l, r):
+            if A[j] <= pivot:
+                A[i], A[j] = A[j], A[i]
+                i += 1
+        A[i], A[r] = A[r], A[i]
+        return i
+        
+```
+
+
 VISUALIZE
 ```python
 def partition(A, l, r):
