@@ -1,16 +1,16 @@
 ```python
-def binarysearch(A, t):
+def binarysearch(A, T):
   l = 0
   r = len(A) - 1
 
   while l <= r:
     m = (l + r) // 2
 
-    if A[m] == t:
+    if A[m] == T:
       return m
-    elif A[m] < t:
+    elif A[m] < T:
       l = m + 1
-    elif A[m] > t:
+    elif A[m] > T:
       r = m - 1
       
   return -1
