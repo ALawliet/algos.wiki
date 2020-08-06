@@ -1,3 +1,5 @@
+sliding window hashmap
+
 ```python
 class Solution:
     def findAnagrams(self, s, p):
