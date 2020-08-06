@@ -19,7 +19,7 @@ def binarysearch(A, n, T):
 ```python
 def binarysearch_leftmost(A, n, T):
   l = 0
-  r = n - 1
+  r = n
 
   while l < r:
     m = (l + r) // 2
@@ -35,7 +35,7 @@ def binarysearch_leftmost(A, n, T):
 ```python
 def binarysearch_rightmost(A, n, T):
   l = 0
-  r = n - 1
+  r = n
 
   while l < r:
     m = (l + r) // 2
