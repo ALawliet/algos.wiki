@@ -21,13 +21,13 @@ def binarysearch_leftmost(A, n, T):
   l = 0
   r = n - 1
 
-  while l <= r:
+  while l < r:
     m = (l + r) // 2
 
     if A[m] < T:
       l = m + 1
     else:
-      r = m - 1
+      r = m
       
   return l
 ```
@@ -37,7 +37,7 @@ def binarysearch_rightmost(A, n, T):
   l = 0
   r = n - 1
 
-  while l <= r:
+  while l < r:
     m = (l + r) // 2
 
     if A[m] > T:
