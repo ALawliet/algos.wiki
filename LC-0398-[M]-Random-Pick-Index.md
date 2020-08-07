@@ -1,6 +1,6 @@
 in reservoir sampling, we want to maintain the chance of selecting other vs. selecting 0 as the sample size grows
 ```
-if we have 1,2,3,3,3
+if we have 1,2,3,3,3, select 3
 i=2, reservoir=[0], we have a 1/1 chance to select 0
 i=3, reservoir=[0,1], we have a 1/1 * 1/2 = 1/2 chance to select other, 1/2 chance to select 0
 i=4, reservoir=[0,1,2], we have a 1/1 * 1/2 * 2/3 = 1/3 chance to select other, a 1/3 chance to select 0
