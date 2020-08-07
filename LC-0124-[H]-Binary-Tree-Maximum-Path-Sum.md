@@ -1,4 +1,4 @@
-- we want to pay attention to gains, and 0 is the minimum worthwhile gain, so if you had a -n gain vs. 0, you'd take 0 and try to disregard the -n path
+- we want to pay attention to gains, and less than 0 isn't worth it, so if you had a -n gain vs. 0, you'd take 0 and try to disregard the -n path
 - the local node value = gain on the left + current value + gain on the right #
 - we check these against the global max bag
 - but from the child, we pass up to the parent only the current value + max of the gain on the left or the right - this is all the parent cares about to get the final answer #
