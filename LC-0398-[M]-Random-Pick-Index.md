@@ -1,3 +1,4 @@
+in reservoir sampling, we want to maintain the chance of selecting other vs. selecting 0 as the sample size grows
 ```
 if we have 1,2,3,3,3
 i=2, reservoir=[0], we have a 1/1 chance to select 0
