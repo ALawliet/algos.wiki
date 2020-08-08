@@ -6,6 +6,10 @@ class BSTIterator:
     def __init__(self, root: TreeNode):
         self.stack = []
 
+        self.push_all_left(root)
+
+
+    def push_all_left(self, root):
         while root:
             self.stack.append(root)
             root = root.left
@@ -16,10 +20,7 @@ class BSTIterator:
         @return the next smallest number
         """
         node = self.stack.pop()
-        x = node.right
-        while x:
-            self.stack.append(x)
-            x = x.left
+        self.push_all_left(node.right)
         return node.val
         
 
