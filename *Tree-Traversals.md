@@ -17,3 +17,19 @@ class Solution:
         
         return res
 ```
+```python
+class Solution:
+    def postorderTraversal(self, root: TreeNode) -> List[int]:
+        res = []
+        stack = [root]
+        while stack:
+            node = stack.pop()
+            if node:
+                # pre-order, right first
+                res.append(node.val)
+                stack.append(node.left)
+                stack.append(node.right)
+
+        # reverse result
+        return res[::-1]
+```
