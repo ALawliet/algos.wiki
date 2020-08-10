@@ -1,0 +1,37 @@
+- "try everything" -> backtracking
+- 4 branches at each level
+- multiplication case needs to undo the previous result due to order of operations
+- make sure to exclude leading 0s
+```
+valid answers:
+"105", 5 -> ["1*0+5","10-5"]
+"00", 0 -> ["0+0", "0-0", "0*0"]
+
+but with leading zeros we will have:
+"105", 5 -> ["1*0+5","10-5", "1*05"]
+"00", 0 -> ["0+0", "0-0", "0*0", "00"]
+```
+
+```python
+class Solution:
+    def addOperators(self, num: str, target: int) -> List[str]:
+        def helper(path, idx, soFar, prev_op):
+            if idx == len(num):
+                if target == soFar:
+                    res.append(path)
+                    return
+                
+            for i in range(idx, len(num)):
+                cur = num[idx:i+1] # check 2 digit numbers e.g. '1' vs. '10'
+                if num[idx] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
+                if idx == 0:
+                    op = int(cur) ;                 helper(f'{cur}', i+1, op, op)
+                else:
+                    op = +int(cur) ;                helper(f'{path}+{cur}', i+1, soFar + op, op)
+                    op = -int(cur) ;                helper(f'{path}-{cur}', i+1, soFar + op, op)
+                    op = int(prev_op) * int(cur) ;  helper(f'{path}*{cur}', i+1, (soFar - prev_op) + op, op)
+                
+        res = []
+        helper('', 0, 0, 0)
+        return res
+```
