@@ -1,6 +1,6 @@
 - overlap is the max of starts and min of ends
-- check we're comparing a lower start to a higher end before appending
-- increment/discard the interval with lower end because it could only have overlapped with the interval of higher end
+- check we're comparing a lower start to a higher end before appending to result
+- increment/discard/move past the interval with lower end because it could only have overlapped with the interval of higher end
 
 ```python
 class Solution:
