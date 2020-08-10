@@ -13,6 +13,6 @@ class Solution:
                 nums1[k] = nums2[n-1]
                 n -= 1
                 
-        # while loop terminated and nums2 still contains numbers, we know those numbers are the lowest
+        # while loop terminated for m, but nums2 still remains, we know those numbers are the lowest
         if n > 0: nums1[:n] = nums2[:n]
 ```
