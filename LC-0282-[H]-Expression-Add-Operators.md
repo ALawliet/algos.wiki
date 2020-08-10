@@ -1,6 +1,10 @@
 - "try everything" -> backtracking
 - 4 branches at each level
 - multiplication case needs to undo the previous result due to order of operations
+```
+10 + 2 * 4 = 48 (wrong)
+10 + 2 * 4 = (12 - 2) + (2 * 4) = 18 (right)
+```
 - make sure to exclude leading 0s
 ```
 valid answers:
