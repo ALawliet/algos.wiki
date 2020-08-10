@@ -29,7 +29,7 @@ def mergeKLists(self, lists):
     return self.merge(l, r)
 
 def merge(self, l, r):
-    dum = cur = ListNode(0)
+    dum = cur = ListNode(-1)
     while l and r:
         if l.val < r.val:
             cur.next = l
