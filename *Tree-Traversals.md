@@ -1,11 +1,8 @@
 ```python
 class Solution:
     def inorderTraversal(self, root: TreeNode) -> List[int]:
-        if not root: return []
-        
         res = []
         stack = []
-        
         while stack or root:
             if root:
                 stack.append(root)
@@ -14,7 +11,6 @@ class Solution:
                 node = stack.pop()
                 res.append(node.val)
                 root = node.right
-        
         return res
 ```
 ```python
@@ -25,11 +21,8 @@ class Solution:
         while stack:
             node = stack.pop()
             if node:
-                # pre-order, right first
-                res.append(node.val)
+                res.append(node.val) # pre-order
                 stack.append(node.left)
-                stack.append(node.right)
-
-        # reverse result
-        return res[::-1]
+                stack.append(node.right) # right goes on top
+        return res[::-1] # reverse result
 ```
