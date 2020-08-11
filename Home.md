@@ -59,7 +59,7 @@ helper(decisions, partial-solution):
 - Tree Traversal
   - BFS
   - DFS (preorder, inorder, postorder)
-    - top-down, bottom-up, boundary walk, iterative stack-based
+    - top-down, bottom-up (inverted-V), boundary walk, iterative stack-based
 - Tree Construction
   - top-down, left-to-right
 
