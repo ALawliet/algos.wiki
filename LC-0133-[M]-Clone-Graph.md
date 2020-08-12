@@ -1,3 +1,5 @@
+use a hashmap of node to clone which also keeps track of visited
+
 ```python
 """
 # Definition for a Node.
