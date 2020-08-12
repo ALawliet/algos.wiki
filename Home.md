@@ -22,8 +22,15 @@ Intervals
 - sort by start times
 
 Heap
+- kth largest
+- k closest
+- merge k
+
+Permutations
+- next lexicographical permutation algorithm nayuki
 
 Reservoir Sampling
+- random pick
 
 Expression Parsing
 - recursion/backtracking
