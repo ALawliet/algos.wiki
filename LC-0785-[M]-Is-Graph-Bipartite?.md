@@ -15,18 +15,18 @@ class Solution:
             Q = Queue()
             Q.put(v)
             visited.add(v)
-            level[v] = 0
+            level[v] = 0 #
             while not Q.empty():
                 node = Q.get()
                 for neighbor in G[node]:
                     if neighbor not in visited:
                         visited.add(neighbor)
                         parent[neighbor] = node
-                        level[neighbor] = level[node] + 1
+                        level[neighbor] = level[node] + 1 #
                         Q.put(neighbor)
                     else:
                         # if neighbor != parent[node]:
-                        if level[neighbor] == level[node]: return True
+                        if level[neighbor] == level[node]: return True #
             return False
         
         # num_components = 0
