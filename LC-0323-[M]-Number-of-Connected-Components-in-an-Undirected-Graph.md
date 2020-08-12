@@ -1,3 +1,33 @@
+```python
+from queue import Queue
+
+class Solution:
+    def countComponents(self, n: int, edges: List[List[int]]) -> int:
+        G = {v: set() for v in range(n)}
+        for v1, v2 in edges:
+            G[v1].add(v2) ; G[v2].add(v1) # undirected: if v1 is connected to v2, then v2 is also connected to v1 (v1<>v2)
+        
+        visited = set()
+
+        def bfs(v):
+            Q = Queue()
+            Q.put(v)
+            visited.add(v)
+            while not Q.empty():
+                node = Q.get()
+                for neighbor in G[node]:
+                    if neighbor not in visited:
+                        visited.add(neighbor)
+                        Q.put(neighbor)
+        
+        num_components = 0
+        for v in range(n):
+            if v not in visited:
+                num_components += 1
+                bfs(v)
+        return num_components
+```
+
 same algo as Number of Islands
 
 ```python
