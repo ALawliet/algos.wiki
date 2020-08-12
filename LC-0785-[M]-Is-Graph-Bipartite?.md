@@ -1,4 +1,4 @@
-for BFS: draw it as a tree in layers and check if we can find 2 nodes on the same level layer, then it has a cross edge = cycle detected = not bipartite if same level layer
+for BFS: draw it as a tree in layers and check if we can find a cross edge (cycle) that specifically occurs on the same level layer
 
 ```python
 from queue import Queue
