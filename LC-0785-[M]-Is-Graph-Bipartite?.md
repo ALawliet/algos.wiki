@@ -23,9 +23,8 @@ class Solution:
                         level[neighbor] = level[node] + 1
                         Q.put(neighbor)
                     else:
-                        if neighbor != parent[node]:
-                            if level[neighbor] == level[node]:
-                                return True
+                        if level[neighbor] == level[node]:
+                            return True
             return False
         
         is_bipartite = not any(bfs_detect_cycle_cross_edge(v) == True for v in range(len(graph)) if v not in visited)
