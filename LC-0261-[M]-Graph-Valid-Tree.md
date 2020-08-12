@@ -8,7 +8,7 @@ a valid tree is a connected graph without any cycles
 
 in an undirected graph:
 - BFS: has tree edges & cross edges (branch-to-branch), where cross edges indicate a cycle
-- DFS: has tree edges & back edges (upwards), where back edges indicate a cycle
+- DFS: has tree edges & back edges (upwards from child to ancestor), where back edges indicate a cycle
 
 - DFS back edge is a cycle because by definition it means there is a path all the way down from the ancestors to the descendants, then back up to an ancestor
 - DFS does not have cross edges because there cannot be an edge from a node in one branch to another branch (cause it goes down instead of across)
