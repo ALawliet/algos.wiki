@@ -19,8 +19,7 @@ class Solution:
             j -= 1
         # 4. Swap with pivot
         nums[j], nums[p] = nums[p], nums[j]
-        l = p + 1
-        r = len(nums) - 1
+        l, r = p + 1, len(nums) - 1
         # 5. Reverse the suffix
         while l < r:
             nums[l], nums[r] = nums[r], nums[l]
