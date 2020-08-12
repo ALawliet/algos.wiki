@@ -2,7 +2,7 @@
 
 ![](https://www.techiedelight.com/wp-content/uploads/2016/11/odd-cycle-BFS.png)
 
-for BFS: draw it as a tree in layers and check if we can find 2 nodes on the same level layer
+for BFS: draw it as a tree in layers and check if we can find 2 nodes on the same level layer, then it is not bipartite
 
 for DFS: is it possible to color a graph in 2 colors such that adjacent vertices are different colors?
 
