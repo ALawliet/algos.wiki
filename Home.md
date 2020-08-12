@@ -9,7 +9,7 @@ Palindromes
 
 Trees
 - DFS
-- bottom-up inverted-V if you need the bottom before the top to get the answer
+- bottom-up inverted-V if you need to process a lower child before its upper ancestor to get the answer
 - stack iterative inorder, postorder
 
 Graphs
