@@ -1,5 +1,3 @@
-Welcome to the algos wiki!
-
 * sliding window substrings
 * DP in 1D array knapsack-like
 * DP in 1D array 1 word
