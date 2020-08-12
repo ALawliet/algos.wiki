@@ -5,8 +5,7 @@ class Solution:
     def validTree(self, n: int, edges: List[List[int]]) -> bool:
         G = {v: set() for v in range(n)}
         for v1, v2 in edges:
-            # undirected: if v1 is connected to v2, then v2 is also connected to v1
-            G[v1].add(v2) ; G[v2].add(v1)
+            G[v1].add(v2) ; G[v2].add(v1) # undirected: if v1 is connected to v2, then v2 is also connected to v1 (v1<>v2)
         
         visited = set()
         parent = dict()
@@ -23,8 +22,7 @@ class Solution:
                         parent[neighbor] = node
                         Q.put(neighbor)
                     else:
-                        if neighbor != parent[node]:
-                            return True
+                        if neighbor != parent[node]: return True
             return False
         
         num_components = 0
