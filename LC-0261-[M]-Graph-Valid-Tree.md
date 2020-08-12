@@ -1,3 +1,42 @@
+```python
+from queue import Queue
+
+class Solution:
+    def validTree(self, n: int, edges: List[List[int]]) -> bool:
+        G = {v: set() for v in range(n)}
+        for v1, v2 in edges:
+            # undirected: if v1 is connected to v2, then v2 is also connected to v1
+            G[v1].add(v2) ; G[v2].add(v1)
+        
+        visited = set()
+        parent = dict()
+        def bfs_detect_cycle_cross_edge(v):
+            Q = Queue()
+            Q.put(v)
+            visited.add(v)
+            while not Q.empty():
+                node = Q.get()
+                for neighbor in G[node]:
+                    if neighbor not in visited:
+                        visited.add(neighbor)
+                        parent[neighbor] = node
+                        Q.put(neighbor)
+                    else:
+                        if neighbor != parent[node]:
+                            return True
+            return False
+        
+        num_components = 0
+        has_cycle = False
+        for v in range(n):
+            if v not in visited:
+                num_components += 1
+                if num_components > 1: return False
+                if bfs_detect_cycle_cross_edge(v): return False
+        return True
+```
+
+
 "detect a cycle in a graph"
 
 ![](https://www.cs.cornell.edu/courses/cs2112/2012sp/lectures/lec24/graph1-classified.png)
