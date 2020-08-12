@@ -20,8 +20,10 @@ class Solution:
                     num_components += 1
                     dfs(r, c)
         return num_components
-            
-    def numIslands2(self, grid: List[List[str]]) -> int:
+```
+```python
+class Solution:
+    def numIslands(self, grid: List[List[str]]) -> int:
         def dfs(r, c):
             if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == '1':
                 grid[r][c] = 'v'
@@ -32,5 +34,4 @@ class Solution:
                 return 1
             return 0
         return sum(dfs(r, c) for r in range(len(grid)) for c in range(len(grid[0])))
-
 ```
