@@ -2,6 +2,7 @@ for BFS: draw it as a tree in layers and check if we can find 2 nodes on the sam
 
 ```python
 from queue import Queue
+
 class Solution:
     def isBipartite(self, graph: List[List[int]]) -> bool:
         visited = set()
@@ -29,7 +30,6 @@ class Solution:
         
         is_bipartite = not any(bfs_detect_cycle_cross_edge(v) == True for v in range(len(graph)) if v not in visited)
         return is_bipartite
-        
 ```
 
 "pair applicants to the most jobs, pair stable marriage"
