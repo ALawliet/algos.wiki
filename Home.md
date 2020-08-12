@@ -18,3 +18,7 @@ Graphs
 Intervals
 - min/max
 - case analysis
+
+Heap
+
+Reservoir Sampling
