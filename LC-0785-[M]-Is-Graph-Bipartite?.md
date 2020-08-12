@@ -4,8 +4,9 @@ for BFS: draw it as a tree in layers and check if we can find 2 nodes on the sam
 from queue import Queue
 
 class Solution:
-    def isBipartite(self, graph: List[List[int]]) -> bool:
-        n = len(graph) # already given adj map
+    def isBipartite(self, G: List[List[int]]) -> bool:
+        n = len(G)
+        
         visited = set()
         parent = dict()
         level = dict()
@@ -17,20 +18,25 @@ class Solution:
             level[v] = 0
             while not Q.empty():
                 node = Q.get()
-                for neighbor in graph[node]:
+                for neighbor in G[node]:
                     if neighbor not in visited:
                         visited.add(neighbor)
                         parent[neighbor] = node
                         level[neighbor] = level[node] + 1
                         Q.put(neighbor)
                     else:
-                        if neighbor != parent[node]:
-                            if level[neighbor] == level[node]:
-                                return True
+                        # if neighbor != parent[node]:
+                        if level[neighbor] == level[node]:
+                            return True
             return False
         
-        is_bipartite = not any(bfs_detect_cycle_cross_edge(v) == True for v in range(n) if v not in visited)
-        return is_bipartite
+        # num_components = 0
+        for v in range(n):
+            if v not in visited:
+                # num_components += 1
+                # if num_components > 1: return False
+                if bfs_detect_cycle_cross_edge(v): return False
+        return True
 ```
 
 "pair applicants to the most jobs, pair stable marriage"
