@@ -27,7 +27,6 @@ class Solution:
             return False
         
         num_components = 0
-        has_cycle = False
         for v in range(n):
             if v not in visited:
                 num_components += 1
