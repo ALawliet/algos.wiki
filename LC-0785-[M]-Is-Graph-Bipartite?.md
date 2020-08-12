@@ -5,6 +5,7 @@ from queue import Queue
 
 class Solution:
     def isBipartite(self, graph: List[List[int]]) -> bool:
+        n = len(graph) # already given adj map
         visited = set()
         parent = dict()
         level = dict()
@@ -23,11 +24,12 @@ class Solution:
                         level[neighbor] = level[node] + 1
                         Q.put(neighbor)
                     else:
-                        if level[neighbor] == level[node]:
-                            return True
+                        if neighbor != parent[node]:
+                            if level[neighbor] == level[node]:
+                                return True
             return False
         
-        is_bipartite = not any(bfs_detect_cycle_cross_edge(v) == True for v in range(len(graph)) if v not in visited)
+        is_bipartite = not any(bfs_detect_cycle_cross_edge(v) == True for v in range(n) if v not in visited)
         return is_bipartite
 ```
 
