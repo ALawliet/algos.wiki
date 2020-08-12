@@ -26,8 +26,7 @@ class Solution:
                         Q.put(neighbor)
                     else:
                         # if neighbor != parent[node]:
-                        if level[neighbor] == level[node]:
-                            return True
+                        if level[neighbor] == level[node]: return True
             return False
         
         # num_components = 0
