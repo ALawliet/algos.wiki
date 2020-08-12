@@ -10,7 +10,7 @@ Palindromes
 Trees
 - DFS
 - bottom-up inverted-V
-- stack inorder, postorder
+- stack iterative inorder, postorder
 
 Intervals
 - min/max
