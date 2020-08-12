@@ -14,6 +14,7 @@ Trees
 
 Graphs
 - topological sort
+- BFS: cross edge = cycle detection = bipartite (on same level)
 
 Intervals
 - focus on the first 2 intervals to find the pattern, then loop it
