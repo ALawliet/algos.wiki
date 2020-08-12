@@ -27,11 +27,11 @@ class Solution:
 
 The difference is the way of handling nodes that have same x and y coordinates.
 
-LC 314 If two nodes are in the same row and column, the order should be from left to right.
+LC 314 `If two nodes are in the same row and column, the order should be from left to right.`
 When two nodes are in the same position, the order is decided by their x coordinates (node from the left subtree comes first). node6 -> node3
 
 ![](https://assets.leetcode.com/users/images/7566ee36-6772-4a65-91d4-17dddec21fe6_1596994995.9065676.png)
 
-LC 987 If two nodes have the same position, then the value of the node that is reported first is the value that is smaller.
+LC 987 `If two nodes have the same position, then the value of the node that is reported first is the value that is smaller.`
 When two nodes are in the same position, the order is decided by their values (node with smaller value comes first). node3 -> node6
 image
