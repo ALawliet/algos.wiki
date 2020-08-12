@@ -10,6 +10,7 @@ class Solution:
         
         visited = set()
         parent = dict()
+
         def bfs_detect_cycle_cross_edge(v):
             Q = Queue()
             Q.put(v)
