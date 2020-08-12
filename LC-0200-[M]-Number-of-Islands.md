@@ -13,7 +13,6 @@ class Solution:
                 dfs(r, c+1)
                 dfs(r, c-1)
 
-        if not grid: return 0
         num_components = 0
         for r in range(len(grid)):
             for c in range(len(grid[0])):
