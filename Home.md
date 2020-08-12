@@ -12,6 +12,9 @@ Trees
 - bottom-up inverted-V
 - stack iterative inorder, postorder
 
+Graphs
+- topological sort
+
 Intervals
 - min/max
 - case analysis
