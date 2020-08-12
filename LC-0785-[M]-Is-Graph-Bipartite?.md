@@ -1,8 +1,40 @@
+for BFS: draw it as a tree in layers and check if we can find 2 nodes on the same level layer, then it has a cross edge = cycle detected = not bipartite
+
+```python
+from queue import Queue
+class Solution:
+    def isBipartite(self, graph: List[List[int]]) -> bool:
+        visited = set()
+        parent = dict()
+        level = dict()
+        
+        def bfs_detect_cycle_cross_edge(v):
+            Q = Queue()
+            Q.put(v)
+            visited.add(v)
+            level[v] = 0
+            while not Q.empty():
+                node = Q.get()
+                for neighbor in graph[node]:
+                    if neighbor not in visited:
+                        visited.add(neighbor)
+                        parent[neighbor] = node
+                        level[neighbor] = level[node] + 1
+                        Q.put(neighbor)
+                    else:
+                        if neighbor != parent[node]:
+                            if level[neighbor] == level[node]:
+                                return True
+            return False
+        
+        is_bipartite = not any(bfs_detect_cycle_cross_edge(v) == True for v in range(len(graph)) if v not in visited)
+        return is_bipartite
+        
+```
+
 "pair applicants to the most jobs, pair stable marriage"
 
 ![](https://www.techiedelight.com/wp-content/uploads/2016/11/odd-cycle-BFS.png)
-
-for BFS: draw it as a tree in layers and check if we can find 2 nodes on the same level layer, then it has a cross edge = cycle detected = not bipartite
 
 for DFS: is it possible to color a graph in 2 colors such that adjacent vertices are different colors?
 
