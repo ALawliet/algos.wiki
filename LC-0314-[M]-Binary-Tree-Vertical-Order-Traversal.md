@@ -1,0 +1,22 @@
+```python
+from queue import Queue
+
+class Solution:
+    def verticalOrder(self, root: TreeNode) -> List[List[int]]:
+        if not root: return 
+        levels = collections.defaultdict(list)
+        Q = Queue()
+        Q.put((root, 0))
+        while not Q.empty():
+            new_level = collections.defaultdict(list)
+            for _ in range(Q.qsize()):
+                node, col = Q.get()
+                new_level[col].append(node.val)
+                if node.left:
+                    Q.put((node.left, col-1))
+                if node.right:
+                    Q.put((node.right, col+1))
+            for col in new_level:
+                levels[col] += new_level[col] # left to right
+        return [levels[col] for col in sorted(levels)] # sort so they print left to right by col instead of level order
+```
