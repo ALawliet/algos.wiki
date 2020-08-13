@@ -1,6 +1,6 @@
 Strings/Arrays
 - hashmap of char/index to count
-- sliding window (often with a hashmap)
+- sliding window (often with a hashmap and choose/unchoose pattern)
 - two pointers
 
 Palindromes
