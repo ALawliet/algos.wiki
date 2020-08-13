@@ -9,7 +9,8 @@ Palindromes
 
 Trees
 - DFS
-- bottom-up inverted-V if you need to process a lower child before its upper ancestor to get the answer
+- bottom-up inverted-V if you need to process a lower descendant before its upper ancestor to get the answer (univalue, LCA)
+- boundary walk if you need to track its predecessor (convert to DLL)
 - stack iterative inorder, postorder
 
 Graphs
