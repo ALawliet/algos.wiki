@@ -1,3 +1,5 @@
+nearly identical to LC 0314 except you do sort across the level
+
 - think in BFS but adapted to cols
 - use a dict at the levels and another dict for the final results where the key is the col
 - remember to keep both dicts sorted by col key to get the correct order
