@@ -2,6 +2,11 @@ this is a boundary walk, not top-down or bottom-up, because you have to keep tra
 
 when you hit the left bottom, the parent will get the pred as info, then pass it down to the right
 
+![](https://assets.leetcode.com/uploads/2018/10/12/bstdlloriginalbst.png)
+![](https://assets.leetcode.com/uploads/2018/10/12/bstdllreturndll.png)
+![](https://assets.leetcode.com/uploads/2018/10/12/bstdllreturnbst.png)
+![](https://1.bp.blogspot.com/-GY-cKZ_CecM/WD6LYspJ3rI/AAAAAAAADIQ/6_3mqOADyOwwRuxroYckNO5Q0g5YDHdDgCLcB/s1600/Untitled%2BDiagram.png)
+
 ```python
 """
 # Definition for a Node.
@@ -14,8 +19,7 @@ class Node:
 
 class Solution:
     def treeToDoublyList(self, root: 'Node') -> 'Node':
-        fake = TreeNode('sentinel')
-        self.pred = fake
+        self.pred = dum = TreeNode('-1')
         
         def dfs(node):
             if node.left:
@@ -30,9 +34,8 @@ class Solution:
                 
         if not root: return None
         dfs(root)
-        head = fake.right
+        head = dum.right
         self.pred.right = head
         head.left = self.pred
         return head
-        
 ```
