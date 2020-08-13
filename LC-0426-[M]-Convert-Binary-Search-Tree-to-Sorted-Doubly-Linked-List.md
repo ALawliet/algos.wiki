@@ -33,7 +33,7 @@ class Solution:
 
         head = fake.right
         self.pred.right = head
-        head.left = self.pred # connect head<->tail
+        head.left = self.pred # connect head<->tail (1 <-> 5)
 
         return head
 ```
