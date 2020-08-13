@@ -1,3 +1,5 @@
+nearly identical to LC 0987 except you don't sort across the level
+
 ```python
 from queue import Queue
 
