@@ -19,7 +19,7 @@ class Node:
 
 class Solution:
     def treeToDoublyList(self, root: 'Node') -> 'Node':
-        self.pred = dum = TreeNode('-1')
+        self.pred = fake = TreeNode('fake')
         
         def dfs(node):
             if node.left:
@@ -34,8 +34,9 @@ class Solution:
                 
         if not root: return None
         dfs(root)
-        head = dum.right
+        head = fake.right
         self.pred.right = head
         head.left = self.pred
         return head
 ```
+![](https://blog.mrinalini.dev/img/binary-search-tree-to-sorted-doubly-linked-list.png)
