@@ -1,3 +1,7 @@
+works for all 3
+- use a stack to do the processing
+- use recursion on itself to handle parens ()
+
 ```python
 class Solution:
     def calculate(self, s: str) -> int:
