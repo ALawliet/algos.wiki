@@ -1,14 +1,14 @@
 ```python
-case 1: x - A[mid] < A[mid + k] - x, need to move window go left
+case 1: outside left: x - A[mid] < A[mid + k] - x, need to move window go left
 -------(x)----A[mid]-----------------A[mid + k]----------
 
-case 2: x - A[mid] < A[mid + k] - x, need to move window go left again
+case 2: inside left is smaller: x - A[mid] < A[mid + k] - x, need to move window go left again
 -------A[mid]----(x)-----------------A[mid + k]----------
 
-case 3: x - A[mid] > A[mid + k] - x, need to move window go right
+case 3: inside left is larger: x - A[mid] > A[mid + k] - x, need to move window go right
 -------A[mid]------------------(x)---A[mid + k]----------
 
-case 4: x - A[mid] > A[mid + k] - x, need to move window go right
+case 4: outside right: x - A[mid] > A[mid + k] - x, need to move window go right
 -------A[mid]---------------------A[mid + k]----(x)------
 ```
 
