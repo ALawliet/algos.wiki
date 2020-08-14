@@ -15,23 +15,23 @@ Graphs
 - BFS: detect cross edge = cycle detection = bipartite (if cross edge on same level layer)
 - topological sort
 
+Heap
+- kth largest
+- k closest
+- merge k
+
 Intervals
 - focus on the first 2 intervals to find the pattern, then loop it
 - min/max
 - case analysis
 - sort by start times
 
-Heap
-- kth largest
-- k closest
-- merge k
-
-Permutations
-- next lexicographical permutation algorithm nayuki
-
 Calculators
 - stack to process the expression
 - recursion/backtracking to try all possibilities or handle parens ()
+
+Permutations
+- next lexicographical permutation algorithm nayuki
 
 Palindromes
 - two pointers
