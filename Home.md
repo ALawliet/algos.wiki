@@ -5,10 +5,6 @@ Strings/Arrays
 - stack
 - binary search leftmost (first bad version, k closest)
 
-Palindromes
-- two pointers
-- recursion
-
 Trees
 - DFS
 - bottom-up inverted-V if you need to process a lower descendant before its upper ancestor to get the answer (univalue, LCA)
@@ -33,9 +29,13 @@ Heap
 Permutations
 - next lexicographical permutation algorithm nayuki
 
-Reservoir Sampling
-- random pick
-
 Calculators
 - stack to process the expression
-- recursion/backtracking to try all possibilities or handle ()
+- recursion/backtracking to try all possibilities or handle parens ()
+
+Palindromes
+- two pointers
+- recursion
+
+Reservoir Sampling
+- random pick
