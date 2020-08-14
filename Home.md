@@ -36,5 +36,6 @@ Permutations
 Reservoir Sampling
 - random pick
 
-Expression Parsing
-- recursion/backtracking, more often than stack
+Calculators
+- stack to process the expression
+- recursion/backtracking to try all possibilities or handle ()
