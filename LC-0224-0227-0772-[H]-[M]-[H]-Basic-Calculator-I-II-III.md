@@ -1,6 +1,7 @@
 works for all 3
-- use a stack to do the processing
-- use recursion on itself to handle parens ()
+- for addition/subtraction, just loop and add/subtract
+- for multiplication and division, use a stack
+- for parens () and grouped expression, use recursion on itself
 
 ```python
 class Solution:
@@ -9,7 +10,7 @@ class Solution:
             if op == "+": stack.append(num)
             if op == "-": stack.append(-num)
             if op == "*": stack.append(stack.pop() * num)       # for BC II and BC III
-            if op == "/": stack.append(int(stack.pop() / num))  # for BC II and BC III
+            if op == "/": stack.append(stack.pop() // num))     # for BC II and BC III
     
         i, num, stack, op = 0, 0, [], "+"
         
