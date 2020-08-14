@@ -1,6 +1,6 @@
 works for all 3
 - for addition/subtraction, just loop and add/subtract
-- for multiplication and division, use a stack
+- for multiplication and division, use a stack to get the previous value
 - for parens () and grouped expression, use recursion on itself while tracking the end pointer
 
 ```python
