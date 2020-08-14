@@ -2,6 +2,7 @@ Strings/Arrays
 - hashmap of char/index to count
 - sliding window (often with a hashmap and choose/unchoose pattern)
 - two pointers
+- stack
 
 Palindromes
 - two pointers start and end
@@ -35,4 +36,4 @@ Reservoir Sampling
 - random pick
 
 Expression Parsing
-- recursion/backtracking
+- recursion/backtracking, more often than stack
