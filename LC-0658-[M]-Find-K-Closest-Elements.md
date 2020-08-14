@@ -1,15 +1,15 @@
 ```python
 case 1: x - A[mid] < A[mid + k] - x, need to move window go left
--------x----A[mid]-----------------A[mid + k]----------
+-------(x)----A[mid]-----------------A[mid + k]----------
 
 case 2: x - A[mid] < A[mid + k] - x, need to move window go left again
--------A[mid]----x-----------------A[mid + k]----------
+-------A[mid]----(x)-----------------A[mid + k]----------
 
 case 3: x - A[mid] > A[mid + k] - x, need to move window go right
--------A[mid]------------------x---A[mid + k]----------
+-------A[mid]------------------(x)---A[mid + k]----------
 
 case 4: x - A[mid] > A[mid + k] - x, need to move window go right
--------A[mid]---------------------A[mid + k]----x------
+-------A[mid]---------------------A[mid + k]----(x)------
 ```
 
 ```python
