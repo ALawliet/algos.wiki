@@ -3,6 +3,7 @@ Strings/Arrays
 - sliding window (often with a hashmap and choose/unchoose pattern)
 - two pointers
 - stack
+- binary search leftmost
 
 Palindromes
 - two pointers start and end
