@@ -9,8 +9,9 @@ class Solution:
         def push(op, num):
             if op == "+": stack.append(num)
             if op == "-": stack.append(-num)
-            if op == "*": stack.append(stack.pop() * num)       # for BC II and BC III
-            if op == "/": stack.append(stack.pop() // num))     # for BC II and BC III
+            if op == "*": stack.append(stack.pop() * num)          # for BC II and BC III
+            # truncate NOT floor
+            if op == "/": stack.append(int(stack.pop() / num))     # for BC II and BC III
     
         i, num, stack, op = 0, 0, [], "+"
         
