@@ -16,6 +16,7 @@ def binarysearch(A, n, T):
   return -1
 ```
 
+bad versions, find k closest
 ```python
 def binarysearch_leftmost(A, n, T):
   l = 0
