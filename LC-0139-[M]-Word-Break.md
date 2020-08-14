@@ -31,7 +31,7 @@ class Solution:
 
         for i in range(len(s)):
           for word in wordDict:
-            i_start_word = i - (len(word) - 1)
+            i_start_word = i - len(word) + 1
             i_before_word = i_start_word - 1
 
             if s[:i+1].endswith(word):
