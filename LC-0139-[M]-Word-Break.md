@@ -35,7 +35,7 @@ class Solution:
             i_before_word = i_start_word - 1
 
             if s[:i+1].endswith(word):
-              if T[i_before_word] == True or i_before_word == -1:
+              if T[i_before_word] == True or i_before_word < 0:
                 T[i] = True
                 
         return T[-1]
