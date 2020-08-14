@@ -27,7 +27,7 @@ class Solution:
                 i += j
             elif s[i] == ')':                                   # for BC I and BC III
                 push(op, num)
-                j = i + 1 # j represents the end of the grouped expression
+                j = i + 1 # j represents the end of the grouped expression after it is parsed
                 return sum(stack), j
             i += 1
 
