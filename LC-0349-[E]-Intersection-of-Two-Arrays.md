@@ -3,7 +3,7 @@ usually they'll give you a version where you assume it's already sorted then exp
 ```python
 class Solution:
     def intersection(self, nums1: List[int], nums2: List[int]) -> List[int]:
-        res = []
+        res = [] # assume don't count this space
         i = j = 0
         nums1.sort() # assume sorted
         nums2.sort()
