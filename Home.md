@@ -1,12 +1,12 @@
 Strings/Arrays
 - hashmap of char/index to count
-- sliding window (often with a hashmap and choose/unchoose pattern)
 - two pointers
+- sliding window (often with a hashmap and choose/unchoose pattern)
 - stack
-- binary search leftmost
+- binary search leftmost (first bad version, k closest)
 
 Palindromes
-- two pointers start and end
+- two pointers
 - recursion
 
 Trees
@@ -16,8 +16,8 @@ Trees
 - stack iterative inorder, postorder
 
 Graphs
+- BFS: detect cross edge = cycle detection = bipartite (if cross edge on same level layer)
 - topological sort
-- BFS: detect cross edge = cycle detection = bipartite (cross edge on same level layer)
 
 Intervals
 - focus on the first 2 intervals to find the pattern, then loop it
