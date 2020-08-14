@@ -1,7 +1,7 @@
 works for all 3
 - for addition/subtraction, just loop and add/subtract
 - for multiplication and division, use a stack
-- for parens () and grouped expression, use recursion on itself
+- for parens () and grouped expression, use recursion on itself while tracking the end pointer
 
 ```python
 class Solution:
