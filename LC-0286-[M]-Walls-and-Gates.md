@@ -1,4 +1,4 @@
-start from gates 0, use traversal to fill nearby rooms with distances, and return if (r, c) is OOB or has smaller distance filled.
+start from gates 0, use traversal to fill nearby rooms with distances
 
 ```python
 class Solution(object):
