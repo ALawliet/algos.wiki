@@ -2,19 +2,23 @@ start from gates 0, use traversal to fill nearby rooms with distances, and retur
 
 ```python
 class Solution(object):
-    def wallsAndGates(self, rooms):
-        def bfs(r, c):
-            Q = collections.deque([(r+1, c, 1), (r-1, c, 1), (r, c+1, 1), (r, c-1, 1)])
-            while Q:
-                nr, nc, dist = Q.popleft()
-                if nr < 0 or nr >= len(rooms) or nc < 0 or nc >= len(rooms[0]): continue
-                if rooms[nr][nc] <= dist: continue # the next value is already smaller
-                rooms[nr][nc] = dist
-                Q += [(nr+1, nc, dist+1), (nr-1, nc, dist+1), (nr, nc+1, dist+1), (nr, nc-1, dist+1)]
+    def wallsAndGates(self, rooms: List[List[int]]) -> None:
+        if not rooms: return []
         
-        if not rooms: return 
-        for r in range(len(rooms)):
-            for c in range(len(rooms[0])):
+        R, C = len(rooms), len(rooms[0])
+        Q = collections.deque()
+        
+        for r in range(R):
+            for c in range(C):
                 if rooms[r][c] == 0:
-                    bfs(r, c)
+                    Q.append((r, c))
+
+        while Q:
+            r, c = Q.popleft()
+            for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                nr = r + dr
+                nc = c + dc
+                if 0 <= nr < R and 0 <= nc < C and rooms[nr][nc] > rooms[r][c]:
+                    rooms[nr][nc] = rooms[r][c] + 1
+                    Q.append((nr, nc))
 ```
