@@ -16,7 +16,7 @@ class LRUCache:
         self.head.next = self.tail
         self.tail.prev = self.head
 
-    def get(self, key):
+    def get(self, key): # check dict, get, refresh, return
         if key in self.dic:
             got_node = self.dic[key]
             
@@ -28,9 +28,10 @@ class LRUCache:
         
         return -1
 
-    def put(self, key, value):
+    def put(self, key, value): # check dict, remove stale, add new
         # remove stale key first from dict
-        if key in self.dic: self._remove(self.dic[key])
+        if key in self.dic:
+            self._remove(self.dic[key])
             
         # add it to LL with dict
         new_node = Node(key, value)
