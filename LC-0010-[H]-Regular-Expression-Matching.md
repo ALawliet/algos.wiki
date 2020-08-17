@@ -1,5 +1,4 @@
 ```python
-
 cache = {}
 def isMatch(self, s, p):
     if (s, p) in self.cache:
@@ -19,8 +18,9 @@ def isMatch(self, s, p):
     self.cache[(s, p)] = False
     return False
 ```
+
 DP version:
-```
+```python
 def isMatch(self, s, p):
     dp = [[False] * (len(s) + 1) for _ in range(len(p) + 1)]
     dp[0][0] = True
