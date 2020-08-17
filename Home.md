@@ -2,7 +2,7 @@ Strings/Arrays
 - hashmap of char/index to count
 - two pointers
 - sliding window (often with a hashmap and choose/unchoose pattern)
-- stack
+- stack (parens)
 - binary search leftmost (first bad version, k closest)
 
 Trees
