@@ -4,6 +4,10 @@ start from gates 0, use traversal to fill nearby rooms with distances if conditi
 - `not rooms[nr][nc] == -1 and rooms[nr][nc] == 2147483647` # is not -1 (wall) and is empty
 
 ```python
+GATE = 0
+DIRS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+EMPTY = 2147483647
+
 class Solution(object):
     def wallsAndGates(self, rooms: List[List[int]]) -> None:
         if not rooms: return []
@@ -18,10 +22,10 @@ class Solution(object):
 
         while Q:
             r, c = Q.popleft()
-            for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            for dr, dc in DIRS:
                 nr = r + dr
                 nc = c + dc
-                if 0 <= nr < R and 0 <= nc < C and rooms[nr][nc] == 2147483647:
+                if 0 <= nr < R and 0 <= nc < C and rooms[nr][nc] == EMPTY:
                     rooms[nr][nc] = rooms[r][c] + 1
                     Q.append((nr, nc))
 ```
