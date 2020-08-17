@@ -1,7 +1,7 @@
 start from gates 0, use traversal to fill nearby rooms with distances if condition (all pretty much the same thing):
-- rooms[nr][nc] > rooms[r][c] # greater than 0 (gate) or -1 (wall)
-- rooms[nr][nc] == 2147483647 # empty is INF so not 0 (gate) or -1 (wall)
-- not rooms[nr][nc] == -1 and rooms[nr][nc] == 2147483647 # is not -1 (wall) and empty
+- `rooms[nr][nc] > rooms[r][c]` # greater than 0 (gate) or -1 (wall)
+- `rooms[nr][nc] == 2147483647` # is empty INF
+- `not rooms[nr][nc] == -1 and rooms[nr][nc] == 2147483647` # is not -1 (wall) and is empty
 
 class Solution(object):
     def wallsAndGates(self, rooms: List[List[int]]) -> None:
