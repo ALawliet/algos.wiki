@@ -32,7 +32,7 @@ Intervals
 
 Calculators
 - stack to process the expression
-- recursion/backtracking to try all possibilities or handle parens ()
+- recursion/backtracking to try all possibilities or handle parens () grouped expressions
 
 Permutations
 - next lexicographical permutation algorithm nayuki
