@@ -3,6 +3,7 @@ start from gates 0, use traversal to fill nearby rooms with distances if conditi
 - `rooms[nr][nc] == 2147483647` # is empty INF
 - `not rooms[nr][nc] == -1 and rooms[nr][nc] == 2147483647` # is not -1 (wall) and is empty
 
+```
 class Solution(object):
     def wallsAndGates(self, rooms: List[List[int]]) -> None:
         if not rooms: return []
@@ -20,7 +21,7 @@ class Solution(object):
             for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
                 nr = r + dr
                 nc = c + dc
-                if 0 <= nr < R and 0 <= nc < C and rooms[nr][nc] > rooms[r][c]:
+                if 0 <= nr < R and 0 <= nc < C and rooms[nr][nc] == 2147483647:
                     rooms[nr][nc] = rooms[r][c] + 1
                     Q.append((nr, nc))
 ```
