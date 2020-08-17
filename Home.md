@@ -15,7 +15,9 @@ Trees
 
 Graphs
 - BFS: detect cross edge = cycle detection = bipartite (if cross edge on same level layer)
-- topological sort
+- BFS shortest distance
+- BFS/DFS number of connected components
+- topological sort (Kahn's indegree)
 
 Heap
 - kth largest
