@@ -1,7 +1,7 @@
 ```python
 class Solution:
     def generateParenthesis(self, n: int) -> List[str]:
-        def backtrack(soFar, numLeft, numRight):
+        def helper(soFar, numLeft, numRight):
             # base case: we used all the parens and it's even for both l and r
             if len(soFar) == 2 * n:
                 coll.append(soFar)
