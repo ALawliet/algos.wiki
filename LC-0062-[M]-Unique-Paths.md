@@ -4,7 +4,7 @@ because we can either go right or down, we can prefill the 0th row and col with 
 
 each cell represents the num paths to get to the end from that cell
 
-**i prefer `backwardsPadding` because it makes the follow-up (if there are obstacles) easier by just adding 2 if statements and seems best for "DP in a grid from start to end" problems**
+**i prefer `backwardsPadding` because it makes the follow-up (if there are obstacles) easier by just adding 2 if statements and seems more commonly ideal for "DP in a grid from start to end" problems**
 
 ```python
 class Solution:
