@@ -29,7 +29,7 @@ class Solution:
                 return
             else:
                 for i in range(idx, len(candidates)):
-                    helper(target - candidates[i], i, path + [candidates[i]])
+                    helper(target - candidates[i], i, path + [candidates[i]]) # i because we use many times
         
         coll = []
         candidates.sort()
