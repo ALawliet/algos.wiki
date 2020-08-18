@@ -13,7 +13,7 @@ class Solution:
 
             # we can add ) to close a pair if there is more l than r
             if numLeft > numRight:
-                backtrack(soFar + ')', numLeft, numRight + 1)
+                helper(soFar + ')', numLeft, numRight + 1)
                 
         coll = []
         helper('', 0, 0)
