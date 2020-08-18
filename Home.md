@@ -4,6 +4,7 @@ Strings/Arrays
 - sliding window (often with a hashmap and choose/unchoose pattern)
 - stack (parens)
 - binary search leftmost (first bad version, k closest)
+- sort and keep track of current index to remove duplicates
 
 Recursion/Backtracking
 - "generate", "try all possibilities"
@@ -27,6 +28,7 @@ Heap
 - kth largest
 - k closest
 - merge k
+- also try bucket sort or quickselect (k top frequent)
 
 Intervals
 - focus on the first 2 intervals to find the pattern, then loop it
