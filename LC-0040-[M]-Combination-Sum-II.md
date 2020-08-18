@@ -1,3 +1,5 @@
+each number can only be used once so we either exclude or sort and skip dupes
+
 the important difference to Combination Sum I is looping to create many branches for all the numbers vs. just include/exclude and moving to the next idx
 
 ```python
