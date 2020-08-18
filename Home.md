@@ -5,6 +5,10 @@ Strings/Arrays
 - stack (parens)
 - binary search leftmost (first bad version, k closest)
 
+Recursion/Backtracking
+- "generate", "try all possibilities"
+- generate parens, subsets, n queens, sudoku
+
 Trees
 - DFS
 - BFS
