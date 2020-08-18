@@ -31,6 +31,8 @@ class Solution:
         for r in range(rows - 1, -1, -1):
             for c in range(cols - 1, -1, -1):
                 T[r][c] += T[r+1][c] + T[r][c+1]
+
+        return T[-1][-1]
 ```
 ```
 T/S: O(num rows * num cols)
