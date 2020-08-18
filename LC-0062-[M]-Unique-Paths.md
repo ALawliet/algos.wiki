@@ -32,7 +32,7 @@ class Solution:
             for c in range(cols - 1, -1, -1):
                 T[r][c] += T[r+1][c] + T[r][c+1]
 
-        return T[-1][-1]
+        return T[0][0]
 ```
 ```
 T/S: O(num rows * num cols)
