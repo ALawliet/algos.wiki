@@ -1,3 +1,6 @@
+T: O(n^2)
+S: O(n)
+
 a rectangle has 90 degree points: `(x1, y1), (x2, y2), (x1, y2), (x2, y1)`
 
 ```python
@@ -21,6 +24,7 @@ class Solution:
 
 ```python
 '''
+Sort by column
 1. When we see new x point, we establish base point x as baseX.
 2. For every baseX, there will be multiple y points (y_for_baseX array)
 3. If y was registered in previous base(for base in y_for_baseX), we update res.
