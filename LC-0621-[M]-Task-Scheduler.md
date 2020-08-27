@@ -1,4 +1,4 @@
-math trick
+math trick based on frequency
 
 ```python
 Let's say the most frequent tasks occur M times, and there are Mct groups of them.
