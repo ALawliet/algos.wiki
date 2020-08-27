@@ -1,3 +1,5 @@
+math trick
+
 ```python
 Let's say the most frequent tasks occur M times, and there are Mct groups of them.
 When N > Mct, let's make our scheduling constraint strictly stronger by choosing N = Mct.
