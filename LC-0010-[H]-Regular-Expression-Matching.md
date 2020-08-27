@@ -1,3 +1,25 @@
+```
+T[i-1][j-1] if str[i] == pattern[j] || pattern[j] == '.' # take diag
+---
+T[i][j-2] if pattern[j] == '*' # try without this char so take 2 back
+|| T[i-1][j] if str[i] == pattern[j-1] || pattern[j-1] == '.' # if that fails then check 1 back and take 1 up if they match
+---
+False
+```
+```
+ x a *
+x
+a
+
+  x
+x
+a
+
+ x a *
+x
+```
+
+
 ```python
 cache = {}
 def isMatch(self, s, p):
