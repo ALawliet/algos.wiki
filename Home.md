@@ -52,3 +52,4 @@ Reservoir Sampling
 
 Math Tricks
 - task scheduler
+- continuous subarray sum
