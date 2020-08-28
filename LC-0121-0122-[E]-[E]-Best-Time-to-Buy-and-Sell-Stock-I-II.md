@@ -11,9 +11,13 @@ class Solution:
         return max_profit
 ```
 
-greedy post-dictive error
+greedy post-dictive error, buy if price today was greater than yesterday else don't
 ```python
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
-        return sum(max(prices[i] - prices[i-1], 0) for i in range(1, len(prices)))
+        max_profit = 0
+        for i in range(1, len(prices)):
+            if prices[i] > prices[i-1]:
+                max_profit += prices[i] - prices[i-1]
+        return max_profit
 ```
