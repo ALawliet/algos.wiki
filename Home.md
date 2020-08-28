@@ -49,3 +49,6 @@ Palindromes
 
 Reservoir Sampling
 - random pick
+
+Math Tricks
+- task scheduler
