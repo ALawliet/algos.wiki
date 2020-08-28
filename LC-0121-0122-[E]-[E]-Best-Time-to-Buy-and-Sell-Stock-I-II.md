@@ -1,5 +1,4 @@
-= max subarray = Kadane's algorithm
-
+= max subarray = Kadane's algorithm, buy low sell high
 ```python
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
@@ -10,4 +9,11 @@ class Solution:
             profit = price - min_price
             max_profit = max(max_profit, profit) # sell highest
         return max_profit
+```
+
+greedy post-dictive error
+```python
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        return sum(max(prices[i] - prices[i-1], 0) for i in range(1, len(prices)))
 ```
