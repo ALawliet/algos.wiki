@@ -1,3 +1,5 @@
+![](https://miro.medium.com/max/1150/1*28F-GsfXbIPJzixHUAtIgQ.png)
+
 ```
 HAT
   cur, prefix + suffix = remaining
