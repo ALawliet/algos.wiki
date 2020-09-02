@@ -1,3 +1,5 @@
+2 pointers, add volume from tallest left - current left, tallest right - current right
+
 ```python
 class Solution:
     def trap(self, height: List[int]) -> int:
