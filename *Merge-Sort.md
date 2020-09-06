@@ -61,7 +61,7 @@ def mergeSort(myList):
             k += 1
 
         while j < len(right):
-            myList[k]=right[j]
+            myList[k] = right[j]
             j += 1
             k += 1
 
