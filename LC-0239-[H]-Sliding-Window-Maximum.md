@@ -1,6 +1,7 @@
 https://youtu.be/ShbRCjvB_yQ
 
 - keep the max at the front of the deque by popping the right
+- we store the index instead of value in the deque so we can move the left of the window
 
 ```python
 class Solution:
