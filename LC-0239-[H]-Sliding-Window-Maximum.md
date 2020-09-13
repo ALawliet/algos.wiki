@@ -9,7 +9,7 @@ class Solution:
         d = deque()
         res = []
         for r, x in enumerate(nums):
-            while d and x >= nums[d[-1]]:
+            while d and x > nums[d[-1]]:
                 d.pop()
             d.append(r)
             l = r - k + 1
