@@ -15,6 +15,7 @@ class Solution:
             l = r - k + 1
             if d[0] < l:
                 d.popleft()
-            res.append(nums[d[0]])
-        return res[k-1:]
+            if r >= k - 1:
+                res.append(nums[d[0]])
+        return res
 ```
