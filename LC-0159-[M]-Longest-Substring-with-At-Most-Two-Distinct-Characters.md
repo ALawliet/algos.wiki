@@ -6,7 +6,7 @@ class Solution:
           l = 0
           for r in range(len(s)):
               char_to_count[s[r]] += 1
-              if len(char_to_count) > 2:
+              while len(char_to_count) > 2:
                 char_to_count[s[l]] -= 1
                 if char_to_count[s[l]] == 0: del char_to_count[s[l]]
                 l += 1 
