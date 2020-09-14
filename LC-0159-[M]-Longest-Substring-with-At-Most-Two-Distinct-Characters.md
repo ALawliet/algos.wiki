@@ -1,23 +1,15 @@
 ```python
 class Solution:
     def lengthOfLongestSubstringTwoDistinct(self, s: str) -> int:
-          char_to_counts = collections.defaultdict(int)
-
+          char_to_count = Counter()
           max_len = 0
-
           l = 0
           for r in range(len(s)):
-              r_char = s[r]
-              l_char = s[l]
-            
-              char_to_counts[r_char] += 1
-
-              if len(char_to_counts) > 2:
-                char_to_counts[l_char] -= 1
-                if char_to_counts[l_char] == 0: del char_to_counts[l_char]
-                l += 1
-                
+              char_to_count[s[r]] += 1
+              if len(char_to_count) > 2:
+                char_to_count[s[l]]] -= 1
+                if char_to_count[s[l]] == 0: del char_to_count[s[l]]
+                l += 1 
               max_len = max(max_len, r - l + 1)
-
           return max_len
 ```
