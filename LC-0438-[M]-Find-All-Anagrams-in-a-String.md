@@ -31,3 +31,32 @@ class Solution:
             if freq2 == freq1: res.append(l)
         return res
 ```
+
+```python
+def find_permutation(str1, pattern):
+  l, matched = 0, 0
+  freq = Counter(pattern)
+
+  res = []
+  # our goal is to match all the characters from the 'char_frequency' with the current window
+  # try to extend the range [window_start, window_end]
+  for r in range(len(str1)):
+    if str1[r] in freq:
+      # decrement the frequency of matched character
+      freq[str1[r]] -= 1
+      if freq[str1[r]] == 0:
+        matched += 1
+
+    if matched == len(freq):
+      res.append(l)
+
+    # shrink the window by one character
+    if r >= len(pattern) - 1:
+      l += 1
+      if str1[l] in freq:
+        if freq[str1[l]] == 0:
+          matched -= 1
+        freq[str1[l]] += 1
+
+  return res
+```
