@@ -3,6 +3,12 @@
 after seeing "longest" one might think of dynamic programming, but after seeing "substring" which must be a contiguous sequence (one right after another) it points to sliding window
 
 ```python
+  # this is tricky; in the current window, we will not have any 'right_char' after its previous index
+      # and if 'window_start' is already ahead of the last index of 'right_char', we'll keep 'window_start'
+      l = max(l, char_index_map[r] + 1)
+```
+
+```python
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
         char_to_lastseenindex = {} # holds the last index of that character seen so far
