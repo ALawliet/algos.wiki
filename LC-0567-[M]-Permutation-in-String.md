@@ -15,8 +15,6 @@ class Solution:
 ```
 
 ```python
-from collections import Counter
-
 def find_permutation(str1, pattern):
   l, matched = 0, 0
   freq = Counter(pattern)
