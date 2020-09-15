@@ -49,8 +49,7 @@ class Solution:
             t_len_to_find -= 1
           freq[s[r]] -= 1
           while t_len_to_find == 0:
-            window_len = r - l + 1
-            if not min_window or window_len < len(min_window):
+            if not min_window or (r - l + 1) < len(min_window):
               min_window = s[l:r+1]
             freq[s[l]] += 1
             if freq[s[l]] > 0:
