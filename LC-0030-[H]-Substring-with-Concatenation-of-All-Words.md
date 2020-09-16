@@ -1,6 +1,5 @@
 ```python
-class Solution:
-    def findSubstring(self, s: str, words: List[str]) -> List[int]:
+def findSubstring(self, s: str, words: List[str]) -> List[int]:
           freq = Counter(words)
           res = []
           word_len = len(words[0])
