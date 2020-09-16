@@ -14,7 +14,7 @@ class Solution:
               if word not in freq: break
               # Add the word to the 'words_seen' map
               seen[word] += 1
-              # No need to process further if the word has higher frequency than exactly once limit
+              # No need to process further if the word has higher frequency than limit
               if seen[word] > freq.get(word, 0): break
               if j + 1 == len(words):  # Store index if we have found all the words
                 res.append(i)
