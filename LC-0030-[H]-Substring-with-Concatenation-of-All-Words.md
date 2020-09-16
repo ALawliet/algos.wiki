@@ -10,13 +10,12 @@ def find_word_concatenation(str1, words):
       next_word_index = i + (j * word_len)
       # Get the next word from the string
       word = str1[next_word_index:next_word_index+word_len]
-      if word not in freq:  # Break if we don't need this word
-        break
+      # Break if we don't need this word
+      if word not in freq: break
       # Add the word to the 'words_seen' map
       seen[word] += 1
-      # No need to process further if the word has higher frequency than required
-      if seen[word] > freq.get(word, 0):
-        break
+      # No need to process further if the word has higher frequency than exactly once limit
+      if seen[word] > freq.get(word, 0): break
       if j + 1 == len(words):  # Store index if we have found all the words
         res.append(i)
   return res
