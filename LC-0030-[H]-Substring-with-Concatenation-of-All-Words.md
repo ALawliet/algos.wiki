@@ -11,7 +11,7 @@ class Solution:
               # Get the next word from the string
               word = s[next_word_index:next_word_index+word_len]
               # Break if the sliced word is not in the dict
-              if word not in freq: break
+              if word not in freq: break # not in words
               # Add the word to the 'words_seen' map
               seen[word] += 1
               # No need to process further if the word has higher frequency than exactly once limit
