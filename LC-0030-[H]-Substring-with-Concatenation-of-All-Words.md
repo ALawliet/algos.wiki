@@ -1,7 +1,6 @@
 ```python
 def find_word_concatenation(str1, words):
-  # if len(words) == 0 or len(words[0]) == 0:
-  #   return []
+  # if len(words) == 0 or len(words[0]) == 0: return []
   freq = Counter(words)
   res = []
   word_len = len(words[0])
