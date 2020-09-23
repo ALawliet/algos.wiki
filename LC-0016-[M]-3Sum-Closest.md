@@ -2,7 +2,7 @@
 class Solution:
     def threeSumClosest(self, arr: List[int], target_sum: int) -> int:
       arr.sort()
-      smallest_difference = math.inf
+      min_diff = math.inf
       n = len(arr)
       for i in range(n-2):
         l, r = i + 1, n - 1
@@ -12,14 +12,14 @@ class Solution:
             return target_sum - target_diff # return sum of all the numbers
 
           # the second part of the following 'if' is to handle the smallest sum when we have more than one solution
-          if abs(target_diff) < abs(smallest_difference) or \
-            (abs(target_diff) == abs(smallest_difference) and target_diff > smallest_difference):
-            smallest_difference = target_diff # save the closest and the biggest difference
+          if abs(target_diff) < abs(min_diff) or \
+            (abs(target_diff) == abs(min_diff) and target_diff > min_diff):
+            min_diff = target_diff # save the closest and the biggest difference
 
           if target_diff > 0:
             l += 1 # we need a triplet with a bigger sum
           elif target_diff < 0:
             r -= 1 # we need a triplet with a smaller sum
 
-      return target_sum - smallest_difference
+      return target_sum - min_diff
 ```
