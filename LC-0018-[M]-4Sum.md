@@ -1,3 +1,4 @@
+the difference from 3Sum is to include j we have to add another loop and addend
 ```python
 class Solution:
     def fourSum(self, arr: List[int], target: int) -> List[List[int]]:
