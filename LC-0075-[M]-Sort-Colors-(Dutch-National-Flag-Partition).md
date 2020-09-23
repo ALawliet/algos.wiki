@@ -1,7 +1,7 @@
 ```python
 class Solution:
     def sortColors(self, nums: List[int]) -> None:
-        r, w, b = 0, 0, len(nums)-1
+        r, w, b = 0, 0, len(nums) - 1
     
         while w <= b:
             if nums[w] == 0:
