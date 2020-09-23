@@ -1,3 +1,4 @@
+3-way partition around the middle (w)
 ```python
 class Solution:
     def sortColors(self, nums: List[int]) -> None:
@@ -10,7 +11,7 @@ class Solution:
                 r += 1
             elif nums[w] == 1:
                 w += 1
-            else:
+            elif nums[w] == 2:
                 nums[w], nums[b] = nums[b], nums[w]
                 b -= 1
 ```
