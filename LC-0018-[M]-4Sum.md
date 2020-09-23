@@ -18,9 +18,9 @@ class Solution:
         s = arr[i] + arr[j] + arr[l] + arr[r]
         if s == target_sum: 
           quadruplets.append([arr[i], arr[j], arr[l], arr[r]])
+          while l < r and arr[l] == arr[l + 1]: l += 1 
+          while l < r and arr[r] == arr[r - 1]: r -= 1
           l += 1 ; r -= 1
-          while l < r and arr[l] == arr[l - 1]: l += 1 
-          while l < r and arr[r] == arr[r + 1]: r -= 1
         elif s < target_sum:
           l += 1
         elif s > target_sum:
