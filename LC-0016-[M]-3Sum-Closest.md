@@ -7,7 +7,7 @@ class Solution:
       for i in range(n-2):
         l, r = i + 1, n - 1
         while l < r:
-          target_diff = target_sum - arr[i] - arr[l] - arr[r]
+          target_diff = target_sum - (arr[i] + arr[l] + arr[r])
           if target_diff == 0: # we've found a triplet with an exact sum
             return target_sum - target_diff # return sum of all the numbers
 
