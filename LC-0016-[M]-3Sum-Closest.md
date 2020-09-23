@@ -17,9 +17,9 @@ class Solution:
             smallest_difference = target_diff # save the closest and the biggest difference
 
           if target_diff > 0:
-            l += 1  # we need a triplet with a bigger sum
+            l += 1 # we need a triplet with a bigger sum
           elif target_diff < 0:
-            r -= 1  # we need a triplet with a smaller sum
+            r -= 1 # we need a triplet with a smaller sum
 
       return target_sum - smallest_difference
 ```
