@@ -14,7 +14,7 @@ class Solution:
           # the second part of the following 'if' is to handle the smallest sum when we have more than one solution
           if abs(target_diff) < abs(min_diff) or \
             (abs(target_diff) == abs(min_diff) and target_diff > min_diff):
-            min_diff = target_diff # save the closest and the biggest difference
+            min_diff = target_diff # save the closest and positive difference
 
           if target_diff > 0:
             l += 1 # we need a triplet with a bigger sum
