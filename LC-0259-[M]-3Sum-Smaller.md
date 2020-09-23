@@ -4,7 +4,7 @@ class Solution:
         arr.sort()
         count = 0
         n = len(arr)
-        for i in range(n - (3-1)):
+        for i in range(n - 2)):
             l, r = i + 1, n - 1
             while l < r:
                 s = arr[i] + arr[l] + arr[r]
