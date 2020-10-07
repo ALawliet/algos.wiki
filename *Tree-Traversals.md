@@ -26,3 +26,23 @@ class Solution:
                 stack.append(node.right) # right goes on top
         return res[::-1] # reverse result
 ```
+
+```python
+class Solution:
+    def levelOrder(self, root: TreeNode) -> List[List[int]]:
+        res = deque()
+        if root is None: return res
+        Q = deque([root])
+        while Q:
+            levelSize = len(Q)
+            currentLevel = []
+            for _ in range(levelSize):
+                currentNode = Q.popleft()
+                currentLevel.append(currentNode.val)
+                if currentNode.left:
+                    Q.append(currentNode.left)
+                if currentNode.right:
+                    Q.append(currentNode.right)
+            res.append(currentLevel)
+        return res
+```
