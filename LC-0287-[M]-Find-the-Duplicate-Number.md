@@ -21,20 +21,20 @@ binary search
 ```python
 class Solution(object):
     def findDuplicate(self, nums):
-        low = 0
-        high = len(nums) - 1
-        mid = (high + low) / 2
-        while high - low > 1:
+        lo = 0
+        hi = len(nums) - 1
+        mid = (hi + lo) / 2
+        while hi - lo > 1:
             count = 0
             for k in nums:
-                if mid < k <= high:
+                if mid < k <= hi:
                     count += 1
-            if count > high - mid:
-                low = mid
+            if count > hi - mid:
+                lo = mid
             else:
-                high = mid
-            mid = (high + low) / 2
-        return high
+                hi = mid
+            mid = (hi + lo) / 2
+        return hi
 ```
 
 fast/slow pointer
