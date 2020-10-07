@@ -1,6 +1,6 @@
 ```python
 class Solution:
-    def inorderTraversal(self, root: TreeNode) -> List[int]:
+    def inorderIterative(self, root: TreeNode) -> List[int]:
         res = []
         stack = []
         while stack or root:
@@ -15,7 +15,7 @@ class Solution:
 ```
 ```python
 class Solution:
-    def postorderTraversal(self, root: TreeNode) -> List[int]:
+    def postorderIterative(self, root: TreeNode) -> List[int]:
         res = []
         stack = [root]
         while stack:
