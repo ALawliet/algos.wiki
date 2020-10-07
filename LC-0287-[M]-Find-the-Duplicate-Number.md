@@ -39,26 +39,33 @@ class Solution(object):
 
 fast/slow pointer
 ```python
-int findDuplicate3(vector<int>& nums)
-{
-	if (nums.size() > 1)
-	{
-		int slow = nums[0];
-		int fast = nums[nums[0]];
-		while (slow != fast)
-		{
-			slow = nums[slow];
-			fast = nums[nums[fast]];
-		}
+def find_duplicate(arr):
+  slow, fast = arr[0], arr[arr[0]]
+  while slow != fast:
+    slow = arr[slow]
+    fast = arr[arr[fast]]
 
-		fast = 0;
-		while (fast != slow)
-		{
-			fast = nums[fast];
-			slow = nums[slow];
-		}
-		return slow;
-	}
-	return -1;
-}
+  # find cycle length
+  current = arr[arr[slow]]
+  cycleLength = 1
+  while current != arr[slow]:
+    current = arr[current]
+    cycleLength += 1
+
+  return find_start(arr, cycleLength)
+
+
+def find_start(arr, cycleLength):
+  pointer1, pointer2 = arr[0], arr[0]
+  # move pointer2 ahead 'cycleLength' steps
+  while cycleLength > 0:
+    pointer2 = arr[pointer2]
+    cycleLength -= 1
+
+  # increment both pointers until they meet at the start of the cycle
+  while pointer1 != pointer2:
+    pointer1 = arr[pointer1]
+    pointer2 = arr[pointer2]
+
+  return pointer1
 ```
