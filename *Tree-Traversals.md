@@ -21,9 +21,9 @@ class Solution:
         while stack:
             node = stack.pop()
             if node:
-                res.append(node.val) # pre-order
+                res.append(node.val) # pre-order with stack
                 stack.append(node.left)
-                stack.append(node.right) # right goes on top
+                stack.append(node.right) # so right goes on top
         return res[::-1] # reverse result
 ```
 
