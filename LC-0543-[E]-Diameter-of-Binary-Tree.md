@@ -11,16 +11,16 @@ class Solution:
         def dfs(node):
             if not node.left and not node.right: return 0
             
-            left_height = right_height = 0
+            LH = RH = 0
             diameter = 0
             if node.left:
-                left_height = dfs(node.left)
-                diameter += left_height + 1
+                LH = dfs(node.left)
+                diameter += LH + 1
             if node.right:
-                right_height = dfs(node.right)
-                diameter += right_height + 1
+                RH = dfs(node.right)
+                diameter += RH + 1
                 
-            height = max(left_height, right_height) + 1
+            height = max(LH, RH) + 1
             self.diameter = max(self.diameter, diameter)
             return height
         
