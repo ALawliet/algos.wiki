@@ -21,6 +21,7 @@ class Solution:
         return self.max
 ```
 
+similar to finding Diameter
 ```python
 class MaximumPathSum:
 
