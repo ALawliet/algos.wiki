@@ -26,10 +26,10 @@ class Solution:
             for c1, c2 in zip(w1, w2):
                 print(c1, c2)
                 # if the chars are the same, skip this pair of chars and go to the enxt
-                if (c1 == c2): continue # to next chars
+                if c1 == c2: continue # to next chars
                 
                 # if they are not, then we are out of order
-                if (hashmap[c1] > hashmap[c2]): return False
+                if hashmap[c1] > hashmap[c2]: return False
                 
                 # else we are good, skip the rest of chars and go to next word
                 break # to next words
@@ -38,7 +38,7 @@ class Solution:
             # if we just finished looping thru all the chars of the shorter string, then check the lengths
             else:
                 # we exhausted the shorter string, which should have been in the 1st position because blank < any other char
-                if (len(w2) < len(w1)): return False
+                if len(w2) < len(w1): return False
 
             # to next words
                 
