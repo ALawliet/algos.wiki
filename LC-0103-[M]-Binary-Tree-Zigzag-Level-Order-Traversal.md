@@ -26,6 +26,7 @@ class Solution:
 
                 # if ltr: level.append(node.val) # or
                 # else: level.appendleft(node.val)
+
                 level.append(node.val)
   
                 if node.left:
