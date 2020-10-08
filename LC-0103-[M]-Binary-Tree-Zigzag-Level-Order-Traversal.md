@@ -24,7 +24,7 @@ class Solution:
             for _ in range(level_size):
                 node = Q.popleft()
 
-                # if ltr: level.append(node.val)
+                # if ltr: level.append(node.val) # or
                 # else: level.appendleft(node.val)
                 level.append(node.val)
   
@@ -34,7 +34,9 @@ class Solution:
                     Q.append(node.right)'
 
             level = list(level)
-            if not ltr: level.reverse()
+
+            if not ltr: level.reverse() # or
+            
             res.append(level)
             ltr = not ltr
 
