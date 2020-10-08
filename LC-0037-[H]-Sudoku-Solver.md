@@ -25,7 +25,7 @@ class Solution:
         for i in range(9):
             if board[i][c] == num: return False # row is valid
             if board[r][i] == num: return False # col is valid
-            if board[3 * (r // 3) + i // 3][3 * (c // 3) + i % 3] == num: return False # subgrid is valid
+            if board[3 * (r//3) + i//3][3 * (c//3) + i%3] == num: return False # subgrid is valid
         return True
         
     def helper(self, board):
