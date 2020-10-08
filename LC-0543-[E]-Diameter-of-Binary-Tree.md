@@ -42,17 +42,17 @@ class TreeDiameter:
     if node is None:
       return 0
 
-    left = self.calculate_height(node.left)
-    right = self.calculate_height(node.right)
+    L = self.calculate_height(node.left)
+    R = self.calculate_height(node.right)
 
     # diameter at the current node will be equal to the height of left subtree +
     # the height of right sub-trees + '1' for the current node
-    diameter = left + right + 1
+    diameter = L + R + 1
 
     # update the global tree diameter
     self.treeDiameter = max(self.treeDiameter, diameter)
 
     # height of the current node will be equal to the maximum of the hights of
     # left or right subtrees plus '1' for the current node
-    return max(left, right) + 1
+    return max(L, R) + 1
 ```
