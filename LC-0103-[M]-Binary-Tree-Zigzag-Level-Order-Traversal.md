@@ -7,8 +7,6 @@ toggle a left-to-right flag for each level
 #         self.val = x
 #         self.left = None
 #         self.right = None
-from collections import deque
-
 class Solution:
     def zigzagLevelOrder(self, root: TreeNode) -> List[List[int]]:
         if not root: return []
