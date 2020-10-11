@@ -50,7 +50,7 @@ class MedianFinder:
     def findMedian(self):
         if len(self.maxHeap) == len(self.minHeap):
           # we have even number of elements, take the average of middle two elements
-          return -self.maxHeap[0] / 2.0 + self.minHeap[0] / 2.0
+          return (-self.maxHeap[0] + self.minHeap[0]) / 2.0
 
         # because max-heap will have one more element than the min-heap
         return -self.maxHeap[0] / 1.0
