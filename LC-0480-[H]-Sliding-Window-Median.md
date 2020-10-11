@@ -1,3 +1,6 @@
+prereq: [median data stream](https://github.com/codewithsenpai/algos/wiki/LC-0295-%5BH%5D-Find-Median-from-Data-Stream)
+***
+
 ```python
 class Solution:
     def medianSlidingWindow(self, nums: List[int], k: int) -> List[float]:
