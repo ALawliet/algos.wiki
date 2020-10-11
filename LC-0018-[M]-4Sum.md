@@ -1,3 +1,6 @@
+prereq: [3sum](https://github.com/codewithsenpai/algos/wiki/LC-0015-%5BM%5D-3Sum)
+***
+
 the difference from 3Sum is to include j we have to add another loop and addend
 ```python
 class Solution:
