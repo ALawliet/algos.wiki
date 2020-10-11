@@ -1,3 +1,6 @@
+prereq: https://github.com/codewithsenpai/algos/wiki/LC-0167-%5BE%5D-Two-Sum-II---Input-array-is-sorted
+---
+
 ```python
 class Solution:
     def threeSum(self, nums: List[int]) -> List[List[int]]:
