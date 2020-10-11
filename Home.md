@@ -30,6 +30,7 @@ Heap
 - k closest
 - merge k
 - also try bucket sort or quickselect (k top frequent)
+- smallerHalfMaxHeap and largerHalfMinHeap to find median
 
 Intervals
 - focus on the first 2 intervals to find the pattern, then loop it
