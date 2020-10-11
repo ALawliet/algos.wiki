@@ -1,7 +1,7 @@
 Strings/Arrays
 - hashmap of char/index to count
 - two pointers
-- sliding window (often with a hashmap and choose/unchoose pattern)
+- sliding window (often with a hashmap and meet condition/undo condition pattern)
 - stack (parens)
 - binary search leftmost (first bad version, k closest)
 - sort and keep track of current index to remove duplicates
