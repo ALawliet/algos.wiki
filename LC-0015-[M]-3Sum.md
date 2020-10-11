@@ -1,4 +1,4 @@
-prereq: https://github.com/codewithsenpai/algos/wiki/LC-0167-%5BE%5D-Two-Sum-II---Input-array-is-sorted
+prereq: [2sum](https://github.com/codewithsenpai/algos/wiki/LC-0167-%5BE%5D-Two-Sum-II---Input-array-is-sorted)
 ---
 
 ```python
