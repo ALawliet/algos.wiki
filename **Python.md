@@ -8,6 +8,11 @@ bisect.bisect_left(l, (e.end,))
 ```
 
 ```python
-floor() = take floor
-int() = truncate 
+floor() - take floor
+int() - truncate 
+```
+
+```
+heappush(self.smallMaxHeap, -num) - add to max heap
+-heappop(self.smallMaxHeap) - pop from max heap
 ```
