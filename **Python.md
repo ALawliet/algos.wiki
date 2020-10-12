@@ -6,3 +6,8 @@ for w1, w2 in zip(words, words[1:]):
 ```python
 bisect.bisect_left(l, (e.end,))
 ```
+
+```python
+floor() = take floor
+int() = truncate 
+```
