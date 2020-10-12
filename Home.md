@@ -43,8 +43,9 @@ Calculators
 - stack to process the expression
 - recursion/backtracking to try all possibilities or handle parens () grouped expressions
 
-Permutations
+Subsets/Permutations
 - next lexicographical permutation algorithm nayuki
+- BFS
 
 Palindromes
 - two pointers
