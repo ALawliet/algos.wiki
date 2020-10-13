@@ -5,28 +5,31 @@ the difference from 3Sum is to include j we have to add another loop and addend
 ```python
 class Solution:
     def fourSum(self, arr: List[int], target: int) -> List[List[int]]:
-      arr.sort()
-      quadruplets = []
-      n = len(arr)
-      for i in range(n - (4-1)):
-        if i > 0 and arr[i] == arr[i - 1]: continue
-        for j in range(i + 1, n - (4-2)):
-          if j > i + 1 and arr[j] == arr[j - 1]: continue
-          self.search_pairs(arr, target, i, j, quadruplets)
-      return quadruplets
+        def search_pairs(i, j):
+          l = j + 1
+          r = len(arr) - 1
+          while l < r:
+            s = arr[i] + arr[j] + arr[l] + arr[r]
+            if s == target: 
+              quadruplets.append([arr[i], arr[j], arr[l], arr[r]])
+              while l < r and arr[l] == arr[l + 1]: l += 1 
+              while l < r and arr[r] == arr[r - 1]: r -= 1
+              l += 1 ; r -= 1
+            elif s < target:
+              l += 1
+            elif s > target:
+              r -= 1 
+        
+        arr.sort()
+        quadruplets = []
+        n = len(arr)
+        for i in range(n - (4-1)):
+            if i > 0 and arr[i] == arr[i - 1]: continue
+            for j in range(i + 1, n - (4-2)):
+              if j > i + 1 and arr[j] == arr[j - 1]: continue
+              search_pairs(i, j)
+        return quadruplets
 
-    def search_pairs(self, arr, target_sum, i, j, quadruplets):
-      l = j + 1
-      r = len(arr) - 1
-      while l < r:
-        s = arr[i] + arr[j] + arr[l] + arr[r]
-        if s == target_sum: 
-          quadruplets.append([arr[i], arr[j], arr[l], arr[r]])
-          while l < r and arr[l] == arr[l + 1]: l += 1 
-          while l < r and arr[r] == arr[r - 1]: r -= 1
-          l += 1 ; r -= 1
-        elif s < target_sum:
-          l += 1
-        elif s > target_sum:
-          r -= 1 
+
+
 ```
