@@ -21,7 +21,8 @@ class Solution:
             else:
                 for i in range(len(nums)):
                     cur = nums[i]
-                    prefix, suffix = nums[:i], nums[i+1:] ; remaining = prefix + suffix
+                    prefix, suffix = nums[:i], nums[i+1:]
+                    remaining = prefix + suffix # except i
                     helper(soFar + [cur], remaining)
 
         coll = []
