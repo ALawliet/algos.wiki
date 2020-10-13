@@ -5,12 +5,11 @@ class Solution:
             if idx == len(S):
                 coll.append(soFar)
             else:
-                cur = S[idx]
                 if S[idx].isalpha():
-                    helper(idx + 1, soFar + cur.upper())
-                    helper(idx + 1, soFar + cur.lower())
-                elif cur.isdigit():
-                    helper(idx + 1, soFar + cur)
+                    helper(idx + 1, soFar + S[idx].upper())
+                    helper(idx + 1, soFar + S[idx].lower())
+                elif S[idx].isdigit():
+                    helper(idx + 1, soFar + S[idx])
         
         coll = []
         helper(0, '')
