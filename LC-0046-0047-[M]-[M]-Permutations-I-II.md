@@ -45,7 +45,7 @@ class Solution:
                 seen = set()
                 for i in range(len(nums)):
                     prefix, suffix = nums[:i], nums[i+1:]
-                    remaining = prefix + suffix # except i
+                    remaining = prefix + suffix
                     if not cur in seen:
                         helper(soFar + [nums[i]], remaining)
                         seen.add(nums[i])
