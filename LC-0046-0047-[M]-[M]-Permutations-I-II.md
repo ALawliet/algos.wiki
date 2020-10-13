@@ -43,8 +43,8 @@ class Solution:
             else:
                 seen = set()
                 for i in range(len(nums)):
-                    prefix, suffix = nums[:i], nums[i+1:]
                     if not nums[i] in seen:
+                        prefix, suffix = nums[:i], nums[i+1:]
                         helper(soFar + [nums[i]], prefix + suffix)
                         seen.add(nums[i])
 
