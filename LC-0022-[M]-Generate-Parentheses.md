@@ -11,7 +11,7 @@ class Solution:
             if L < n:
                 helper(soFar + '(', L + 1, R)
 
-            # we can add ) to close a pair if there is more L than R
+            # we can add ) to close a pair if we opened an L without an R
             if L > R:
                 helper(soFar + ')', L, R + 1)
                 
