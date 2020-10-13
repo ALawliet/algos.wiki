@@ -20,10 +20,9 @@ class Solution:
                 coll.append(soFar)
             else:
                 for i in range(len(nums)):
-                    cur = nums[i]
                     prefix, suffix = nums[:i], nums[i+1:]
                     remaining = prefix + suffix # except i
-                    helper(soFar + [cur], remaining)
+                    helper(soFar + [nums[i]], remaining)
 
         coll = []
         helper([], nums)
@@ -45,12 +44,11 @@ class Solution:
             else:
                 seen = set()
                 for i in range(len(nums)):
-                    cur = nums[i]
                     prefix, suffix = nums[:i], nums[i+1:]
                     remaining = prefix + suffix # except i
                     if not cur in seen:
-                        helper(soFar + [cur], remaining)
-                        seen.add(cur)
+                        helper(soFar + [nums[i]], remaining)
+                        seen.add(nums[i])
 
         coll = []
         helper([], nums)
