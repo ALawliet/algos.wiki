@@ -47,7 +47,7 @@ class Solution:
         for i in range(len(nums)):
             s = 0
             if i > 0 and nums[i] == nums[i-1]:
-                s = e + 1
+                s = e+1
             e = len(subsets) - 1
             for j in range(s, e+1):
                 new_subset = subsets[j].copy()
