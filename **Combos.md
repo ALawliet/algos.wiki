@@ -1,5 +1,4 @@
 - https://github.com/codewithsenpai/algos/wiki/*LC-0078-0090-%5BM%5D-%5BM%5D-Subsets-I-II
 - https://github.com/codewithsenpai/algos/wiki/*LC-0046-0047-%5BM%5D-%5BM%5D-Permutations-I-II
-- https://github.com/codewithsenpai/algos/wiki/LC-0567-%5BM%5D-Permutation-in-String
 - https://github.com/codewithsenpai/algos/wiki/LC-0784-%5BM%5D-Letter-Case-Permutation
 - https://github.com/codewithsenpai/algos/wiki/LC-0022-%5BM%5D-Generate-Parentheses
