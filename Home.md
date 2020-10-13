@@ -9,7 +9,7 @@ Strings/Arrays
 
 Recursion/Backtracking
 - "generate", "try all possibilities"
-- generate parens, subsets, n queens, sudoku
+- generate parens, subsets, permutations, n queens, sudoku
 
 Trees
 - DFS
