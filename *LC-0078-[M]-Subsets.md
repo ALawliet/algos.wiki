@@ -23,3 +23,16 @@ how many possible strings 2^n
 immutable data structure n^2 creating a new string each level
 O(2^n*n + n^2)
 ```
+
+```python
+class Solution:
+    def subsets(self, nums: List[int]) -> List[List[int]]:
+        subsets = []
+        subsets.append([])
+        for num in nums:
+            for s in range(len(subsets)):
+                new_subset = subsets[s].copy()
+                new_subset.append(num)
+                subsets.append(new_subset)
+        return subsets
+```
