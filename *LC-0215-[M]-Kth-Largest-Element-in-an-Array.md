@@ -22,9 +22,9 @@ class Solution:
         i = l
         for j in range(l, r):
             if A[j] <= pivot:
-                A[i], A[j] = A[j], A[i]
+                A.swap(i, j)
                 i += 1
-        A[i], A[r] = A[r], A[i]
+        A.swap(i, r)
         return i
         
 ```
