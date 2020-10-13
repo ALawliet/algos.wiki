@@ -21,8 +21,7 @@ class Solution:
             else:
                 for i in range(len(nums)):
                     prefix, suffix = nums[:i], nums[i+1:]
-                    remaining = prefix + suffix # except i
-                    helper(soFar + [nums[i]], remaining)
+                    helper(soFar + [nums[i]], prefix + suffix)
 
         coll = []
         helper([], nums)
@@ -45,9 +44,8 @@ class Solution:
                 seen = set()
                 for i in range(len(nums)):
                     prefix, suffix = nums[:i], nums[i+1:]
-                    remaining = prefix + suffix
                     if not cur in seen:
-                        helper(soFar + [nums[i]], remaining)
+                        helper(soFar + [nums[i]], prefix + suffix)
                         seen.add(nums[i])
 
         coll = []
