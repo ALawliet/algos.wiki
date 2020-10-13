@@ -3,7 +3,7 @@ class Solution:
     def generateParenthesis(self, n: int) -> List[str]:
         def helper(soFar, numLeft, numRight):
             # base case: we used all the parens and it's even for both l and r
-            if len(soFar) == 2 * n:
+            if len(soFar) == 2*n:
                 coll.append(soFar)
                 return
             
