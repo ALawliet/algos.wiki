@@ -36,3 +36,22 @@ class Solution:
                 subsets.append(new_subset)
         return subsets
 ```
+
+```python
+class Solution:
+    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:
+        nums.sort()
+        subsets = []
+        subsets.append([])
+        s, e = 0, 0
+        for i in range(len(nums)):
+            s = 0
+            if i > 0 and nums[i] == nums[i-1]:
+                s = e + 1
+            e = len(subsets) - 1
+            for j in range(s, e+1):
+                new_subset = subsets[j].copy()
+                new_subset.append(nums[i])
+                subsets.append(new_subset)
+        return subsets
+```
