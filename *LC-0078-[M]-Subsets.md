@@ -29,10 +29,10 @@ class Solution:
     def subsets(self, nums: List[int]) -> List[List[int]]:
         subsets = []
         subsets.append([])
-        for num in nums:
-            for s in range(len(subsets)):
-                new_subset = subsets[s].copy()
-                new_subset.append(num)
+        for i in range(len(nums)):
+            for j in range(len(subsets)):
+                new_subset = subsets[j].copy()
+                new_subset.append(nums[i])
                 subsets.append(new_subset)
         return subsets
 ```
