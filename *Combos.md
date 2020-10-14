@@ -2,3 +2,4 @@
 - https://github.com/codewithsenpai/algos/wiki/*LC-0046-0047-%5BM%5D-%5BM%5D-Permutations-I-II
 - https://github.com/codewithsenpai/algos/wiki/LC-0784-%5BM%5D-Letter-Case-Permutation
 - https://github.com/codewithsenpai/algos/wiki/LC-0022-%5BM%5D-Generate-Parentheses
+- https://github.com/codewithsenpai/algos/wiki/LC-0320-%5BM%5D-Generalized-Abbreviation
