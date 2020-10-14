@@ -5,19 +5,19 @@ class Solution(object):
         :type word: str
         :rtype: List[str]
         """
-        def helper(word, pos, cur, count, result):
-            if len(word) == pos:
+        def helper(word, idx, soFar, count, coll):
+            if idx == len(word):
                 # Once we reach the end, append current to the result
-                result.append(cur + str(count) if count > 0 else cur)
+                coll.append(soFar + str(count) if count > 0 else soFar)
             else:
                 # Skip current position, and increment count
-                helper(word, pos + 1, cur, count + 1, result)
+                helper(word, idx + 1, soFar, count + 1, coll)
                 # Include current position, and zero-out count
-                helper(word, pos + 1, cur + (str(count) if count > 0 else '') + word[pos], 0, result)
+                helper(word, idx + 1, soFar+ (str(count) if count > 0 else '') + word[idx], 0, coll)
 
-        result = []
-        helper(word, 0, '', 0, result)
-        return result
+        coll = []
+        helper(word, 0, '', 0, coll)
+        return coll
 ```
 
 ```python
