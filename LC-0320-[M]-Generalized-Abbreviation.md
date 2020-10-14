@@ -4,7 +4,7 @@ class Solution(object):
         def helper(idx, soFar, count):
             if idx == len(word):
                 # Once we reach the end, append current to the result
-                coll.append(soFar + str(count) if count > 0 else soFar)
+                coll.append(soFar + (str(count) if count > 0 else soFar))
             else:
                 # Skip current position, and increment count
                 helper(idx + 1, soFar, count + 1)
