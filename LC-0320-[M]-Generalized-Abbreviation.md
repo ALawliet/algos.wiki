@@ -13,7 +13,7 @@ class Solution(object):
                 # Skip current position, and increment count
                 helper(word, idx + 1, soFar, count + 1, coll)
                 # Include current position, and zero-out count
-                helper(word, idx + 1, soFar+ (str(count) if count > 0 else '') + word[idx], 0, coll)
+                helper(word, idx + 1, soFar + (str(count) if count > 0 else '') + word[idx], 0, coll)
 
         coll = []
         helper(word, 0, '', 0, coll)
