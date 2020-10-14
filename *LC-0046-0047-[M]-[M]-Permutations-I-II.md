@@ -32,7 +32,7 @@ class Solution:
 O(n!)
 ```
 
-add a seen cache just for each branch/path/level to get rid of duplicates (a global cache won't work because it will throw out permutations)
+add a seen cache just for level to get rid of duplicates (a global cache won't work because it will throw out permutations)
 
 ```python
 class Solution:
@@ -41,12 +41,12 @@ class Solution:
             if not nums:
                 coll.append(soFar)
             else:
-                seen = set()
+                seen_in_level_cache = set()
                 for i in range(len(nums)):
                     if not nums[i] in seen:
                         prefix, suffix = nums[:i], nums[i+1:]
                         helper(soFar + [nums[i]], prefix + suffix)
-                        seen.add(nums[i])
+                        seen_in_level_cache.add(nums[i])
 
         coll = []
         helper([], nums)
