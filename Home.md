@@ -6,6 +6,7 @@ Strings/Arrays
 - binary search leftmost (first bad version, k closest)
 - sort and keep track of current index to remove duplicates
 - cyclic sort for missing or duplicates
+- binary search rotated sorted arrays
 
 Recursion/Backtracking
 - "generate", "try all possibilities"
