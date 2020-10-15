@@ -10,7 +10,7 @@
 class Solution:
     def generateTrees(self, n: int) -> List[TreeNode]:
         def helper(s, e):
-            if s > e: return [None,]
+            if s > e: return [None]
             res = []
             for i in range(s, e + 1):
                 left_trees = helper(s, i - 1) # (i - 1) - 0 + 1
