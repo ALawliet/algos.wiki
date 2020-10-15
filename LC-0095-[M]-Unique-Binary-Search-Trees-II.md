@@ -13,8 +13,8 @@ class Solution:
             if s > e: return [None,]
             res = []
             for i in range(s, e + 1):
-                left_trees = helper(s, i - 1)
-                right_trees = helper(i + 1, e)
+                left_trees = helper(s, i - 1) # (i - 1) - 0 + 1
+                right_trees = helper(i + 1, e) # (n) - i + 1
                 for l in left_trees:
                     for r in right_trees:
                         root = TreeNode(i)
