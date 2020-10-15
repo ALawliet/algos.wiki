@@ -1,5 +1,3 @@
-![](https://leetcode.com/problems/unique-binary-search-trees-ii/Figures/96_BST.png)
-
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
