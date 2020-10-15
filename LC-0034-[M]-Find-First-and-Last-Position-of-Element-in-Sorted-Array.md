@@ -10,7 +10,7 @@ class Solution:
                 elif A[m] < T:
                     l = m + 1
                 elif A[m] > T:
-                    r = m - 1 #
+                    r = m - 1
             return l
 
         def binarySearchRight(A, T):
