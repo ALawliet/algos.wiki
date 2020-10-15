@@ -18,8 +18,8 @@ class Solution:
                 for left in left_trees:
                     for right in right_trees:
                         root = TreeNode(i)
-                        root.left = left_subtree 
-                        root.right = right_subtree 
+                        root.left = left
+                        root.right = right
                         res.append(root)
             return res
         
