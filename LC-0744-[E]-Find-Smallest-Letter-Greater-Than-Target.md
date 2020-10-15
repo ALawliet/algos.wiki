@@ -1,3 +1,5 @@
+if the letters are sorted (hint: binary search), then the smallest letter greater than target is just the first letter greater than target (regular binary search)
+
 ```python
 class Solution:
     def nextGreatestLetter(self, A: List[str], T: str) -> str:
