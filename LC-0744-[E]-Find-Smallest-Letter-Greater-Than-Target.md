@@ -19,7 +19,7 @@ class Solution:
 
 ```python
 class Solution(object):
-    def nextGreatestLetter(self, letters, target):
-        index = bisect.bisect(letters, target)
-        return letters[index % len(letters)]
+    def nextGreatestLetter(self, A, T):
+        l = bisect.bisect(A, T)
+        return letters[l % len(A)]
 ```
