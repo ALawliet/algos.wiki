@@ -1,0 +1,20 @@
+```python
+class Solution:
+    def search(self, A: List[int], T: int) -> int:
+          l, r = 0, len(A) - 1
+          while l <= r:
+            m = (l + r) // 2
+            if A[m] == T:
+              return m
+            elif A[l] <= A[m]:
+              if A[l] <= T < A[m]:
+                r = m - 1
+              else:
+                l = m + 1
+            elif A[m] < A[r]:
+              if A[m] < T <= A[r]:
+                l = m + 1
+              else:
+                r = m - 1
+          return -1
+```
