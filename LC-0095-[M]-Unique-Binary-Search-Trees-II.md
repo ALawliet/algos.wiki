@@ -15,11 +15,11 @@ class Solution:
             for i in range(s, e + 1):
                 left_trees = helper(s, i - 1) # (i - 1) - 0 + 1
                 right_trees = helper(i + 1, e) # (n) - i + 1
-                for l in left_trees:
-                    for r in right_trees:
+                for left in left_trees:
+                    for right in right_trees:
                         root = TreeNode(i)
-                        root.left = l
-                        root.right = r
+                        root.left = left
+                        root.right = right
                         res.append(root)
             return res
         
