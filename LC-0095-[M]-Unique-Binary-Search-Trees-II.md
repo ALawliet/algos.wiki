@@ -19,7 +19,7 @@ class Solution:
                     for right_subtree in right_subtrees:
                         root = TreeNode(i)
                         root.left = left_subtree 
-                        root.right = left_subtree
+                        root.right = right_subtree 
                         res.append(root)
             return res
         
