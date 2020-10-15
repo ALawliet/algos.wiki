@@ -1,6 +1,6 @@
 Strings/Arrays
 - hashmap of char/index to count
-- two pointers
+- two pointers (especially if the array is sorted)
 - sliding window (often with a hashmap and meet condition/undo condition pattern)
 - stack (parens)
 - binary search leftmost (first bad version, k closest)
