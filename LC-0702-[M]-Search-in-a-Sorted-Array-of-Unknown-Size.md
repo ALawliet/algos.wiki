@@ -14,7 +14,8 @@ class Solution:
         :rtype: int
         """
         l, r = 0, 1
-        # grow our search space until it's long enough (we're greater than the target)
+
+        # grow our search space until it's long enough (end index value >= target)
         while reader.get(r) < target:
             l2 = r + 1
             r += (r - l + 1) * 2
