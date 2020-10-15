@@ -11,7 +11,7 @@ class Solution:
                     l = m + 1
                 elif A[m] > T:
                     r = m - 1
-            return l
+            return l #
 
         def binarySearchRight(A, T):
             l, r = 0, len(A) - 1
