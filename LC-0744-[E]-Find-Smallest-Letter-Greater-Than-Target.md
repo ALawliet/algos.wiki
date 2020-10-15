@@ -23,5 +23,5 @@ class Solution:
 class Solution(object):
     def nextGreatestLetter(self, A, T):
         l = bisect.bisect(A, T)
-        return letters[l % len(A)]
+        return A[l % len(A)]
 ```
