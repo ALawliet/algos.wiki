@@ -1,5 +1,6 @@
 https://www.youtube.com/watch?v=84a8fQp5hJA&ab_channel=Errichto
 
+yes
 ```python
 class Solution:
     def search(self, A: List[int], T: int) -> int:
@@ -24,6 +25,7 @@ class Solution:
         return -1
 ```
 
+no
 ```python
 class Solution:
     def search(self, A: List[int], T: int) -> int:
