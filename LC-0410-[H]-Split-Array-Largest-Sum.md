@@ -1,4 +1,4 @@
-exact same as https://github.com/codewithsenpai/algos/wiki/LC-1011-%5BM%5D-Capacity-To-Ship-Packages-Within-D-Days
+exact same solution as https://github.com/codewithsenpai/algos/wiki/LC-1011-%5BM%5D-Capacity-To-Ship-Packages-Within-D-Days
 
 ```python
 class Solution:
