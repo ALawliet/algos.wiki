@@ -17,6 +17,7 @@ def binarysearch(A, n, T):
       
   return -1
 ```
+
 ```python
 def binarySearchLeft(A, T):
     l, r = 0, len(A) - 1
@@ -63,36 +64,4 @@ class Solution:
 
         l, r = binarySearchLeft(nums, target), binarySearchRight(nums, target)
         return (l, r) if l <= r else [-1, -1]
-```
-
-```python
-def binarysearch_leftmost(A, n, T):
-  l = 0
-  r = n #
-
-  while l < r: #
-    m = (l + r) // 2
-
-    if A[m] < T:
-      l = m + 1
-    else: #
-      r = m #
-      
-  return l #
-```
-
-```python
-def binarysearch_rightmost(A, n, T):
-  l = 0
-  r = n
-
-  while l < r:
-    m = (l + r) // 2
-
-    if A[m] > T:
-      r = m
-    else:
-      l = m + 1
-      
-  return r - 1 #
 ```
