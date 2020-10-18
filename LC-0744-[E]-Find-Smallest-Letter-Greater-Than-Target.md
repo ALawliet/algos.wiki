@@ -8,7 +8,7 @@ class Solution:
         R = n - 1
         ans = a[0]
         while L <= R:
-            mid = (L+R)//2
+            mid = (L+R) // 2
             if a[mid] > target:
                 ans = a[mid]
                 R = mid - 1
