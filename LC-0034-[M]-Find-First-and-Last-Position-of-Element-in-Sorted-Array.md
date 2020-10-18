@@ -29,7 +29,7 @@ class Solution:
             while l <= r:
                 m = (l + r) // 2
                 if A[m] == T:
-                    r = m - 1 #
+                    r = m - 1 # go left
                 elif A[m] < T:
                     l = m + 1
                 elif A[m] > T:
@@ -41,7 +41,7 @@ class Solution:
             while l <= r:
                 m = (l + r) // 2
                 if A[m] == T:
-                    l = m + 1 #
+                    l = m + 1 # go right
                 elif A[m] < T:
                     l = m + 1
                 elif A[m] > T:
