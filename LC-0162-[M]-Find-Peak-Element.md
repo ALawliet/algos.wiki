@@ -1,0 +1,20 @@
+find the last T
+```python
+        T T T F
+nums = [1,2,3,1]
+```
+
+```python
+class Solution:
+    def findPeakElement(self, A: List[int]) -> int:
+        n = len(A)
+        L, R = 0, n - 1
+        while L < R: # < because we want to check prev without oob
+            m = (L + R + 1) // 2 # + 1 < because we want to check prev without oob
+            if A[m-1] > A[m]: # 3 > 1 so go to the left
+                R = m - 1
+            else:
+                L = m
+        # broke out of the L < R loop so L == R so we can return either L or R
+        return L
+```
