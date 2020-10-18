@@ -1,4 +1,4 @@
-like first bad version with leftmost binary search except you come up with the condition for `big_enough(m)`
+like first bad version with leftmost binary search except you come up with the condition for `big_enough(m)` and pay attention to the search space `l, r = max(weights), sum(weights)`
 
 ```python
 class Solution:
