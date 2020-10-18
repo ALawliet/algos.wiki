@@ -1,4 +1,4 @@
-- it's like first bad version with leftmost binary search except you come up with the condition for `big_enough(m)`
+like first bad version with leftmost binary search except you come up with the condition for `big_enough(m)`
 
 ```python
 class Solution:
