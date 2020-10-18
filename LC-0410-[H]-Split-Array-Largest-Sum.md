@@ -1,0 +1,29 @@
+```python
+class Solution:
+    def shipWithinDays(self, weights: List[int], D: int) -> int:
+        def big_enough(capacity):
+            days = 1
+            total = 0
+            for weight in weights:
+                total += weight
+                if total > capacity:
+                    total = weight
+                    days += 1
+                    if days > D:
+                        return False
+            return True
+        
+        def binarysearch_left(l, r):
+            # l = min search space is the biggest single weight because we need to ship it
+            # r = max search space is the total weight if we needed the biggest bag possible
+            while l <= r:
+                m = (l + r) // 2
+                if big_enough(m):
+                    r = m - 1
+                else:
+                    l = m + 1
+            return l
+        
+        return binarysearch_left(max(weights), sum(weights))
+     
+```
