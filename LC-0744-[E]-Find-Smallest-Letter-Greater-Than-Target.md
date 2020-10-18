@@ -2,6 +2,23 @@ if the letters are sorted (hint: binary search), then the smallest letter greate
 
 ```python
 class Solution:
+    def nextGreatestLetter(self, a: List[str], target: str) -> str:
+        n = len(a)
+        L = 0
+        R = n - 1
+        ans = a[0]
+        while L <= R:
+            mid = (L+R)//2
+            if a[mid] > target:
+                ans = a[mid]
+                R = mid - 1
+            else:
+                L = mid + 1
+        return ans
+```
+
+```python
+class Solution:
     def nextGreatestLetter(self, A: List[str], T: str) -> str:
         n = len(A)
         l = 0
