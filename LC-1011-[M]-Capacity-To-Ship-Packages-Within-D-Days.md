@@ -1,3 +1,5 @@
+- it's like first bad version with leftmost binary search except you come up with the condition for `big_enough(m)`
+
 ```python
 class Solution:
     def shipWithinDays(self, weights: List[int], D: int) -> int:
