@@ -17,18 +17,18 @@ def binarysearch(A, n, T):
 ```
 ```python
 def binarySearchLeft(A, T):
-            l, r = 0, len(A) - 1
-            ans = -1
-            while l <= r:
-                m = (l + r) // 2
-                if A[m] == T:
-                    ans = m
-                    r = m - 1 #
-                elif A[m] < T:
-                    l = m + 1
-                elif A[m] > T:
-                    r = m - 1 #
-            return ans
+    l, r = 0, len(A) - 1
+    ans = -1
+    while l <= r:
+        m = (l + r) // 2
+        if A[m] == T:
+            ans = m # the first pass might not be the best, smallest value, so continue loop to see if we can find a better one
+            r = m - 1 #
+        elif A[m] < T:
+            l = m + 1
+        elif A[m] > T:
+            r = m - 1 #
+    return ans
 ```
 
 first bad version, k closest, first smallest greater, first and last position
