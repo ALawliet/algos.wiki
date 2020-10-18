@@ -15,7 +15,7 @@ class Solution:
             return ans
         
         first = first_pos(A, T)
-        last = first_pos(A, T + 1) - 1
+        last = first_pos(A, T + 1) - 1 # magic index
         if first <= last:
             return [first, last]
         return [-1, -1]  
