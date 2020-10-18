@@ -43,7 +43,7 @@ class Solution:
             while l <= r:
                 m = (l + r) // 2
                 if A[m] >= T:
-                    r = m - 1
+                    r = m - 1 # <--
                 else:
                     l = m + 1
             return l
@@ -53,7 +53,7 @@ class Solution:
             while l <= r:
                 m = (l + r) // 2
                 if A[m] <= T:
-                    l = m + 1
+                    l = m + 1 # -->
                 else:
                     r = m - 1
             return r
