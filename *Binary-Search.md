@@ -19,7 +19,7 @@ def binarysearch(A, n, T):
 ```
 
 ```python
-def binarySearchLeft(A, T):
+def binarySearchFirst(A, T):
     l, r = 0, len(A) - 1
     ans = -1
     while l <= r:
@@ -31,7 +31,7 @@ def binarySearchLeft(A, T):
             l = m + 1 # go right
         elif A[m] > T:
             r = m - 1 # go left
-    return ans
+    return ans # first/smallest/min value greater than target
 ```
 
 first bad version, k closest, first smallest greater, first and last position
