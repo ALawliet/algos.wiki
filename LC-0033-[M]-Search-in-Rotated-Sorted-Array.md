@@ -1,5 +1,11 @@
 https://www.youtube.com/watch?v=84a8fQp5hJA&ab_channel=Errichto
 
+find the first T greater than x
+```python
+        T T T T F F F
+nums = [4,5,6,7,0,1,2]
+```
+
 yes
 ```python
 class Solution:
