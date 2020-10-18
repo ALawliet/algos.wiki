@@ -9,7 +9,7 @@ class Solution:
         
         while l <= r:
             m = (l + r) // 2
-            if A[m] <= T:
+            if A[m] == T:
                 l = m + 1
             elif A[m] < T:
                 l = m + 1
