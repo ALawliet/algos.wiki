@@ -2,7 +2,7 @@ exact same solution as https://github.com/codewithsenpai/algos/wiki/LC-1011-%5BM
 
 ```python
 class Solution:
-    def shipWithinDays(self, weights: List[int], D: int) -> int:
+    def splitArray(self, weights: List[int], D: int) -> int:
         def big_enough(capacity):
             days = 1
             total = 0
@@ -27,5 +27,4 @@ class Solution:
             return l
         
         return binarysearch_left(max(weights), sum(weights))
-     
 ```
