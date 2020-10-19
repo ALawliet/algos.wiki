@@ -22,7 +22,8 @@ class Solution:
 ```python
 class Solution:
     def peakIndexInMountainArray(self, A: List[int]) -> int:
-        L, R = 0, len(A) - 1
+        n = len(A)
+        L, R = 0, n - 1
         while L < R:
             m = (L + R) // 2
             if A[m] < A[m + 1]:
