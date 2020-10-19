@@ -26,7 +26,7 @@ class Solution:
         L, R = 0, n - 1
         while L < R:
             m = (L + R) // 2
-            if A[m] < A[m + 1]:
+            if A[m] < A[m+1]:
                 L = m + 1
             else:
                 R = m
