@@ -34,7 +34,8 @@ def binarySearchFirst(A, T):
     return ans # first/smallest/min value greater than target
 ```
 
-first bad version, k closest, first smallest greater, first and last position
+- first bad version, k closest, first smallest greater, first and last position
+- the mouth of the arrow points to where it should go e.g. leftmost, >=, go left
 ```python
 class Solution:
     def searchRange(self, nums: List[int], target: int) -> List[int]:
