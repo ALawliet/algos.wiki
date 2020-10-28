@@ -30,6 +30,6 @@ class Solution:
             if A[m] < A[m+1]:
                 L = m + 1
             else:
-                R = m
+                R = m # will keep moving left until it finds the first A[m] >= A[m+1]
         return R # or L because R == L
 ```
