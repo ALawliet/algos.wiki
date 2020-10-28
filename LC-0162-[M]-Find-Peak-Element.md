@@ -1,9 +1,9 @@
-find the last T
 ```python
         T T T F
 nums = [1,2,3,1]
 ```
 
+find the first F (leftmost)
 ```python
 class Solution:
     def findPeakElement(self, A: List[int]) -> int:
@@ -19,6 +19,7 @@ class Solution:
         return L
 ```
 
+find the last T (rightmost)
 ```python
 class Solution:
     def peakIndexInMountainArray(self, A: List[int]) -> int:
