@@ -30,5 +30,5 @@ class Solution:
                 L = m + 1
             else:
                 R = m
-        return R # or L
+        return R # or L because R == L
 ```
