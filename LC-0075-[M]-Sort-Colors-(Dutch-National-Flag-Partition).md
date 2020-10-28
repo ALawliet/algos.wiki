@@ -1,4 +1,5 @@
-3-way partition around the middle (w)
+3-way partition around the middle [w]
+
 ```python
 class Solution:
     def sortColors(self, nums: List[int]) -> None:
