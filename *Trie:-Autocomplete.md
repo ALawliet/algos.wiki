@@ -10,40 +10,40 @@ O(k) + O(n)
 ```
 
 ```python
-class Node:
-    def __init__(self, children, is_word):
+class TrieNode:
+    def __init__(self, children, word):
         self.children = children
-        self.is_word = is_word
+        self.word = word
 
 class Solution:
     def __init__(self):
-        self.trie = Node({}, False)
+        self.root = TrieNode({}, False)
 
     def build(self, words):
-        for w in words:
-            curr = self.trie
-            for c in w:
-                if not c in curr.children:
-                    curr.children[c] = Node({}, False)
-                curr = curr.children[c]
-            curr.is_word = True
+        for word in words:
+            cur = self.root
+            for c in word:
+                if c not in cur.children:
+                    cur.children[c] = TrieNode({}, False)
+                cur = cur.children[c]
+            cur.word = True
 
     def autocomplete(self, prefix):
-        curr = self.trie
+        cur = self.root
         # first get to the end of the prefix
         for c in prefix:
-            if not c in curr.children:
+            if c not in cur.children:
                 return []
-            curr = curr.children[c]
+            cur = cur.children[c]
         # then DFS
-        return self.find_words(curr, prefix)
+        return self.find_words(cur, prefix)
 
-    def find_words(self, node, prefix):
+    def find_words(self, cur, prefix):
         words = []
-        if node.is_word:
+        if cur.word:
             words += [prefix]
-        for c in node.children:
-            words += self.find_words(node.children[c], prefix + c)
+        for c in cur.children:
+            words += self.find_words(cur.children[c], prefix + c)
         return words
 
 s = Solution()
