@@ -36,14 +36,14 @@ class Solution:
                 return []
             cur = cur.children[c]
         # then DFS
-        return self.find_words(cur, prefix)
+        return self.dfs(cur, prefix)
 
-    def find_words(self, cur, prefix):
+    def dfs(self, cur, prefix):
         words = []
         if cur.end:
             words += [prefix]
         for c in cur.children:
-            words += self.find_words(cur.children[c], prefix + c)
+            words += self.dfs(cur.children[c], prefix + c)
         return words
 
 s = Solution()
