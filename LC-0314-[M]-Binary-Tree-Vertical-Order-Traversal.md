@@ -1,4 +1,4 @@
-nearly identical to LC 0987 except you don't sort across the level
+nearly identical to LC 0987 except you don't sort across the level because you want to print left to right by col instead of level order
 
 ```python
 from queue import Queue
