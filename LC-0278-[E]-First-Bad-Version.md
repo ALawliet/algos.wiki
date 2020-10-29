@@ -6,7 +6,7 @@ class Solution:
         l = 0
         r = n
         while l < r:
-            m = (l+r) // 2
+            m = (l + r) // 2
             if isBadVersion(m) == False:
                 l = m + 1
             else:
