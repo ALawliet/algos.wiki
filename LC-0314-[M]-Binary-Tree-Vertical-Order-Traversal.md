@@ -6,11 +6,11 @@ from queue import Queue
 class Solution:
     def verticalOrder(self, root: TreeNode) -> List[List[int]]:
         if not root: return 
-        levels = collections.defaultdict(list)
+        levels = defaultdict(list)
         Q = Queue()
         Q.put((root, 0))
         while not Q.empty():
-            new_level = collections.defaultdict(list)
+            new_level = defaultdict(list)
             for _ in range(Q.qsize()):
                 node, col = Q.get()
                 new_level[col].append(node.val)
