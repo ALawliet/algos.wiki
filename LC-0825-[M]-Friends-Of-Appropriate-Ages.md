@@ -11,7 +11,7 @@ class Solution:
         ages.sort()
         count = 0
         for i in range(len(ages)):
-            l = bisect.bisect_right(ages, 0.5 * ages[i]) + 7)
+            l = bisect.bisect_right(ages, 0.5 * ages[i]) + 7) # bisect.bisect also gives correct answer
             r = bisect.bisect_right(ages, ages[i])
             count += max(0, r - l - 1)                       # you cannot have negative count
         return count
