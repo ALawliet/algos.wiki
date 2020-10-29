@@ -19,7 +19,7 @@ def binarysearch(A, n, T):
 ```
 
 ```python
-def binarySearchFirst(A, T):
+def binarysearch_first(A, T):
     l, r = 0, len(A) - 1
     ans = -1
     while l <= r:
@@ -52,7 +52,7 @@ def binarysearch_leftmost(A):
 ```python
 class Solution:
     def searchRange(self, nums: List[int], target: int) -> List[int]:
-        def binarySearchLeft(A, T):
+        def binarysearch_left(A, T):
             l, r = 0, len(A) - 1
             while l <= r:
                 m = (l + r) // 2
@@ -62,7 +62,7 @@ class Solution:
                     l = m + 1
             return l
 
-        def binarySearchRight(A, T):
+        def binarysearch_right(A, T):
             l, r = 0, len(A) - 1
             while l <= r:
                 m = (l + r) // 2
@@ -72,6 +72,6 @@ class Solution:
                     r = m - 1
             return r
 
-        l, r = binarySearchLeft(nums, target), binarySearchRight(nums, target)
+        l, r = binarysearch_left(nums, target), binarysearch_right(nums, target)
         return (l, r) if l <= r else [-1, -1]
 ```
