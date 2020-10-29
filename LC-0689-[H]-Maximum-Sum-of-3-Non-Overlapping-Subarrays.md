@@ -24,7 +24,7 @@ class Solution:
             
         # hashmap for max of up to m windows
         max_sums = defaultdict(lambda: [0, []])
-        for a in range(len(nums)-k*m+1): # max_of_1
+        for a in range(0, len(nums)-k*m+1): # max_of_1
             for b in range(1, m+1): # max_of_2
                 # a is in the index of the 1st window, + k to get the index of next 2nd window that doesn't overlap
                 c = a + (b-1)*k # max_of_3, next window index to update with
