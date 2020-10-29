@@ -34,6 +34,19 @@ def binarySearchFirst(A, T):
     return ans # first/smallest/min value greater than target
 ```
 
+```python
+def binarysearch_leftmost(A):
+  l = 0
+  r = cols - 1
+  while l < r: #
+      m = (l + r ) // 2
+      if condition_not_met() == 0: #
+          l = m + 1
+      else:
+          r = m # found
+  return r # l == r
+```
+
 - first bad version, k closest, first smallest greater, first and last position
 - the mouth of the arrow points to where it should go e.g. leftmost, >=, go left
 ```python
