@@ -30,7 +30,7 @@ class Solution:
                 update = window_sums[c] + max_sums[b-1][0] # sum_current_subarray_i+max_of_[b-1]
                 if update > max_sums[b][0]:
                     max_sums[b][0] = update
-                    max_sums[b][1] = max_sums[b-1][1] + [l]
+                    max_sums[b][1] = max_sums[b-1][1] + [c]
 
         return max_sums[m][1] # loc_of_3
 ```
