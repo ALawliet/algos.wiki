@@ -1,7 +1,7 @@
 prereq: https://github.com/codewithsenpai/algos/wiki/*LC-0323-%5BM%5D-Number-of-Connected-Components-in-an-Undirected-Graph
 ***
 
-for BFS: draw it as a tree in layers and check if we can find a cross edge (cycle) that specifically occurs on the same level layer, if so it is NOT bipartite
+for BFS: draw it as a tree in layers and check if we can find a cycle/cross edge that specifically occurs on the same level layer, if so it is NOT bipartite
 
 ```python
 from queue import Queue
@@ -27,7 +27,7 @@ class Solution:
                         # parent[neighbor] = node
                         level[neighbor] = level[node] + 1 #
                         Q.put(neighbor)
-                    else:
+                    else: # detected cycle/cross edge
                         # if neighbor != parent[node]:
                         if level[neighbor] == level[node]: return True #
             return False
