@@ -1,3 +1,6 @@
+prereq: https://github.com/codewithsenpai/algos/wiki/*LC-0323-%5BM%5D-Number-of-Connected-Components-in-an-Undirected-Graph
+***
+
 for BFS: draw it as a tree in layers and check if we can find a cross edge (cycle) that specifically occurs on the same level layer
 
 ```python
