@@ -1,3 +1,7 @@
+prereq: https://github.com/codewithsenpai/algos/wiki/LC-0323-%5BM%5D-Number-of-Connected-Components-in-an-Undirected-Graph
+***
+
+
 DFS connected components
 
 ```python
