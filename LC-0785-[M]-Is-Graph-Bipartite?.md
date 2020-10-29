@@ -11,7 +11,7 @@ class Solution:
         n = len(G)
         
         visited = set()
-        parent = dict()
+        # parent = dict()
         level = dict()
         
         def bfs_detect_cycle_cross_edge(v):
@@ -24,7 +24,7 @@ class Solution:
                 for neighbor in G[node]:
                     if neighbor not in visited:
                         visited.add(neighbor)
-                        parent[neighbor] = node
+                        # parent[neighbor] = node
                         level[neighbor] = level[node] + 1 #
                         Q.put(neighbor)
                     else:
