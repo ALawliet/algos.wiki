@@ -15,7 +15,7 @@ Recursion/Backtracking
 Trees
 - DFS
 - BFS
-- bottom-up inverted-V if you need to process a lower descendant before its upper ancestor to get the answer (univalue, LCA, ancestor problems)
+- bottom-up inverted-V if you need to process a lower descendant down to the leaves before its upper ancestor to get the answer (univalue, LCA, ancestor problems)
 - boundary walk if you need to track its predecessor (convert to DLL)
 - stack iterative inorder, postorder
 - hashmap of columns for vertical order
