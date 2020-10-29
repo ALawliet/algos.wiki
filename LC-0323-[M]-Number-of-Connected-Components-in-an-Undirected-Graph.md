@@ -1,4 +1,27 @@
 ```python
+class Solution:
+    def countComponents(self, n: int, edges: List[List[int]]) -> int:
+        G = {v: set() for v in range(n)}
+        for v1, v2 in edges:
+            G[v1].add(v2) ; G[v2].add(v1)
+            
+        def dfs(node):
+            visited.add(node)
+            for neighbor in G[node]:
+                if neighbor not in visited:
+                    dfs(neighbor)
+                    
+        visited = set()
+        num_components = 0
+        for v in range(n):
+            if v not in visited:
+                num_components += 1
+                dfs(v)
+        return num_components
+```
+
+
+```python
 from queue import Queue
 
 class Solution:
