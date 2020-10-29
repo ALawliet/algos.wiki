@@ -34,8 +34,8 @@ class Trie:
         return True
             
     
-    # Your Trie object will be instantiated and called as such:
-    # trie = Trie()
-    # trie.insert("somestring")
-    # trie.search("key")
+# Your Trie object will be instantiated and called as such:
+# trie = Trie()
+# trie.insert("somestring")
+# trie.search("key")
 ```
