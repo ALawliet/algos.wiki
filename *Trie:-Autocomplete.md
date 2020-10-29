@@ -35,7 +35,7 @@ class Solution:
             if c not in cur.children:
                 return []
             cur = cur.children[c]
-        # then DFS
+        # then walk the tree from the end of the prefix
         return self.dfs(cur, prefix)
 
     def dfs(self, cur, prefix):
