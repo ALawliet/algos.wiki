@@ -11,9 +11,9 @@ O(k) + O(n)
 
 ```python
 class TrieNode:
-    def __init__(self, children, word):
+    def __init__(self, children, end):
         self.children = children
-        self.word = word
+        self.end = end
 
 class Solution:
     def __init__(self):
@@ -26,7 +26,7 @@ class Solution:
                 if c not in cur.children:
                     cur.children[c] = TrieNode({}, False)
                 cur = cur.children[c]
-            cur.word = True
+            cur.end = True
 
     def autocomplete(self, prefix):
         cur = self.root
@@ -40,7 +40,7 @@ class Solution:
 
     def find_words(self, cur, prefix):
         words = []
-        if cur.word:
+        if cur.end:
             words += [prefix]
         for c in cur.children:
             words += self.find_words(cur.children[c], prefix + c)
