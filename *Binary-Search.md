@@ -39,7 +39,7 @@ def binarysearch_leftmost(A):
   l = 0
   r = cols - 1
   while l < r: #
-      m = (l + r ) // 2
+      m = (l + r) // 2
       if condition_not_met() == 0: #
           l = m + 1
       else:
