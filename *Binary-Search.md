@@ -37,11 +37,11 @@ def binarysearch_first(A, T):
 ```python
 def binarysearch_leftmost(A):
   l = 0
-  r = cols - 1
+  r = n
   while l < r: #
       m = (l + r) // 2
       if condition_not_met() == 0: #
-          l = m + 1
+          l = m + 1 # -->
       else:
           r = m # found
   return r # l == r
