@@ -1,5 +1,4 @@
 rightmost = bisect = bisect_right
-leftmost = bisect_left
 
 ```python
 class Solution:
