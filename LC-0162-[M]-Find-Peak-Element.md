@@ -27,7 +27,7 @@ find the last T (rightmost)
 class Solution:
     def peakIndexInMountainArray(self, A: List[int]) -> int:
         n = len(A)
-        L, R = 0, n - 1
+        L, R = 0, n - 1 # to compare with next
         while L < R:
             m = (L + R) // 2
             if A[m] < A[m+1]:
