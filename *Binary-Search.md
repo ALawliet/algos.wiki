@@ -25,13 +25,11 @@ def binarysearch_first(A, T):
     ans = -1
     while l <= r:
         m = (l + r) // 2
-        if A[m] == T:
+        if A[m] >= T:
             ans = m # the first pass might not be the best, smallest value, so continue loop to see if we can find a better one
             r = m - 1 # go left
-        elif A[m] < T:
+        else:
             l = m + 1 # go right
-        elif A[m] > T:
-            r = m - 1 # go left
     return ans # first/smallest/min value greater than target
 ```
 
