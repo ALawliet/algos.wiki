@@ -34,7 +34,7 @@ def binarysearch_first(A, T):
 ```
 
 smallest greater than
-```
+```python
 class Solution:
     def nextGreatestLetter(self, A: List[str], T: str) -> str:
         n = len(A)
