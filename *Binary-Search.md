@@ -49,7 +49,7 @@ def binarysearch(A):
       l = m + 1
     else:
       r = m
-  return l # l == r
+  return l
 
 def firstBadVersion(self, n):
   l, r = 0, n # isBadVersion(n) can be included
@@ -59,7 +59,7 @@ def firstBadVersion(self, n):
       l = m + 1
     else:
       r = m
-  return r
+  return l
 
 def firstBadVersion(self, n):
   l, r = 0, n
@@ -69,7 +69,7 @@ def firstBadVersion(self, n):
       r = m
     else:
       l = m + 1
-  return l # l == r
+  return l
 
 def firstBadVersion(self, n):
   l, r = 0, n - 1
@@ -90,7 +90,7 @@ def peakIndexInMountainArray(self, A: List[int]) -> int:
       L = m + 1
     else:
       R = m # will keep moving left until it finds the first A[m] >= A[m+1]
-  return R # or L because R == L
+  return L # L == R
 ```
 
 - the mouth of the arrow points to where it should go e.g. leftmost, >=, go left
