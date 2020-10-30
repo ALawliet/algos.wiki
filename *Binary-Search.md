@@ -82,7 +82,7 @@ def firstBadVersion(self, n):
       r = m
     else:
       l = m + 1
-    return l # l == r
+  return l # l == r
 
 def peakIndexInMountainArray(self, A: List[int]) -> int:
   n = len(A)
