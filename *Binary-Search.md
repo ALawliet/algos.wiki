@@ -20,23 +20,19 @@ def binarysearch(A, n, T):
   return -1
 ```
 
+most common binary search first template
 ```python
-# smallest greater than
 def binarysearch_first(A, T):
-    l, r = 0, len(A) - 1
-    ans = A[0]
-    while l <= r:
-        m = (l + r) // 2
-        if A[m] >= T:
-            ans = m # the first pass might not be the best, smallest value, so continue loop to see if we can find a better one
-            r = m - 1 # go left
-        else:
-            l = m + 1 # go right
-    return ans # first/smallest/min value greater than target
+  l, r = 0, n - 1
+  while l < r:
+    m = (l + r) // 2
+    if cond_not_met():
+      l = m + 1 # go right to throw it out
+    else:
+      r = m # keep going left
+  return l
 ```
 
-find first/last
-- first bad version, k closest, first smallest greater, first and last position
 ```python
                        v
 # usually it's like FFFTTT and you want to find the first T met which is after the last F where it fails L = F + 1 or the first where it passes R = m
@@ -94,7 +90,7 @@ def peakIndexInMountainArray(self, A: List[int]) -> int:
 ```
 
 - the mouth of the arrow points to where it should go e.g. leftmost, >=, go left
-- here we are looking for a specific target so we use >= and r = m - 1 instead of r = m
+- here we are looking for a specific target in the whole array so we use >= and r = m - 1 instead of r = m
 ```python
 class Solution:
     def searchRange(self, nums: List[int], target: int) -> List[int]:
