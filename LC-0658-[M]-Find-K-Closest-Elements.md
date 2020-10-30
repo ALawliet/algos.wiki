@@ -1,3 +1,5 @@
+first binary search
+
 ```python
 x - A[mid] < A[mid + k] - x, need to move window go left
 case 1: outside left
@@ -21,10 +23,10 @@ class Solution:
         while l < r:
             m = (l + r) // 2
             dist_x_to_l = x - A[m]
-            dist_r_to_x = A[m + k] - x
+            dist_r_to_x = A[m+k] - x
             if dist_x_to_l > dist_r_to_x:
                 l = m + 1
             else:
                 r = m
-        return A[l:l + k]
+        return A[l:l+k]
 ```
