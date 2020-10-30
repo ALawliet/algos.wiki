@@ -38,8 +38,7 @@ smallest greater than
 class Solution:
     def nextGreatestLetter(self, A: List[str], T: str) -> str:
         n = len(A)
-        L = 0
-        R = n - 1
+        L, R = 0, n - 1
         ans = A[0]
         while L <= R:
             mid = (L + R) // 2
