@@ -16,7 +16,7 @@ case 4: outside right
 -------A[mid]---------------------A[mid + k]----(x)------
 ```
 
-since k < len(A) we can use that as max search space
+since k < len(A) we can use len(A) - k as max search space
 
 ```python
 class Solution:
