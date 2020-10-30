@@ -1,16 +1,16 @@
-if the letters are sorted (hint: binary search), then the smallest letter greater than target is just the first letter greater than target (regular binary search)
+if the letters are sorted, then the smallest letter greater than target is just the first letter greater than target 
 
 ```python
 class Solution:
-    def nextGreatestLetter(self, a: List[str], target: str) -> str:
+    def nextGreatestLetter(self, A: List[str], T: str) -> str:
         n = len(a)
         L = 0
         R = n - 1
-        ans = a[0]
+        ans = A[0]
         while L <= R:
-            mid = (L+R) // 2
-            if a[mid] > target:
-                ans = a[mid]
+            mid = (L + R) // 2
+            if A[mid] > target:
+                ans = A[mid]
                 R = mid - 1
             else:
                 L = mid + 1
