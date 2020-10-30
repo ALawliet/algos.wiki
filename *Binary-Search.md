@@ -73,6 +73,17 @@ def firstBadVersion(self, n):
       r = m - 1
   return l
 
+def firstBadVersion(self, n):
+  l = 0
+  r = n
+  while l < r:
+    m = (l + r) // 2
+    if isBadVersion(m):
+      r = m
+    else:
+      l = m + 1
+    return l # l == r
+
 def peakIndexInMountainArray(self, A: List[int]) -> int:
   n = len(A)
   L, R = 0, n - 1
