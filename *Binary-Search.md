@@ -38,7 +38,7 @@ find first/last
 - first bad version, k closest, first smallest greater, first and last position
 ```python
                        v
-# usually it's like FFFTTT and you want to find the first T met which is the last where it fails L = F + 1 or the first where it passes R = m
+# usually it's like FFFTTT and you want to find the first T met which is after the last F where it fails L = F + 1 or the first where it passes R = m
 
 def binarysearch(A):
   l = 0
