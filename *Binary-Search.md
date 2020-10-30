@@ -97,6 +97,7 @@ def peakIndexInMountainArray(self, A: List[int]) -> int:
 ```
 
 - the mouth of the arrow points to where it should go e.g. leftmost, >=, go left
+- here we are looking for a specific target so we use >= and r = m - 1 instead of r = m
 ```python
 class Solution:
     def searchRange(self, nums: List[int], target: int) -> List[int]:
