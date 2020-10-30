@@ -3,13 +3,13 @@ if the letters are sorted, then the smallest letter greater than target is just 
 ```python
 class Solution:
     def nextGreatestLetter(self, A: List[str], T: str) -> str:
-        n = len(a)
+        n = len(A)
         L = 0
         R = n - 1
         ans = A[0]
         while L <= R:
             mid = (L + R) // 2
-            if A[mid] > target:
+            if A[mid] > T:
                 ans = A[mid]
                 R = mid - 1
             else:
