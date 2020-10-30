@@ -16,6 +16,8 @@ case 4: outside right
 -------A[mid]---------------------A[mid + k]----(x)------
 ```
 
+since k < len(A) we can use that as max search space
+
 ```python
 class Solution:
     def findClosestElements(self, A: List[int], k: int, x: int) -> List[int]:
