@@ -24,7 +24,7 @@ def binarysearch(A, n, T):
 # smallest greater than
 def binarysearch_first(A, T):
     l, r = 0, len(A) - 1
-    ans = -1
+    ans = A[0]
     while l <= r:
         m = (l + r) // 2
         if A[m] >= T:
@@ -42,19 +42,17 @@ find first/last
 # usually it's like FFFTTT and you want to find the first T met which is after the last F where it fails L = F + 1 or the first where it passes R = m
 
 def binarysearch(A):
-  l = 0
-  r = cols - 1
+  l, r = 0, cols - 1
   while l < r:
     m = (l + r ) // 2
     if binaryMatrix.get(row, m) == 0:
       l = m + 1
     else:
       r = m
-  return r
+  return l # l == r
 
 def firstBadVersion(self, n):
-  l = 0
-  r = n # isBadVersion(n) can be included
+  l, r = 0, n # isBadVersion(n) can be included
   while l < r:
     m = (l + r) // 2
     if isBadVersion(m) == False:
@@ -64,8 +62,7 @@ def firstBadVersion(self, n):
   return r
 
 def firstBadVersion(self, n):
-  l = 0
-  r = n
+  l, r = 0, n
   while l < r:
     m = (l + r) // 2
     if isBadVersion(m):
@@ -75,8 +72,7 @@ def firstBadVersion(self, n):
   return l # l == r
 
 def firstBadVersion(self, n):
-  l = 0
-  r = n - 1
+  l, r = 0, n - 1
   while l <= r:
     m = (l + r) // 2
     if isBadVersion(m) == False:
