@@ -1,4 +1,5 @@
-https://leetcode.com/discuss/general-discussion/786126/Python-Powerful-Ultimate-Binary-Search-Template.-Solved-many-problems
+- https://leetcode.com/discuss/general-discussion/786126/Python-Powerful-Ultimate-Binary-Search-Template.-Solved-many-problems
+- https://medium.com/swlh/binary-search-cheat-sheet-for-coding-interviews-9c5425af357e
 
 ```python
 def binarysearch(A, n, T):
