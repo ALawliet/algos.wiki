@@ -5,13 +5,13 @@ find the first T greater than x
         T T T T F F F
 nums = [4,5,6,7,0,1,2]
 ```
+the idea is to compare m with the first element to see if we are in the bigger or smaller half, find the correct half, then search that half
 
 yes
 ```python
 class Solution:
     def search(self, A: List[int], T: int) -> int:
         n = len(A)
-        if not n: return -1
         l, r = 0, n - 1
         while l <= r:
             m = (l + r) // 2
