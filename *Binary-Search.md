@@ -20,6 +20,7 @@ def binarysearch(A, n, T):
 ```
 
 ```python
+# smallest greater than
 def binarysearch_first(A, T):
     l, r = 0, len(A) - 1
     ans = -1
