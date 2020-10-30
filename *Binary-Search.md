@@ -35,7 +35,7 @@ def binarysearch_first(A, T):
 ```
 
 ```python
-def binarysearch_leftmost(A):
+def binarysearch(A):
   l = 0
   r = n
   while l < r: #
@@ -45,6 +45,28 @@ def binarysearch_leftmost(A):
       else:
           r = m # found
   return r # l == r
+
+def firstBadVersion(self, n):
+  l = 0
+  r = n
+  while l < r:
+    m = (l + r) // 2
+    if isBadVersion(m) == False:
+      l = m + 1
+    else:
+      r = m
+  return r
+
+def firstBadVersion(self, n):
+  l = 0
+  r = n - 1
+  while l <= r:
+    m = (l + r) // 2
+    if isBadVersion(m) == False:
+      l = m + 1
+    else:
+      r = m - 1
+  return l
 ```
 
 - first bad version, k closest, first smallest greater, first and last position
