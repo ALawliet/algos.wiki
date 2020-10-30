@@ -33,6 +33,24 @@ def binarysearch_first(A, T):
   return l
 ```
 
+smallest greater than
+```
+class Solution:
+    def nextGreatestLetter(self, A: List[str], T: str) -> str:
+        n = len(A)
+        L = 0
+        R = n - 1
+        ans = A[0]
+        while L <= R:
+            mid = (L + R) // 2
+            if A[mid] > T:
+                ans = A[mid]
+                R = mid - 1
+            else:
+                L = mid + 1
+        return ans
+```
+
 ```python
                        v
 # usually it's like FFFTTT and you want to find the first T met which is after the last F where it fails L = F + 1 or the first where it passes R = m
