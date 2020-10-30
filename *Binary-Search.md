@@ -77,7 +77,7 @@ def peakIndexInMountainArray(self, A: List[int]) -> int:
       L = m + 1
     else:
       R = m # will keep moving left until it finds the first A[m] >= A[m+1]
-   return R # or L because R == L
+  return R # or L because R == L
 ```
 
 - first bad version, k closest, first smallest greater, first and last position
