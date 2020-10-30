@@ -1,27 +1,5 @@
 if the letters are sorted (hint: binary search), then the smallest letter greater than target is just the first letter greater than target (regular binary search)
 
-- We add a variable first_position to keep track of the latest valid mid index.
-- We do not stop when finding out the target number, but continue searching on the left side.
-
-```python
-def find_first_pos(arr, target):
-    left = 0
-    right = len(arr) - 1
-
-    first_position = -1     # keep track of the latest valid mid position
-    while left <= right:
-        mid = left + (right - left) // 2
-        if arr[mid] == target:
-            first_position = mid
-            right = mid - 1     # continue searching to the left
-        elif arr[mid] < target:
-            left = mid + 1
-        else:
-            right = mid - 1
-
-    return first_position
-```
-
 ```python
 class Solution:
     def nextGreatestLetter(self, a: List[str], target: str) -> str:
