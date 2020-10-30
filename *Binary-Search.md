@@ -34,7 +34,12 @@ def binarysearch_first(A, T):
     return ans # first/smallest/min value greater than target
 ```
 
+find first/last
+- first bad version, k closest, first smallest greater, first and last position
 ```python
+                       v
+# usually it's like FFFTTT and you want to find the first T met which is the last where it fails L = F + 1 or the first where it passes R = m
+
 def binarysearch(A):
   l = 0
   r = cols - 1
@@ -45,8 +50,6 @@ def binarysearch(A):
     else:
       r = m
   return r
-
-# usually it's like FFFTTT and you want to find the first T that met which is the rightmost where F condition does not fail
 
 def firstBadVersion(self, n):
   l = 0
@@ -82,7 +85,6 @@ def peakIndexInMountainArray(self, A: List[int]) -> int:
   return R # or L because R == L
 ```
 
-- first bad version, k closest, first smallest greater, first and last position
 - the mouth of the arrow points to where it should go e.g. leftmost, >=, go left
 ```python
 class Solution:
