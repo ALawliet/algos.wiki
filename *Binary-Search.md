@@ -20,7 +20,7 @@ def binarysearch(A, n, T):
   return -1
 ```
 
-most common binary search first template
+binary search first (most common template)
 ```python
 def binarysearch_first(A, T):
   l, r = 0, n - 1
