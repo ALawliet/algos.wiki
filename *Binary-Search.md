@@ -46,6 +46,8 @@ def binarysearch(A):
       r = m
   return r
 
+# usually it's like FFFTTT and you want to find the first T that met which is the rightmost where F condition does not fail
+
 def firstBadVersion(self, n):
   l = 0
   r = n
