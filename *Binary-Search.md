@@ -94,16 +94,17 @@ def firstBadVersion(self, n):
       r = m - 1
   return l
 
-def peakIndexInMountainArray(self, A: List[int]) -> int:
-  n = len(A)
-  L, R = 0, n - 1 # to compare with next
-  while L < R:
-    m = (L + R) // 2
-    if A[m] < A[m+1]:
-      L = m + 1
-    else:
-      R = m # will keep moving left until it finds the first A[m] >= A[m+1]
-  return L # L == R
+class Solution:
+    def findPeakElement(self, A: List[int]) -> int:
+        n = len(A)
+        L, R = 0, n - 1
+        while L < R:
+            m = (L + R) // 2
+            if A[m] < A[m+1]:
+                L = m + 1
+            else:
+                R = m 
+        return R
 ```
 
 - the mouth of the arrow points to where it should go e.g. leftmost, >=, go left
