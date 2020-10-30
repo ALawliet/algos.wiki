@@ -9,7 +9,7 @@ case 2: inside left is smaller:
 -------A[mid]----(x)-----------------A[mid + k]----------
 
 x - A[mid] > A[mid + k] - x, need to move window go right !!!
-case 3: inside left**
+case 3: inside left
 -------A[mid]------------------(x)---A[mid + k]----------
 
 case 4: outside right
