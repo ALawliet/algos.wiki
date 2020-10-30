@@ -53,7 +53,7 @@ def binarysearch(A):
 
 def firstBadVersion(self, n):
   l = 0
-  r = n
+  r = n # isBadVersion(n) can be included
   while l < r:
     m = (l + r) // 2
     if isBadVersion(m) == False:
@@ -61,17 +61,6 @@ def firstBadVersion(self, n):
     else:
       r = m
   return r
-
-def firstBadVersion(self, n):
-  l = 0
-  r = n - 1
-  while l <= r:
-    m = (l + r) // 2
-    if isBadVersion(m) == False:
-      l = m + 1
-    else:
-      r = m - 1
-  return l
 
 def firstBadVersion(self, n):
   l = 0
@@ -83,6 +72,17 @@ def firstBadVersion(self, n):
     else:
       l = m + 1
   return l # l == r
+
+def firstBadVersion(self, n):
+  l = 0
+  r = n - 1
+  while l <= r:
+    m = (l + r) // 2
+    if isBadVersion(m) == False:
+      l = m + 1
+    else:
+      r = m - 1
+  return l
 
 def peakIndexInMountainArray(self, A: List[int]) -> int:
   n = len(A)
