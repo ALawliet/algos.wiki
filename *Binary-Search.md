@@ -37,14 +37,14 @@ def binarysearch_first(A, T):
 ```python
 def binarysearch(A):
   l = 0
-  r = n
-  while l < r: #
-      m = (l + r) // 2
-      if condition_not_met() == 0: #
-          l = m + 1 # -->
-      else:
-          r = m # found
-  return r # l == r
+  r = cols - 1
+  while l < r:
+    m = (l + r ) // 2
+    if binaryMatrix.get(row, m) == 0:
+      l = m + 1
+    else:
+      r = m
+  return r
 
 def firstBadVersion(self, n):
   l = 0
