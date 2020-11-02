@@ -18,7 +18,7 @@ class Solution:
         T_i11 = -math.inf
         for price in prices:
             T_i10 = max(T_i10, T_i11 + price) # have 0, from rest or sell previously bought
-            T_i11 = max(T_i11, -price) # have 1, from rest or buy
+            T_i11 = max(T_i11, 0 - price) # have 1, from rest or buy
         return T_i10 
 ```
 
@@ -99,4 +99,22 @@ class Solution:
             T_ik0_pre = T_ik0_old # T[i-2][k][0]
         
         return T_ik0
+```
+
+## k = 2
+```python
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        T_i10 = 0
+        T_i11 = -math.inf
+        T_i20 = 0
+        T_i21 = -math.inf
+        
+        for price in prices:
+            T_i20 = max(T_i20, T_i21 + price)
+            T_i21 = max(T_i21, T_i10 - price)
+            T_i10 = max(T_i10, T_i11 + price)
+            T_i11 = max(T_i11, 0 - price)
+            
+        return T_i20
 ```
