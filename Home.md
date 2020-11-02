@@ -53,8 +53,8 @@ Palindromes
 - two pointers
 - recursion
 
-Reservoir Sampling
-- random pick
+Random Pick
+- reservoir sampling
 - prefix sum and search
 
 Math Tricks
