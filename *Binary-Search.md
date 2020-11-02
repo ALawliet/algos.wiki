@@ -55,7 +55,7 @@ class Solution:
 # usually it's like FFFTTT and you want to find the first T met which is after the last F where it fails L = F + 1 or the first where it passes R = m
 
 def binarysearch(A):
-  l, r = 0, cols - 1
+  l, r = 0, cols - 1 # n-1?
   while l < r:
     m = (l + r ) // 2
     if binaryMatrix.get(row, m) == 0:
