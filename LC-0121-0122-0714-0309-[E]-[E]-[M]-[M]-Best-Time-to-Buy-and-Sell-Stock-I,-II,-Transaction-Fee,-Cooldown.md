@@ -24,7 +24,6 @@ class Solution:
 
 greedy post-dictive error, buy if price today was greater than yesterday else don't
 ```python
-# Note: You may not engage in multiple transactions at the same time (i.e., you must sell the stock before you buy again).
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
         max_profit = 0
