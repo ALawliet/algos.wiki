@@ -35,6 +35,15 @@ class Solution:
 ```
 ```python
 # k = inf
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        T_ik0 = 0
+        T_ik1 = -math.inf
+        for price in prices:
+            T_ik0_old = T_ik0 # store prev hold/sell max
+            T_ik0 = max(T_ik0, T_ik1 + price) # hold, prev buy + sell at this price
+            T_ik1 = max(T_ik1, T_ik0_old - price) # hold, prev hold/sell max + buy more at this price
+        return T_ik0
 ```
 
 transaction fee state machine
