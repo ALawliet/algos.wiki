@@ -16,3 +16,9 @@ int() # truncate
 heappush(self.smallMaxHeap, -num) # add to max heap
 -heappop(self.smallMaxHeap) # pop from max heap
 ```
+
+```python
+prefix_sum = [sum(input[:i+1]) for i in range(len(input))]
+
+prefix_sum = list(accumulate(input))
+```
