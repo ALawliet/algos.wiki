@@ -22,3 +22,14 @@ class Solution:
                 max_profit += prices[i] - prices[i-1]
         return max_profit
 ```
+
+```python
+class Solution:
+    def maxProfit(self, prices: List[int], fee: int) -> int:
+        cash = 0
+        hold = -prices[0]
+        for i in range(1, len(prices)):
+            cash = max(cash, hold + prices[i] - fee) # sell and complete transaction for a fee
+            hold = max(hold, cash - prices[i]) # buy and hold
+        return cash
+```
