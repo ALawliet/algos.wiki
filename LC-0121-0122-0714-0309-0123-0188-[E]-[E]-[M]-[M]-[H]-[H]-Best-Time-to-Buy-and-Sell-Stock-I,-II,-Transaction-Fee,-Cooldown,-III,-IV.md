@@ -4,8 +4,8 @@ think in terms of
 ```
 i = price index
 k = num transactions
-T[i][k][0] = hold 0 by EOD
-T[i][k][1] = hold 1 by EOD
+T[i][k][0] = if we hold 0 by EOD
+T[i][k][1] = if we hold 1 by EOD
 ```
 
 ## I: k = 1
