@@ -118,3 +118,59 @@ class Solution:
             
         return T_i20
 ```
+
+## k = any
+```python
+class Solution:
+    def maxProfit(self, k: int, prices: List[int]) -> int:
+        # same as #2 where k = inf
+        if k >= len(prices) >> 1: # n / 2
+            T_ik0 = 0
+            T_ik1 = -math.inf
+            for price in prices:
+                T_ik0_old = T_ik0 # store prev hold/sell max
+                T_ik0 = max(T_ik0, T_ik1 + price) # hold, prev buy + sell at this price
+                T_ik1 = max(T_ik1, T_ik0_old - price) # hold, prev hold/sell max + buy more at this price
+            return T_ik0
+        
+        T_ik0 = [0] * (k+1)
+        T_ik1 = [-math.inf] * (k+1)
+        
+        for price in prices:
+            for j in range(k, 0, -1):
+                T_ik0[j] = max(T_ik0[j], T_ik1[j] + price)
+                T_ik1[j] = max(T_ik1[j], T_ik0[j-1] - price)
+        
+        return T_ik0[k]
+```
+```java
+// cause Python will TLE
+class Solution {
+    public int maxProfit(int k, int[] prices) {
+        if (k >= prices.length >>> 1) {
+            int T_ik0 = 0, T_ik1 = Integer.MIN_VALUE;
+
+            for (int price : prices) {
+                int T_ik0_old = T_ik0;
+                T_ik0 = Math.max(T_ik0, T_ik1 + price);
+                T_ik1 = Math.max(T_ik1, T_ik0_old - price);
+            }
+
+            return T_ik0;
+        }
+
+        int[] T_ik0 = new int[k + 1];
+        int[] T_ik1 = new int[k + 1];
+        Arrays.fill(T_ik1, Integer.MIN_VALUE);
+
+        for (int price : prices) {
+            for (int j = k; j > 0; j--) {
+                T_ik0[j] = Math.max(T_ik0[j], T_ik1[j] + price);
+                T_ik1[j] = Math.max(T_ik1[j], T_ik0[j - 1] - price);
+            }
+        }
+
+        return T_ik0[k];
+    }
+}
+```
