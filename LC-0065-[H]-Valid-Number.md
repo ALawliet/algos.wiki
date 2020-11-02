@@ -21,7 +21,7 @@ class Solution(object):
               {'blank':9}] #q9
       q = 1 # current state
       for c in s:
-          if c >= '0' and c <= '9':
+          if '0' <= c <= '9':
               c = 'digit'
           if c == ' ':
               c = 'blank'
