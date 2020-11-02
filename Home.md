@@ -1,12 +1,13 @@
 Strings/Arrays
 - hashmap of char/index to count
 - two pointers (especially if the array is sorted)
-- sliding window (often with a hashmap and meet condition/undo condition pattern)
+- sliding window for continuous/contiguous (often with a hashmap and meet condition/undo condition pattern)
 - stack (parens)
 - binary search leftmost (first bad version, k closest)
 - sort and keep track of current index to remove duplicates
 - cyclic sort for missing or duplicates
 - binary search rotated sorted arrays
+- prefix sum
 
 Recursion/Backtracking
 - "generate", "try all possibilities"
@@ -54,6 +55,7 @@ Palindromes
 
 Reservoir Sampling
 - random pick
+- prefix sum
 
 Math Tricks
 - task scheduler
