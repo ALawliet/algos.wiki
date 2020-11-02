@@ -1,4 +1,4 @@
-## k = 1
+## I: k = 1
 max subarray = Kadane's algorithm, buy low sell high
 ```python
 class Solution:
@@ -22,7 +22,7 @@ class Solution:
         return T_i10 
 ```
 
-## k = inf
+## II: k = inf
 greedy post-dictive error, buy if price today was greater than yesterday else don't
 ```python
 class Solution:
@@ -101,7 +101,7 @@ class Solution:
         return T_ik0
 ```
 
-## k = 2
+## III: k = 2
 ```python
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
@@ -119,7 +119,7 @@ class Solution:
         return T_i20
 ```
 
-## k = any
+## IV: k = any
 ```python
 class Solution:
     def maxProfit(self, k: int, prices: List[int]) -> int:
