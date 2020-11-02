@@ -2,13 +2,15 @@
 class Solution:
 
     def __init__(self, w: List[int]):
-        self.prefix_sums = []
-        prefix_sum = 0
-        for weight in w:
-            prefix_sum += weight
-            self.prefix_sums.append(prefix_sum)
-        self.total_sum = prefix_sum
+        # self.prefix_sums = []
+        # prefix_sum = 0
+        # for weight in w:
+        #     prefix_sum += weight
+        #     self.prefix_sums.append(prefix_sum)
+        # self.total_sum = prefix_sum
         
+        self.prefix_sums = list(accumulate(w))
+        self.total_sum = self.prefix_sums[-1]
 
 #     def pickIndex(self) -> int:
 #         target = self.total_sum * random.random()
