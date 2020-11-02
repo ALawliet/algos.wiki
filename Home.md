@@ -55,7 +55,7 @@ Palindromes
 
 Reservoir Sampling
 - random pick
-- prefix sum
+- prefix sum and search
 
 Math Tricks
 - task scheduler
