@@ -60,3 +60,4 @@ Random Pick
 Math Tricks
 - task scheduler
 - continuous subarray sum
+- count unique binary search trees (nth catalan number)
