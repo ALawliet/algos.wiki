@@ -1,4 +1,4 @@
-= max subarray = Kadane's algorithm, buy low sell high
+max subarray = Kadane's algorithm, buy low sell high
 ```python
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
@@ -10,7 +10,8 @@ class Solution:
             max_profit = max(max_profit, profit) # sell highest
         return max_profit
 ```
-```
+```python
+# k = 1
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
         T_i10 = 0
@@ -31,6 +32,9 @@ class Solution:
             if prices[i] > prices[i-1]:
                 max_profit += prices[i] - prices[i-1]
         return max_profit
+```
+```python
+# k = inf
 ```
 
 transaction fee state machine
