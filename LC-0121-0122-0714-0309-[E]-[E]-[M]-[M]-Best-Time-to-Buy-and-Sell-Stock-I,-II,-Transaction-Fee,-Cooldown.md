@@ -74,3 +74,18 @@ class Solution:
         return max(sold, reset)
 ```
 ![](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/Figures/309/309_state_machine.png)
+```python
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        T_ik0_pre = 0
+        T_ik0 = 0
+        T_ik1 = -math.inf
+        
+        for price in prices:
+            T_ik0_old = T_ik0
+            T_ik0 = max(T_ik0, T_ik1 + price)
+            T_ik1 = max(T_ik1, T_ik0_pre - price) # T[i-2][k][0]
+            T_ik0_pre = T_ik0_old
+        
+        return T_ik0
+```
