@@ -4,6 +4,7 @@ for w1, w2 in zip(words, words[1:]):
 ```
 
 ```python
+bisect.bisect = bisect.bisect_right
 bisect.bisect_left(l, (e.end,))
 ```
 
