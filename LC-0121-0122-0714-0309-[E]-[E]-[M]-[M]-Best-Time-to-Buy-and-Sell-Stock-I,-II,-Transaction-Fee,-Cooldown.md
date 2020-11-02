@@ -1,3 +1,4 @@
+## k = 1
 max subarray = Kadane's algorithm, buy low sell high
 ```python
 class Solution:
@@ -11,7 +12,6 @@ class Solution:
         return max_profit
 ```
 ```python
-# k = 1
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
         T_i10 = 0
@@ -22,6 +22,7 @@ class Solution:
         return T_i10 
 ```
 
+## k = inf
 greedy post-dictive error, buy if price today was greater than yesterday else don't
 ```python
 class Solution:
@@ -33,7 +34,6 @@ class Solution:
         return max_profit
 ```
 ```python
-# k = inf
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
         T_ik0 = 0
@@ -45,7 +45,7 @@ class Solution:
         return T_ik0
 ```
 
-transaction fee state machine
+## transaction fee
 ```python
 class Solution:
     def maxProfit(self, prices: List[int], fee: int) -> int:
@@ -68,7 +68,7 @@ class Solution:
         return T_ik0
 ```
 
-cooldown state machine
+## cooldown
 ```python
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
@@ -93,10 +93,10 @@ class Solution:
         T_ik1 = -math.inf
         
         for price in prices:
-            T_ik0_old = T_ik0
+            T_ik0_old = T_ik0 # T[i-1][k][0]
             T_ik0 = max(T_ik0, T_ik1 + price)
-            T_ik1 = max(T_ik1, T_ik0_pre - price) # T[i-2][k][0]
-            T_ik0_pre = T_ik0_old
+            T_ik1 = max(T_ik1, T_ik0_pre - price) # T[i-2][k][0] instead of T[i-1][k][0]
+            T_ik0_pre = T_ik0_old # T[i-2][k][0]
         
         return T_ik0
 ```
