@@ -1,5 +1,13 @@
 https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/discuss/75924/Most-consistent-ways-of-dealing-with-the-series-of-stock-problems
 
+think in terms of
+```
+i = price index
+k = num transactions
+T[i][k][0] = hold 0 by EOD
+T[i][k][1] = hold 1 by EOD
+```
+
 ## I: k = 1
 max subarray = Kadane's algorithm, buy low sell high
 ```python
