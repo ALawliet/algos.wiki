@@ -23,6 +23,7 @@ class Solution:
         return max_profit
 ```
 
+transaction fee state machine
 ```python
 class Solution:
     def maxProfit(self, prices: List[int], fee: int) -> int:
@@ -33,3 +34,21 @@ class Solution:
             hold = max(hold, cash - prices[i]) # buy and hold
         return cash
 ```
+
+cooldown state machine
+```python
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        sold = float('-inf')
+        held = float('-inf')
+        reset = 0
+        
+        for price in prices:
+            pre_sold = sold
+            sold = held + price # sell
+            held = max(held, reset - price) # buy
+            reset = max(reset, pre_sold) # rest
+            
+        return max(sold, reset)
+```
+![](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/Figures/309/309_state_machine.png)
