@@ -1,3 +1,5 @@
+https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/discuss/75924/Most-consistent-ways-of-dealing-with-the-series-of-stock-problems
+
 ## I: k = 1
 max subarray = Kadane's algorithm, buy low sell high
 ```python
