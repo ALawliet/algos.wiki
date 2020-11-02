@@ -22,3 +22,12 @@ prefix_sum = [sum(input[:i+1]) for i in range(len(input))]
 
 prefix_sum = list(itertools.accumulate(input))
 ```
+
+```python
+>>> ord('0')
+48
+>>> ord('5')
+53
+>>> ord('9')
+57
+```
