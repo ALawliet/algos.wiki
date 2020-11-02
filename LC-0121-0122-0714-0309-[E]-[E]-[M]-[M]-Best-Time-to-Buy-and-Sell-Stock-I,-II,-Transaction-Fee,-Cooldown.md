@@ -10,6 +10,16 @@ class Solution:
             max_profit = max(max_profit, profit) # sell highest
         return max_profit
 ```
+```
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        T_i10 = 0
+        T_i11 = -math.inf
+        for price in prices:
+            T_i10 = max(T_i10, T_i11 + price) # have 0, from rest or sell previously bought
+            T_i11 = max(T_i11, -price) # have 1, from rest or buy
+        return T_i10 
+```
 
 greedy post-dictive error, buy if price today was greater than yesterday else don't
 ```python
