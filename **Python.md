@@ -31,3 +31,7 @@ prefix_sum = list(itertools.accumulate(input))
 >>> ord('9')
 57
 ```
+
+```python
+carry, remainder = divmod(n1 + n2 + carry, 10)
+```
