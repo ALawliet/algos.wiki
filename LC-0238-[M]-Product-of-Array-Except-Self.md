@@ -1,8 +1,9 @@
 single bidirectional pass with 2 pointers
 
-at the current number
-  - store the answer to the left so far, then include it in the left
-  - store the answer to the right so far, then include it in the right
+- calculate the answer to the left so far, then include the current num
+- calculate the answer to the right so far, then include the current num
+
+---
 
 ```python
 class Solution:
