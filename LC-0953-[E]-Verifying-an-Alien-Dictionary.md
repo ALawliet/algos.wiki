@@ -13,12 +13,11 @@ class Solution:
         # compare 2 chars of each word at a time
         # use a hashmap fast lookup order
         
-        hashmap = {}
+        order_to_index = {}
         for i in range(len(order)):
-            c = order[i]
-            hashmap[c] = i
+            order_to_index[order[i]] = i
 
-        print(hashmap)
+        print(order_to_index)
             
         for w1, w2 in zip(words, words[1:]):
             print(w1, w2)
@@ -29,7 +28,7 @@ class Solution:
                 if c1 == c2: continue # to next chars
                 
                 # if they are not, then we are out of order
-                if hashmap[c1] > hashmap[c2]: return False
+                if not order_to_index[c1] < order_to_index[c2]: return False
                 
                 # else we are good, skip the rest of chars and go to next word
                 break # to next words
@@ -38,7 +37,7 @@ class Solution:
             # if we just finished looping (no breaks) thru all the chars of the shorter string, then check the lengths
             else:
                 # we exhausted the shorter string from the loop, which should have been in the 1st position because blank < any other char
-                if len(w2) < len(w1): return False
+                if not len(w1) < len(w2): return False
 
             # to next words
                 
