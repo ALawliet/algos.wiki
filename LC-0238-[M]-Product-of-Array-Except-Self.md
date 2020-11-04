@@ -1,7 +1,7 @@
 single bidirectional pass with 2 pointers
 
-- calculate the answer to the left so far, then include the current num
-- calculate the answer to the right so far, then include the current num
+- mult to get the answer to the left so far, then mult the current num
+- mult the answer to the right so far, then mult the current num
 
 ---
 
