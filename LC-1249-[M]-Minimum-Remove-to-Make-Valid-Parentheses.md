@@ -8,19 +8,19 @@
 ```python
 class Solution:
     def minRemoveToMakeValid(self, s: str) -> str:
-        opens, closes = [], []
+        l, r= [], []
         
         for i in range(len(s)):
             if s[i] == '(':
-                opens.append(i)
+                l.append(i)
             elif s[i] == ')':
-                if len(opens) == 0:
-                    closes.append(i)
+                if not l:
+                    r.append(i)
                 else:
                     # valid
-                    opens.pop()        
+                    l.pop()        
         
-        invalids = set(opens + closes)
+        invalids = set(l + r)
 
         return ''.join(s[i] for i in range(len(s)) if i not in invalids)
 ```
