@@ -4,7 +4,7 @@
 check cases:
 1. chars are same
 2. if not same, chars passed or failed by hashmap
-3. if not passed by hashmap, shorter word comes first due to blank
+3. if not passed by hashmap, shorter/lexico sorted word comes first due to blank
 
 ```python
 class Solution:
@@ -15,8 +15,8 @@ class Solution:
             
         for w1, w2 in zip(words, words[1:]):
             for c1, c2 in zip(w1, w2):
-                if c1 == c2: continue
-                if not d[c1] <= d[c2]: return False
+                if c1 == c2: continue # same
+                if not d[c1] < d[c2]: return False
                 break
             else:
                 if not len(w1) <= len(w2): return False # <= important!
