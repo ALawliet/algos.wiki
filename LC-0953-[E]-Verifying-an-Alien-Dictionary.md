@@ -4,7 +4,7 @@
 check cases:
 1. chars are same
 2. if not same, chars passed or failed by hashmap
-3. if not passed by hashmap, shorter word comes first
+3. if not passed by hashmap, shorter word comes first due to blank
 
 ```python
 class Solution:
