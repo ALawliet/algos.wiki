@@ -2,6 +2,9 @@
 - invalid opens stack, invalid closes stack
 - push opens, push to close if there is no open, else pop open
 - return the string without those combined indices
+
+---
+
 ```python
 class Solution:
     def minRemoveToMakeValid(self, s: str) -> str:
