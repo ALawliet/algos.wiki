@@ -1,4 +1,6 @@
 (NOT a recursion/backtracking/DP problem but the classic stack problem!)
+
+just find the lone opens and closes and sum them up
 - invalid opens stack, invalid closes stack
 - push opens, push to close if there is no open, else pop open
 - return the string without those combined indices
