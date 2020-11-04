@@ -8,9 +8,9 @@ at the current number
 class Solution:
     def productExceptSelf(self, nums: List[int]) -> List[int]:
         res = [1 for _ in nums]
-        left = right = 1
+        l = r = 1
         for i in range(len(nums)):
-            res[i] *= left ; left *= nums[i]
-            res[-1-i] *= right ; right *= nums[-1-i]
+            res[i] *= l; l *= nums[i]
+            res[-1-i] *= r; r *= nums[-1-i]
         return res
 ```
