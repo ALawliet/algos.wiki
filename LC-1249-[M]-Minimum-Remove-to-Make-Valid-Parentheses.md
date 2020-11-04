@@ -17,8 +17,7 @@ class Solution:
                 if not l:
                     r.append(i)
                 else:
-                    # valid
-                    l.pop()        
+                    l.pop() # valid, close a pair
         
         invalids = set(l + r)
 
