@@ -6,6 +6,8 @@ check cases:
 2. if not same, chars passed or failed by hashmap
 3. if not passed by hashmap, shorter/lexico sorted word comes first due to blank
 
+---
+
 ```python
 class Solution:
     def isAlienSorted(self, words: List[str], order: str) -> bool:
