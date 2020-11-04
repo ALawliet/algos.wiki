@@ -15,7 +15,7 @@ class Solution:
             
         for w1, w2 in zip(words, words[1:]):
             for c1, c2 in zip(w1, w2):
-                if c1 == c2: continue # same
+                if c1 == c2: continue
                 if not d[c1] < d[c2]: return False
                 break
             else:
