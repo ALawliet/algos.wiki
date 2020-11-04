@@ -1,4 +1,4 @@
-single bidirectional pass
+single bidirectional pass with 2 pointers
 
 at the current number
   - store the answer to the left so far, then include it in the left
