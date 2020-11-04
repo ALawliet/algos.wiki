@@ -33,11 +33,11 @@ class Solution:
                 
                 # else we are good, skip the rest of chars and go to next word
                 break # to next words
-                    
-            # we skipped the chars cuz they were passed, then just continue to the next wrord
-            # if we just finished looping thru all the chars of the shorter string, then check the lengths
+                # if we skipped the chars cuz they passed, then just continue to the next word
+
+            # if we just finished looping (no breaks) thru all the chars of the shorter string, then check the lengths
             else:
-                # we exhausted the shorter string, which should have been in the 1st position because blank < any other char
+                # we exhausted the shorter string from the loop, which should have been in the 1st position because blank < any other char
                 if len(w2) < len(w1): return False
 
             # to next words
