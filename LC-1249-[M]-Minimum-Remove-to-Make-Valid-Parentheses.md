@@ -8,7 +8,7 @@
 ```python
 class Solution:
     def minRemoveToMakeValid(self, s: str) -> str:
-        l, r= [], []
+        l, r = [], []
         
         for i in range(len(s)):
             if s[i] == '(':
