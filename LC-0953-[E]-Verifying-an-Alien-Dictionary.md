@@ -13,22 +13,22 @@ class Solution:
         # compare 2 chars of each word at a time
         # use a hashmap fast lookup order
         
-        order_to_index = {}
+        d = {} # order_to_index
         for i in range(len(order)):
-            order_to_index[order[i]] = i
+            d[order[i]] = i
 
-        print(order_to_index)
+        print(d)
             
         for w1, w2 in zip(words, words[1:]):
             print(w1, w2)
             
             for c1, c2 in zip(w1, w2):
                 print(c1, c2)
-                # if the chars are the same, skip this pair of chars and go to the enxt
+                # if the chars are the same, skip this pair of chars and go to the next
                 if c1 == c2: continue # to next chars
                 
                 # if they are not, then we are out of order
-                if not order_to_index[c1] < order_to_index[c2]: return False
+                if not d[c1] < d[c2]: return False
                 
                 # else we are good, skip the rest of chars and go to next word
                 break # to next words
