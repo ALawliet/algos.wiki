@@ -20,7 +20,7 @@ class Solution:
                 else:
                     l.pop() # valid, close a pair
         
-        invalids = set(l + r)
+        alone = set(l + r)
 
-        return ''.join(s[i] for i in range(len(s)) if i not in invalids)
+        return ''.join(s[i] for i in range(len(s)) if i not in alone)
 ```
