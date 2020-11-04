@@ -8,6 +8,24 @@ check cases:
 
 ```python
 class Solution:
+    def isAlienSorted(self, words: List[str], order: str) -> bool:
+        d = {}
+        for i in range(len(order)):
+            d[order[i]] = i
+            
+        for w1, w2 in zip(words, words[1:]):
+            for c1, c2 in zip(w1, w2):
+                if c1 == c2: continue
+                if not d[c1] <= d[c2]: return False
+                break
+            else:
+                if not len(w1) <= len(w2): return False # <= important!
+        
+        return True
+```
+
+```python
+class Solution:
     def isAlienSorted(self, words, order):
         # compare 2 words at a time
         # compare 2 chars of each word at a time
