@@ -8,7 +8,7 @@ class Solution:
         i = j = n - 1
 
         # 1. Find longest non-increasing suffix from right
-        while i > 0 and nums[i-1] >= nums[i]:
+        while i > 0 and not nums[i-1] < nums[i]:
             i -= 1
 
         # all nums are already in descending order, finish early
