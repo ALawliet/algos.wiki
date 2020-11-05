@@ -21,6 +21,6 @@ class Solution:
                 q, r = divmod(num, ints[i])
                 numOver100 = self.helper(q) + ' ' if ints[i] >= 100 else ''
                 res = numOver100 +  words[i] + ' ' + self.helper(r)
-                break
+                break # just use the biggest num that divides
         return res.strip()
 ```
