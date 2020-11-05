@@ -1,4 +1,4 @@
-- load order into a hashmap
+- load order into a hashmap for fast lookups
 - loop pairs of words
 - loop pairs of chars up to shorter word
 
