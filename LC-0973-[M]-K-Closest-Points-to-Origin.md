@@ -18,5 +18,5 @@ class Solution:
             Q.put( (-distance(x, y), point) ) # (priority, data)
             if Q.qsize() > K:
                 Q.get()
-        return map(lambda tuple: tuple[1], Q.queue)
+        return map(lambda priority_data: priority_data[1], Q.queue)
 ```
