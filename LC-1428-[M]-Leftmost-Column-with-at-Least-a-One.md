@@ -1,3 +1,5 @@
+binary search leftmost first and store the min index
+
 ```python
 # """
 # This is BinaryMatrix's API interface.
@@ -12,22 +14,23 @@ class Solution:
         rows, cols = binaryMatrix.dimensions()
         smallest_index = cols
         
-        def binarysearch(A):
+        n = cols
+        def binarysearch_first(A):
             l = 0
-            r = cols - 1
+            r = n - 1
             while l < r:
                 m = (l + r ) // 2
                 if binaryMatrix.get(row, m) == 0:
                     l = m + 1
                 else:
                     r = m
-            return r
+            return l
         
         for row in range(rows):
-            r = binarysearch(row)
+            l = binarysearch_first(row)
                     
-            if binaryMatrix.get(row, r) == 1:
-                smallest_index = min(smallest_index, r)
+            if binaryMatrix.get(row, l) == 1:
+                smallest_index = min(smallest_index, l)
                 
         return -1 if smallest_index == cols else smallest_index
 ```
