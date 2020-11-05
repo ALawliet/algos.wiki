@@ -1,5 +1,6 @@
 quickselect = binary search with m = partition and T = n - k
 
+---
 
 ```python
 class Solution:
