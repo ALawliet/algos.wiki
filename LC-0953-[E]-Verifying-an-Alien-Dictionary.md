@@ -22,7 +22,7 @@ class Solution:
                 if not d[c1] < d[c2]: return False
                 break
             else:
-                if not len(w1) <= len(w2): return False # <- important!
+                if not len(w1) <= len(w2): return False # <= important!
         
         return True
 ```
