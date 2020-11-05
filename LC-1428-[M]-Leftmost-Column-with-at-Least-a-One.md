@@ -1,4 +1,4 @@
-binary search leftmost first and store the min index
+binary search leftmost on each row and store the min index
 
 ```python
 # """
