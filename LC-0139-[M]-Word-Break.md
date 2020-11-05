@@ -24,19 +24,21 @@ T[i] = found some word here and the string before that word was also breakable o
 
 the trickiest part of this problem is just keeping the indexes straight :P
 
+---
+
 ```python
 class Solution:
     def wordBreak(self, s: str, wordDict: List[str]) -> bool:
         T = [False] * len(s)
 
         for i in range(len(s)):
-          for word in wordDict:
-            i_start_word = i - len(word) + 1
-            i_before_word = i_start_word - 1
+            for word in wordDict:
+                i_start_word = i - len(word) + 1
+                i_before_word = i_start_word - 1
 
-            if s[:i+1].endswith(word):
-              if T[i_before_word] == True or i_before_word < 0:
-                T[i] = True
+                if s[:i+1].endswith(word):
+                    if T[i_before_word] == True or i_before_word < 0:
+                        T[i] = True
                 
         return T[-1]
 ```
