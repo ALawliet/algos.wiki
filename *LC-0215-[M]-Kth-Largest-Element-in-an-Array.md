@@ -1,3 +1,6 @@
+quickselect = binary search with m = partition and T = n - k
+
+
 ```python
 class Solution:
     def findKthLargest(self, A: List[int], k: int) -> int:
