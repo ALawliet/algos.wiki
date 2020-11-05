@@ -1,5 +1,7 @@
 binary search leftmost on each row and store the min index
 
+---
+
 ```python
 # """
 # This is BinaryMatrix's API interface.
