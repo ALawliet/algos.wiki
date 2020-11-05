@@ -3,6 +3,8 @@
 - so store a hashmap of sum to count
 - collect result if we find sum-k and update hashmap with counts along the way
 
+---
+
 ```python
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
