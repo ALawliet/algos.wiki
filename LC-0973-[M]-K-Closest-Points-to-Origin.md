@@ -1,6 +1,8 @@
-the classic Kth problem
+the classic Kth heap problem
 - max heap O(nlogk): pop largest => smallest remain
 - quickselect O(n^2) but O(n) average
+
+---
 
 ```python
 from queue import PriorityQueue
