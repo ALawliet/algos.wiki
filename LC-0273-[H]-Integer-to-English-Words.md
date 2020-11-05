@@ -18,11 +18,11 @@ class Solution:
         res = ''
         for i in range(len(ints)):
             if num >= ints[i]:
-                q, r = divmod(num, ints[i])
-                bigNum = self.helper(q) + ' ' if ints[i] >= 100 else ''
+                quotient, remainder = divmod(num, ints[i])
+                bigNum = self.helper(quotient) + ' ' if ints[i] >= 100 else ''
                 bigWord = words[i]
-                remainder = self.helper(r)
-                res = bigNum +  bigWord + ' ' + remainder
+                rest = self.helper(remainder)
+                res = bigNum +  bigWord + ' ' + rest
                 break
         return res.strip()
 ```
