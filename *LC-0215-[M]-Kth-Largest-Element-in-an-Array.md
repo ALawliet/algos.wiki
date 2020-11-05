@@ -1,4 +1,4 @@
-quickselect: binary search with m = partition and T = n - k
+quickselect: binary search with m = partition pivot and T = n - k
 
 ---
 
