@@ -4,7 +4,8 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        i = j = len(nums) - 1
+        n = len(nums)
+        i = j = n - 1
 
         # 1. Find longest non-increasing suffix from right
         while i > 0 and nums[i-1] >= nums[i]:
@@ -19,16 +20,16 @@ class Solution:
         p = i - 1
 
         # 3. Find rightmost successor to pivot in the suffix
-        while nums[j] <= nums[p]:
+        while not nums[j] > nums[p]:
             j -= 1
 
         # 4. Swap with pivot
-        nums[j], nums[p] = nums[p], nums[j]
+        nums.swap(j, p)
 
-        l, r = p + 1, len(nums) - 1
+        l, r = p + 1, n - 1
         # 5. Reverse the suffix
         while l < r:
-            nums[l], nums[r] = nums[r], nums[l]
+            nums.swap(l, r)
             l += 1 ; r -= 1
 ```
 
