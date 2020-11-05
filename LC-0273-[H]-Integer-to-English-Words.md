@@ -2,6 +2,7 @@
 - try to divide (/) the biggest number we can with recursion
 - consider >= 100 because "one hundred"/"one thousand" vs. "eighty"/"ninety"
 - then include the remainder (%) with recursion
+- test with number over 100 to cover cases e.g. 152 => "one hundred fifty two"
 
 ---
 
