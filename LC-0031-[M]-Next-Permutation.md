@@ -16,7 +16,7 @@ class Solution:
             nums.reverse()
             return
 
-        # 2. Identify pivot = the furthest ascending position from left
+        # 2. Identify pivot = the furthest ascending position from left or 1 behind the suffix
         p = i - 1
 
         # 3. Find rightmost successor to pivot in the suffix
