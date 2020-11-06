@@ -1,7 +1,8 @@
 ```python
 class Solution:
     def isPalindrome(self, s: str) -> bool:
-        i, j = 0, len(s) - 1
+        n = len(s)
+        i, j = 0, n - 1
         
         while i < j:
             while i < j and not s[i].isalnum(): i += 1 # skip invalids
@@ -17,7 +18,8 @@ class Solution:
 ```python
 class Solution:
     def validPalindrome(self, s: str) -> bool:
-        i, j = 0, len(s) - 1
+        n = len(s)
+        i, j = 0, n - 1
         while i < j:
             if s[i] == s[j]:
                 i += 1 ; j -= 1
