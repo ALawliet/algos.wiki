@@ -3,6 +3,7 @@
 - iterate
 ---
 ```python
+# T: O(n)
 class Solution:
     def isPalindrome(self, s: str) -> bool:
         n = len(s)
@@ -22,6 +23,7 @@ class Solution:
 - recursively remove 1 letter at a time from each side
 ---
 ```python
+# T: O(n)
 class Solution:
     def validPalindrome(self, s: str) -> bool:
         n = len(s)
