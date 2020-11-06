@@ -1,3 +1,7 @@
+- skip the invalids
+- check palindrome with lowercase
+- iterate
+---
 ```python
 class Solution:
     def isPalindrome(self, s: str) -> bool:
@@ -15,6 +19,8 @@ class Solution:
         return True
 ```
 
+- recursively remove 1 letter at a time from each side
+---
 ```python
 class Solution:
     def validPalindrome(self, s: str) -> bool:
