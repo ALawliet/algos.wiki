@@ -1,6 +1,6 @@
 - skip the invalids
 - check palindrome with lowercase
-- iterate
+- iterate pointers
 ---
 ```python
 # T: O(n)
