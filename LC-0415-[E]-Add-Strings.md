@@ -1,4 +1,4 @@
-use ord(str) - ord('0') to convert with 2 pointers or stack to add from end
+use ord(str) - ord('0') to convert str to int with 2 pointers or stack to add from end
 
 ---
 
