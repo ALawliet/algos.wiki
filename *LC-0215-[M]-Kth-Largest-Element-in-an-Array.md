@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=MZaf_9IZCrc&ab_channel=KCAng
+
 quickselect: binary search with m = partition pivot and T = n - k
 
 ---
