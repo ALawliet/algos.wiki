@@ -1,4 +1,6 @@
-use 2 pointers or a stack to add eth
+use ord(str) - ord('0') to convert with 2 pointers or stack to add from end
+
+---
 
 ```python
 class Solution:
