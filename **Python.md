@@ -25,12 +25,12 @@ prefix_sum = list(itertools.accumulate(input))
 ```
 
 ```python
->>> ord('0')
-48
 >>> ord('5')
 53
->>> ord('9')
-57
+>>> ord('0')
+48
+>>> ord('5') - ord('0')
+5
 ```
 
 ```python
