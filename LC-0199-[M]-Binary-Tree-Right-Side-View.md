@@ -1,4 +1,6 @@
-level-order traversal BFS and just append the rightmost -1 node at each level
+level-order traversal BFS and just append the rightmost [-1] node at each level
+
+---
 
 ```python
 # Definition for a binary tree node.
