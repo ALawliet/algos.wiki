@@ -13,6 +13,6 @@ class Solution:
                 A[k] = B[n-1]
                 n -= 1
                 
-        # while loop done early for nums1 but nums2 still remains, copy rest into other
+        # while loop done early for A but B still remains, copy remaining into other
         A[:n] = B[:n]
 ```
