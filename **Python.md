@@ -34,5 +34,6 @@ prefix_sum = list(itertools.accumulate(input))
 ```
 
 ```python
-carry, remainder = divmod(n1 + n2 + carry, 10)
+carry, r = divmod(n1 + n2 + carry, 10)
+quotient, r = divmod(5, 2) # => 2, 1
 ```
