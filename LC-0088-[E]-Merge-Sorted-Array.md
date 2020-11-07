@@ -5,7 +5,7 @@ class Solution:
         Do not return anything, modify nums1 in-place instead.
         """
         while m > 0 and n > 0:
-            k = m+n-1
+            k = m + n - 1
             if A[m-1] >= B[n-1]:
                 A[k] = A[m-1]
                 m -= 1
