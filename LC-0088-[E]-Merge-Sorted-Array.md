@@ -1,3 +1,8 @@
+- combine the lengths and do it backwards to save space
+- if one is done early, copy it over into the longer one
+
+---
+
 ```python
 class Solution:
     def merge(self, A: List[int], m: int, B: List[int], n: int) -> None:
