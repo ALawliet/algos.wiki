@@ -2,6 +2,7 @@
 - pick rng on the cum sum
 - binary search leftmost on the prefix sums
 
+---
 
 ```python
 class Solution:
