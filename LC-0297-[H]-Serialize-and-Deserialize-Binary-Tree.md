@@ -21,6 +21,7 @@ class Codec:
             vals.append(str(node.val))
             preorder(node.left)
             preorder(node.right)
+
         vals = []
         preorder(root)
         return ' '.join(vals)
@@ -38,6 +39,7 @@ class Codec:
             node.left = preorder()
             node.right = preorder()
             return node
+
         Q = deque(data.split())
         return preorder()
         
