@@ -26,7 +26,8 @@ class Solution:
             
     def pickIndex(self):
         target = self.total_sum * random.random()
-        l, r = 0, len(self.prefix_sums)
+        n = len(self.prefix_sums)
+        l, r = 0, n
         while l < r:
             m = (l + r) // 2
             if target > self.prefix_sums[m]:
