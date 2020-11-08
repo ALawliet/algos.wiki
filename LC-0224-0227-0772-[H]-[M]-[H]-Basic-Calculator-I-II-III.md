@@ -65,7 +65,7 @@ class Solution:
                 ops[op](num)
                 j = i + 1 # j represents the end of the grouped expression after it is parsed: ).
                 return sum(stack), j
-        i += 1
+            i += 1
 
         ops[op](num)
         return sum(stack)
