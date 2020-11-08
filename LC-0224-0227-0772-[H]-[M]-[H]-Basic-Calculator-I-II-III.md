@@ -77,8 +77,7 @@ class Solution:
     def calculate(self, s):
         s += '$' # extra char to remove n-1 check
         def helper(stack, i):
-            num = 0
-            sign = '+'
+            num, op = 0, '+'
             while i < len(s): # while loop to control i
                 c = s[i]
                 if c.isspace():
@@ -89,11 +88,8 @@ class Solution:
                 elif c == '(':
                     num, i = helper([], i+1) # move past (
                 else: # '+-*/' or ')' or i == n-1 
-                    if sign == '+': stack.append(num)
-                    if sign == '-': stack.append(-num)
-                    if sign == '*': stack.append(stack.pop() * num)
-                    if sign == '/': stack.append(int(stack.pop() / num))
-                    num, sign = 0, c
+                    ops[op](num)
+                    num, op = 0, c
                     i += 1
                     if c == ')':
                         return sum(stack), i # return ans to parent who invoked recursion
