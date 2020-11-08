@@ -65,10 +65,10 @@ class Solution:
                 num, op = 0, s[i]
             elif s[i] == '(':                                   # for BC I and BC III
                 num, j = self.calculate(s[i+1:])
-                i += j # the recursive call returns and we move past the grouped expression
+                i += j # the recursive call returns and we move past the grouped expression: (+j).
             elif s[i] == ')':                                   # for BC I and BC III
                 push(op, num)
-                j = i + 1 # j represents the end of the grouped expression after it is parsed
+                j = i + 1 # j represents the end of the grouped expression after it is parsed: ).
                 return sum(stack), j
 
         push(op, num)
