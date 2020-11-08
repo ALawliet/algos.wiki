@@ -1,6 +1,7 @@
+- num = num*10 + int(s[i]) to handle tenths place
 - for addition/subtraction, just loop and add/subtract
 - for multiplication and division, use a stack to get the previous value
-- for parens () and grouped expression, use recursion on itself while tracking the end pointer
+- for parens () grouped expressions, use recursion while tracking the end pointer
 
 ---
 
