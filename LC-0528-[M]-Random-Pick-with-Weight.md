@@ -8,6 +8,18 @@
 class Solution:
 
     def __init__(self, w: List[int]):
+        self.prefix_sums = [sum(w[:i+1]) for i in range(len(w))]
+            
+    def pickIndex(self):
+        x = self.prefix_sums[-1] * random.random()
+        l = bisect.bisect_left(self.prefix_sums, x)
+        return l
+```
+
+```python
+class Solution:
+
+    def __init__(self, w: List[int]):
         # self.prefix_sums = []
         # prefix_sum = 0
         # for weight in w:
