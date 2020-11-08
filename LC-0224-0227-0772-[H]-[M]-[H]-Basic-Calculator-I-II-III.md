@@ -51,7 +51,8 @@ class Solution:
         stack = []
         num, op = 0, '+'
         
-        for i in range(len(s)):
+        i = 0
+        while i < len(s):
             if s[i].isdigit():
                 num = num*10 + int(s[i])
             elif s[i] in '+-*/':
@@ -64,6 +65,7 @@ class Solution:
                 ops[op](num)
                 j = i + 1 # j represents the end of the grouped expression after it is parsed: ).
                 return sum(stack), j
+        i += 1
 
         ops[op](num)
         return sum(stack)
