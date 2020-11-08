@@ -1,3 +1,8 @@
+- serialize: preorder DFS
+- deserialize: queue with preorder DFS
+
+---
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode(object):
