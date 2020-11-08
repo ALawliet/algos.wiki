@@ -1,6 +1,6 @@
 - calculate the prefix sums and cum sum
-- pick rng on the cum sum
-- binary search leftmost on the prefix sums is faster than linear search
+- randomly select a target by multiplying the cum sum with the input length
+- find the first prefix sum larger than target (binary search leftmost is faster than linear search)
 
 ---
 
