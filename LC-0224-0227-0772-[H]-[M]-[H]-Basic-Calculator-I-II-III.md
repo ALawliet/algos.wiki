@@ -65,6 +65,6 @@ class Solution:
                 j = i + 1 # j represents the end of the grouped expression after it is parsed: ).
                 return sum(stack), j
 
-        push(op, num)
+        ops[op](num)
         return sum(stack)
 ```
