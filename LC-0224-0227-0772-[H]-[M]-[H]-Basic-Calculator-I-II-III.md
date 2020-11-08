@@ -5,7 +5,7 @@ works for all 3
 
 ---
 
-int division should truncate towards 0 (`//` breaks with negative numbers)
+int division should truncate towards 0: use int() or math.trunc() (`//` breaks with negative numbers)
 ```
 >>> -3/2
 -1.5
@@ -27,7 +27,7 @@ class Solution:
             '+': lambda x: stack.append(x),
             '-': lambda x: stack.append(-x),
             '*': lambda x: stack.append(stack.pop() * x),
-            '/': lambda x: stack.append(math.trunc(stack.pop() / x)), # int division should truncate towards 0: int() or math.trunc()
+            '/': lambda x: stack.append(math.trunc(stack.pop() / x)),
         }
         for i in range(len(s)):
             if s[i].isdigit():
