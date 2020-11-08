@@ -48,12 +48,6 @@ introduce `j` as the end pointer for a grouped expression
 ```python
 class Solution:
     def calculate(self, s: str) -> int:
-        def push(op, num):
-            if op == "+": stack.append(num)
-            if op == "-": stack.append(-num)
-            if op == "*": stack.append(stack.pop() * num)       # for BC II and BC III
-            if op == "/": stack.append(int(stack.pop() / num))  # for BC II and BC III
-    
         stack = []
         num, op = 0, '+'
         
