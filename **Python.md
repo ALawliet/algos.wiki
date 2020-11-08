@@ -37,3 +37,8 @@ prefix_sum = list(itertools.accumulate(input))
 carry, r = divmod(n1 + n2 + carry, 10)
 quotient, r = divmod(5, 2) # => 2, 1
 ```
+
+```python
+Q = iter(data) = deque(data)
+node = next(Q) = Q.popleft()
+```
