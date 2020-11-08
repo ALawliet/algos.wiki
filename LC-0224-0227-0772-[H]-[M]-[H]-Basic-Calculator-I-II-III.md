@@ -3,6 +3,43 @@ works for all 3
 - for multiplication and division, use a stack to get the previous value
 - for parens () and grouped expression, use recursion on itself while tracking the end pointer
 
+---
+
+int division should truncate towards 0 (`//` breaks with negative numbers)
+```
+>>> -3/2
+-1.5
+>>> int(-3/2)
+-1
+>>> -3//2
+-2
+>>> math.trunc(-3/2)
+-1
+```
+
+## II
+```python
+class Solution:
+    def calculate(self, s):
+        stack = []
+        num, op = 0, '+'
+        ops = {
+            '+': lambda x: stack.append(x),
+            '-': lambda x: stack.append(-x),
+            '*': lambda x: stack.append(stack.pop() * x),
+            '/': lambda x: stack.append(math.trunc(stack.pop() / x)), # int division should truncate towards 0: int() or math.trunc()
+        }
+        for i in range(len(s)):
+            if s[i].isdigit():
+                num = num*10 + int(s[i])
+            if s[i] in '+-*/' or i == len(s) - 1:
+                ops[op](num) # op is actually the prev op and num is already calculated
+                # print(stack) # visualize
+                num, op = 0, s[i] # reset
+        return sum(stack)
+```
+
+## III
 ```python
 class Solution:
     def calculate(self, s: str) -> int:
