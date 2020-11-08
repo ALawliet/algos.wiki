@@ -15,7 +15,7 @@ class Solution:
         #     self.prefix_sums.append(prefix_sum)
         # self.total_sum = prefix_sum
         
-        self.prefix_sums = list(accumulate(w))
+        self.prefix_sums = [sum(w[i+1]) for i in range(len(w))]
         self.total_sum = self.prefix_sums[-1]
 
 #     def pickIndex(self) -> int:
