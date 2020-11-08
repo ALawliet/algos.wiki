@@ -15,12 +15,12 @@ class Codec:
         :rtype: str
         """
         def preorder(node):
-            if node:
-                vals.append(str(node.val))
-                preorder(node.left)
-                preorder(node.right)
-            else:
+            if not node:
                 vals.append('#')
+                return
+            vals.append(str(node.val))
+            preorder(node.left)
+            preorder(node.right)
         vals = []
         preorder(root)
         return ' '.join(vals)
@@ -32,13 +32,13 @@ class Codec:
         :rtype: TreeNode
         """
         def preorder():
-            val = next(vals)
+            val = Q.popleft()
             if val == '#': return None
             node = TreeNode(int(val))
             node.left = preorder()
             node.right = preorder()
             return node
-        vals = iter(data.split())
+        Q = deque(data.split())
         return preorder()
         
 
