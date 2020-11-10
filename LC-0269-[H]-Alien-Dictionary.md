@@ -15,15 +15,14 @@ class Solution:
                 if not len(w1) <= len(w2): return ''
 
         output = []
-        Q = Queue()
-        [Q.put(c) for c in indegree if indegree[c] == 0]   
-        while not Q.empty():
+        Q = deque([c for c in indegree if indegree[c] == 0])
+        while Q:
             node = Q.get()
             output.append(node)
             for neighbor in neighbors[node]:
                 indegree[neighbor] -= 1
                 if indegree[neighbor] == 0:
-                    Q.put(neighbor)
+                    Q.append(neighbor)
 
         if len(output) < len(indegree): return ''
         return ''.join(output)
