@@ -1,3 +1,9 @@
+- build adjacency list of neighbors for a directed graph with count of indegrees, break after first char diff
+- if no break then edge case to bail early if we get a prefix after a word (contradiction) because it cannot be decoded
+- topological sort
+
+---
+
 ```python
 class Solution:
     def alienOrder(self, words: List[str]) -> str:
