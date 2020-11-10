@@ -17,7 +17,7 @@ class Solution:
         output = []
         Q = deque([c for c in indegree if indegree[c] == 0])
         while Q:
-            node = Q.get()
+            node = Q.popleft()
             output.append(node)
             for neighbor in neighbors[node]:
                 indegree[neighbor] -= 1
