@@ -32,7 +32,8 @@ class WordDictionary:
                 for neighbor in cur.children:
                     if self.dfs(cur.children[neighbor], word[i+1:]): return True
                 return False
-            elif c not in cur.children: return False
+            elif c not in cur.children:
+                return False
             cur = cur.children[c]
         return cur.word
         
