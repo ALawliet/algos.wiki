@@ -28,8 +28,8 @@ class WordDictionary:
     def dfs(self, cur, word):
         for i, c in enumerate(word):
             if c == '.':
-                for neighbor in cur.children:
-                    if self.dfs(cur.children[neighbor], word[i+1:]): return True
+                for _c, neighbor in cur.children.items():
+                    if self.dfs(neighbor, word[i+1:]): return True
                 return False
             if c not in cur.children:
                 return False
