@@ -1,6 +1,6 @@
 - overlap is the max of starts and min of ends
 - check we're comparing a lower start to a higher end before appending to result
-- increment/discard/move past the interval with lower end because it could only have overlapped with the interval of higher end
+- increment/discard/move past the interval with lower end because it could only have overlapped with the interval of higher end so invalid
 
 ```python
 class Solution:
@@ -11,7 +11,7 @@ class Solution:
         while i < len(A) and j < len(B):
             lo = max(A[i][0], B[j][0])
             hi = min(A[i][1], B[j][1])
-            if lo <= hi: ans.append([lo, hi])
+            if lo <= hi: ans += [lo, hi],
 
             # Remove the interval with the smallest endpoint
             if A[i][1] < B[j][1]:
