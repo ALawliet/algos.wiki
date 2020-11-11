@@ -13,18 +13,37 @@ class Solution:
                     count += 1
                 elif p == ')':
                     count -= 1
+                if count < 0: return False
+            return count == 0
+
+        valid = []
+        Q = {s} # level
+        while not valid:
+            valid = list(filter(isValid, Q))
+            if valid: return valid
+            Q = {s[:i] + s[i+1:] for s in Q for i in range(len(s))} # next level removing L or R
+```
+
+```python
+class Solution:
+    def removeInvalidParentheses(self, s):
+        def isValid(s):
+            count = 0
+            for p in s:
+                if p == '(':
+                    count += 1
+                elif p == ')':
+                    count -= 1
                     if count < 0: return False
             return count == 0
 
         valid = []
         level = {s}
         while not valid:
-            #valid = list(filter(isValid, level))
             for s in level:
                 if isValid(s):
                     valid.append(s)
             if valid: return valid
-            #level = {s[:i] + s[i+1:] for s in level for i in range(len(s))}
             nextlevel = set()
             for s in level:
                 for i in range(len(s)):
