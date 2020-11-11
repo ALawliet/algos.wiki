@@ -50,3 +50,5 @@ class Solution:
                     nextlevel.add(s[:i] + s[i+1:])
             level = nextlevel
 ```
+
+![](https://jelly-yu.gitbooks.io/technical/content/leetcode/SharedImage.png)
