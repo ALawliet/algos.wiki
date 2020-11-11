@@ -1,6 +1,7 @@
 - check valid by counting parens
 - BFS to generate next level that consists of nodes with a parens removed with a set to prevent duplicates
 - return the answer when we have a level that has a valid node (cause it is the minimum to remove that will also contain the rest of the valid nodes)
+---
 
 ```python
 class Solution:
