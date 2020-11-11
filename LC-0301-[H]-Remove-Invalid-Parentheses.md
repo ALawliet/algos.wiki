@@ -21,7 +21,7 @@ class Solution:
         while not valid:
             valid = list(filter(isValid, Q))
             if valid: return valid
-            Q = {s[:i] + s[i+1:] for s in Q for i in range(len(s))} # next level removing L or R
+            Q = {s[:i] + s[i+1:] for s in Q for i in range(len(s))} # next level if we removed 1
 ```
 
 ```python
