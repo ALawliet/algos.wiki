@@ -4,7 +4,7 @@
 ---
 
 ```python
-# O(n * 2^n)
+# T: O(n * 2^n)
 class Solution:
     def removeInvalidParentheses(self, s):
         def isValid(s):
