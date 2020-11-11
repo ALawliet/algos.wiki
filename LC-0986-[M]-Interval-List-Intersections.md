@@ -11,7 +11,9 @@ class Solution:
         while i < len(A) and j < len(B):
             lo = max(A[i][0], B[j][0])
             hi = min(A[i][1], B[j][1])
-            if lo <= hi: ans += [lo, hi],
+
+            if lo <= hi:
+                ans += [lo, hi],
 
             # Remove the interval with the smallest endpoint
             if A[i][1] < B[j][1]:
