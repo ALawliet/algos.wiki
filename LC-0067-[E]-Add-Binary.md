@@ -30,6 +30,7 @@ class Solution:
             
         if carry == 1:
             ans.append('1')
+
         ans.reverse()
         
         return ''.join(ans)
