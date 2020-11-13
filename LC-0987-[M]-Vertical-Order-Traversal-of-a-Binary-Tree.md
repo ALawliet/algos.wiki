@@ -10,8 +10,10 @@ nearly identical to LC 0314 except you do sort across the level
 class Solution:
     def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
         if not root: return 
+        
         levels = defaultdict(list)
-        Q = deque[(root, 0)]
+        
+        Q = deque([(root, 0)])
         while Q:
             level = defaultdict(list)
             for _ in range(len(Q)):
@@ -21,9 +23,11 @@ class Solution:
                     Q += (node.left, col-1),
                 if node.right:
                     Q += (node.right, col+1),
+                    
             for col in level:
                 levels[col] += sorted(level[col]) # sort so if two nodes have same col, smaller value comes first
-        return [levels[col] for col in sorted(levels)] # sort so they print left to right by col instead of level-order
+                
+        return [levels[col] for col in sorted(levels)] # sort so they print left to right by col key instead of level-order
 ```
 
 The difference is the way of handling nodes that have same x and y coordinates.
