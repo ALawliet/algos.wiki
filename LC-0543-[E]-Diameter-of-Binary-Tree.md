@@ -1,4 +1,4 @@
-- inverted-V where the final diameter is the max of the / and \ paths
+- inverted-V where the final diameter is the max of the / and \ height paths
 - global problem: max diameter
 - local problem: max height
 
