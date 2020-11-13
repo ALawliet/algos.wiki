@@ -1,7 +1,7 @@
 nearly identical to LC 0314 except you do sort across the level
 
 - think in BFS but adapted to cols
-- use a dict at the levels col=>val and another dict col=>level of vals for the final results where the key is the col
+- use a dict at levels `col=>val and another dict `col=>level of vals` for the final results where the key is the col
 - sort by node val in same col, then sort by col order instead of level-order
 
 ---
