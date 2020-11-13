@@ -23,7 +23,7 @@ class Solution:
                 if node.right:
                     Q.put((node.right, col+1))
             for col in new_level:
-                levels[col] += sorted(new_level[col]) # sort so if two nodes have same col, smaller one comes first
+                levels[col] += sorted(new_level[col]) # sort so if two nodes have same col, smaller value comes first
         return [levels[col] for col in sorted(levels)] # sort so they print left to right by col instead of level order
 ```
 
