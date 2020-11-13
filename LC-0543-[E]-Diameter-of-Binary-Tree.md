@@ -23,7 +23,7 @@ class Solution:
                 diameter += R + 1
                 
             h = max(L, R) + 1
-            self.Diameter = max(self.Diameter , diameter)
+            self.Diameter = max(self.Diameter, diameter)
             return h
         
         dfs(root)
