@@ -1,12 +1,15 @@
-nearly identical to LC 0314 except you do sort across the level
-The difference is the way of handling nodes that have same x and y coordinates.
-
 - think in BFS but adapted to cols
 - use a dict at levels `col=>[val]` and another dict `col=>[levels of vals]`
 - sort by node val in same col, then sort by col order instead of level-order
 
 ---
 
+Nearly identical problems except how it is sorted across the level.
+
+![](https://assets.leetcode.com/users/images/7566ee36-6772-4a65-91d4-17dddec21fe6_1596994995.9065676.png)
+
+LC 987 `If two nodes have the same position, then the value of the node that is reported first is the value that is smaller.`
+When two nodes are in the same position, the order is decided by their values (node with smaller value comes first): node3 -> node6
 ```python
 class Solution:
     def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
@@ -32,14 +35,8 @@ class Solution:
 ```
 
 
-
-
-
-LC 987 `If two nodes have the same position, then the value of the node that is reported first is the value that is smaller.`
-When two nodes are in the same position, the order is decided by their values (node with smaller value comes first). node3 -> node6
-image
-
-
+LC 314 `If two nodes are in the same row and column, the order should be from left to right.`
+When two nodes are in the same position, the order is decided by their x coordinates (node from the left subtree comes first): node6 -> node3
 ```python
 class Solution:
     def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
@@ -59,7 +56,7 @@ class Solution:
                     Q += (node.right, col+1),
                     
             for col in level:
-                levels[col] += level[col] # sort so if two nodes have same col, just go left to right
+                levels[col] += level[col] # don't sort so if two nodes have same col, just go left to right
                 
         return [levels[col] for col in sorted(levels)] # sort so they print left to right by col key instead of level-order
 ```
