@@ -16,7 +16,7 @@ class Solution:
             level = defaultdict(list)
             for _ in range(len(Q)):
                 node, col = Q.popleft()
-                level[col] == node.val,
+                level[col] += node.val,
                 if node.left:
                     Q += (node.left, col-1),
                 if node.right:
