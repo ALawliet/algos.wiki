@@ -2,6 +2,8 @@
 - global problem: max diameter
 - local problem: max height
 
+---
+
 ```python
 class Solution:
     def diameterOfBinaryTree(self, root: TreeNode) -> int:
@@ -39,8 +41,7 @@ class TreeDiameter:
     return self.treeDiameter
 
   def calculate_height(self, node):
-    if node is None:
-      return 0
+    if node is None: return 0
 
     L = self.calculate_height(node.left)
     R = self.calculate_height(node.right)
