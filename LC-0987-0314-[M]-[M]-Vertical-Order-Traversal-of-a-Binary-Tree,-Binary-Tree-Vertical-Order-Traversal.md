@@ -15,23 +15,23 @@ class Solution:
     def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
         if not root: return 
         
-        levels = defaultdict(list)
+        Y = defaultdict(list)
         
         Q = deque([(root, 0)])
         while Q:
-            level = defaultdict(list)
+            y = defaultdict(list)
             for _ in range(len(Q)):
-                node, col = Q.popleft()
-                level[col] += node.val,
+                node, x = Q.popleft()
+                y[x] += node.val,
                 if node.left:
-                    Q += (node.left, col-1),
+                    Q += (node.left, x-1),
                 if node.right:
-                    Q += (node.right, col+1),
+                    Q += (node.right, x+1),
                     
-            for col in level:
-                levels[col] += sorted(level[col]) # sort so if two nodes have same col, smaller value comes first
+            for x in y:
+                Y[x] += sorted(y[x]) # sort so if two nodes have same col, smaller value comes first
                 
-        return [levels[col] for col in sorted(levels)] # sort so they print left to right by col key instead of level-order
+        return [Y[x] for x in sorted(Y)] # sort so they print left to right by col key instead of level-order
 ```
 
 
