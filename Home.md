@@ -14,6 +14,7 @@ Recursion/Backtracking
 - generate parens, subsets, permutations, n queens, sudoku
 
 Trees
+![](https://miro.medium.com/max/700/0*YzOEfnGnWTPbsUkv)
 - DFS
 - BFS
 - bottom-up inverted-V if you need to process a lower descendant down to the leaves before its upper ancestor to get the answer (univalue, LCA, ancestor problems)
