@@ -7,9 +7,6 @@
 ```python
 class Solution:
     def diameterOfBinaryTree(self, root: TreeNode) -> int:
-        if not root: return 0
-        self.Diameter = 0
-        
         def dfs(node):
             if not node.left and not node.right: return 0
             
@@ -25,7 +22,9 @@ class Solution:
             h = max(L, R) + 1
             self.Diameter = max(self.Diameter, diameter)
             return h
-        
+
+        if not root: return 0
+        self.Diameter = 0
         dfs(root)
         return self.Diameter
 ```
