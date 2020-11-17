@@ -13,7 +13,7 @@ class Solution:
                 stack.pop()
                 consume = time - old_time + 1
                 ans[old_id] += consume
-                if len(stack):
+                if stack:
                     older_id, _= stack[-1]
                     ans[older_id] -= consume
         return ans
