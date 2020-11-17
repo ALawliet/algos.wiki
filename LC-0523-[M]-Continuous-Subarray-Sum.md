@@ -1,3 +1,20 @@
+running sum remainder k
+
+---
+
+```python
+class Solution:
+    def checkSubarraySum(self, nums: List[int], k: int) -> bool:
+        running_sum = 0
+        sum_to_firstseenindex = {running_sum: -1}
+        for i, x in enumerate(nums):
+            running_sum += x
+            if k: running_sum %= k
+            # seen at least 2 indexes ago = subarray size of at least 2
+            if i - sum_to_firstseenindex.setdefault(running_sum, i) >= 2: return True
+        return False
+```
+
 We iterate through the input array exactly once, keeping track of the running sum mod k of the elements in the process. If we find that a running sum value at index j has been previously seen before in some earlier index i in the array, then we know that the sub-array (i,j] contains a desired sum.
 
 cur calculate the prefix sum remainder of input array A
@@ -25,16 +42,3 @@ Thus,
 sum_i - sum_j = (m - n) *k
 
 so many traps here : k can be 0, element of the array can be 0, and also a single element is not allowed, at least two continuous elements ..👨🏻‍💻
-
-```python
-class Solution:
-    def checkSubarraySum(self, nums: List[int], k: int) -> bool:
-        running_sum = 0
-        sum_to_firstseenindex = {running_sum: -1}
-        for i, x in enumerate(nums):
-            running_sum += x
-            if k: running_sum %= k
-            # seen at least 2 indexes ago = subarray size of at least 2
-            if i - sum_to_firstseenindex.setdefault(running_sum, i) >= 2: return True
-        return False
-```
