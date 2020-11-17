@@ -1,4 +1,7 @@
 inorder traversal with a stack
+- keep going left
+- until you can't, then pop a right
+- then keep going left again
 
 ```python
 class BSTIterator:
