@@ -1,7 +1,7 @@
 3 cases
 - negative = 1/x, -n
-- positive even = A*A = x^n
-- positive odd = A*A*x = x^n-1*x = x^n
+- positive even = A * A = x^n
+- positive odd = A * A * x = x^n-1*x = x^n
 
 ```python
 class Solution:
