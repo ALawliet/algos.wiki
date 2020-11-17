@@ -1,4 +1,7 @@
-2 pointers, add volume from tallest left - current left, tallest right - current right
+- 2 pointers to track tallest left and tallest right
+- if tallest left is less than tallest right, water is trapped on left so add volume from tallest left - current left else tallest right - current right
+
+---
 
 ```python
 class Solution:
