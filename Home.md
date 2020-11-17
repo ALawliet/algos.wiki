@@ -15,7 +15,7 @@ Recursion/Backtracking
 
 Trees
 
-![](https://miro.medium.com/max/700/0*YzOEfnGnWTPbsUkv)
+![](https://i.stack.imgur.com/FFWk3.png)
 
 - DFS
 - BFS
