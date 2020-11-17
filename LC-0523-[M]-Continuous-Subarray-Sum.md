@@ -34,7 +34,7 @@ class Solution:
         for i, x in enumerate(nums):
             running_sum += x
             if k: running_sum %= k
-            # seen at least k indexes ago
-            if i - sum_to_firstseenindex.setdefault(running_sum, i) >= k: return True
+            # seen at least 2 indexes ago = subarray size of at least 2
+            if i - sum_to_firstseenindex.setdefault(running_sum, i) >= 2: return True
         return False
 ```
