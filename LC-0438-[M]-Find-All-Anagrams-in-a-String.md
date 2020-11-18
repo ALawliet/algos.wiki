@@ -49,7 +49,7 @@ def find_permutation(s, p):
   for r in range(len(s)):
     L, R = s[l], s[r]
     
-    # do
+    # do, move r
     if R in freq:
       freq[R] -= 1
       if freq[R] == 0: matched += 1
@@ -57,7 +57,7 @@ def find_permutation(s, p):
     # cond met
     if matched == len(freq): res.append(l)
 
-    # undo
+    # exceeds, undo, move l
     if r >= len(p) - 1:
       if L in freq:
         if freq[L] == 0: matched -= 1
