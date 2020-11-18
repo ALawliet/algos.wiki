@@ -13,8 +13,7 @@ class Solution:
             char_to_count[R] += 1
             if len(char_to_count) > k:
                 char_to_count[L] -= 1
-                if char_to_count[L] == 0:
-                    del char_to_count[L]
+                if char_to_count[L] == 0: del char_to_count[L]
                 l += 1
             max_len = max(max_len, r - l + 1)
         return max_len
