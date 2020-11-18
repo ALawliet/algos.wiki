@@ -1,8 +1,9 @@
 prereq: https://github.com/codewithsenpai/algos/wiki/LC-0323-%5BM%5D-Number-of-Connected-Components-in-an-Undirected-Graph
 ***
 
-
 DFS connected components
+
+---
 
 ```python
 [
@@ -20,6 +21,37 @@ DFS connected components
   "john_newyork@mail.com": [2],
   "mary@mail.com": [3]
 }
+```
+
+```python
+class Solution:
+    def accountsMerge(self, accounts: List[List[str]]) -> List[List[str]]:
+        # [[name/account, email1, email2]]
+        visited = [False] * len(accounts)
+        email_to_accounts = defaultdict(list)
+        res = []
+        
+        for i, account in enumerate(accounts):
+            for _, email in enumerate(account[1:]):
+                email_to_accounts[email].append(i)
+
+        def dfs(i, emails):
+            if visited[i]: return
+            visited[i] = True
+            account = accounts[i]
+            for j, email in enumerate(account[1:]):
+                emails.add(email)
+                for neighbor in email_to_accounts[email]:
+                    dfs(neighbor, emails)
+                    
+        for i, account in enumerate(accounts):
+            if visited[i]: continue
+            name = account[0]
+            emails = set()
+            dfs(i, emails)
+            res.append([name] + sorted(emails))
+            
+        return res
 ```
 
 ```python
