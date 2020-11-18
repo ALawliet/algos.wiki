@@ -9,10 +9,12 @@ class Solution:
         l = 0
         max_len = 0
         for r in range(len(s)):
-            char_to_count[s[r]] += 1
-            while len(char_to_count) > k:
-                char_to_count[s[l]] -= 1
-                if char_to_count[s[l]] == 0: del char_to_count[s[l]]
+            L, R = s[l], s[r]
+            char_to_count[R] += 1
+            if len(char_to_count) > k:
+                char_to_count[L] -= 1
+                if char_to_count[L] == 0:
+                    del char_to_count[L]
                 l += 1
             max_len = max(max_len, r - l + 1)
         return max_len
