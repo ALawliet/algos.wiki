@@ -7,7 +7,7 @@ class Solution:
         r = n
         while l < r:
             m = (l + r) // 2
-            if isBadVersion(m) == False:
+            if not isBadVersion(m):
                 l = m + 1
             else:
                 r = m
