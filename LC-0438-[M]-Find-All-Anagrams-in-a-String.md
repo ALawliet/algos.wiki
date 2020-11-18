@@ -45,20 +45,24 @@ def find_permutation(s, p):
   res = []
   # our goal is to match all the characters from the 'char_frequency' with the current window
   # try to extend the range [window_start, window_end]
-  for r in range(len(s)):
-    if s[r] in freq:
-      # decrement the frequency of matched character
-      freq[s[r]] -= 1
-      if freq[s[r]] == 0: matched += 1
 
+  for r in range(len(s)):
+    L, R = s[l], s[r]
+    
+    # do
+    if R in freq:
+      freq[R] -= 1
+      if freq[R] == 0: matched += 1
+
+    # cond met
     if matched == len(freq): res.append(l)
 
-    # shrink the window by one character to undo cond
+    # undo
     if r >= len(p) - 1:
       l += 1
-      if s[l] in freq:
-        if freq[s[l]] == 0: matched -= 1
-        freq[s[l]] += 1
+      if L in freq:
+        if freq[L] == 0: matched -= 1
+        freq[L] += 1
 
   return res
 ```
