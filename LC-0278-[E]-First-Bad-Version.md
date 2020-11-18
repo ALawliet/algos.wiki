@@ -1,4 +1,6 @@
-leftmost binary search
+binary search leftmost
+
+---
 
 ```python
 class Solution:
