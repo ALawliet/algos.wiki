@@ -15,7 +15,7 @@ class Solution:
             # do, move r
             char_to_count[R] += 1
 
-            # cond met, undo, move l
+            # exceeds, undo, move l
             if len(char_to_count) > k:
                 char_to_count[L] -= 1
                 if char_to_count[L] == 0: del char_to_count[L]
