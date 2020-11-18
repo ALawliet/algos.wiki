@@ -1,7 +1,9 @@
-sliding window hashmap match
+sliding window + char freq hashmap equal
 
 ---
 https://www.youtube.com/watch?v=fYgU6Bi2fRg&ab_channel=TECHDOSE
+
+---
 
 ```python
 class Solution:
