@@ -1,3 +1,8 @@
+- binary search using top-left and bot-right values
+- check bisected row sum < k
+
+---
+
 ```python
 class Solution:
     def kthSmallest(self, matrix: List[List[int]], k: int) -> int:
