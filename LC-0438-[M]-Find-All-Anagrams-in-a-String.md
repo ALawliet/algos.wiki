@@ -41,8 +41,8 @@ class Solution:
 def find_permutation(s, p):
   l, matched = 0, 0
   freq = Counter(p)
-
   res = []
+
   # our goal is to match all the characters from the 'char_frequency' with the current window
   # try to extend the range [window_start, window_end]
 
@@ -59,10 +59,10 @@ def find_permutation(s, p):
 
     # undo
     if r >= len(p) - 1:
-      l += 1
       if L in freq:
         if freq[L] == 0: matched -= 1
         freq[L] += 1
+      l += 1
 
   return res
 ```
