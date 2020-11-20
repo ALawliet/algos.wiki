@@ -3,6 +3,8 @@ prereq: https://github.com/codewithsenpai/algos/wiki/*LC-0323-%5BM%5D-Number-of-
 
 for BFS: draw it as a tree in layers and check if we can find a cycle/cross edge that specifically occurs on the same level layer, if so it is NOT bipartite
 
+![](https://www.techiedelight.com/wp-content/uploads/2016/11/odd-cycle-BFS.png)
+
 ---
 
 ```python
@@ -44,8 +46,6 @@ class Solution:
 ```
 
 "pair applicants to the most jobs, pair stable marriage"
-
-![](https://www.techiedelight.com/wp-content/uploads/2016/11/odd-cycle-BFS.png)
 
 for DFS: is it possible to color a graph in 2 colors such that adjacent vertices are different colors?
 
