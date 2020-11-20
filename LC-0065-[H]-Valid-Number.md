@@ -1,3 +1,11 @@
+We use three flags: met_dot, met_e, met_digit, mark if we have met ., e or any digit so far. First we strip the string, then go through each char and make sure:
+
+- If char == + or char == -, then prev char (if there is) must be e
+- . cannot appear twice or after e
+- e cannot appear twice, and there must be at least one digit before and after e
+- All other non-digit char is invalid
+---
+
 ```python
 class Solution(object):
     def isNumber(self, s):
