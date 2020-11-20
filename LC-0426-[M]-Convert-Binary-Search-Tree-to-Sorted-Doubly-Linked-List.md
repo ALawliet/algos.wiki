@@ -18,22 +18,22 @@ class Solution:
     def treeToDoublyList(self, root: 'Node') -> 'Node':
         if not root: return None
 
-        self.pred = fake = TreeNode('fake')
+        self.pred = dum = TreeNode(-1)
         
         def dfs(node):
             if node.left:
                 dfs(node.left) # go all the way left first (1)
             
-            self.pred.right = node # connect the pred to the current node (fake <-> 1)
+            self.pred.right = node # connect the pred to the current node (dum <-> 1)
             node.left = self.pred
             self.pred = node
                 
             if node.right:
-                dfs(node.right) # then we can go back up and go right (fake <-> 1 <-> 2)
+                dfs(node.right) # then we can go back up and go right (dum <-> 1 <-> 2)
                 
         dfs(root)
 
-        head = fake.right
+        head = dum.right
         self.pred.right = head
         head.left = self.pred # connect head<->tail (1 <-> 5)
 
