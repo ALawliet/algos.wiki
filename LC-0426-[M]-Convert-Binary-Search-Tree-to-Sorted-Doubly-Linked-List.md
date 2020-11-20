@@ -1,8 +1,8 @@
-this is a boundary walk, not top-down or bottom-up, because you have to keep track of the predecessor
+- this is a boundary walk, not top-down or bottom-up, because you have to keep track of the predecessor
+- when you hit the left bottom, the parent will get the pred as info, then pass it back up to the right
+- it's simpler to think of this as just an inorder traversal, without leaves, while keeping track of a predecessor, starting off with a dummy
 
-when you hit the left bottom, the parent will get the pred as info, then pass it down to the right
-
-it's simpler to think of this as just an inorder traversal, without leaves, while keeping track of a predecessor, starting off with a dummy
+---
 
 ```python
 """
