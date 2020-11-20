@@ -8,40 +8,31 @@ for BFS: draw it as a tree in layers and check if we can find a cycle/cross edge
 ---
 
 ```python
-from queue import Queue
-
 class Solution:
     def isBipartite(self, G: List[List[int]]) -> bool:
         n = len(G)
         
         visited = set()
-        # parent = dict()
         level = dict()
         
-        def bfs_detect_cycle_cross_edge(v):
-            Q = Queue()
-            Q.put(v)
+        def bfs_has_cycle_cross_edge(v):
+            Q = deque([v])
             visited.add(v)
-            level[v] = 0 #
-            while not Q.empty():
-                node = Q.get()
+            level[v] = 0
+            while Q:
+                node = Q.popleft()
                 for neighbor in G[node]:
                     if neighbor not in visited:
                         visited.add(neighbor)
-                        # parent[neighbor] = node
-                        level[neighbor] = level[node] + 1 #
-                        Q.put(neighbor)
-                    else: # detected cycle/cross edge
-                        # if neighbor != parent[node]:
-                        if level[neighbor] == level[node]: return True #
+                        level[neighbor] = level[node] + 1
+                        Q.append(neighbor)
+                    else:
+                        if level[neighbor] == level[node]: return True
             return False
         
-        # num_components = 0
         for v in range(n):
             if v not in visited:
-                # num_components += 1
-                # if num_components > 1: return False
-                if bfs_detect_cycle_cross_edge(v): return False
+                if bfs_has_cycle_cross_edge(v): return False
         return True
 ```
 
