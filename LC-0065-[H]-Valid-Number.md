@@ -12,7 +12,8 @@ class Solution(object):
                 if i > 0 and s[i-1] != 'e':
                     return False
             elif char == '.':
-                if met_dot or met_e: return False
+                if met_dot or met_e:
+                    return False
                 met_dot = True
             elif char == 'e':
                 if met_e or not met_digit:
