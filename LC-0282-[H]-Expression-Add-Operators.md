@@ -16,6 +16,8 @@ but with leading zeros we will have:
 "00", 0 -> ["0+0", "0-0", "0*0", "00"]
 ```
 
+---
+
 ```python
 class Solution:
     def addOperators(self, num: str, target: int) -> List[str]:
