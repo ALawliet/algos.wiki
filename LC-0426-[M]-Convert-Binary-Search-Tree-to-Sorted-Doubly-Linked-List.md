@@ -2,6 +2,8 @@
 - when you hit the left bottom, the parent will get the pred as info, then pass it back up to the right
 - it's simpler to think of this as just an inorder traversal, without leaves, while keeping track of a predecessor, starting off with a dummy
 
+![](https://blog.mrinalini.dev/img/binary-search-tree-to-sorted-doubly-linked-list.png)
+
 ---
 
 ```python
@@ -39,4 +41,3 @@ class Solution:
 
         return head
 ```
-![](https://blog.mrinalini.dev/img/binary-search-tree-to-sorted-doubly-linked-list.png)
