@@ -3,6 +3,8 @@ prereq: https://github.com/codewithsenpai/algos/wiki/*LC-0323-%5BM%5D-Number-of-
 
 for BFS: draw it as a tree in layers and check if we can find a cycle/cross edge that specifically occurs on the same level layer, if so it is NOT bipartite
 
+---
+
 ```python
 from queue import Queue
 
