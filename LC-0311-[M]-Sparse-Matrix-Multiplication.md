@@ -6,7 +6,7 @@ matmul:
 - The number of columns of the 1st matrix must equal the number of rows of the 2nd matrix.
 - And the result will have the same number of rows as the 1st matrix, and the same number of columns as the 2nd matrix.
 
-If the matrix is relatively sparse, we can take advantage of "the same number of columns as the 2nd matrix". We can use a DOK to skip a for loop and skip zeroes.
+If the matrix is relatively sparse, we can take advantage of "result will have the same number of columns as the 2nd matrix". We can use a DOK to skip a for loop and skip zeroes because they don't affect the sum.
 
 ```
 b) The smart solution, the key part of smart solution is that: it does not calculate the final result at once, and it takes each value from A, and calculate and partial sum and accumulate it into the final spot:
