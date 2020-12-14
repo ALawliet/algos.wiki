@@ -6,7 +6,7 @@ matmul:
 - The number of columns of the 1st matrix must equal the number of rows of the 2nd matrix.
 - And the result will have the same number of rows as the 1st matrix, and the same number of columns as the 2nd matrix.
 
-If the matrix is relatively sparse, we can take advantage of "the same number of columns as the 2nd matrix" to skip a for loop.
+If the matrix is relatively sparse, we can take advantage of "the same number of columns as the 2nd matrix". We can use a DOK to skip a for loop and skip zeroes.
 
 ```
 b) The smart solution, the key part of smart solution is that: it does not calculate the final result at once, and it takes each value from A, and calculate and partial sum and accumulate it into the final spot:
@@ -57,14 +57,12 @@ class SparseMatrix(object):
     def __matmul__(self, B):
         A = self.S
         C = dict()
-        # for each value in A[r][c], if it is non-zero, it will be used at most nB len(B[0]) times
+
         for (a_r, a_c), a_val in A.items():
             for b_c in range(B.ncol): 
                 # if B.S.get((a_c, b_c), 0) != 0
                 if (a_c, b_c) in B.S: 
                     b_val = B.S[(a_c, b_c)]
-                    # we take the partial sum and accumulate it into final spot
-                    # if matrix is relatively sparse, this is much faster than calculating the full dot product all at once
                     C[(a_r, b_c)] = C.get((a_r, b_c), 0) + a_val * b_val # we
         return self.from_sparse(self.nrow, B.ncol, C)
     
