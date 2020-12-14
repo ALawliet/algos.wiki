@@ -2,6 +2,8 @@ https://www.youtube.com/watch?v=3cdeehULUBo
 
 https://leetcode.com/problems/sparse-matrix-multiplication/discuss/76151/54ms-Detailed-Summary-of-Easiest-JAVA-solutions-Beating-99.9
 
+https://en.wikipedia.org/wiki/Sparse_matrix#Dictionary_of_keys_(DOK)
+
 matmul:
 - The number of columns of the 1st matrix must equal the number of rows of the 2nd matrix.
 - And the result will have the same number of rows as the 1st matrix, and the same number of columns as the 2nd matrix.
