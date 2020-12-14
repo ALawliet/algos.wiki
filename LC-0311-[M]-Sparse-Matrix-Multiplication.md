@@ -2,6 +2,12 @@ https://www.youtube.com/watch?v=3cdeehULUBo
 
 https://leetcode.com/problems/sparse-matrix-multiplication/discuss/76151/54ms-Detailed-Summary-of-Easiest-JAVA-solutions-Beating-99.9
 
+matmul:
+- The number of columns of the 1st matrix must equal the number of rows of the 2nd matrix.
+- And the result will have the same number of rows as the 1st matrix, and the same number of columns as the 2nd matrix.
+
+If the matrix is relatively sparse, we can take advantage of "the same number of columns as the 2nd matrix" to skip a for loop.
+
 ```
 b) The smart solution, the key part of smart solution is that: it does not calculate the final result at once, and it takes each value from A, and calculate and partial sum and accumulate it into the final spot:
 For example, for each value A[i][k], if it is not zero, it will be used at most nB times ( n is B[0].length ), which can be illustrated as follow:
