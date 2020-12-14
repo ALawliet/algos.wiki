@@ -38,31 +38,32 @@ class Solution:
 ```
 
 ```python
-def find_permutation(s, p):
-  l, matched = 0, 0
-  freq = Counter(p)
-  res = []
+class Solution:
+    def findAnagrams(self, s, p):
+      l, matched = 0, 0
+      freq = Counter(p)
+      res = []
 
-  # our goal is to match all the characters from the 'char_frequency' with the current window
-  # try to extend the range [window_start, window_end]
+      # our goal is to match all the characters from the 'char_frequency' with the current window
+      # try to extend the range [window_start, window_end]
 
-  for r in range(len(s)):
-    L, R = s[l], s[r]
-    
-    # do, move r
-    if R in freq:
-      freq[R] -= 1
-      if freq[R] == 0: matched += 1
+      for r in range(len(s)):
+        L, R = s[l], s[r]
 
-    # cond met
-    if matched == len(freq): res.append(l)
+        # do, move r
+        if R in freq:
+          freq[R] -= 1
+          if freq[R] == 0: matched += 1
 
-    # exceeds, undo, move l
-    if r >= len(p) - 1:
-      if L in freq:
-        if freq[L] == 0: matched -= 1
-        freq[L] += 1
-      l += 1
+        # cond met
+        if matched == len(freq): res.append(l)
 
-  return res
+        # exceeds, undo, move l
+        if r >= len(p) - 1:
+          if L in freq:
+            if freq[L] == 0: matched -= 1
+            freq[L] += 1
+          l += 1
+
+      return res
 ```
