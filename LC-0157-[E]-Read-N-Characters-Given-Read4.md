@@ -1,3 +1,6 @@
+// incase input string is longer than n.
+// Let's say your file length is 10, but n = 7, you are not going to fetch 10 and return 10, you have to stop at 7.
+
 ```python
 """
 The read4 API is already defined for you.
