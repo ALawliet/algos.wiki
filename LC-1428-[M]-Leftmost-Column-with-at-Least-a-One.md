@@ -1,10 +1,10 @@
-binary search leftmost on each row and store the min index
+binary search leftmost on each row and store the min col
 ```
 T: O(mlogn) = O(n_rows x log(n_cols))
 S: O(1)
 ```
 
-start at top-right and scan left/down
+start at top-right and scan left-down
 ![](https://assets.leetcode.com/users/hiepit/image_1587490344.png)
 ```
 T: O(m+n)
