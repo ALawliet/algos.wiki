@@ -20,7 +20,7 @@ class Solution:
             l = 0
             r = n_cols
             while l < r:
-                m = (l + r ) // 2
+                m = (l + r) // 2
                 if binaryMatrix.get(row, m) != 1:
                     l = m + 1
                 else:
