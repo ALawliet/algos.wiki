@@ -1,8 +1,9 @@
 (NOT a recursion/backtracking/DP problem but the classic stack problem!)
 
-just find the lone open and close indexes and return the string without them
-- invalid opens stack, invalid closes stack
-- push opens, push to close if there is no open, else pop open
+- invalid open indexes stack, invalid close indexes stack
+- push opens
+- on close, pop open if there is one, else push close
+- combine the lone opens and closes indexes, and return the string without them
 
 ---
 
@@ -16,7 +17,7 @@ class Solution:
                 l.append(i)
             elif s[i] == ')':
                 if l:
-                    l.pop() # valid, close a pair
+                    l.pop()     # valid, close a pair
                 else:
                     r.append(i) # invalid
         
