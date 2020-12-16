@@ -30,9 +30,9 @@ def binarysearch_first(A, T):
     m = (l + r) // 2
 
     if cond_not_met():
-      l = m + 1 # go right to throw it out
+      l = m + 1 # check right
     else:
-      r = m # keep going left
+      r = m     # check left
 
   return l
 ```
