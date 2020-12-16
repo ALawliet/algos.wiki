@@ -4,8 +4,8 @@
 
 check cases:
 1. chars are same => continue
-2. if not same, look up in order in hashmap and return if chars in order
-3. prefix edge case: if no break - chars exhausted, return if shorter word comes first because blank is lexico first
+2. if not same, look up in order in hashmap => return False if chars not in order, break to next word if one is True
+3. prefix edge case: if no break (chars exhausted) => return if shorter word comes first because blank is lexico first
 
 ---
 
