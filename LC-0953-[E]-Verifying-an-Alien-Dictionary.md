@@ -3,9 +3,9 @@
 - loop pairs of chars up to shorter word
 
 check cases:
-1. chars are same
-2. if not same, look up in order in hashmap and check chars in order
-3. if not passed by hashmap, shorter/lexico sorted word comes first due to blank
+1. chars are same => continue
+2. if not same, look up in order in hashmap and return if chars in order
+3. prefix edge case: if no break - chars exhausted, return if shorter word comes first because blank is lexico first
 
 ---
 
@@ -18,11 +18,11 @@ class Solution:
             
         for w1, w2 in zip(words, words[1:]):
             for c1, c2 in zip(w1, w2):
-                if c1 == c2: continue
-                if not c_to_order[c1] < c_to_order[c2]: return False
+                if c1 == c2: continue # 1
+                if not c_to_order[c1] < c_to_order[c2]: return False # 2
                 break
             else:
-                if not len(w1) <= len(w2): return False # <= important!
+                if not len(w1) <= len(w2): return False
         
         return True
 ```
