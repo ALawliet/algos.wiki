@@ -16,19 +16,22 @@ S: O(1)
 
 ```python
 class Solution:
-    def isAlienSorted(self, words: List[str], order: str) -> bool:
+    def isAlienSorted(self, words, order):
         d = {}
-        for i in range(len(order)):
-            d[order[i]] = i
-            
+        for i, c in enumerate(order):
+            d[c] = i
+
         for w1, w2 in zip(words, words[1:]):
             for c1, c2 in zip(w1, w2):
-                if c1 == c2: continue # 1
-                if not d[c1] < d[c2]: return False # 2
-                break
+                if c1 == c2:
+                    continue
+                elif not d[c1] < d[c2]:
+                    return False
+                else:
+                    break
             else:
                 if not len(w1) <= len(w2): return False
-        
+
         return True
 ```
 
