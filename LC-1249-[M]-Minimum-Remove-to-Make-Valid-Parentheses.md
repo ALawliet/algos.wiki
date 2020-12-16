@@ -15,12 +15,12 @@ class Solution:
             if s[i] == '(':
                 l.append(i)
             elif s[i] == ')':
-                if not l:
-                    r.append(i)
-                else:
+                if l:
                     l.pop() # valid, close a pair
+                else:
+                    r.append(i) # invalid
         
-        alone = set(l + r)
+        lonely = set(l + r)
 
-        return ''.join(s[i] for i in range(len(s)) if i not in alone)
+        return ''.join(s[i] for i in range(len(s)) if i not in lonely)
 ```
