@@ -5,6 +5,7 @@ S: O(1)
 ```
 
 start at top-right and scan left/down
+![](https://assets.leetcode.com/users/hiepit/image_1587490344.png)
 ```
 T: O(m+n)
 S: O(1)
@@ -48,15 +49,17 @@ class Solution:
 ```python
 class Solution:
     def leftMostColumnWithOne(self, binaryMatrix: 'BinaryMatrix') -> int:
-        M, N = binaryMatrix.dimensions()
-        
-        r, c = 0, N - 1 
+        m, n = binaryMatrix.dimensions()
+        r = 0
+        c = n - 1
         leftmost_col = -1
-        while r < M and c >= 0:
-            if binaryMatrix.get(r,c) == 1:
+
+        while r < m and c >= 0:
+            if binaryMatrix.get(r, c) == 0:
+                r += 1
+            else: # == 1
                 leftmost_col = c
                 c -= 1
-            else:
-                r += 1
+
         return leftmost_col
 ```
