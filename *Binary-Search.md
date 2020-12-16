@@ -23,13 +23,17 @@ def binarysearch(A, n, T):
 binary search first (most common template)
 ```python
 def binarysearch_first(A, T):
-  l, r = 0, n
+  l = 0
+  r = n
+
   while l < r:
     m = (l + r) // 2
+
     if cond_not_met():
       l = m + 1 # go right to throw it out
     else:
       r = m # keep going left
+
   return l
 ```
 
