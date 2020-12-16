@@ -42,15 +42,20 @@ smallest greater than
 class Solution:
     def nextGreatestLetter(self, A: List[str], T: str) -> str:
         n = len(A)
-        L, R = 0, n - 1
+        L = 0
+        R = n - 1
+
         ans = A[0]
+
         while L <= R:
-            mid = (L + R) // 2
-            if A[mid] > T:
-                ans = A[mid]
-                R = mid - 1
+            m = (L + R) // 2
+
+            if A[m] > T:
+                ans = A[m]
+                R = m - 1
             else:
-                L = mid + 1
+                L = m + 1
+
         return ans
 ```
 
