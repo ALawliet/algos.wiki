@@ -7,6 +7,11 @@ check cases:
 2. if not same, look up in order in hashmap => return False if chars not in order, break to next word if one is True
 3. prefix edge case: if no break (chars exhausted) => return if shorter word comes first because blank is lexico first
 
+```
+T: O(C) where C is the total content in words
+S: O(1)
+```
+
 ---
 
 ```python
