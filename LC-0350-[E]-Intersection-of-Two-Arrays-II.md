@@ -1,7 +1,6 @@
 ```python
 class Solution(object):
     def intersect(self, nums1, nums2):
-
         nums1, nums2 = sorted(nums1), sorted(nums2)
         pt1 = pt2 = 0
         res = []
