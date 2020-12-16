@@ -4,8 +4,13 @@ T: O(mlogn) = O(n_rows x log(n_cols))
 S: O(1)
 ```
 
----
+start at top-right and scan left/down
+```
+T: O(m+n)
+S: O(1)
+```
 
+---
 ```python
 # """
 # This is BinaryMatrix's API interface.
@@ -14,7 +19,9 @@ S: O(1)
 #class BinaryMatrix(object):
 #    def get(self, row: int, col: int) -> int:
 #    def dimensions(self) -> list[]:
+```
 
+```python
 class Solution:
     def leftMostColumnWithOne(self, binaryMatrix: 'BinaryMatrix') -> int:
         n_rows, n_cols = binaryMatrix.dimensions()
@@ -36,4 +43,20 @@ class Solution:
             leftmost_c = min(leftmost_c, l)
                 
         return leftmost_c if leftmost_c != n_cols else -1
+```
+
+```python
+class Solution:
+    def leftMostColumnWithOne(self, binaryMatrix: 'BinaryMatrix') -> int:
+        M, N = binaryMatrix.dimensions()
+        
+        r, c = 0, N - 1 
+        leftmost_col = -1
+        while r < M and c >= 0:
+            if binaryMatrix.get(r,c) == 1:
+                leftmost_col = c
+                c -= 1
+            else:
+                r += 1
+        return leftmost_col
 ```
