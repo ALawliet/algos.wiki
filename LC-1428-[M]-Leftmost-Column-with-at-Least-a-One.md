@@ -13,13 +13,12 @@ binary search leftmost on each row and store the min index
 
 class Solution:
     def leftMostColumnWithOne(self, binaryMatrix: 'BinaryMatrix') -> int:
-        rows, cols = binaryMatrix.dimensions()
-        smallest_index = cols
-        
-        n = cols
+        n_rows, n_cols = binaryMatrix.dimensions()
+        leftmost_c = n_cols
+
         def binarysearch_first(A):
             l = 0
-            r = n - 1
+            r = n_cols
             while l < r:
                 m = (l + r ) // 2
                 if binaryMatrix.get(row, m) == 0:
@@ -28,11 +27,9 @@ class Solution:
                     r = m
             return l
         
-        for row in range(rows):
-            l = binarysearch_first(row)
-                    
-            if binaryMatrix.get(row, l) == 1:
-                smallest_index = min(smallest_index, l)
+        for row in range(n_rows):
+            l = binarysearch_first(row)  
+            leftmost_c = min(leftmost_c, l)
                 
-        return -1 if smallest_index == cols else smallest_index
+        return leftmost_c if leftmost_c < n_cols else -1
 ```
