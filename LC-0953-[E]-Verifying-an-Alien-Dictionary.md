@@ -1,11 +1,11 @@
-- build order char => index hashmap for fast lookups
-- loop pairs of words
-- loop pairs of chars up to shorter word
+- build order hashmap of char => index for fast lookups
+- loop zip pairs of word with adjacent word `w1, w2 in zip(words, words[1:])`
+- loop zip pairs of chars in the words `c1, c2 in zip(w1, w2)`
 
 check cases:
 1. chars are same => continue
-2. if not same, look up in order in hashmap => return False if chars not in order, break to next word if one is True
-3. prefix edge case: if no break (chars exhausted) => return if shorter word comes first because blank is lexico first
+2. if not same, look up in order in hashmap => return False if chars not in order, break to next word for first one that is True
+3. prefix edge case: if no break (chars in shorter word exhausted) => return False if w1 does not come first because shorter word with blank should be lexico first
 
 ```
 T: O(C) where C is the total content in words
