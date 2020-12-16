@@ -1,4 +1,4 @@
-```python
+```
 Some observation to the sequence:
 
 n == 1: [0, 1, 8]
@@ -15,7 +15,9 @@ n == 5?
 => it can be retrieved if you insert [0, 1, 8] to the middle of solution of n == 4
 
 the same, for n == 6, it can be retrieved if you insert [11, 88, 69, 96, 00] to the middle of solution of n == 4
+```
 
+```python
 def findStrobogrammatic(self, n):
     evenMidCandidate = ["11","69","88","96", "00"]
     oddMidCandidate = ["0", "1", "8"]
@@ -27,6 +29,6 @@ def findStrobogrammatic(self, n):
         pre, midCandidate = self.findStrobogrammatic(n-1), oddMidCandidate
     else: 
         pre, midCandidate = self.findStrobogrammatic(n-2), evenMidCandidate
-    premid = (n-1)/2
+    premid = (n-1)//2
     return [p[:premid] + c + p[premid:] for c in midCandidate for p in pre]
 ```
