@@ -21,7 +21,7 @@ class Solution:
             r = n_cols
             while l < r:
                 m = (l + r ) // 2
-                if binaryMatrix.get(row, m) == 0:
+                if binaryMatrix.get(row, m) != 1:
                     l = m + 1
                 else:
                     r = m
