@@ -4,7 +4,7 @@
 
 check cases:
 1. chars are same
-2. if not same, chars passed or failed by hashmap
+2. if not same, look up in order in hashmap and check chars in order
 3. if not passed by hashmap, shorter/lexico sorted word comes first due to blank
 
 ---
