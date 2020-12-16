@@ -12,14 +12,14 @@ check cases:
 ```python
 class Solution:
     def isAlienSorted(self, words: List[str], order: str) -> bool:
-        d = {}
+        c_to_order = {}
         for i in range(len(order)):
-            d[order[i]] = i
+            c_to_order[order[i]] = i
             
         for w1, w2 in zip(words, words[1:]):
             for c1, c2 in zip(w1, w2):
                 if c1 == c2: continue
-                if not d[c1] < d[c2]: return False
+                if not c_to_order[c1] < c_to_order[c2]: return False
                 break
             else:
                 if not len(w1) <= len(w2): return False # <= important!
