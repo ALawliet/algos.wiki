@@ -1,4 +1,8 @@
 binary search leftmost on each row and store the min index
+```
+T: O(mlogn) = O(n_rows x log(n_cols))
+S: O(1)
+```
 
 ---
 
@@ -20,7 +24,7 @@ class Solution:
             l = 0
             r = n_cols
             while l < r:
-                m = (l + r) // 2
+                m = (l + r ) // 2
                 if binaryMatrix.get(row, m) != 1:
                     l = m + 1
                 else:
@@ -31,5 +35,5 @@ class Solution:
             l = binarysearch_first(row)  
             leftmost_c = min(leftmost_c, l)
                 
-        return leftmost_c if leftmost_c < n_cols else -1
+        return leftmost_c if leftmost_c != n_cols else -1
 ```
