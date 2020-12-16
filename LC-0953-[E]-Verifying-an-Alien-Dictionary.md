@@ -1,4 +1,4 @@
-- load order into a hashmap for fast lookups
+- build order char => index hashmap for fast lookups
 - loop pairs of words
 - loop pairs of chars up to shorter word
 
@@ -17,14 +17,14 @@ S: O(1)
 ```python
 class Solution:
     def isAlienSorted(self, words: List[str], order: str) -> bool:
-        c_to_order = {}
+        d = {}
         for i in range(len(order)):
-            c_to_order[order[i]] = i
+            d[order[i]] = i
             
         for w1, w2 in zip(words, words[1:]):
             for c1, c2 in zip(w1, w2):
                 if c1 == c2: continue # 1
-                if not c_to_order[c1] < c_to_order[c2]: return False # 2
+                if not d[c1] < d[c2]: return False # 2
                 break
             else:
                 if not len(w1) <= len(w2): return False
