@@ -1,4 +1,6 @@
 the classic K elements problem
+- use a max heap, so -priority
+- can use simplified distance formula cause ^2
 ```
 max heap O(nlogk), O(k): pop largest => smallest remain
 quickselect O(n) average-case, O(n^2) worst-case
