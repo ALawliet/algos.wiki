@@ -1,4 +1,4 @@
-- array of 1s to hold product
+- array of 1s to hold product answer
 - single bidirectional pass with 2 pointers i => l, j = -1-i => r
 - mult to get the answer to the left so far, then mult the current num
 - mult the answer to the right so far, then mult the current num
