@@ -59,7 +59,7 @@ class Solution:
             p = self.partition(points, l, r)
             if p == T:
                 break
-            if p < T:
+            elif p < T:
                 l = p + 1
             elif p > T:
                 r = p - 1
