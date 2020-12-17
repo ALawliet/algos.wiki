@@ -1,7 +1,13 @@
 single bidirectional pass with 2 pointers
 
+- array of 1s
 - mult to get the answer to the left so far, then mult the current num
 - mult the answer to the right so far, then mult the current num
+
+```
+T: O(n)
+T: O(1)
+```
 
 ---
 
