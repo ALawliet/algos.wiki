@@ -3,7 +3,6 @@
 - iterate pointers
 ---
 ```python
-# T: O(n)
 class Solution:
     def isPalindrome(self, s: str) -> bool:
         n = len(s)
@@ -28,7 +27,6 @@ S: O(1)
 ```
 ---
 ```python
-# T: O(n)
 class Solution:
     def validPalindrome(self, s: str) -> bool:
         n = len(s)
