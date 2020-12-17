@@ -10,7 +10,8 @@ class Solution:
         n = len(A)
         l = 0
         r = n - 1
-        return self.quickselect(A, l, r, n - k)
+        found = self.quickselect(A, l, r, n - k)
+        return found if found else -1
 
     def quickselect(self, A, l, r, T):
         while l <= r:
@@ -21,7 +22,6 @@ class Solution:
                 l = p + 1
             elif p > T:
                 r = p - 1
-        return -1
     
     def partition(self, A, l, r):
         pivot = A[r]
