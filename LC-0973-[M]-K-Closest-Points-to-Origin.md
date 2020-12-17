@@ -1,6 +1,6 @@
-the classic Kth heap problem
-- max heap O(nlogk): pop largest => smallest remain
-- quickselect O(n^2) but O(n) average
+the classic K elements problem
+- max heap O(nlogk), O(k): pop largest => smallest remain
+- quickselect O(n) average-case, O(n^2) worst-case
 
 ---
 
@@ -8,15 +8,15 @@ the classic Kth heap problem
 from queue import PriorityQueue
 
 def distance(x, y):
-    return x**2 + y**2
+    return x**2 + y**2 
 
 class Solution:
     def kClosest(self, points: List[List[int]], K: int) -> List[List[int]]:
-        Q = PriorityQueue(K+1)
+        maxH = PriorityQueue(K+1)
         for point in points:
             x, y = point
-            Q.put( (-distance(x, y), point) ) # (priority, data)
-            if Q.qsize() > K:
-                Q.get()
-        return map(lambda priority_data: priority_data[1], Q.queue)
+            priority = distance(x, y)
+            maxH.put( (-priority, point) )
+            if maxH.qsize() > K: maxH.get()
+        return list(map(lambda priority_data: priority_data[1], maxH.queue))
 ```
