@@ -8,10 +8,11 @@ single bidirectional pass with 2 pointers
 ```python
 class Solution:
     def productExceptSelf(self, nums: List[int]) -> List[int]:
-        res = [1 for _ in nums]
+        res = [1] * len(nums)
         l = r = 1
         for i in range(len(nums)):
-            res[i] *= l; l *= nums[i]
-            res[-1-i] *= r; r *= nums[-1-i]
+            i2 = -1 - i 
+            res[i]  *= l; l *= nums[i]
+            res[i2] *= r; r *= nums[i2]
         return res
 ```
