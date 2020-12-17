@@ -1,6 +1,8 @@
 the classic K elements problem
-- max heap O(nlogk), O(k): pop largest => smallest remain
-- quickselect O(n) average-case, O(n^2) worst-case
+```
+max heap O(nlogk), O(k): pop largest => smallest remain
+quickselect O(n) average-case, O(n^2) worst-case
+```
 
 ---
 
