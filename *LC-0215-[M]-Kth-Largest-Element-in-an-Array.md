@@ -10,17 +10,17 @@ class Solution:
         n = len(A)
         l = 0
         r = n - 1
-        
+        return self.quickselect(A, l, r, n - k)
+
+    def quickselect(self, A, l, r, T):
         while l <= r:
             p = self.partition(A, l, r)
-            T = n - k
             if p == T:
                 return A[p]
             elif p < T:
                 l = p + 1
             elif p > T:
                 r = p - 1
-        
         return -1
     
     def partition(self, A, l, r):
