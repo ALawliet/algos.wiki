@@ -14,10 +14,10 @@ T: O(1)
 class Solution:
     def productExceptSelf(self, nums: List[int]) -> List[int]:
         res = [1] * len(nums)
-        l = r = 1
-        for i in range(len(nums)):
-            j = -1-i 
-            res[i] *= l; l *= nums[i]
-            res[j] *= r; r *= nums[j]
+        lp = rp = 1
+        for l in range(len(nums)):
+            r = -1-l
+            res[l] *= lp ; lp *= nums[l]
+            res[r] *= rp ; rp *= nums[r]
         return res
 ```
