@@ -11,8 +11,8 @@ class Solution:
         res = [1] * len(nums)
         l = r = 1
         for i in range(len(nums)):
-            i2 = -1 - i 
-            res[i]  *= l; l *= nums[i]
-            res[i2] *= r; r *= nums[i2]
+            j = -1 - i 
+            res[i] *= l; l *= nums[i]
+            res[j] *= r; r *= nums[j]
         return res
 ```
