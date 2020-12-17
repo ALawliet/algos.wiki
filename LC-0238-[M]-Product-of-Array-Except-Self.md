@@ -1,5 +1,3 @@
-single bidirectional pass with 2 pointers
-
 - array of 1s to hold product
 - single bidirectional pass with 2 pointers i => l, j = -1-i => r
 - mult to get the answer to the left so far, then mult the current num
