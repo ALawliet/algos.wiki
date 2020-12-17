@@ -1,5 +1,5 @@
 the classic K elements problem
-- use a max heap, so -priority
+- use max heap, so -priority
 - can use simplified distance formula cause ^2
 ```
 max heap O(nlogk), O(k): pop largest => smallest remain
