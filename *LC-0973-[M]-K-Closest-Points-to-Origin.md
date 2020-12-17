@@ -3,7 +3,8 @@ the classic K elements problem
 - can use simplified distance formula cause ^2
 ```
 max heap O(nlogk), O(k): pop largest => smallest remain
-quicksort O(n) average-case, O(n^2) worst-case
+quicksort: O(nlogn)
+quickselect: O(n) average-case, O(n^2) worst-case
 ```
 
 ---
@@ -35,19 +36,34 @@ def distance(point):
 class Solution:
     def kClosest(self, points, K):
         n = len(points)
-        self.quicksort(points, 0, n-1, K)
+        l = 0
+        r = n - 1
+        
+        # self.quicksort(points, l, r, K)
+        self.quickselect(points, l, r, K)
+            
         return points[:K]
     
-    def quicksort(self, A, l, r, T):
-        if l < r:
-            p = self.partition(A, l, r)
+    def quicksort(self, points, l, r, T):
+        if l <= r:
+            p = self.partition(points, l, r)
             if p == T:
                 return
             elif p < T:
-                self.quicksort(A, p+1, r, T)
+                self.quicksort(points, p+1, r, T)
             elif p > T:
-                self.quicksort(A, l, p-1, T)
-            
+                self.quicksort(points, l, p-1, T)
+                
+    def quickselect(self, points, l, r, T):
+        while l <= r:
+            p = self.partition(points, l, r)
+            if p == T:
+                break
+            if p < T:
+                l = p + 1
+            elif p > T:
+                r = p - 1
+    
     def partition(self, A, l, r):
         pivot = A[r]
         i = l
