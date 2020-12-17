@@ -20,7 +20,12 @@ class Solution:
         return True
 ```
 
-- recursively remove 1 letter at a time from each side
+- recursively remove 1 letter at a time from each side with 2 pointers
+- helper function has similar structure to main function
+```
+T: O(n)
+S: O(1)
+```
 ---
 ```python
 # T: O(n)
