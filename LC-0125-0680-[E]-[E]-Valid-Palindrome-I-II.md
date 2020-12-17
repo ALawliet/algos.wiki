@@ -19,8 +19,8 @@ class Solution:
         return True
 ```
 
-- recursively remove 1 letter at a time from each side with 2 pointers
-- helper function has similar structure to main function
+- use 2 pointers for palindrome, and recursively check if still palindrome if removed 1 letter at a time from each side
+- helper function has same structure to main function just different return if no char match
 ```
 T: O(n)
 S: O(1)
