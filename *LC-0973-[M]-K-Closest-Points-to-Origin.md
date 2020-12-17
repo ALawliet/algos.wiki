@@ -35,7 +35,7 @@ def distance(point):
 class Solution:
     def kClosest(self, points, K):
         n = len(points)
-        self.sort(points, 0, n-1, K)
+        self.quicksort(points, 0, n-1, K)
         return points[:K]
     
     def quicksort(self, A, l, r, T):
@@ -44,9 +44,9 @@ class Solution:
             if p == T:
                 return
             elif p < T:
-                self.sort(A, p+1, r, T)
+                self.quicksort(A, p+1, r, T)
             elif p > T:
-                self.sort(A, l, p-1, T)
+                self.quicksort(A, l, p-1, T)
             
     def partition(self, A, l, r):
         pivot = A[r]
