@@ -11,7 +11,7 @@ class Solution:
         l = 0
         r = n - 1
         found = self.quickselect(A, l, r, n - k)
-        return found if found else -1
+        return found if found != None else -1
 
     def quickselect(self, A, l, r, T):
         while l <= r:
@@ -32,7 +32,6 @@ class Solution:
                 i += 1
         A.swap(i, r)
         return i
-        
 ```
 
 
