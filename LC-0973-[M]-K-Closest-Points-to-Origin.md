@@ -20,6 +20,7 @@ class Solution:
             priority = distance(x, y)
             item = (-priority, point)
             maxH.put(item)
-            if maxH.qsize() > K: maxH.get()
+            if maxH.qsize() > K:
+                maxH.get()
         return list(map(lambda item: item[1], maxH.queue))
 ```
