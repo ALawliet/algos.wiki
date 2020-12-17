@@ -1,6 +1,6 @@
 https://www.youtube.com/watch?v=MZaf_9IZCrc&ab_channel=KCAng
 
-quickselect: binary search with m = partition pivot and T = n - k
+quickselect with T = n - k: O(n) average-case
 
 if want kth smallest, then T = k - 1 or partition with A[j] >= pivot
 
