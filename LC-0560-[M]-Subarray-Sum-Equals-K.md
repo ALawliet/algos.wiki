@@ -1,22 +1,23 @@
 (NOT a recursion/backtracking problem but a hashmap!)
-- the TRICK is we can count a way to make k if we were previously able to find sum-k
-- so store a hashmap of sum to count
-- collect result if we find sum-k and update hashmap with counts along the way
+- the TRICK is if cumsum(j)-cumsum(i)=k, then there is a difference of k from i to j, so if we previously found key: cumsum(i,j)-k, then there were value: # of cumsum subarrays = k up to j
+- so store a hashmap of cumsum to frequency that cumsum occurred
+- append result count if we find cumsum-k and update hashmap with counts along the way
 
 ---
 
 ```python
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
-        res = soFar = 0
+        res = 0
+        cumsum = 0
         
-        sum_to_count = defaultdict(int)
-        sum_to_count[0] = 1
+        cumsum_to_freq = defaultdict(int)
+        cumsum_to_freq[0] = 1
         
         for num in nums:
-            soFar += num
-            res += sum_to_count[soFar-k]
-            sum_to_count[soFar] += 1
+            cumsum += num
+            res += cumsum_to_freq[cumsum-k]
+            cumsum_to_freq[cumsum] += 1
             
         return res
 ```
