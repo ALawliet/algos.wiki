@@ -66,7 +66,7 @@ class Solution:
             # if we just finished looping (no breaks) thru all the chars of the shorter string, then check the lengths
             else:
                 # we exhausted the shorter string from the loop, which should have been in the 1st position because blank < any other char
-                if not len(w1) < len(w2): return False
+                if not len(w1) <= len(w2): return False
 
             # to next words
                 
