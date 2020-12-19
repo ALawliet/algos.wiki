@@ -4,6 +4,11 @@
 - add leftover carry at the end if any for last digit
 - reverse result at end [::-1] or deque.appendleft() to get correct order
 
+```
+T: O(max(n1+n2))
+S: O(max(n1+n2))
+```
+
 ---
 
 ```python
