@@ -2,6 +2,11 @@
 - the TRICK is if cumsum(j)-cumsum(i)=k, then there is a difference of k from i to j, so if we previously found key: cumsum(i,j)-k, then there were value: # of cumsum subarrays = k up to j
 - so store a hashmap of cumsum to frequency that cumsum occurred
 - append cumsum-k frequency to result if we find it in the hashmap and update cumsum frequency along the way
+
+```
+T: O(n)
+S: O(n)
+```
 ---
 
 ```python
