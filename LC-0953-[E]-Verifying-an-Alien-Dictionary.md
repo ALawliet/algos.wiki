@@ -5,7 +5,7 @@
 check cases:
 1. chars are same => continue
 2. if not same, look up in order in hashmap => return False if chars not in order, break to next word for first one that is True
-3. prefix edge case: if no break (chars in shorter word exhausted) => return False if w1 does not come first because shorter word with blank should be lexico first
+3. prefix edge case: if no break (chars in shorter word exhausted) => return False if w1 does not come first because shorter word with blank should be lexico first, but use <= to check for same word because this should not return False
 
 ```
 T: O(C) where C is the total content in words
