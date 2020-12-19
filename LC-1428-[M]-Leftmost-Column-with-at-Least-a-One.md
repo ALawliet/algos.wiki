@@ -49,17 +49,17 @@ class Solution:
 ```python
 class Solution:
     def leftMostColumnWithOne(self, binaryMatrix: 'BinaryMatrix') -> int:
-        m, n = binaryMatrix.dimensions()
+        n_rows, _ = binaryMatrix.dimensions()
         r = 0
         c = n - 1
         leftmost_col = -1
 
-        while r < m and c >= 0:
+        while r < n_rows and c >= 0:
             if binaryMatrix.get(r, c) == 0:
-                r += 1
+                r += 1 # move down
             else: # == 1
                 leftmost_col = c
-                c -= 1
+                c -= 1 # move left
 
         return leftmost_col
 ```
