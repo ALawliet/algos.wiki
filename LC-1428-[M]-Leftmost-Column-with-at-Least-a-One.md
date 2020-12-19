@@ -33,7 +33,7 @@ class Solution:
             r = n_cols
             while l < r:
                 m = (l + r ) // 2
-                if binaryMatrix.get(row, m) != 1:
+                if not binaryMatrix.get(row, m) == 1:
                     l = m + 1
                 else:
                     r = m
@@ -49,13 +49,13 @@ class Solution:
 ```python
 class Solution:
     def leftMostColumnWithOne(self, binaryMatrix: 'BinaryMatrix') -> int:
-        n_rows, _ = binaryMatrix.dimensions()
+        n_rows, n_cols = binaryMatrix.dimensions()
         r = 0
-        c = n - 1
+        c = n_cols - 1
         leftmost_col = -1
 
         while r < n_rows and c >= 0:
-            if binaryMatrix.get(r, c) == 0:
+            if not binaryMatrix.get(r, c) == 1:
                 r += 1 # move down
             else: # == 1
                 leftmost_col = c
