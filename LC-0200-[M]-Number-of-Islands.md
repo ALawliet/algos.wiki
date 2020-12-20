@@ -1,5 +1,6 @@
 same as number of connected components 
 just with a built-in visited check and neighbor list with the grid
+the dfs in this case "sinks" the islands and marks them visited
 
 ```
 if r < 0 or c < 0 or r >= len(grid) or c >= len(grid[0]) or grid[r][c] != '1': return
