@@ -12,8 +12,10 @@ class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
         def dfs(r, c):
             # here anything that's not '1' acts as not relevant or visited already
-            if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == '1':
-                grid[r][c] = 'v'
+            inbounds = 0 <= r < len(grid) and 0 <= c < len(grid[0])
+            connected = grid[r][c] == '1'
+            if inbounds and connected:
+                grid[r][c] = 0 # sink/mark visited
                 dfs(r+1, c)
                 dfs(r-1, c)
                 dfs(r, c+1)
