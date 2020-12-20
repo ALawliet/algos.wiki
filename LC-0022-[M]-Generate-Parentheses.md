@@ -1,21 +1,25 @@
+non-graph DFS
+
+---
+
 ```python
 class Solution:
     def generateParenthesis(self, n: int) -> List[str]:
-        def branch(soFar, L, R):
+        def branch(path, L, R):
             # base case: we used all the parens and it's even for both L and R
-            if len(soFar) == 2*n:
-                coll.append(soFar)
+            if len(path) == 2*n:
+                combinations.append(path)
                 return
             
             # the most ( we can have is n
             if L < n:
-                branch(soFar + '(', L + 1, R)
+                branch(path + '(', L + 1, R)
 
             # we can add ) to close a pair if we opened an L without an R
             if L > R:
-                branch(soFar + ')', L, R + 1)
+                branch(path + ')', L, R + 1)
                 
-        coll = []
+        combinations = []
         branch('', 0, 0)
-        return coll
+        return combinations
 ```
