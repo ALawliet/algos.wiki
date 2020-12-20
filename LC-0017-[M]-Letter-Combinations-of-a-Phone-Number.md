@@ -11,16 +11,16 @@ class Solution:
             '7':'pqrs', '8':'tuv', '9':'wxyz'
         }
 
-        coll = []
-        def helper(idx, soFar):
-            if len(soFar) == len(digits):
-                coll.append(soFar)
+        def branch(i, path):
+            if len(path) == len(digits):
+                combinations.append(path)
                 return
             else:
-                for i in phone[digits[idx]]:
-                    helper(idx + 1, soFar + i)
-                    
+                for digit in phone[digits[i]]:
+                    branch(i + 1, path + digit)
+                   
+        combinations = [] 
         if not digits: return []
-        helper(0, '')
-        return coll
+        branch(0, '')
+        return combinations 
 ```
