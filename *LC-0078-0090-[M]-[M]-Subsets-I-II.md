@@ -35,9 +35,9 @@ def subsets1(self, nums):
     self.dfs(nums, 0, [], res)
     return res
     
-def dfs(self, nums, index, path, res):
+def dfs(self, nums, idx, path, res):
     res.append(path)
-    for i in range(index, len(nums)):
+    for i in range(idx, len(nums)):
         self.dfs(nums, i+1, path+[nums[i]], res)
 
 Subsets II
@@ -47,10 +47,10 @@ def subsetsWithDup(self, nums):
     self.dfs(nums, 0, [], res)
     return res
     
-def dfs(self, nums, index, path, res):
+def dfs(self, nums, idx, path, res):
     res.append(path)
-    for i in range(index, len(nums)):
-        if i > index and nums[i] == nums[i-1]: continue
+    for i in range(idx, len(nums)):
+        if i > idx and nums[i] == nums[i-1]: continue
         self.dfs(nums, i+1, path+[nums[i]], res)
 ```
 
