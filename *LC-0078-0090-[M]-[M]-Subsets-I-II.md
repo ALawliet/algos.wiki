@@ -85,3 +85,21 @@ def dfs(self, nums, index, path, res):
         if i > index and nums[i] == nums[i-1]: continue
         self.dfs(nums, i+1, path+[nums[i]], res)
 ```
+
+why does this level cache require sorted whereas permutations does not? draw the trees
+```python
+class Solution:
+    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:
+        self.res = []
+        nums.sort()
+        def dfs(path, nums):
+            self.res.append(path)
+            dup = set() # sorted level cache
+            for i in range(len(nums)):
+                if not nums[i] in dup:
+                    dfs(path+[nums[i]], nums[i+1:])
+                    dup.add(nums[i])
+
+        dfs([],nums)   
+        return self.res
+```
