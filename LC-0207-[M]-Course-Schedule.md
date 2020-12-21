@@ -3,8 +3,6 @@ we want all nodes going from left to right, assuming there is no cycle
 topsort to collect all nodes in increasing departure time order in linear time with Kahn's indegree
 
 ```python
-from queue import Queue
-
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
         toposort = []
@@ -17,18 +15,18 @@ class Solution:
             G[parent].append(child)
             indeg[child] += 1
 
-        Q = Queue()
+        Q = deque()
         for key in indeg:
             if indeg[key] == 0:
-                Q.put(key)
+                Q.append(key)
 
-        while not Q.empty():
-            node = Q.get()
+        while Q:
+            node = Q.popleft()
             toposort.append(node)
             for neighbor in G[node]:
                 indeg[neighbor] -= 1
                 if indeg[neighbor] == 0:
-                    Q.put(neighbor)
+                    Q.append(neighbor)
                     
         return len(toposort) == numCourses
         # if len(toposort) != numCourses: return False # was only able to partial topo sort because there was a cycle
