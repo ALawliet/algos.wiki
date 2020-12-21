@@ -26,38 +26,6 @@ immutable data structure n^2 creating a new string each level
 O(2^n*n + n^2)
 ```
 
-```python
-class Solution:
-    def subsets(self, nums: List[int]) -> List[List[int]]:
-        subsets = []
-        subsets.append([])
-        for i in range(len(nums)):
-            for j in range(len(subsets)):
-                new_subset = subsets[j].copy()
-                new_subset.append(nums[i])
-                subsets.append(new_subset)
-        return subsets
-```
-
-```python
-class Solution:
-    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:
-        nums.sort()
-        subsets = []
-        subsets.append([])
-        s, e = 0, 0
-        for i in range(len(nums)):
-            s = 0
-            if i > 0 and nums[i] == nums[i-1]:
-                s = e+1
-            e = len(subsets) - 1
-            for j in range(s, e+1):
-                new_subset = subsets[j].copy()
-                new_subset.append(nums[i])
-                subsets.append(new_subset)
-        return subsets
-```
-
 ![](https://java2blog.com/wp-content/uploads/2018/08/subsetHelperRecursion.jpg)
 
 ```python
@@ -102,4 +70,40 @@ class Solution:
 
         dfs([],nums)   
         return self.res
+```
+
+---
+
+iterative
+
+```python
+class Solution:
+    def subsets(self, nums: List[int]) -> List[List[int]]:
+        subsets = []
+        subsets.append([])
+        for i in range(len(nums)):
+            for j in range(len(subsets)):
+                new_subset = subsets[j].copy()
+                new_subset.append(nums[i])
+                subsets.append(new_subset)
+        return subsets
+```
+
+```python
+class Solution:
+    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:
+        nums.sort()
+        subsets = []
+        subsets.append([])
+        s, e = 0, 0
+        for i in range(len(nums)):
+            s = 0
+            if i > 0 and nums[i] == nums[i-1]:
+                s = e+1
+            e = len(subsets) - 1
+            for j in range(s, e+1):
+                new_subset = subsets[j].copy()
+                new_subset.append(nums[i])
+                subsets.append(new_subset)
+        return subsets
 ```
