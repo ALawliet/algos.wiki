@@ -11,15 +11,15 @@ from queue import Queue
 
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
-        top_sort = []
+        topsort = []
 
-        indeg = {i: 0  for i in range(numCourses)}
         G     = {i: [] for i in range(numCourses)}
+        indeg = {i: 0  for i in range(numCourses)}
 
         for edge in prerequisites:
-            node, neighbor = edge[0], edge[1]
-            G[node].append(neighbor)
-            indeg[neighbor] += 1
+            parent, child = edge[0], edge[1]
+            G[parent].append(child)
+            indeg[child] += 1
 
         Q = Queue()
         for key in indeg:
@@ -28,13 +28,12 @@ class Solution:
 
         while not Q.empty():
             node = Q.get()
-            top_sort.append(node)
+            topsort.append(node)
             for neighbor in G[node]:
                 indeg[neighbor] -= 1
                 if indeg[neighbor] == 0:
                     Q.put(neighbor)
                     
         return len(top_sort) == numCourses
-
         # if len(top_sort) != numCourses: return False # was only able to partial top sort
 ```
