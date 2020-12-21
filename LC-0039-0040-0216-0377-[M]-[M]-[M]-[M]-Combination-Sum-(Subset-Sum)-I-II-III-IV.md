@@ -77,7 +77,7 @@ class Solution:
             else:
                 for i in range(idx, len(candidates)):
                     if i > idx and candidates[i] == candidates[i-1]: continue # skip dupes
-                    helper(target - candidates[i], i + 1, path + [candidates[i]]) # i + 1 because we can only use once
+                    helper(target - candidates[i], i+1, path + [candidates[i]]) # i+1 because we can only use once
         
         coll = []
         candidates.sort()
