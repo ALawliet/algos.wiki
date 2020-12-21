@@ -11,7 +11,7 @@ from queue import Queue
 
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
-        topsort = []
+        toposort = []
 
         G     = {i: [] for i in range(numCourses)}
         indeg = {i: 0  for i in range(numCourses)}
@@ -28,12 +28,12 @@ class Solution:
 
         while not Q.empty():
             node = Q.get()
-            topsort.append(node)
+            toposort.append(node)
             for neighbor in G[node]:
                 indeg[neighbor] -= 1
                 if indeg[neighbor] == 0:
                     Q.put(neighbor)
                     
-        return len(top_sort) == numCourses
-        # if len(top_sort) != numCourses: return False # was only able to partial top sort
+        return len(toposort) == numCourses
+        # if len(toposort) != numCourses: return False # was only able to partial topo sort because there was a cycle
 ```
