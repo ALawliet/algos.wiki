@@ -66,3 +66,36 @@ class Solution:
                 return False
         return True
 ```
+
+---
+
+II: just don't forget to reverse the result
+
+```python
+class Solution:
+    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:
+        toposort = []
+
+        G     = {i: [] for i in range(numCourses)}
+        indeg = {i: 0  for i in range(numCourses)}
+
+        for edge in prerequisites:
+            parent, child = edge[0], edge[1]
+            G[parent].append(child)
+            indeg[child] += 1
+
+        Q = deque()
+        for key in indeg:
+            if indeg[key] == 0:
+                Q.append(key)
+
+        while Q:
+            node = Q.popleft()
+            toposort.append(node)
+            for neighbor in G[node]:
+                indeg[neighbor] -= 1
+                if indeg[neighbor] == 0:
+                    Q.append(neighbor)
+                    
+        return reversed(toposort) if len(toposort) == numCourses else []
+```
