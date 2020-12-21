@@ -2,37 +2,39 @@
 
 ```
 HAT
-  cur, prefix + suffix = remaining
-  H, AT
-  A, HT
-  T, HA
+  cur = nums[i] | prefix + suffix = rest
+  H               + AT
+  A               H + T
+  T               HA +
 
-the remaining gets smaller by 1 char at a time
+the rest gets smaller by 1 char at a time until empty
 ```
 
+```
+T: O(n!)
+```
 
+---
 
 ```python
 class Solution:
     def permute(self, nums: List[int]) -> List[List[int]]:
-        def helper(soFar, nums):
+        def helper(path, nums):
             if not nums:
-                coll.append(soFar)
+                permutations.append(path)
             else:
                 for i in range(len(nums)):
+                    cur = nums[i]
                     prefix, suffix = nums[:i], nums[i+1:]
-                    helper(soFar + [nums[i]], prefix + suffix)
+                    rest = prefix + suffix
+                    branch(path + cur, rest)
 
-        coll = []
-        helper([], nums)
-        return coll
+        permutations = []
+        branch([], nums)
+        return permutations
 ```
 
-```
-O(n!)
-```
-
-add a seen cache just for level to get rid of duplicates (a global cache won't work because it will throw out permutations)
+add a seen cache just for level to get rid of duplicates (a global cache won't work because it will throw out valid permutations)
 
 ```python
 class Solution:
