@@ -48,7 +48,7 @@ class Solution:
             # here anything that's not '1' acts as not relevant or visited already
             if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == '1':
                 grid[r][c] = 0 # sink/mark visited
-                dfs(r+1, c) ; dfs(r-1, c) ; dfs(r, c+1) ; dfs(r, c-1)
+                dfs(r+1,c) ; dfs(r-1,c) ; dfs(r,c+1) ; dfs(r,c-1)
 
         num_components = 0
         for r in range(len(grid)):
