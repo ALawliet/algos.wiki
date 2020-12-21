@@ -35,7 +35,7 @@ class Solution:
                 return
             else:
                 for i in range(idx, len(candidates)):
-                    helper(target - candidates[i], i, path + [candidates[i]]) # i not i+1 because we can use many times
+                    helper(target - candidates[i], i, path + [candidates[i]]) # i not i+1 because we can use many times, give the current number another chance, rather than moving on
         
         coll = []
         helper(target, 0, [])
