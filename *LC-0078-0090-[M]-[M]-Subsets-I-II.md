@@ -57,3 +57,31 @@ class Solution:
                 subsets.append(new_subset)
         return subsets
 ```
+
+![](https://java2blog.com/wp-content/uploads/2018/08/subsetHelperRecursion.jpg)
+
+```python
+Subsets 1
+def subsets1(self, nums):
+    res = []
+    self.dfs(sorted(nums), 0, [], res)
+    return res
+    
+def dfs(self, nums, index, path, res):
+    res.append(path)
+    for i in xrange(index, len(nums)):
+        self.dfs(nums, i+1, path+[nums[i]], res)
+Subsets II
+def subsetsWithDup(self, nums):
+    res = []
+    nums.sort()
+    self.dfs(nums, 0, [], res)
+    return res
+    
+def dfs(self, nums, index, path, res):
+    res.append(path)
+    for i in xrange(index, len(nums)):
+        if i > index and nums[i] == nums[i-1]:
+            continue
+        self.dfs(nums, i+1, path+[nums[i]], res)
+```
