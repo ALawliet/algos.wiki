@@ -31,7 +31,7 @@ class Solution:
         def helper(target, idx, path):
             if target == 0:
                 coll.append(path)
-            elif target < 0:
+            elif target < 0: # exceed the scope, stop exploration.
                 return
             else:
                 for i in range(idx, len(candidates)):
