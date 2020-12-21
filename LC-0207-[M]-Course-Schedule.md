@@ -1,10 +1,6 @@
 we want all nodes going from left to right, assuming there is no cycle
 
-topsort to collect all nodes in increasing departure time order in linear time
-
-or Kahn's indegree
-
-can also do DFS on a directed graph to detect a cycle
+topsort to collect all nodes in increasing departure time order in linear time with Kahn's indegree
 
 ```python
 from queue import Queue
@@ -36,4 +32,39 @@ class Solution:
                     
         return len(toposort) == numCourses
         # if len(toposort) != numCourses: return False # was only able to partial topo sort because there was a cycle
+```
+
+can also do DFS on a directed graph to detect a cycle
+
+in a DAG, if we re-visit (VISITING = -1 = gray) the SAME VERTEX on the SAME PATH (it's ok if they're on different paths) then this is a cycle
+```python
+UNVISITED = 0 # white
+VISITING = -1 # gray
+VISITED = 1 # black
+
+class Solution:
+    def canFinish(self, numCourses, prerequisites):
+        G = [[] for i in range(numCourses)]
+        visit = [UNVISITED for i in range(numCourses)]
+        
+        for edge in prerequisites:
+            parent, child = edge[0], edge[1]
+            G[parent].append(child)
+            
+        def dfs(i):
+            if visit[i] == VISITING: return False
+            if visit[i] == VISITED: return True # not needed but speeds up
+
+            visit[i] = VISITING
+            for neighbor in G[i]:
+                if dfs(neighbor) == False:
+                    return False
+            visit[i] = VISITED
+
+            return True
+        
+        for v in range(numCourses):
+            if dfs(v) == False:
+                return False
+        return True
 ```
