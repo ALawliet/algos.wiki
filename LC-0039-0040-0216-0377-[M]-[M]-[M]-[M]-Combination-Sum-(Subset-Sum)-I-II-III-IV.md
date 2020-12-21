@@ -31,10 +31,9 @@ class Solution:
                 return
             else:
                 for i in range(idx, len(candidates)):
-                    helper(target - candidates[i], i, path + [candidates[i]]) # i because we use many times
+                    helper(target - candidates[i], i, path + [candidates[i]]) # i not i+1 because we can use many times
         
         coll = []
-        candidates.sort()
         helper(target, 0, [])
         return coll
 ```
@@ -81,7 +80,7 @@ class Solution:
                     helper(target - candidates[i], i+1, path + [candidates[i]]) # i+1 because we can only use once
         
         coll = []
-        candidates.sort()
+        candidates.sort() # sort to skip dupes
         helper(target, 0, [])
         return coll
 ```
