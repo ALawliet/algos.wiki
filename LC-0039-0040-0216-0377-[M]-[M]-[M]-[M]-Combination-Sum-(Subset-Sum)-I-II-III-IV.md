@@ -2,6 +2,10 @@ a combination is a subset because order doesn't matter for both
 
 so this problem is similar to generate **Subsets** but with more conditions
 
+```
+I: The same number may be chosen from candidates an unlimited number of times. Two combinations are unique if the frequency of at least one of the chosen numbers is different.
+```
+
 ```python
 class Solution:
     def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
@@ -38,6 +42,10 @@ class Solution:
         return coll
 ```
 
+```
+II: Each number in candidates may only be used once in the combination.
+```
+
 each number can only be used once so we either exclude or sort and skip dupes
 
 the important difference to Combination Sum I is looping to create many branches for all the numbers vs. just include/exclude and moving to the next idx
@@ -64,7 +72,7 @@ class Solution:
         return coll
 ```
 
-or we can skip dupes cause it's sorted
+or we can skip dupes cause it's sorted (use this method)
 
 ```python
 class Solution:
