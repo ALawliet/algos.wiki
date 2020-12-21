@@ -26,7 +26,7 @@ immutable data structure n^2 creating a new string each level
 O(2^n*n + n^2)
 ```
 
-**THIS 2ND METHOD IS BETTER TO LEARN BECAUSE MORE ADAPTABLE TO OTHER PROBLEMS AND DOES NOT TLE**
+**THIS 2ND METHOD WITH SKIP POINTERS IS BETTER TO LEARN BECAUSE MORE ADAPTABLE TO OTHER PROBLEMS AND DOES NOT TLE**
 ![](https://java2blog.com/wp-content/uploads/2018/08/subsetHelperRecursion.jpg)
 
 ```python
