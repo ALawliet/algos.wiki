@@ -69,13 +69,13 @@ or we can skip dupes cause it's sorted
 ```python
 class Solution:
     def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
-        def helper(target, startidx, path):
+        def helper(target, idx, path):
             if target == 0:
                 coll.append(path)
             elif target < 0:
                 return
             else:
-                for i in range(startidx, len(candidates)):
+                for i in range(idx, len(candidates)):
                     if i > idx and candidates[i] == candidates[i-1]: continue # skip dupes
                     helper(target - candidates[i], i + 1, path + [candidates[i]]) # i + 1 because we can only use once
         
@@ -88,14 +88,14 @@ class Solution:
 ```python
 class Solution:
     def combinationSum3(self, k: int, n: int) -> List[List[int]]:
-        def helper(target, startidx, path):
+        def helper(target, idx, path):
             if target == 0:
               if len(path) == k:
                 coll.append(path)
             elif target < 0:
                 return
             else:
-                for i in range(startidx, 10):
+                for i in range(idx, 10):
                     helper(target - i, i + 1, path + [i])
         
         coll = []
