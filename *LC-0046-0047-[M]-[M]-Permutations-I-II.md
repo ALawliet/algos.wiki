@@ -34,23 +34,22 @@ class Solution:
         return permutations
 ```
 
-add a seen cache just for level to get rid of duplicates (a global cache won't work because it will throw out valid permutations)
+same level seen cache to get rid of duplicates (a global cache won't work because it will throw out valid permutations)
 
 ```python
 class Solution:
     def permuteUnique(self, nums: List[int]) -> List[List[int]]:
-        def helper(soFar, nums):
+        def branch(path, nums):
             if not nums:
-                coll.append(soFar)
+                permutations.append(path)
             else:
-                seen_in_level_cache = set()
+                seen = set() # same level
                 for i in range(len(nums)):
                     if not nums[i] in seen:
-                        prefix, suffix = nums[:i], nums[i+1:]
-                        helper(soFar + [nums[i]], prefix + suffix)
-                        seen_in_level_cache.add(nums[i])
+                        branch(path + [nums[i]], nums[:i] + nums[i+1:])
+                        seen.add(nums[i])
 
-        coll = []
-        helper([], nums)
-        return coll
+        permutations = []
+        branch([], nums)
+        return permutations 
 ```
