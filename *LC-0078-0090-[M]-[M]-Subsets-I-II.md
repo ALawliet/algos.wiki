@@ -68,7 +68,7 @@ class Solution:
                     dfs(path+[nums[i]], nums[i+1:])
                     dup.add(nums[i])
 
-        dfs([],nums)   
+        dfs([], nums)   
         return self.res
 ```
 
