@@ -3,16 +3,16 @@
 ```python
 class Solution:
     def subsets(self, nums: List[int]) -> List[List[int]]:
-        def helper(idx, soFar):
-            if idx == len(nums):
-                coll.append(soFar)
+        def branch(i, path):
+            if i == len(nums):
+                res.append(soFar)
             else:
-                helper(idx + 1, soFar) # exclude
-                helper(idx + 1, soFar + [nums[idx]]) # include
+                branch(i + 1, path)             # exclude
+                branch(i + 1, path + [nums[i]]) # include
             
-        coll = []
-        helper(0, [])
-        return coll
+        res = []
+        branch(0, [])
+        return res
 ```
 
 ```
