@@ -43,11 +43,11 @@ class Solution:
             if not nums:
                 permutations.append(path)
             else:
-                seen = set() # same level
+                level_cache = set() # same level
                 for i in range(len(nums)):
                     if not nums[i] in seen:
                         branch(path + [nums[i]], nums[:i] + nums[i+1:])
-                        seen.add(nums[i])
+                        level_cache.add(nums[i])
 
         permutations = []
         branch([], nums)
