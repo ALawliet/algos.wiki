@@ -46,9 +46,9 @@ class Solution:
                 level_cache = set() # same level
                 for i in range(len(nums)):
                     if not nums[i] in level_cache:
+                        level_cache.add(nums[i]) # mark visited
                         branch(path + [nums[i]], nums[:i] + nums[i+1:])
-                        level_cache.add(nums[i])
-
+                        
         permutations = []
         branch([], nums)
         return permutations 
