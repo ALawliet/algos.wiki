@@ -7,28 +7,24 @@ class Solution:
     def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
         toposort = []
 
-        G     = {i: [] for i in range(numCourses)}
-        indeg = {i: 0  for i in range(numCourses)}
-
-        for edge in prerequisites:
-            parent, child = edge[0], edge[1]
-            G[parent].append(child)
-            indeg[child] += 1
-
-        Q = deque()
-        for key in indeg:
-            if indeg[key] == 0:
-                Q.append(key)
-
+        adj = {i: [] for i in range(numCourses)}
+        indeg = {i: 0 for i in range(numCourses)}
+        
+        for u, v in prerequisites:
+            adj[u].append(v)
+            indeg[v] += 1
+            
+        Q = deque([i for i in indeg if indeg[i] == 0])
+        
         while Q:
-            node = Q.popleft()
-            toposort.append(node)
-            for neighbor in G[node]:
-                indeg[neighbor] -= 1
-                if indeg[neighbor] == 0:
-                    Q.append(neighbor)
+            u = Q.popleft()
+            toposort.append(u)
+            for v in adj[u]:
+                indeg[v] -= 1
+                if indeg[v] == 0: Q.append(v)
                     
         return len(toposort) == numCourses
+
         # if len(toposort) != numCourses: return False # was only able to partial topo sort because there was a cycle
 ```
 
