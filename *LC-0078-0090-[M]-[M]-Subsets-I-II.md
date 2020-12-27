@@ -29,17 +29,30 @@ O(2^n*n + n^2)
 **THIS 2ND METHOD WITH SKIP POINTERS IS BETTER TO LEARN BECAUSE MORE ADAPTABLE TO OTHER PROBLEMS AND DOES NOT TLE**
 ![](https://java2blog.com/wp-content/uploads/2018/08/subsetHelperRecursion.jpg)
 
+looks more like a DFS like this:
+```python
+ class Solution:
+    def subsets(self, nums: List[int]) -> List[List[int]]:
+        def dfs(parent, path):
+            res.append(path)
+            for neighbor in range(parent, len(nums)): # builds the next level in the tree
+                dfs(neighbor + 1, path + [nums[neighbor]])
+        res = []
+        dfs(0, [])
+        return res
+```
+
 ```python
 Subsets 1
 def subsets1(self, nums):
     res = []
-    self.dfs(nums, 0, [], res)
+    dfs(0, [])
     return res
     
-def dfs(self, nums, idx, path, res):
+def dfs(idx, path):
     res.append(path)
     for i in range(idx, len(nums)):
-        self.dfs(nums, i+1, path+[nums[i]], res)
+        dfs(i+1, path+[nums[i]])
 
 Subsets II
 def subsetsWithDup(self, nums):
