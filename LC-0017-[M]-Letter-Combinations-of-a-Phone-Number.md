@@ -27,10 +27,11 @@ class Solution:
         def branch(i, path):
             if len(path) == len(digits):
                 combinations.append(path)
-                return
             else:
-                for digit in phone[digits[i]]:
-                    branch(i + 1, path + digit)
+                node = digit
+                level = phone[digits[i]]
+                for node in level:
+                    branch(i + 1, path + node)
                    
         combinations = [] 
         if not digits: return []
