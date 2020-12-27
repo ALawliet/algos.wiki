@@ -7,7 +7,7 @@ class Solution:
     def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
         toposort = []
 
-        adj = {i: [] for i in range(numCourses)}
+        adj   = {i: [] for i in range(numCourses)}
         indeg = {i: 0 for i in range(numCourses)}
         
         for u, v in prerequisites:
@@ -38,27 +38,26 @@ VISITED = 1 # black
 
 class Solution:
     def canFinish(self, numCourses, prerequisites):
-        G = [[] for i in range(numCourses)]
-        visit = [UNVISITED for i in range(numCourses)]
+        adj   = {i: [] for i in range(numCourses)}
+        visit = {i: UNVISITED for i in range(numCourses)}
         
-        for edge in prerequisites:
-            parent, child = edge[0], edge[1]
-            G[parent].append(child)
+        for u, v in prerequisites:
+            adj[u].append(v)
             
-        def dfs(i):
-            if visit[i] == VISITING: return False
-            if visit[i] == VISITED: return True # not needed but speeds up
+        def dfs(u):
+            if visit[u] == VISITING: return False
+            if visit[u] == VISITED: return True # not needed but speeds up
 
-            visit[i] = VISITING
-            for neighbor in G[i]:
-                if dfs(neighbor) == False:
+            visit[u] = VISITING
+            for v in adj[u]:
+                if dfs(v) == False:
                     return False
-            visit[i] = VISITED
+            visit[u] = VISITED
 
             return True
         
-        for v in range(numCourses):
-            if dfs(v) == False:
+        for u in range(numCourses):
+            if dfs(u) == False:
                 return False
         return True
 ```
