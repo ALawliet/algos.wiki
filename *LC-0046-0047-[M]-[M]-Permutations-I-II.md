@@ -58,14 +58,14 @@ class Solution:
 def permuteUnique(self, nums):
     res = []
     nums.sort()
-    self.dfs(nums, [], res)
+    dfs(nums, [])
     return res
     
-def dfs(self, nums, path, res):
+def dfs(nums, path):
     if not nums:
         res.append(path)
     else:
         for i in range(len(nums)):
             if i > 0 and nums[i] == nums[i-1]: continue
-            self.dfs(nums[:i]+nums[i+1:], path+[nums[i]], res)
+            dfs(nums[:i] + nums[i+1:], path + [nums[i]])
 ```
