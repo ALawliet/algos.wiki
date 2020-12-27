@@ -72,7 +72,7 @@ class Solution:
         return coll
 ```
 
-or we can skip dupes cause it's sorted (use this method)
+or we can skip dupes cause it's sorted **(USE THIS METHOD)**
 
 ```python
 class Solution:
