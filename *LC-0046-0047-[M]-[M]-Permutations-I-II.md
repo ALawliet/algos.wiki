@@ -45,7 +45,7 @@ class Solution:
             else:
                 level_cache = set() # same level
                 for i in range(len(nums)):
-                    if not nums[i] in level_cache:
+                    if nums[i] not in level_cache:
                         level_cache.add(nums[i]) # mark visited
                         branch(path + [nums[i]], nums[:i] + nums[i+1:])
                         
