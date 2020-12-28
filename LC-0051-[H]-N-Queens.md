@@ -20,7 +20,7 @@ class Solution:
                     y = len(placed_cols) # imply row
                     can_place_vert = x not in placed_cols
                     can_place_diag = y-x not in yx_dif and y+x not in yx_sum
-                    if can_place_vert and can_place_diag : 
+                    if can_place_vert and can_place_diag: 
                         dfs(placed_cols + [x], yx_dif + [y-x], yx_sum + [y+x])  
         sols = []
         dfs([], [], [])
