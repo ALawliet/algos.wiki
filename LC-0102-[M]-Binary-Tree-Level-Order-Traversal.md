@@ -7,36 +7,32 @@ BFS
 #         self.val = x
 #         self.left = None
 #         self.right = None
-
-from queue import Queue
-
 class Solution:
     def levelOrder(self, root: TreeNode) -> List[List[int]]:
         if not root: return []
         
         levels = []
         
-        Q = Queue()
-        Q.put(root)
+        Q = deque([root])
         
-        while not Q.empty():
+        while Q:
             # enter the current level
-            level_size = Q.qsize()
+            level_size = len(Q)
 
-            level_nodes = []
+            nodes_in_level = []
             
             # range across the level
-            for i in range(level_size):
-                node = Q.get()
+            for _ in range(level_size):
+                node = Q.popleft()
 
-                level_nodes.append(node.val)
+                nodes_in_level.append(node.val)
                 
                 if node.left:
-                    Q.put(node.left)
+                    Q.append(node.left)
                 if node.right:
-                    Q.put(node.right)
+                    Q.append(node.right)
                     
-            levels.append(level_nodes)
+            levels += nodes_in_level
             
         return levels
 ```
