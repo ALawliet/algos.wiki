@@ -15,24 +15,24 @@ class Solution:
         visited = set()
         level = dict()
         
-        def bfs_has_cycle_cross_edge(v):
-            Q = deque([v])
-            visited.add(v)
-            level[v] = 0
+        def bfs_detect_cycle_cross_edge(u):
+            Q = deque([u])
+            visited.add(u)
+            level[u] = 0 #
             while Q:
-                node = Q.popleft()
-                for neighbor in G[node]:
-                    if neighbor not in visited:
-                        visited.add(neighbor)
-                        level[neighbor] = level[node] + 1
-                        Q.append(neighbor)
+                u = Q.popleft()
+                for v in G[u]: # neighbors
+                    if v not in visited:
+                        visited.add(v)
+                        level[v] = level[u] + 1 #
+                        Q.append(v)
                     else:
-                        if level[neighbor] == level[node]: return True
+                        if level[v] == level[u]: return True #
             return False
         
-        for v in range(n):
-            if v not in visited:
-                if bfs_has_cycle_cross_edge(v): return False
+        for u in range(n):
+            if u not in visited:
+                if bfs_detect_cycle_cross_edge(u): return False
         return True
 ```
 
