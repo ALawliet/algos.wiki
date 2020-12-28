@@ -1,7 +1,8 @@
 https://www.youtube.com/watch?v=wGbuCyNpxIg
 
 - it helps to think of this problem in terms of row = y and col = x
-- we are done when we have placed all the cols to the size of the board
+- backtracking DFS with 3 arrays: solutions[], diagonals[], anti-diagonals[] 
+- we are done with a solution when we have placed all the cols to the size of the board
 - else we loop through the cols (x) and keep track of the ones we can place
 - so we know what the row we are on (y) as the len of the solution so far
 - we check vertical placements by simply checking they are not in a col (x) we have already placed
