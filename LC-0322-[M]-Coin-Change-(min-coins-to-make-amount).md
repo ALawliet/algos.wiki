@@ -49,8 +49,8 @@ class Solution():
             
             for denom in coins:
                 if amt - denom < 0: break # or just continue if unsorted
-                includeCoin = minCoinsToMake(amt - denom) + 1
-                minCoins = min(minCoins, includeCoin)
+                minIfIncludeCoin = minCoinsToMake(amt - denom) + 1
+                minCoins = min(minCoins, minIfIncludeCoin)
                 
             memo[amt] = minCoins
             return minCoins
