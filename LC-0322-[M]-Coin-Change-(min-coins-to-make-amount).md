@@ -2,6 +2,8 @@ for coin problems, remember to loop through the denoms, and think about the case
 
 each coin we add we +1
 
+if we want to make 10 with 1,2,5, what is the min of making 10-1=9 (3), 10-2=8 (3), 10-5=5 (1)? choose 5 (1) then +1 to add the current coin = 2
+
 ```python
 class Solution:
     def coinChange(self, coins: List[int], amount: int) -> int:
