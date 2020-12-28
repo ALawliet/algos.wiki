@@ -35,5 +35,5 @@ class Solution:
             suffix = '.' * (n_cols - 1 - x)
             return f'{prefix}Q{suffix}'
         
-        return [[parseRow(x) for x in placed_cols] for placed_cols in sols]
+        return [ [parseRow(x) for x in placed_cols] for placed_cols in sols]
 ```
