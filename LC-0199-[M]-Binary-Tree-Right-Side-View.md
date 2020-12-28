@@ -12,10 +12,10 @@ class Solution:
         while Q:
             w = len(Q)
             
+            level = []
             for _ in range(w):
                 node = Q.popleft()
                 
-                level = []
                 level += node.val,
                 
                 if node.left:
@@ -25,5 +25,23 @@ class Solution:
                     
             res += level[-1],
             
+        return res
+```
+
+you actually don't need to store the whole level because the rightmost is always the last one it got
+```python
+class Solution:
+    def rightSideView(self, root: TreeNode) -> List[int]:
+        if not root: return []
+        res = []
+        Q = deque([root])
+        while Q:
+            lastVal = None
+            for _ in range(len(Q)):
+                node = Q.popleft()
+                lastVal = node.val
+                if node.left:  Q.append(node.left)
+                if node.right: Q.append(node.right)
+            res.append(lastVal)
         return res
 ```
