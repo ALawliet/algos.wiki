@@ -24,14 +24,38 @@ class Solution:
         return T[-1] if T[-1] != float('inf') else -1
 
     def short(self, coins: List[int], amount: int) -> int:
-        T = [float('inf')] * (amount + 1)
+        T = [math.inf] * (amount + 1)
         
         T[0] = 0
 
         for denom in coins:
-          for i in range(1, amount + 1):
-            if denom < i:
-              T[i] = min(T[i], T[i-denom] + 1)
+          for amt in range(1, amount + 1):
+            if denom < amt:
+              T[amt] = min(T[amt], T[amt-denom] + 1)
             
-        return T[-1] if T[-1] != float('inf') else -1
+        return T[-1] if T[-1] != math.inf else -1
+```
+
+```python
+class Solution():
+    def coinChange(self, coins, amount):
+        coins.sort()
+        memo = {0: 0}
+        
+        def minCoinsToMake(amount):
+            if amount in memo: return memo[amount]
+            
+            minCoins = math.inf
+            
+            for denom in coins:
+                if amount - denom < 0: break # or just continue if unsorted
+                includeCoin = minCoinsToMake(amount - denom) + 1
+                minCoins = min(minCoins, includeCoin)
+                
+            memo[amount] = minCoins
+            return minCoins
+        
+        res = minCoinsToMake(amount)
+        if res == math.inf: return -1
+        return res
 ```
