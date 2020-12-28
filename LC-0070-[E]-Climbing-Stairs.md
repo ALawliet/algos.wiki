@@ -1,7 +1,7 @@
 prereq: [Fibonacci Number](https://github.com/codewithsenpai/algos/wiki/LC-509-%5BE%5D-Fibonacci-Number)
 ***
 
-if we're at stair 5, we could only have come from stair 4 (+1) or stair 3 (+2), so how many ways were there to get to stair 4 and 3?
+if we're at stair 5, we could only have come from stair 5-1 = 4 (+1) or stair 5-2 = 3 (+2), so how many ways were there to get to stair 4 and 3?
 
 ```python
 class Solution:
