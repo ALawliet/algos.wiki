@@ -1,5 +1,7 @@
 https://www.youtube.com/watch?v=wGbuCyNpxIg
 
+---
+
 - it helps to think of this problem in terms of row = y and col = x
 - backtracking DFS with 3 arrays: solutions[], diagonals[], anti-diagonals[] 
 - we are done with a solution when we have placed all the cols to the size of the board
@@ -8,6 +10,8 @@ https://www.youtube.com/watch?v=wGbuCyNpxIg
 - we check vertical placements by simply checking they are not in a col (x) we have already placed
 - we check diagonal placements by using y = mx + b, solving for `y = 1x + b => y - x = b` and `y = -1x + b => y + x = b`, making sure the next `y and x = b` does not fall on the same diagonal line
 - then return the cols for each solution with some prefix-suffix parsing
+
+---
 
 ```python
 class Solution:
