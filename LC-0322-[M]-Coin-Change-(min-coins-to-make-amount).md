@@ -26,6 +26,8 @@ class Solution:
         return T[-1] if T[-1] != float('inf') else -1
 ```
 
+amount +1 to include making 0 
+
 ```python
     def short(self, coins: List[int], amount: int) -> int:
         T = [math.inf] * (amount + 1)
