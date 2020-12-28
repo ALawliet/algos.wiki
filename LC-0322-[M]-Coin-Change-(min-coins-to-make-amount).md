@@ -42,17 +42,17 @@ class Solution():
         coins.sort()
         memo = {0: 0}
         
-        def minCoinsToMake(amount):
-            if amount in memo: return memo[amount]
+        def minCoinsToMake(amt):
+            if amt in memo: return memo[amt]
             
             minCoins = math.inf
             
             for denom in coins:
-                if amount - denom < 0: break # or just continue if unsorted
-                includeCoin = minCoinsToMake(amount - denom) + 1
+                if amt - denom < 0: break # or just continue if unsorted
+                includeCoin = minCoinsToMake(amt - denom) + 1
                 minCoins = min(minCoins, includeCoin)
                 
-            memo[amount] = minCoins
+            memo[amt] = minCoins
             return minCoins
         
         res = minCoinsToMake(amount)
