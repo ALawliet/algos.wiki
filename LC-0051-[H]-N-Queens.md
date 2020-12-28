@@ -21,13 +21,19 @@ class Solution:
             if len(placed_cols) == n_cols:
                 sols.append(placed_cols)
             else:
-                for x in range(n_cols): # loop cols
-                    y = len(placed_cols) # imply row
+                for x in range(n_cols): # col
+                    y = len(placed_cols) # row
                     can_place_vert = x not in placed_cols
                     can_place_diag = y-x not in yx_dif and y+x not in yx_sum
-                    if can_place_vert and can_place_diag: 
+                    if can_place_vert and can_place_diag : 
                         dfs(placed_cols + [x], yx_dif + [y-x], yx_sum + [y+x])  
         sols = []
         dfs([], [], [])
-        return [ [f"{'.'*x}Q{'.'*(n_cols-1-x)}" for x in placed_cols] for placed_cols in sols]
+        
+        def parseRow(x):
+            prefix = '.' * x
+            suffix = '.' * (n_cols - 1 - x)
+            return f'{prefix}Q{suffix}'
+        
+        return [[parseRow(x) for x in placed_cols] for placed_cols in sols]
 ```
