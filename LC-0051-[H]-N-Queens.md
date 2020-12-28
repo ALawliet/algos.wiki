@@ -1,22 +1,28 @@
 https://www.youtube.com/watch?v=wGbuCyNpxIg
 
-`cols` represents the placements of queens in those columns, so we cannot have another queen in the same column
-
-if we are at `r,c` then choosing a next `p,q` where `p+q=r+c` or `p-q=r-c` is invalid, so we can use this to check diagonals
+- it helps to think of this problem in terms of row = y and col = x
+- we are done when we have placed all the cols to the size of the board
+- else we loop through the cols (x) and keep track of the ones we can place
+- so we know what the row we are on (y) as the len of the solution so far
+- we check vertical placements by simply checking they are not in a col (x) we have already placed
+- we check diagonal placements by using y = mx + b, solving for `y = 1x + b => y - x = b` and `y = -1x + b => y + x = b`, making sure the next `y and x = b` does not fall on the same diagonal line
+- then return the cols for each solution with some prefix-suffix parsing
 
 ```python
 class Solution:
     def solveNQueens(self, n):
-        def helper(cols, rc_sum, rc_dif):
-            r = len(cols)
-            if r == n:
-                res.append(cols)
+        n_rows = n_cols = n
+        def dfs(placed_cols, yx_dif, yx_sum):
+            if len(placed_cols) == n_cols:
+                sols.append(placed_cols)
             else:
-                for c in range(n):
-                    if c not in cols and r+c not in rc_sum and r-c not in rc_dif: 
-                        helper(cols+[c], rc_sum+[r+c], rc_dif+[r-c])  
-            
-        res = []
-        helper([],[],[])
-        return [ ['.'*c + 'Q' + '.'*(n-c-1) for c in grid] for grid in res]
+                for x in range(n_cols): # loop cols
+                    y = len(placed_cols) # imply row
+                    can_place_vert = x not in placed_cols
+                    can_place_diag = y-x not in yx_dif and y+x not in yx_sum
+                    if can_place_vert and can_place_diag : 
+                        dfs(placed_cols + [x], yx_dif + [y-x], yx_sum + [y+x])  
+        sols = []
+        dfs([], [], [])
+        return [ [f"{'.'*x}Q{'.'*(n_cols-1-x)}" for x in placed_cols] for placed_cols in sols]
 ```
