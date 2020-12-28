@@ -26,6 +26,25 @@ the trickiest part of this problem is just keeping the indexes straight :P
 
 ---
 
+similar to LIS
+```python
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        n = len(s)
+        
+        T = [False] * (n+1)
+        T[0] = True
+
+        for r in range(1, n+1):
+            for l in range(r):
+                if T[l] and s[l:r] in wordDict:
+                    T[r] = True
+                    break
+                    
+        return T[-1]
+    
+```
+
 ```python
 class Solution:
     def wordBreak(self, s: str, wordDict: List[str]) -> bool:
