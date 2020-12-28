@@ -28,7 +28,7 @@ class Solution:
         return res
 ```
 
-you actually don't need to store the whole level because the rightmost is always the last one it got
+you actually don't need to store the whole level because the rightmost is always the last one the queue, which is the last one in the level in each iteration of the for loop
 ```python
 class Solution:
     def rightSideView(self, root: TreeNode) -> List[int]:
