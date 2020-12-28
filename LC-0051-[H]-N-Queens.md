@@ -8,7 +8,7 @@ https://www.youtube.com/watch?v=wGbuCyNpxIg
 - else we loop through the cols (x) and keep track of the ones we can place
 - so we know what the row we are on (y) as the len of the solution so far
 - we check vertical placements by simply checking they are not in a col (x) we have already placed
-- we check diagonal placements by using y = mx + b, solving for `y = 1x + b => y - x = b` and `y = -1x + b => y + x = b`, making sure the next `y and x = b` does not fall on the same diagonal line
+- we check diagonal placements by using y = mx + b, solving for diagonals: `y = 1x + b => y - x = b` and anti-diagonals: `y = -1x + b => y + x = b`, making sure the next `y and x = b` does not fall on the same diagonal line
 - then return the cols for each solution with some prefix-suffix parsing
 
 ---
