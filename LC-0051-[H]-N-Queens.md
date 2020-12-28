@@ -17,6 +17,7 @@ https://www.youtube.com/watch?v=wGbuCyNpxIg
 class Solution:
     def solveNQueens(self, n):
         n_rows = n_cols = n
+
         def dfs(placed_cols, yx_dif, yx_sum):
             if len(placed_cols) == n_cols:
                 sols.append(placed_cols)
