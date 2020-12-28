@@ -29,20 +29,20 @@ S: O(1)
 ```python
 class Solution:
     def validPalindrome(self, s: str) -> bool:
+        def isValid(i, j):
+            while i < j:
+                if s[i] == s[j]:
+                    i += 1 ; j -= 1
+                else:
+                    return False
+            return True
+
         n = len(s)
         i, j = 0, n - 1
         while i < j:
             if s[i] == s[j]:
                 i += 1 ; j -= 1
             else:
-                return self.isValid(s, i+1, j) or self.isValid(s, i, j-1)
-        return True
-    
-    def isValid(self, s, i, j):
-        while i < j:
-            if s[i] == s[j]:
-                i += 1 ; j -= 1
-            else:
-                return False
+                return isValid(i+1, j) or isValid(i, j-1)
         return True
 ```
