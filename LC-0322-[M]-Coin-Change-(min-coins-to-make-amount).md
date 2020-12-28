@@ -22,7 +22,9 @@ class Solution:
                 T[i] = T[r] + 1
             
         return T[-1] if T[-1] != float('inf') else -1
+```
 
+```python
     def short(self, coins: List[int], amount: int) -> int:
         T = [math.inf] * (amount + 1)
         
