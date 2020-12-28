@@ -32,7 +32,7 @@ class Solution:
                 if node.right:
                     Q.append(node.right)
                     
-            levels += nodes_in_level
+            levels.append(nodes_in_level)
             
         return levels
 ```
