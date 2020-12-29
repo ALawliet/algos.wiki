@@ -1,3 +1,5 @@
+here note the max answer is not at [-1] but the max of the DP table
+
 ```python
 class Solution():
     def lengthOfLIS(self, nums):
