@@ -15,10 +15,11 @@ class Solution:
         visited = set()
         level = dict()
         
-        def bfs_detect_cycle_cross_edge(i):
+        def bfs_detect_cycle_crossedge(i):
             Q = deque([i])
             visited.add(i)
             level[i] = 0 #
+
             while Q:
                 u = Q.popleft()
                 for v in G[u]: # neighbors
@@ -32,7 +33,7 @@ class Solution:
         
         for i in range(n):
             if i not in visited:
-                if bfs_detect_cycle_cross_edge(i): return False
+                if bfs_detect_cycle_crossedge(i): return False
         return True
 ```
 
