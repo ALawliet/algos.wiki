@@ -22,11 +22,13 @@ class Solution:
 
             while Q:
                 u = Q.popleft()
+
                 for v in G[u]: # neighbors
                     if v not in visited:
                         visited.add(v)
                         level[v] = level[u] + 1 #
                         Q.append(v)
+
                     else:
                         if level[v] == level[u]: return True #
             return False
