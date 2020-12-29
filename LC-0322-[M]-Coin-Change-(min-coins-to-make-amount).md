@@ -36,16 +36,16 @@ amount +1 to include making 0
 
         for denom in coins:
           for amt in range(1, amount + 1):
-            if denom < amt:
+            if amt - denom >= 0: # very important!
               T[amt] = min(T[amt], T[amt-denom] + 1)
             
-        return T[-1] if T[-1] != math.inf else -1
+        if T[-1] == math.inf: return -1
+        return T[-1]
 ```
 
 ```python
 class Solution():
     def coinChange(self, coins, amount):
-        coins.sort()
         memo = {0: 0}
         
         def minCoinsToMake(amt):
@@ -54,9 +54,9 @@ class Solution():
             minCoins = math.inf
             
             for denom in coins:
-                if amt - denom < 0: break # or just continue if unsorted
-                minIfIncludeCoin = minCoinsToMake(amt - denom) + 1
-                minCoins = min(minCoins, minIfIncludeCoin)
+                if amt - denom >= 0:
+                    minIfIncludeCoin = minCoinsToMake(amt - denom) + 1
+                    minCoins = min(minCoins, minIfIncludeCoin)
                 
             memo[amt] = minCoins
             return minCoins
