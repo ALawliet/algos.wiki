@@ -23,18 +23,21 @@ words = ["Billion", "Million", "Thousand", "Hundred", "Ninety", "Eighty", "Seven
 class Solution:
     def numberToWords(self, num: int) -> str:
         if num == 0: return 'Zero'
-        return self.helper(num)
+        return r(num)
     
-    def helper(self, num):
+    def r(num):
         res = ''
 
         for i, word in zip(ints, words):
             if num >= i:
                 div, mod = divmod(num, i)
 
-                if i >= 100: res += self.helper(div) + ' '
+                if i >= 100:
+                    res += r(div) + ' '
+
                 res += word + ' '
-                res += self.helper(mod)
+
+                res += r(mod)
 
                 break # just use the first that num divides into
 
