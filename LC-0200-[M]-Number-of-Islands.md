@@ -9,7 +9,7 @@ if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == '1': # keep go
 
 
 ```python
-dirs = {
+DIRS = {
     'U': (+1,0),
     'D': (-1,0),
     'L': (0,-1),
@@ -28,8 +28,8 @@ class Solution:
                 connected = grid[r][c] == '1'
                 if connected:
                     grid[r][c] = 0 # sink/mark visited
-                    for dir in dirs.values():
-                        nr, nc = r + dir[0], c + dir[1]
+                    for dir, coord in DIRS:
+                        nr, nc = r + coord[0], c + coord[1]
                         dfs(nr, nc)
                       
         for r in range(n_rows):
