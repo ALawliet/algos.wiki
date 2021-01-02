@@ -6,6 +6,18 @@
 
 ```python
 class Solution:
+    def toposort(self, adj, indeg):
+        res = []
+        Q = deque([c for c in indeg if indeg[c] == 0])
+        while Q:
+            u = Q.popleft()
+            res.append(u)
+            for v in adj[u]:
+                indeg[v] -= 1
+                if indeg[v] == 0:
+                    Q.append(v)
+        return res
+    
     def alienOrder(self, words: List[str]) -> str:
         adj = defaultdict(set)
         indeg = {c: 0 for w in words for c in w}
@@ -19,19 +31,11 @@ class Solution:
                     break
             else:
                 if not len(w1) <= len(w2): return ''
+                
+        order = self.toposort(adj, indeg)
 
-        toposort = []
-        Q = deque([c for c in indeg if indeg[c] == 0])
-        while Q:
-            u = Q.popleft()
-            toposort.append(u)
-            for v in adj[u]:
-                indeg[v] -= 1
-                if indeg[v] == 0:
-                    Q.append(v)
-
-        if len(toposort) != len(indeg): return ''
-        return ''.join(toposort)
+        if len(order) != len(indeg): return ''
+        return ''.join(order)
 ```
 
 ```python
