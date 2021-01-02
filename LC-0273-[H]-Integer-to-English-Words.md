@@ -20,8 +20,10 @@ class Solution:
         for i in range(len(ints)):
             if num >= ints[i]:
                 q, r = divmod(num, ints[i])
-                numOver100 = self.helper(q) + ' ' if ints[i] >= 100 else ''
-                res = numOver100 +  words[i] + ' ' + self.helper(r)
+                numAtLeast100 = ''
+                if ints[i] >= 100: numAtLeast100 = self.helper(q) + ' '
+                numRemainder = self.helper(r)
+                res = numAtLeast100 + words[i] + ' ' + numRemainder
                 break # just use the biggest num that divides
         return res.strip()
 ```
