@@ -6,6 +6,7 @@ so this problem is similar to generate **Subsets** but with more conditions
 I: The same number may be chosen from candidates an unlimited number of times. Two combinations are unique if the frequency of at least one of the chosen numbers is different.
 ```
 
+BAD
 ```python
 class Solution:
     def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
@@ -25,6 +26,8 @@ class Solution:
 ```
 
 but the trick to get uniques without double sorting is to sort just once at the beginning then keep track of the start index we used so we can scan for any frequency of that first then completely move on to the next digit
+
+GOOD
 ```python
 class Solution:
     def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
@@ -50,7 +53,7 @@ each number can only be used once so we either exclude or sort and skip dupes
 
 the important difference to Combination Sum I is looping to create many branches for all the numbers vs. just include/exclude and moving to the next idx
 
-THIS SOLUTION IS NOT GOOD BECAUSE TLE
+BAD (TLE)
 ```python
 class Solution:
     def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
@@ -74,6 +77,7 @@ class Solution:
 
 or we can skip dupes cause it's sorted **(USE THIS METHOD)**
 
+GOOD
 ```python
 class Solution:
     def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
