@@ -7,16 +7,16 @@
 ```python
 class Solution:
     def toposort(self, adj, indeg):
-        res = []
+        order = []
         Q = deque([c for c in indeg if indeg[c] == 0])
         while Q:
             u = Q.popleft()
-            res.append(u)
+            order.append(u)
             for v in adj[u]:
                 indeg[v] -= 1
                 if indeg[v] == 0:
                     Q.append(v)
-        return res
+        return order
     
     def alienOrder(self, words: List[str]) -> str:
         adj = defaultdict(set)
