@@ -4,15 +4,16 @@ class Solution:
         ans = deque()
         
         n = max(len(a), len(b))
-        a, b = a.zfill(n), b.zfill(n)
+        a = list(a.zfill(n))
+        b = list(b.zfill(n))
         
         carry = 0
         
-        for i in range(n - 1, -1, -1):
+        while a or b:
             top = bot = 0
-            if a[i] == '1':
+            if a.pop() == '1':
                 top = 1
-            if b[i] == '1':
+            if b.pop() == '1':
                 bot = 1
                 
             carry, value = divmod(top + bot + carry, 2)
