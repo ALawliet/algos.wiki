@@ -2,6 +2,8 @@ we want all nodes going from left to right, assuming there is no cycle
 
 topsort to collect all nodes in increasing departure time order in linear time with Kahn's indegree
 
+pay attention to the ordering e.g. [0,1] means you gotta take course 1 before course 0 so you either build indegrees with 0->1 and reverse the toposort at the end or do 1->0
+
 ```python
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
