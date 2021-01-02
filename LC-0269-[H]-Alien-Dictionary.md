@@ -7,31 +7,31 @@
 ```python
 class Solution:
     def alienOrder(self, words: List[str]) -> str:
-        neighbors = defaultdict(set)
-        indegree = Counter({c:0 for word in words for c in word})
+        adj = defaultdict(set)
+        indeg = Counter({c:0 for word in words for c in word})
 
         for w1, w2 in zip(words, words[1:]):
             for c1, c2 in zip(w1, w2):
                 if c1 != c2:
-                    if c2 not in neighbors[c1]:
-                        neighbors[c1].add(c2)
-                        indegree[c2] += 1
+                    if c2 not in adj[c1]:
+                        adj[c1].add(c2)
+                        indeg[c2] += 1
                     break
             else:
                 if not len(w1) <= len(w2): return ''
 
-        output = []
-        Q = deque([c for c in indegree if indegree[c] == 0])
+        toposort = []
+        Q = deque([c for c in indeg if indeg[c] == 0])
         while Q:
-            node = Q.popleft()
-            output.append(node)
-            for neighbor in neighbors[node]:
-                indegree[neighbor] -= 1
-                if indegree[neighbor] == 0:
-                    Q.append(neighbor)
+            u = Q.popleft()
+            toposort.append(u)
+            for v in adj[u]:
+                indeg[v] -= 1
+                if indeg[v] == 0:
+                    Q.append(v)
 
-        if len(output) < len(indegree): return ''
-        return ''.join(output)
+        if len(toposort) != len(indeg): return ''
+        return ''.join(toposort)
 ```
 
 ```python
