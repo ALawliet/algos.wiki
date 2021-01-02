@@ -23,12 +23,9 @@ class Solution:
             if num >= i:
                 div, mod = divmod(num, i)
 
-                numAtLeast100 = ''
-                if i >= 100: numAtLeast100 = self.helper(div) + ' '
-
-                numRemainder = self.helper(mod)
-
-                res = numAtLeast100 + word + ' ' + numRemainder
+                if i >= 100: res += self.helper(div) + ' '
+                res += word + ' '
+                res += self.helper(mod)
 
                 break # just use the first that num divides into
 
