@@ -19,7 +19,7 @@ T: O(n!)
 ```python
 class Solution:
     def permute(self, nums: List[int]) -> List[List[int]]:
-        def helper(path, nums):
+        def branch(path, nums):
             if not nums:
                 permutations.append(path)
             else:
@@ -27,7 +27,7 @@ class Solution:
                     cur = nums[i]
                     prefix, suffix = nums[:i], nums[i+1:]
                     rest = prefix + suffix
-                    branch(path + cur, rest)
+                    branch(path + [cur], rest)
 
         permutations = []
         branch([], nums)
