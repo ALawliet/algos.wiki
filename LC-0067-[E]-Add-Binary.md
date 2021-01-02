@@ -16,9 +16,9 @@ class Solution:
             if b.pop() == '1':
                 bot = 1
                 
-            carry, value = divmod(top + bot + carry, 2)
+            carry, drop = divmod(top + bot + carry, 2)
                 
-            if value == 1:
+            if drop == 1:
                 ans.appendleft('1')
             else:
                 ans.appendleft('0')
