@@ -14,9 +14,11 @@ S: O(max(n1+n2))
 ```python
 class Solution:
     def addStrings(self, num1: str, num2: str) -> str:
+        res = deque()
+
         nums1 = list(num1)
         nums2 = list(num2)
-        res = deque()
+        
         carry = 0
         
         while nums1 or nums2:
