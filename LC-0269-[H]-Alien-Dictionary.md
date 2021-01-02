@@ -8,7 +8,7 @@
 class Solution:
     def alienOrder(self, words: List[str]) -> str:
         adj = defaultdict(set)
-        indeg = Counter({c: 0 for c in w for w in words})
+        indeg = {c: 0 for w in words for c in w}
 
         for w1, w2 in zip(words, words[1:]):
             for c1, c2 in zip(w1, w2):
