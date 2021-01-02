@@ -1,4 +1,4 @@
-- a map of the possible ints and a map of the possible words
+- a map of the possible ints and a map of the possible words, remember to include the teens
 - try to divide (/) the biggest number we can with recursion
 - consider >= 100 because "one hundred"/"one thousand" vs. "eighty"/"ninety"
 - then include the remainder (%) with recursion
@@ -17,13 +17,13 @@ class Solution:
     
     def helper(self, num):
         res = ''
-        for i in range(len(ints)):
-            if num >= ints[i]:
-                q, r = divmod(num, ints[i])
+        for i, word in zip(ints, words):
+            if num >= i:
+                q, r = divmod(num, i)
                 numAtLeast100 = ''
-                if ints[i] >= 100: numAtLeast100 = self.helper(q) + ' '
+                if i >= 100: numAtLeast100 = self.helper(q) + ' '
                 numRemainder = self.helper(r)
                 res = numAtLeast100 + words[i] + ' ' + numRemainder
-                break # just use the biggest num that divides
+                break # just use the first that num divides into
         return res.strip()
 ```
