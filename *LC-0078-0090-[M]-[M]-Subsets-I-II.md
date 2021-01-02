@@ -52,7 +52,7 @@ def subsets1(self, nums):
 def dfs(idx, path):
     res.append(path)
     for i in range(idx, len(nums)):
-        dfs(i+1, path+[nums[i]])
+        dfs(i+1, path + [nums[i]])
 
 Subsets II
 def subsetsWithDup(self, nums):
@@ -65,7 +65,7 @@ def dfs(self, nums, idx, path, res):
     res.append(path)
     for i in range(idx, len(nums)):
         if i > idx and nums[i] == nums[i-1]: continue
-        self.dfs(nums, i+1, path+[nums[i]], res)
+        self.dfs(nums, i+1, path + [nums[i]], res)
 ```
 
 why does this level cache require sorted whereas permutations does not? draw the trees
