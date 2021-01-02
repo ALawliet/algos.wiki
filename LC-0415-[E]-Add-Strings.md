@@ -16,20 +16,20 @@ class Solution:
     def addStrings(self, num1: str, num2: str) -> str:
         res = deque()
 
-        nums1 = list(num1)
-        nums2 = list(num2)
+        a = list(num1)
+        b = list(num2)
         
         carry = 0
         
-        while nums1 or nums2:
+        while a or b:
             top = bot = 0
-            if nums1:
+            if a:
                 top = ord(nums1.pop()) - ord('0')
-            if nums2:
+            if b:
                 bot = ord(nums2.pop()) - ord('0')
                 
-            # carry, value = divmod(top + bot + carry, 10)
-            value = (top + bot + carry) % 10 # must come first
+            # carry, drop = divmod(top + bot + carry, 10)
+            drop = (top + bot + carry) % 10 # must come first
             carry = (top + bot + carry) // 10
             
             res.appendleft(value)
