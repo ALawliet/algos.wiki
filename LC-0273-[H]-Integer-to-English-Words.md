@@ -5,13 +5,13 @@
 - then include the remainder (%) with recursion
 - test with number over 100 to cover cases e.g. 152 => "one hundred fifty two"
 
----
-
 ```python
 div, mod = divmod(num, i)
 r(div)+' ' + word+' ' + r(mod)
 ^ if i >= 100
 ```
+
+---
 
 ```python
 ints = [1000000000, 1000000, 1000, 100, 90, 80, 70, 60, 50, 40, 30, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
