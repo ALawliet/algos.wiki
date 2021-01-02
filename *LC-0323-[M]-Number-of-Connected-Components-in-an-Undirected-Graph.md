@@ -1,22 +1,23 @@
 ```python
 class Solution:
     def countComponents(self, n: int, edges: List[List[int]]) -> int:
-        G = {v: set() for v in range(n)}
-        for v1, v2 in edges:
-            G[v1].add(v2) ; G[v2].add(v1)
+        G = {i: set() for i in range(n)}
+
+        for u, v in edges:
+            G[u].add(v) ; G[v].add(u)
             
-        def dfs(node):
-            visited.add(node)
-            for neighbor in G[node]:
-                if neighbor not in visited:
-                    dfs(neighbor)
+        def dfs(u):
+            visited.add(u)
+            for v in G[u]:
+                if v not in visited:
+                    dfs(v)
                     
         visited = set()
         num_components = 0
-        for v in range(n):
-            if v not in visited:
+        for i in range(n):
+            if i not in visited:
                 num_components += 1
-                dfs(v)
+                dfs(i)
         return num_components
 ```
 
