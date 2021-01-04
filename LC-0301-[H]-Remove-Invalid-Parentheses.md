@@ -55,6 +55,8 @@ class Solution:
             levelQ = nextLevelQ
 ```
 
+Great idea! I think it is more clear if you can process all candidate strings with same length at one time.
+
 ```java
 public class Solution {
     public List<String> removeInvalidParentheses(String s) {
