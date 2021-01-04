@@ -1,19 +1,21 @@
+instantiate the SparseVectors with maps of index => non-zero number and only compute those indexes
+
 ```python
 class SparseVector:
     def __init__(self, nums: List[int]):
         self.nonzeros = {}
-        for i, n in enumerate(nums):
-            if n != 0:
-                self.nonzeros[i] = n              
+        for i, x in enumerate(nums):
+            if x != 0:
+                self.nonzeros[i] = x
 
     def dotProduct(self, other: 'SparseVector') -> int:
-        result = 0
+        res = 0
         # iterate through each non-zero element in this sparse vector
         # update the dot product if the corresponding index has a non-zero value in the other vector
-        for i, n in self.nonzeros.items():
+        for i, x in self.nonzeros.items():
             if i in other.nonzeros:
-                result += n * other.nonzeros[i]
-        return result
+                res += x * other.nonzeros[i]
+        return res
 ```
 
 ```python
