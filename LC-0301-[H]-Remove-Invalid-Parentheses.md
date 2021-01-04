@@ -56,23 +56,36 @@ class Solution:
 ```
 
 ```java
-   while (!queue.isEmpty()) {
+public class Solution {
+    public List<String> removeInvalidParentheses(String s) {
+      List<String> res = new ArrayList<>();
+      
+      // sanity check
+      if (s == null) return res;
+      
+      Set<String> visited = new HashSet<>();
+      Queue<String> queue = new LinkedList<>();
+      
+      // initialize
+      queue.add(s);
+      visited.add(s);
+      
+      boolean found = false;
+      
+    while (!queue.isEmpty()) {
         int size = queue.size();
-
         for (int i = 0; i < size; i++) {
             String cur = queue.remove();
-
             // Valid
             if (isValid(cur)) {
-                reached = true;
+                found = true;
                 res.add(cur);
             }
-
             // Not Valid Then Delete 
-            if (!reached) {
+            if (!found) {
                 for (int j = 0; j < cur.length(); j++) {
                     if (cur.charAt(j) != '(' && cur.charAt(j) != ')') continue;
-                    String newStr = cur.substring(0, j) + cur.substring(j + 1); // rest = prefix + suffix
+                    String newStr = cur.substring(0, j) + cur.substring(j + 1);
                     if (!visited.contains(newStr)) {
                         queue.add(newStr);
                         visited.add(newStr);
@@ -80,9 +93,25 @@ class Solution:
                 }
             }
         }
-
-        if (reached) break;
+        if (found) break;
     }
+      
+      return res;
+    }
+    
+    // helper function checks if string s contains valid parantheses
+    boolean isValid(String s) {
+      int count = 0;
+    
+      for (int i = 0; i < s.length(); i++) {
+        char c = s.charAt(i);
+        if (c == '(') count++;
+        if (c == ')' && count-- == 0) return false;
+      }
+    
+      return count == 0;
+    }
+}
 ```
 
 ```python
