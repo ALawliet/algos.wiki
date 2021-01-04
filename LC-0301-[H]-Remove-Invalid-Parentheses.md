@@ -1,24 +1,40 @@
 - check valid by counting parens
 - BFS backtracking to generate next level that consists of nodes with a parens removed with a set to prevent duplicates
-- return the answer when we have a level that has a valid node (cause it is the minimum to remove that will also contain the rest of the valid nodes)
+- return the answer when we have any level that has a valid node (cause it is the minimum to remove, that level will also contain the rest of the valid nodes and therefore the answer)
 ---
+
+if (found) continue;
+this ensures once we've found a valid parentheses pattern, we don't do any further bfs using items pending in the queue since any further bfs would only yield strings of smaller length. However the items already in queue need to be processed since there could be other solutions of the same length.
+great solution.
+
+All items will be processed that are already enqueued.
+However no new levels would be added because - if(found), will not allow code execution to go ahead (instead - continue, sends it back to while((!queue.isEmpty())).
+And this is sufficient, because question asks us to find valid strings after minimum deletions.
+Had the question been find all possible valid strings after any deletions -- then we don't need if(found) condition.
+
+great explanation. This 'continue' really helps terminate the BFS early but still allow you to process all valid patterns of same length. Also one important thing why this works is because once you have a string of length k that is valid, all those strings in the next level which have a length of k - 1 are definitely not valid (you need to remove a pair to make it valid again). Notice some next level k - 1 length strings can be added to the queue if a valid pattern comes late in the current level and found only becomes true it encounters the first valid string. And once found is true, all the strings remaining in the queue will still be processed and checked if valid except no children will be added to the queue.
+
+Also questions asks for Min removal of Brackets, if you have found a valid string , processing it further will not give the Valid String with Minimum no of Brackets Removal.
+
+
+```python
+def isValid(s):
+    l = []
+    r = []
+    for p in s:
+        if p == '(':
+            l.append(p)
+        elif p == ')':
+            if l:
+                l.pop()
+            else:
+                r.append(')')
+    return len(l + r) == 0
+```
 
 ```python
 class Solution:
     def removeInvalidParentheses(self, s):
-        def isValid(s):
-            l = []
-            r = []
-            for p in s:
-                if p == '(':
-                    l.append(p)
-                elif p == ')':
-                    if l:
-                        l.pop()
-                    else:
-                        r.append(')')
-            return len(l + r) == 0
-
         valids = []
         levelQ = set([s])
         
@@ -37,6 +53,36 @@ class Solution:
                     rest = prefix + suffix
                     nextLevelQ.add(rest)
             levelQ = nextLevelQ
+```
+
+```java
+   while (!queue.isEmpty()) {
+        int size = queue.size();
+
+        for (int i = 0; i < size; i++) {
+            String cur = queue.remove();
+
+            // Valid
+            if (isValid(cur)) {
+                reached = true;
+                res.add(cur);
+            }
+
+            // Not Valid Then Delete 
+            if (!reached) {
+                for (int j = 0; j < cur.length(); j++) {
+                    if (cur.charAt(j) != '(' && cur.charAt(j) != ')') continue;
+                    String newStr = cur.substring(0, j) + cur.substring(j + 1); // rest = prefix + suffix
+                    if (!visited.contains(newStr)) {
+                        queue.add(newStr);
+                        visited.add(newStr);
+                    }
+                }
+            }
+        }
+
+        if (reached) break;
+    }
 ```
 
 ```python
