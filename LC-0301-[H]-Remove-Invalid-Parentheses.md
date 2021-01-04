@@ -4,6 +4,42 @@
 ---
 
 ```python
+class Solution:
+    def removeInvalidParentheses(self, s):
+        def isValid(s):
+            l = []
+            r = []
+            for p in s:
+                if p == '(':
+                    l.append(p)
+                elif p == ')':
+                    if l:
+                        l.pop()
+                    else:
+                        r.append(')')
+            return len(l + r) == 0
+
+        valids = []
+        levelQ = set([s])
+        
+        while not valids:
+            for s in levelQ:
+                if isValid(s):
+                    valids.append(s)
+                    
+            if valids: return valids
+            
+            nextLevelQ = set()
+            for s in levelQ:
+                for i in range(len(s)):
+                    prefix = s[:i]
+                    suffix = s[i+1:]
+                    rest = prefix + suffix
+                    nextLevelQ.add(rest)
+            levelQ = nextLevelQ
+```
+
+```python
 # T: O(n * 2^n)
 class Solution:
     def removeInvalidParentheses(self, s):
