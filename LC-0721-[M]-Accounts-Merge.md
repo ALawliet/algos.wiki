@@ -45,11 +45,11 @@ class Solution:
                     dfs(neighbor, emails)
                     
         for i, account in enumerate(accounts):
-            if visited[i]: continue
-            name = account[0]
-            emails = set()
-            dfs(i, emails)
-            res.append([name] + sorted(emails))
+            if not visited[i]:
+                name = account[0]
+                emails = set()
+                dfs(i, emails)
+                res.append([name] + sorted(emails))
             
         return res
 ```
