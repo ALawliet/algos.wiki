@@ -6,6 +6,7 @@ DFS connected components
 ---
 
 ```python
+# i is the index of the account
 [
 ["John", "johnsmith@mail.com", "john00@mail.com"], # Account 0
 ["John", "johnnybravo@mail.com"], # Account 1
