@@ -20,6 +20,19 @@ great explanation. This 'continue' really helps terminate the BFS early but stil
 
 Also questions asks for Min removal of Brackets, if you have found a valid string , processing it further will not give the Valid String with Minimum no of Brackets Removal.
 
+@SenyangZ Hi, there is no such problem with this code. It actually generates only ["()()"] on the given input "()(()". You may find it weird since the code does not explicitly record the maximum length of the valid parentheses.
+
+However, it does it implicitly. For a string of parentheses to be valid, its number of parentheses should be even. And at any time, strings in queue will only differ in length of 1 (this is the implicit control). When we find "()()" to be valid, both "()" and "" have not been added to queue yet and all the shorter strings are of length of 3, which must be invalid.
+
+
+utayao
+29
+February 12, 2019 11:12 AM
+
+Read More
+I think the key point is the bool variable "found". Once a string is found to be valid in a level, the variable "found" will be set to true. That means only other strings in the
+same level will be checked and no shorter strings will be generated for the next level.
+
 
 ```python
 def isValid(s):
@@ -34,6 +47,43 @@ def isValid(s):
             else:
                 r.append(')')
     return len(l + r) == 0
+```
+
+```python
+class Solution:
+    def removeInvalidParentheses(self, s):
+        res = []
+
+        Q = deque([s])
+        visited = set([s])
+        
+        while Q:
+            w = len(Q)
+            
+            valid_level = False
+
+            for _ in range(w):
+                s = Q.popleft()
+                
+                # if any s valid in this level so far (keep in mind it doesn't have to be the first s)
+                # we have found the level with the min parens => just process rest of this level and done (because next level is even less parens)
+                if isValid(s):
+                    valid_level = True
+                    res.append(s)
+                    
+                # but if not valid level => queue the next level with the rest
+                if not valid_level:
+                    for i in range(len(s)):
+                        prefix, suffix = s[:i], s[i+1:]
+                        rest = prefix + suffix
+                        if rest not in visited:
+                            visited.add(rest)
+                            Q.append(rest) 
+            
+            # make sure not to process the next level if we already processed the level with the min parens
+            if valid_level: break
+
+        return res
 ```
 
 ```python
