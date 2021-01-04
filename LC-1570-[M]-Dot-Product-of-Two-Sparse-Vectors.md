@@ -1,5 +1,7 @@
 instantiate the SparseVectors with maps of index => non-zero number and only compute those indexes
 
+---
+
 ```python
 class SparseVector:
     def __init__(self, nums: List[int]):
