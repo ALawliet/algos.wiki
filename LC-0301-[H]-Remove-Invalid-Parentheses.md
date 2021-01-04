@@ -74,18 +74,21 @@ public class Solution {
       
     while (!queue.isEmpty()) {
         int size = queue.size();
+
         for (int i = 0; i < size; i++) {
             String cur = queue.remove();
+
             // Valid
             if (isValid(cur)) {
                 found = true;
                 res.add(cur);
             }
+
             // Not Valid Then Delete 
             if (!found) {
                 for (int j = 0; j < cur.length(); j++) {
                     if (cur.charAt(j) != '(' && cur.charAt(j) != ')') continue;
-                    String newStr = cur.substring(0, j) + cur.substring(j + 1);
+                    String newStr = cur.substring(0, j) + cur.substring(j + 1); // rest = prefix + suffix
                     if (!visited.contains(newStr)) {
                         queue.add(newStr);
                         visited.add(newStr);
@@ -93,6 +96,7 @@ public class Solution {
                 }
             }
         }
+
         if (found) break;
     }
       
