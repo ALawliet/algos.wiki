@@ -26,7 +26,7 @@ DFS connected components
 ```python
 class Solution:
     def accountsMerge(self, accounts: List[List[str]]) -> List[List[str]]:
-        # [[name/account, email1, email2]]
+        # i: [name/account, email1, email2, emailn...]
         visited = [False] * len(accounts)
         email_to_accounts = defaultdict(list)
         res = []
@@ -39,7 +39,7 @@ class Solution:
             if visited[i]: return
             visited[i] = True
             account = accounts[i]
-            for j, email in enumerate(account[1:]):
+            for _, email in enumerate(account[1:]):
                 emails.add(email)
                 for neighbor in email_to_accounts[email]:
                     dfs(neighbor, emails)
