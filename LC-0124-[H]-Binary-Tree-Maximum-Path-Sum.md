@@ -3,22 +3,26 @@
 - we check these local sums against the global max bag
 - but from the child, we pass up to the parent only the current value + max of the gain on either the left or the right - this is all the parent cares about to get the final answer #
 
+This problem isn't particularly well defined. In this case, from each node there are 3 possible path - the root itself, a path via left tree, a path via right tree, and the max sum is the max from these 4 cases (root, root+left, root+right, root+left+right), as you can ignore the negative paths. It doesn't mean all possible path.
+
 ```python
 class Solution:
     def maxPathSum(self, root: TreeNode) -> int:
-        self.max = float('-inf')
-        
         def max_gain(node):
             if not node: return 0
+            
             left_gain = max(max_gain(node.left), 0)
             right_gain = max(max_gain(node.right), 0)
+            
             local_sum = node.val + left_gain + right_gain #
-            self.max = max(self.max, local_sum)
+            
+            self.global_sum = max(self.global_sum, local_sum)
+            
             return node.val + max(left_gain, right_gain) #
         
+        self.global_sum = -math.inf
         max_gain(root)
-        
-        return self.max
+        return self.global_sum
 ```
 
 similar to finding Diameter
