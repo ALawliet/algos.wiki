@@ -14,10 +14,12 @@ class Solution:
             left_gain = max(max_gain(node.left), 0)
             right_gain = max(max_gain(node.right), 0)
             
+            # sum AT current node
             local_sum = node.val + left_gain + right_gain #
             
             self.global_sum = max(self.global_sum, local_sum)
             
+            # sum FROM current node to next
             return node.val + max(left_gain, right_gain) #
         
         self.global_sum = -math.inf
@@ -46,14 +48,14 @@ class MaximumPathSum:
     L = max(L, 0)
     R = max(R, 0)
 
-    # maximum path sum at the current node will be equal to the sum from the left subtree +
+    # maximum path sum AT the current node will be equal to the sum from the left subtree +
     # the sum from right subtree + val of current node
     localMax = L + R + node.val
 
     # update the global maximum sum
     self.globalMax = max(self.globalMax, localMax)
 
-    # maximum sum of any path from the current node will be equal to the maximum of
+    # maximum sum of any path FROM the current node will be equal to the maximum of
     # the sums from left or right subtrees plus the value of the current node
     return max(L, R) + node.val
 ```
