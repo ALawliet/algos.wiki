@@ -1,9 +1,24 @@
+post-order traversal
+
 - we want to pay attention to gains, and less than 0 isn't worth it, so if you had a -n gain vs. 0, you'd take 0 and try to disregard the -n path
 - the local node value = gain on the left + current value + gain on the right #
 - we check these local sums against the global max bag
 - but from the child, we pass up to the parent only the current value + max of the gain on either the left or the right - this is all the parent cares about to get the final answer #
 
+```
 This problem isn't particularly well defined. In this case, from each node there are 3 possible path - the root itself, a path via left tree, a path via right tree, and the max sum is the max from these 4 cases (root, root+left, root+right, root+left+right), as you can ignore the negative paths. It doesn't mean all possible path.
+
+maxValue is the value which recording whether this current root is the final root, so we use left + right + node.val. But to the upper layer(after return statement), we cannot choose both left and right brunches, so we need to select the larger one, so we use max(left, right) + node.val to prune the lower brunch.
+In the end, very elegant solution, thank you for your sharing!
+
+I think it means only the final root can add up both left and right (and it can choose if would like to add left/right, since it's comparing left/right value with 0). For any other node, it has to choose either go left or go right, or neither, otherwise there would be a small tree, not a single line.
+
+As the host said 'Once it goes down, it can't go up.'
+When root calls maxPathDown(root.left), it wants it to return the maxSum from root.left's left branch or right branch, not both.
+If both, then the route would be root.left's left branch -> root.left -> root.left's right branch (direction: up -> down), when it arrives the root.left's right branch, it can no longer go back to root.left in order to go back to root.
+
+Each node actually has two roles when it comes to function maxPathDown. When processing the final result maxValue, the node is treated as the highest point of a path. When calculating its return value, it is only part of a path (left or right part), and this return value will be used to calculate path sum of other paths with some other nodes(above the current one) as their highest point.
+```
 
 ```python
 class Solution:
@@ -14,12 +29,11 @@ class Solution:
             left_gain = max(max_gain(node.left), 0)
             right_gain = max(max_gain(node.right), 0)
             
-            # sum AT current node
+            # sum AT current node to check against the global max
             local_sum = node.val + left_gain + right_gain #
-            
             self.global_sum = max(self.global_sum, local_sum)
             
-            # sum FROM current node to next
+            # sum FROM current node to pass onto next
             return node.val + max(left_gain, right_gain) #
         
         self.global_sum = -math.inf
