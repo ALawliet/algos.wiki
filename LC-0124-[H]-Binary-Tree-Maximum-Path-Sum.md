@@ -1,3 +1,5 @@
+![](https://leetcode.com/problems/binary-tree-maximum-path-sum/Figures/124/124_gains.png)
+
 post-order traversal
 
 - we want to pay attention to gains, and less than 0 isn't worth it, so if you had a -n gain vs. 0, you'd take 0 and try to disregard the -n path
