@@ -1,3 +1,5 @@
+read4 -> Queue -> buffer
+
 ```python
 # The read4 API is already defined for you.
 # def read4(buf4: List[str]) -> int:
