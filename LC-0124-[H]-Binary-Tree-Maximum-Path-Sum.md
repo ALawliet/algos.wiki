@@ -26,6 +26,7 @@ class Solution:
         def max_gain(node):
             if not node: return 0
             
+            # post-order traversal
             left_gain = max(max_gain(node.left), 0)
             right_gain = max(max_gain(node.right), 0)
             
@@ -34,7 +35,8 @@ class Solution:
             self.global_sum = max(self.global_sum, local_sum)
             
             # sum FROM current node to pass onto next
-            return node.val + max(left_gain, right_gain) #
+            next_sum = node.val + max(left_gain, right_gain) #
+            return next_sum
         
         self.global_sum = -math.inf
         max_gain(root)
