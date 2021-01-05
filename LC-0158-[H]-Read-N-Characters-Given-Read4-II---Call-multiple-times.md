@@ -12,9 +12,9 @@ class Solution(object):
             if not self.Q:
                 # read into queue
                 buf4 = [''] * 4
-                readn = read4(buf4)
-                if readn == 0: break
-                self.Q += buf4[:readn]
+                read_len = read4(buf4)
+                if not read_len: break
+                self.Q.extend(buf4)
             else:
                 # transfer queue to buffer
                 buf[i] = self.Q.popleft()
