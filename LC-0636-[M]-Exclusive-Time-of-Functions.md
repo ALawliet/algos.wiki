@@ -1,20 +1,34 @@
+```
+[0,0] :
+[0,0] [1,2] :
+[0,0] : ans[1] (0) += (5-2)+1 = 4, ans[0] -= (5-2)+1 = -4
+: ans[0] (-4) += (6-0)+1=7 = 3
+    
+if a1 => b => a2,
+then a_time = ((a2 - a1) + 1) - b
+```
+
 ```python
 class Solution:
     def exclusiveTime(self, n: int, logs: List[str]) -> List[int]:
         stack = []
-        ans = [0] * n
+        exclusive_time = [0] * n
+        
         for log in logs:
-            id, mark, time = log.split(':')
-            id, time = int(id), int(time)
-            if mark == 'start':
-                stack.append([id, time])
-            elif mark == 'end':
-                old_id, old_time = stack[-1]
-                stack.pop()
-                consume = time - old_time + 1
-                ans[old_id] += consume
-                if stack:
-                    older_id, _= stack[-1]
-                    ans[older_id] -= consume
-        return ans
+            r, action, r_time = log.split(':')
+            r, r_time = int(r), int(r_time)
+            
+            if action == 'start':
+                stack.append([r, r_time])
+                
+            elif action == 'end':
+                l, l_time = stack.pop()
+                execution_time = (r_time - l_time) + 1
+                exclusive_time[l] += execution_time
+                
+                if len(stack):
+                    k_id, _= stack[-1]
+                    exclusive_time[k_id] -= execution_time
+                    
+        return exclusive_time
 ```
