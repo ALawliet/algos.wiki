@@ -22,10 +22,10 @@ class Codec:
         def preorder(node):
             if not node:
                 vals.append('#')
-                return
-            vals.append(str(node.val))
-            preorder(node.left)
-            preorder(node.right)
+            else:
+                vals.append(str(node.val))
+                preorder(node.left)
+                preorder(node.right)
 
         vals = []
         preorder(root)
@@ -39,10 +39,13 @@ class Codec:
         """
         def preorder():
             val = Q.popleft()
+
             if val == '#': return None
+
             node = TreeNode(int(val))
             node.left = preorder()
             node.right = preorder()
+
             return node
 
         Q = deque(data.split())
@@ -52,6 +55,4 @@ class Codec:
 # Your Codec object will be instantiated and called as such:
 # codec = Codec()
 # codec.deserialize(codec.serialize(root))
-
-
 ```
