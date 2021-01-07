@@ -19,9 +19,9 @@ heappush(self.smallMaxHeap, -num) # add to max heap
 ```
 
 ```python
-prefix_sum = [sum(input[:i+1]) for i in range(len(input))]
+prefix_sums = [sum(input[:i+1]) for i in range(len(input))]
 
-prefix_sum = list(itertools.accumulate(input))
+prefix_sums = list(itertools.accumulate(input))
 ```
 
 ```python
