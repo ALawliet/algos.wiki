@@ -5,21 +5,24 @@ L <= x <= R
 x < R
 ```
 
+if x > L, you have room to go lower (left)
+if x < R, you have room to go higher (right)
+
 ```python
 class Solution:
-    def rangeSumBST(self, root: TreeNode, L: int, R: int) -> int:
+    def rangeSumBST(self, root: TreeNode, lo: int, hi: int) -> int:
         self.sum = 0
         
         def dfs(node):
             if not node.left and not node.right:
-                if L <= node.val <= R:
+                if lo <= node.val <= hi:
                     self.sum += node.val
                 return
             
             if node.left:
                 dfs(node.left)
 
-            if L <= node.val <= R:
+            if lo <= node.val <= hi:
                 self.sum += node.val
                 
             if node.right:
@@ -31,19 +34,19 @@ class Solution:
 
 ```python
 class Solution:
-    def rangeSumBST(self, root: TreeNode, L: int, R: int) -> int:
+    def rangeSumBST(self, root: TreeNode, lo: int, hi: int) -> int:
         if not root: return 0
         
         self.sum = 0
 
-        if root.val > L:
-            self.sum += self.rangeSumBST(root.left, L, R)
+        if root.val > lo:
+            self.sum += self.rangeSumBST(root.left, lo, hi)
 
-        if L <= root.val <= R:
+        if lo <= root.val <= hi:
             self.sum += root.val 
 
-        if root.val < R:
-            self.sum += self.rangeSumBST(root.right, L, R)    
+        if root.val < hi:
+            self.sum += self.rangeSumBST(root.right, lo, hi)    
             
         return self.sum
 ```
