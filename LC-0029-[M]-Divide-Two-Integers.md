@@ -24,14 +24,14 @@ class Solution:
 
         while top >= bot:
             cur_bot = bot
-            n_bot = 1
+            n_divisions = 1
             
             while top >= cur_bot:
                 top -= cur_bot
-                quotient += n_bot
+                quotient += n_divisions
                 
                 cur_bot <<= 1
-                n_bot <<= 1
+                n_divisions <<= 1
         
         quotient = -quotient if is_negative else quotient
         return min(max(-2**31, quotient), 2**31 - 1)
