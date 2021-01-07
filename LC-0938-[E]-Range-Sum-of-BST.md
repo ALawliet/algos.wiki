@@ -24,19 +24,19 @@ class Solution:
 
 ```python
 class Solution:
-    def rangeSumBST(self, root, L, R):
+    def rangeSumBST(self, root: TreeNode, L: int, R: int) -> int:
+        if not root: return 0
+        
         self.sum = 0
-        return self.inorder(root, 0, L, R)
-            
-    def inorder(self, root, value, L, R):
-        if not root: return
 
-        self.sum = self.inorder(root.left, value, L, R)
+        if root.val > L:
+            self.sum += self.rangeSumBST(root.left, L, R)
 
         if L <= root.val <= R:
-            self.sum += root.val
+            self.sum += root.val 
 
-        self.sum = self.inorder(root.right, value, L, R)
-
-        return value
+        if root.val < R:
+            self.sum += self.rangeSumBST(root.right, L, R)    
+            
+        return sum
 ```
