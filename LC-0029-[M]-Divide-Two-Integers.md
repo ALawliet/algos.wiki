@@ -5,21 +5,33 @@
 ```
 
 ```python
+i <<= 1
+is
+i = i*2
+```
+
+```python
 class Solution:
     def divide(self, dividend: int, divisor: int) -> int:
-        is_negative = (dividend > 0 and divisor < 0) or (dividend < 0 and divisor > 0)
-        dividend, divisor = abs(dividend), abs(divisor)
+        top = dividend
+        bot = divisor
+
+        is_negative = (top > 0 and bot < 0) or (top < 0 and bot > 0)
+        top = abs(top)
+        bot = abs(bot)
         
         quotient = 0
 
-        while dividend >= divisor:
-            curr_divisor, num_divisors = divisor, 1
-            while dividend >= curr_divisor:
-                dividend -= curr_divisor
-                quotient += num_divisors
+        while top >= bot:
+            cur_bot = bot
+            n_bot = 1
+            
+            while top >= cur_bot:
+                top -= cur_bot
+                quotient += n_bot
                 
-                curr_divisor = curr_divisor << 1
-                num_divisors = num_divisors << 1
+                cur_bot <<= 1
+                n_bot <<= 1
         
         quotient = -quotient if is_negative else quotient
         return min(max(-2**31, quotient), 2**31-1)
