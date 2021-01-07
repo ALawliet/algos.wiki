@@ -46,8 +46,7 @@ class Codec:
                 node = TreeNode(int(val))
                 node.left = preorder()
                 node.right = preorder()
-
-            return node
+                return node
 
         Q = deque(data.split())
         return preorder()
