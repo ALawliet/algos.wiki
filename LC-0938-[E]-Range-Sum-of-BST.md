@@ -1,3 +1,10 @@
+doesn't have to be in-order but it's nice because:
+```
+x > L
+L <= x <= R
+x < R
+```
+
 ```python
 class Solution:
     def rangeSumBST(self, root: TreeNode, L: int, R: int) -> int:
