@@ -50,3 +50,25 @@ class Solution:
             
         return self.sum
 ```
+
+```python
+class Solution:
+    def rangeSumBST(self, root: TreeNode, lo: int, hi: int) -> int:        
+        def inorder(root):
+            if not root: return 0
+            
+            sum = 0
+            
+            if root.val > lo:
+                sum += inorder(root.left)
+
+            if lo <= root.val <= hi:
+                sum += root.val 
+
+            if root.val < hi:
+                sum += inorder(root.right)  
+
+            return sum
+        
+        return inorder(root)
+```
