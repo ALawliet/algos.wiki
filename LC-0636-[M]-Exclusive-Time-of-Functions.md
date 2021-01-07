@@ -1,11 +1,17 @@
+idea
+```
+if a1 => b => a2,
+then a_time = ((a2 - a1) + 1) - b
+
+like cur is a window, then exclude prev
+```
+
+walkthru
 ```
 [0,0] :
 [0,0] [1,2] :
 [0,0] : ans[1] (0) += (5-2)+1 = 4, ans[0] -= (5-2)+1 = -4
-: ans[0] (-4) += (6-0)+1=7 = 3
-    
-if a1 => b => a2,
-then a_time = ((a2 - a1) + 1) - b
+: ans[0] (-4) += (6-0)+1=7 = 3   
 ```
 
 ```python
