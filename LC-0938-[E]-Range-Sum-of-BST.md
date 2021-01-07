@@ -9,11 +9,11 @@ class Solution:
                     self.sum += node.val
                 return
             
-            if L <= node.val <= R:
-                self.sum += node.val
-            
             if node.left:
                 dfs(node.left)
+
+            if L <= node.val <= R:
+                self.sum += node.val
                 
             if node.right:
                 dfs(node.right)
@@ -38,5 +38,5 @@ class Solution:
         if root.val < R:
             self.sum += self.rangeSumBST(root.right, L, R)    
             
-        return sum
+        return self.sum
 ```
