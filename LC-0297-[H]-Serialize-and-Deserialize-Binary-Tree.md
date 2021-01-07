@@ -40,11 +40,12 @@ class Codec:
         def preorder():
             val = Q.popleft()
 
-            if val == '#': return None
-
-            node = TreeNode(int(val))
-            node.left = preorder()
-            node.right = preorder()
+            if val == '#':
+                return None
+            else:
+                node = TreeNode(int(val))
+                node.left = preorder()
+                node.right = preorder()
 
             return node
 
