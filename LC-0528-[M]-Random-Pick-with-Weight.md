@@ -38,7 +38,7 @@ class Solution:
 #     def pickIndex(self) -> int:
 #         target = self.total_sum * random.random()
 #         for i, prefix_sum in enumerate(self.prefix_sums):
-#             if target < prefix_sum:
+#             if prefix_sum < T:
 #                 return i
             
     def pickIndex(self):
@@ -47,7 +47,7 @@ class Solution:
         l, r = 0, n
         while l < r:
             m = (l + r) // 2
-            if target > self.prefix_sums[m]:
+            if self.prefix_sums[m] < T:
                 l = m + 1
             else:
                 r = m
