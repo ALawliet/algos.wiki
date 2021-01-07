@@ -34,5 +34,6 @@ class Solution:
                 n_bot <<= 1
         
         quotient = -quotient if is_negative else quotient
-        return min(max(-2**31, quotient), 2**31-1)
+        biggestint = 2**31
+        return min(max(-biggestint, quotient), biggestint-1)
 ```
