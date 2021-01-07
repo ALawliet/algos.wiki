@@ -36,6 +36,9 @@ def binarysearch_first(A, T):
 
   return l
 ```
+```
+l = bisect.bisect_left(A, T)
+```
 
 smallest greater than
 ```python
