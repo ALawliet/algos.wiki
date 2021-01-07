@@ -6,7 +6,7 @@
 ---
 
 ```python
-prefix_sum = list(itertools.accumulate(input))
+prefix_sums = list(itertools.accumulate(input))
 ```
 
 ```python
