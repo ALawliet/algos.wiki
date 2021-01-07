@@ -6,6 +6,10 @@
 ---
 
 ```python
+prefix_sum = list(itertools.accumulate(input))
+```
+
+```python
 class Solution:
 
     def __init__(self, w: List[int]):
