@@ -8,6 +8,35 @@ Nearly identical problems except how it is sorted across the level.
 
 ![](https://assets.leetcode.com/users/images/7566ee36-6772-4a65-91d4-17dddec21fe6_1596994995.9065676.png)
 
+LC 314 `If two nodes are in the same row and column, the order should be from left to right.`
+When two nodes are in the same position, the order is decided by their x coordinates (node from the left subtree comes first): node6 -> node3
+```python
+class Solution:
+    def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
+        if not root: return 
+        
+        levels = defaultdict(list)
+        
+        Q = deque([(root, 0)])
+        while Q:
+            level = defaultdict(list) # cols in this level
+
+            for _ in range(len(Q)):
+                node, col = Q.popleft()
+
+                level[col] += node.val,
+
+                if node.left:
+                    Q += (node.left, col-1),
+                if node.right:
+                    Q += (node.right, col+1),
+                    
+            for col in level:
+                levels[col] += level[col] # don't sort so if two nodes have same col, just go left to right
+                
+        return [levels[col] for col in sorted(levels)] # sort so they print left to right by col key instead of level-order
+```
+
 LC 987 `If two nodes have the same position, then the value of the node that is reported first is the value that is smaller.`
 When two nodes are in the same position, the order is decided by their values (node with smaller value comes first): node3 -> node6
 ```python
@@ -33,35 +62,6 @@ class Solution:
                 
         return [Y[x] for x in sorted(Y)] # sort so they print left to right by col key instead of level-order
 ```
-
-
-LC 314 `If two nodes are in the same row and column, the order should be from left to right.`
-When two nodes are in the same position, the order is decided by their x coordinates (node from the left subtree comes first): node6 -> node3
-```python
-class Solution:
-    def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
-        if not root: return 
-        
-        levels = defaultdict(list)
-        
-        Q = deque([(root, 0)])
-        while Q:
-            level = defaultdict(list)
-            for _ in range(len(Q)):
-                node, col = Q.popleft()
-                level[col] += node.val,
-                if node.left:
-                    Q += (node.left, col-1),
-                if node.right:
-                    Q += (node.right, col+1),
-                    
-            for col in level:
-                levels[col] += level[col] # don't sort so if two nodes have same col, just go left to right
-                
-        return [levels[col] for col in sorted(levels)] # sort so they print left to right by col key instead of level-order
-```
-
-
 
 
 
