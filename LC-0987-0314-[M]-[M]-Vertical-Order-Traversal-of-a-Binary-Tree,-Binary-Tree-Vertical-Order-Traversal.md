@@ -32,36 +32,65 @@ class Solution:
                     Q += (node.right, col+1),
                     
             for col in level:
-                levels[col] += level[col] # don't sort so if two nodes have same col, just go left to right
+                levels[col] += level[col] # do NOT sort values so if two nodes in same level have same col, just go left to right
                 
-        return [levels[col] for col in sorted(levels)] # sort so they print left to right by col key instead of level-order
+        return [levels[col] for col in sorted(levels)] # sort so they print left to right by vertical-order instead of level-order
 ```
 
 LC 987 `If two nodes have the same position, then the value of the node that is reported first is the value that is smaller.`
 When two nodes are in the same position, the order is decided by their values (node with smaller value comes first): node3 -> node6
+
+thinking in terms of Y = columns for all levels, y = columns for this level, x = column makes sense e.g. if we sorted(Y) where x is the key then we sort by column
 ```python
 class Solution:
     def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
         if not root: return 
         
-        Y = defaultdict(list)
+        Y = defaultdict(list) # cols for all levels
         
         Q = deque([(root, 0)])
         while Q:
-            y = defaultdict(list)
+            y = defaultdict(list) # col for this current level
+
             for _ in range(len(Q)):
                 node, x = Q.popleft()
+
                 y[x] += node.val,
+
                 if node.left:
                     Q += (node.left, x-1),
                 if node.right:
                     Q += (node.right, x+1),
                     
             for x in y:
-                Y[x] += sorted(y[x]) # sort so if two nodes have same col, smaller value comes first
+                Y[x] += sorted(y[x]) # sort values so if two nodes in same level have same col, smaller value comes first
                 
-        return [Y[x] for x in sorted(Y)] # sort so they print left to right by col key instead of level-order
+        return [Y[x] for x in sorted(Y)] # sort so they print left to right by vertical-order instead of level-order
 ```
 
+```python
+class Solution:
+    def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
+        if not root: return 
+        
+        cols_all_levels = defaultdict(list)
+        
+        Q = deque([(root, 0)])
+        while Q:
+            cols_cur_level = defaultdict(list)
 
+            for _ in range(len(Q)):
+                node, col = Q.popleft()
 
+                cols_cur_level[col] += node.val,
+
+                if node.left:
+                    Q += (node.left, col - 1),
+                if node.right:
+                    Q += (node.right, col + 1),
+                    
+            for col in cols_cur_level:
+                cols_all_levels[col] += sorted(col_cur_level[col]) # sort values so if two nodes in same level have same col, smaller value comes first
+                
+        return [cols_all_levels[col] for col in sorted(cols_all_levels)] # sort so they print left to right by vertical-order instead of level-order
+```
