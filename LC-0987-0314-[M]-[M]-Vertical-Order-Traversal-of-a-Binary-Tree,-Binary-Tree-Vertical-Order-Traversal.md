@@ -3,6 +3,12 @@
 - sort by node val in same col, then sort by col order instead of level-order
 
 ---
+Y = col_to_values_all_levels: col => values from all levels
+
+y = col_to_values_cur_level: col => values from cur level
+
+x = col
+---
 
 Nearly identical problems except how it is sorted across the level.
 
@@ -73,24 +79,24 @@ class Solution:
     def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
         if not root: return 
         
-        cols_all_levels = defaultdict(list)
+        col_to_values_all_levels = defaultdict(list)
         
         Q = deque([(root, 0)])
         while Q:
-            values_cur_level_cols = defaultdict(list)
+            col_to_values_cur_level = defaultdict(list)
 
             for _ in range(len(Q)):
                 node, col = Q.popleft()
 
-                values_cur_level_cols[col] += node.val,
+                col_to_values_cur_level[col] += node.val,
 
                 if node.left:
                     Q += (node.left, col-1),
                 if node.right:
                     Q += (node.right, col+1),
                     
-            for col in values_cur_level_cols:
-                cols_all_levels[col] += sorted(values_cur_level_cols[col])
+            for col in col_to_values_cur_level:
+                col_to_values_all_levels[col] += sorted(col_to_values_cur_level[col])
                 
-        return [cols_all_levels[col] for col in sorted(cols_all_levels)]
+        return [col_to_values_all_levels[col] for col in sorted(col_to_values_all_levels)]
 ```
