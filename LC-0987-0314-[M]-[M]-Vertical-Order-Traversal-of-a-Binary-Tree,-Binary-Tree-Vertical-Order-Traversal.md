@@ -34,7 +34,7 @@ class Solution:
             for col in level:
                 levels[col] += level[col] # do NOT sort values so if two nodes in same level have same col, just go left to right
                 
-        return [levels[col] for col in sorted(levels)] # sort so they print left to right by vertical-order instead of level-order
+        return [levels[col] for col in sorted(levels)] # sort by col key so they print left to right by vertical-order instead of level-order
 ```
 
 LC 987 `If two nodes have the same position, then the value of the node that is reported first is the value that is smaller.`
@@ -65,7 +65,7 @@ class Solution:
             for x in y:
                 Y[x] += sorted(y[x]) # sort values so if two nodes in same level have same col, smaller value comes first
                 
-        return [Y[x] for x in sorted(Y)] # sort so they print left to right by vertical-order instead of level-order
+        return [Y[x] for x in sorted(Y)] # sort by col key so they print left to right by vertical-order instead of level-order
 ```
 
 ```python
@@ -85,12 +85,12 @@ class Solution:
                 cols_cur_level[col] += node.val,
 
                 if node.left:
-                    Q += (node.left, col - 1),
+                    Q += (node.left, col-1),
                 if node.right:
-                    Q += (node.right, col + 1),
+                    Q += (node.right, col+1),
                     
             for col in cols_cur_level:
-                cols_all_levels[col] += sorted(col_cur_level[col]) # sort values so if two nodes in same level have same col, smaller value comes first
+                cols_all_levels[col] += sorted(col_cur_level[col])
                 
-        return [cols_all_levels[col] for col in sorted(cols_all_levels)] # sort so they print left to right by vertical-order instead of level-order
+        return [cols_all_levels[col] for col in sorted(cols_all_levels)]
 ```
