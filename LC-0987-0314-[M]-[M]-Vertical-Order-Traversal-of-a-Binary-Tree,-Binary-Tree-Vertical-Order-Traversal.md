@@ -3,11 +3,13 @@
 - sort by node val in same col, then sort by col order instead of level-order
 
 ---
+
 Y = col_to_values_all_levels: col => values from all levels
 
 y = col_to_values_cur_level: col => values from cur level
 
 x = col
+
 ---
 
 Nearly identical problems except how it is sorted across the level.
