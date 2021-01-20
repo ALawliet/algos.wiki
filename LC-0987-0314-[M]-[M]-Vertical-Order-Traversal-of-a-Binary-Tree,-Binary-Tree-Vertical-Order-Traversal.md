@@ -77,20 +77,20 @@ class Solution:
         
         Q = deque([(root, 0)])
         while Q:
-            cols_cur_level = defaultdict(list)
+            values_cur_level_cols = defaultdict(list)
 
             for _ in range(len(Q)):
                 node, col = Q.popleft()
 
-                cols_cur_level[col] += node.val,
+                values_cur_level_cols[col] += node.val,
 
                 if node.left:
                     Q += (node.left, col-1),
                 if node.right:
                     Q += (node.right, col+1),
                     
-            for col in cols_cur_level:
-                cols_all_levels[col] += sorted(col_cur_level[col])
+            for col in values_cur_level_cols:
+                cols_all_levels[col] += sorted(values_cur_level_cols[col])
                 
         return [cols_all_levels[col] for col in sorted(cols_all_levels)]
 ```
