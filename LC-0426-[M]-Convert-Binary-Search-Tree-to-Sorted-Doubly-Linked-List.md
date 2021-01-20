@@ -29,12 +29,11 @@ class Solution(object):
         self.inorder(node.left)
         
         if self.tail:
-            # at tail = prev
             node.left = self.tail
             self.tail.right = node
         else:
-            # at head
             self.head = node
+
         self.tail = node
         
         self.inorder(node.right)
