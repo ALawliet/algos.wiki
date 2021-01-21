@@ -1,9 +1,16 @@
+3 cases
+
+`A = n/2`
+- negative = `1/x, -n`
+- positive even = `A * A = x^n`
+- positive odd = `A * A * x = x^(n-1) * x = x^n`
+
+---
+
+understand and memorize (0,0) (0,1) (1,1)
 ![](https://www.mathemania.com/wp-content/uploads/2015/05/exponents.jpg)
 
-3 cases
-- negative = `1/x, -n`
-- positive even = `A*A = x^n`
-- positive odd = `A*A*x = x^n-1*x = x^n`
+---
 
 ```python
 class Solution:
