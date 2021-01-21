@@ -5,14 +5,30 @@ running sum remainder k
 ```python
 class Solution:
     def checkSubarraySum(self, nums: List[int], k: int) -> bool:
-        running_sum = 0
-        sum_to_firstseenindex = {running_sum: -1}
-        for i, x in enumerate(nums):
-            running_sum += x
-            if k: running_sum %= k
-            # seen at least 2 indexes ago = subarray size of at least 2
-            if i - sum_to_firstseenindex.setdefault(running_sum, i) >= 2: return True
+        cumsum = 0
+        
+        cumsum_to_firstindex = {cumsum: -1}
+        
+        for r, num in enumerate(nums):
+            cumsum += num
+            
+            if k:
+                cumsum %= k
+                
+            # true if seen at least 2 indexes ago = subarray size of at least 2
+            if cumsum in cumsum_to_firstindex:
+                l = cumsum_to_firstindex[cumsum]
+                if r - l >= 2:
+                    return True
+            else:
+                cumsum_to_firstindex[cumsum] = r
+                
         return False
+```
+
+```python
+# to simplify the if-else
+l = cumsum_to_firstindex.setdefault(cumsum, r)
 ```
 
 We iterate through the input array exactly once, keeping track of the running sum mod k of the elements in the process. If we find that a running sum value at index j has been previously seen before in some earlier index i in the array, then we know that the sub-array (i,j] contains a desired sum.
