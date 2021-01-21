@@ -1,4 +1,4 @@
-running sum remainder k
+math trick (running sum remainder k) and a hashmap
 
 ---
 
