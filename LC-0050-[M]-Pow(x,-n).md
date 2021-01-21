@@ -1,3 +1,5 @@
+![](https://www.mathemania.com/wp-content/uploads/2015/05/exponents.jpg)
+
 3 cases
 - negative = `1/x, -n`
 - positive even = `A*A = x^n`
@@ -8,15 +10,27 @@ class Solution:
     def myPow(self, x: float, n: int) -> float:
         if n == 0: return 1
         if n < 0:
-            # negative
+            # n is negative
             return self.myPow(1/x, -n)
         else:
-            # positive
-            A = self.myPow(x, n // 2)
+            # n is positive
+            x_ndiv2 = self.myPow(x, n // 2) # x^(n/2)
             if n % 2 == 0:
-                # even
-                return A * A # = x^n
+                # n is even: x^n
+                x_n = x_ndiv2 * x_ndiv2
             else:
-                # odd 
-                return A * A * x # = x^n-1 * x = x^n
+                # n is odd: x^(n-1) * x = x^n
+                x_nmin1 = x_ndiv2 * x_ndiv2
+                x_n = x_nmin1 * x
+            return x_n
+```
+
+```python
+2^2 * 2^2 = 2^4
+
+x = 2
+x^2 = 4
+n = 2
+x^(2*n) = x^4 = 16 : we do not have to multiply x by another n times
+(x^n)^2 = 4^2 = 16 : we can multiply by the c times for less operations
 ```
