@@ -34,6 +34,8 @@ class Solution(object):
         return met_digit
 ```
 
+---
+
 DFA = deterministic finite automaton
 ![](https://normanyahq.github.io/static/files/valid_number_dfa.svg)
 ```python
