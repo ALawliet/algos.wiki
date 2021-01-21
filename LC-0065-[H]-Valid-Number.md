@@ -1,10 +1,13 @@
 We use three flags: met_dot, met_e, met_digit, mark if we have met ., e or any digit so far. First we strip the string, then go through each char and make sure:
 
-- If char == + or char == -, then prev char (if there is) must be e
+- If char is + or -, then prev char (if there is one) must be e
 - . cannot appear twice or after e
 - e cannot appear twice, and there must be at least one digit before and after e
 - All other non-digit char is invalid
+
 ---
+
+'e' or 'E'
 
 ```python
 class Solution(object):
@@ -14,23 +17,35 @@ class Solution(object):
         :rtype: bool
         """
         s = s.strip()
+
         met_dot = met_e = met_digit = False
+
         for i, char in enumerate(s):
+            # If char is + or -, then prev char (if there is one) must be e
             if char in ['+', '-']:
-                if i > 0 and s[i-1] != 'e':
+                if i > 0 and s[i-1].lower() != 'e':
                     return False
+
+            # . cannot appear twice or after e
             elif char == '.':
                 if met_dot or met_e:
                     return False
                 met_dot = True
-            elif char == 'e':
+
+            # e cannot appear twice, and there must be at least one digit before and after e
+            elif char.lower() == 'e':
                 if met_e or not met_digit:
                     return False
                 met_e, met_digit = True, False
+
             elif char.isdigit():
                 met_digit = True
-            else:
+
+            # All other non-digit char is invalid
+            elif not char.isdigit():
                 return False
+
+        # digit must come after e
         return met_digit
 ```
 
