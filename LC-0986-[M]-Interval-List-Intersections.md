@@ -4,6 +4,8 @@
 
 ---
 
+![](https://assets.leetcode.com/uploads/2019/01/30/interval1.png)
+
 ```python
 class Solution:
     def intervalIntersection(self, A: List[List[int]], B: List[List[int]]) -> List[List[int]]:
