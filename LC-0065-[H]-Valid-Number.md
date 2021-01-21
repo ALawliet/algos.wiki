@@ -36,7 +36,8 @@ class Solution(object):
             elif char.lower() == 'e':
                 if met_e or not met_digit:
                     return False
-                met_e, met_digit = True, False
+                met_e = True
+                met_digit = False
 
             elif char.isdigit():
                 met_digit = True
@@ -45,7 +46,7 @@ class Solution(object):
             elif not char.isdigit():
                 return False
 
-        # digit must come after e
+        # digit must come after e, can't end in e
         return met_digit
 ```
 
