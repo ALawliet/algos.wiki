@@ -7,7 +7,6 @@ class Solution:
             if res and i[0] <= res[-1][1]:
                 res[-1][1] = max(res[-1][1], i[1])
             else:
-                res += i, # append as tuple
+                res.append(i)
         return res
-        
 ```
