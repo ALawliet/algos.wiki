@@ -1,3 +1,5 @@
+the description says "ascending" but it's not 1-2-3-4 it's more like 3-4-1-2 so "ascending from a middle point" and that's why there are 2 main cases to account for: insert at end, insert at middle
+
 ```python
 class Solution:
     def insert(self, head: 'Node', insertVal: int) -> 'Node':
