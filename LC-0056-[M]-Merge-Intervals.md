@@ -1,4 +1,14 @@
 ```python
+res[-1][1] = max(res[-1][1], i[1])
+
+# or
+
+last = res.pop()
+merged = [last[0], max(last[1], i[1])] # extend end
+res.append(merged)
+```
+
+```python
 class Solution:
     def merge(self, intervals: List[List[int]]) -> List[List[int]]:
         res = []
