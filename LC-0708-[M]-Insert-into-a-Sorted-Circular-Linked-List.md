@@ -11,7 +11,7 @@ class Solution:
     def insert(self, head: 'Node', insertVal: int) -> 'Node':
         ins = Node(insertVal, head)
         
-        if not head: # edge case point to itself if empty
+        if not head: # empty list edge case just point to itself
             ins.next = ins
             return ins
         
@@ -24,7 +24,7 @@ class Solution:
             # insert at middle
             elif cur.val > cur.next.val and (insertVal >= cur.val or insertVal <= cur.next.val):
                 break
-            # insert at head, edge case if all same
+            # insert at head, edge case if all nodes are the same and we traversed the whole list without meeting the above conds
             elif cur.next is head:
                 break        
             cur = cur.next
