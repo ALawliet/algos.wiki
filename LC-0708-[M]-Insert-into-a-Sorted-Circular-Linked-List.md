@@ -1,4 +1,32 @@
 ```python
+class Solution:
+    def insert(self, head: 'Node', insertVal: int) -> 'Node':
+        ins = Node(insertVal, head)
+        
+        if not head: # empty lsit
+            ins.next = ins
+            return ins
+        
+        cur = head 
+        
+        while True:
+            if (cur.val <= cur.next.val) and (cur.val <= insertVal and insertVal <= cur.next.val): # insert end, <= AND
+                break
+            elif (cur.val > cur.next.val) and (cur.val <= insertVal or insertVal <= cur.next.val): # insert middle, > OR
+                break
+                
+            if cur.next is head: # exhausted
+                break
+                
+            cur = cur.next
+                
+        ins.next = cur.next
+        cur.next = ins 
+        
+        return head
+```
+
+```python
 """
 # Definition for a Node.
 class Node:
