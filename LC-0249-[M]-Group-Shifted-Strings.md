@@ -1,4 +1,4 @@
-hashmap with tuples of circular diffs as keys
+hashmap with collections of circular diffs as keys
 ```
 Your input
 ["abc","bcd","acef","xyz","az","ba","a","z"]
