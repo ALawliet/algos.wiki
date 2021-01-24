@@ -11,7 +11,7 @@ class Solution:
     def insert(self, head: 'Node', insertVal: int) -> 'Node':
         ins = Node(insertVal, head)
         
-        if not head: # empty list edge case just point to itself
+        if not head: # edge case empty list just point to itself
             ins.next = ins
             return ins
         
