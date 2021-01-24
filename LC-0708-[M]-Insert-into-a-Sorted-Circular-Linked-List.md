@@ -3,19 +3,24 @@ class Solution:
     def insert(self, head: 'Node', insertVal: int) -> 'Node':
         ins = Node(insertVal, head)
         
-        if not head: # empty lsit
+        # empty list
+        if not head:
             ins.next = ins
             return ins
         
         cur = head 
         
         while True:
-            if (cur.val <= cur.next.val) and (cur.val <= insertVal and insertVal <= cur.next.val): # insert end, <= AND
+            # insert end, <= AND
+            if (cur.val <= cur.next.val) and (cur.val <= insertVal and insertVal <= cur.next.val):
                 break
-            elif (cur.val > cur.next.val) and (cur.val <= insertVal or insertVal <= cur.next.val): # insert middle, > OR
+
+            # insert middle, > OR
+            elif (cur.val > cur.next.val) and (cur.val <= insertVal or insertVal <= cur.next.val):
                 break
                 
-            if cur.next is head: # exhausted
+            # exhausted
+            if cur.next is head:
                 break
                 
             cur = cur.next
