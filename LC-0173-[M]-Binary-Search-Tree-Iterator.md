@@ -3,6 +3,8 @@ inorder traversal with a stack
 - until you can't, then pop a right
 - then keep going left again
 
+---
+
 ```python
 class BSTIterator:
 
@@ -12,10 +14,10 @@ class BSTIterator:
         self.push_all_left(root)
 
 
-    def push_all_left(self, root):
-        while root:
-            self.stack.append(root)
-            root = root.left
+    def push_all_left(self, node):
+        while node:
+            self.stack.append(node)
+            node = node.left
         
 
     def next(self) -> int:
