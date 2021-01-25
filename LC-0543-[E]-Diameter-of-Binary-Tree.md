@@ -8,7 +8,8 @@
 class Solution:
     def diameterOfBinaryTree(self, root: TreeNode) -> int:
         def dfs(node):
-            if not node.left and not node.right: return 0
+            if not node.left and not node.right:
+                return 0
             
             lh = rh = 0
             diameter = 0
