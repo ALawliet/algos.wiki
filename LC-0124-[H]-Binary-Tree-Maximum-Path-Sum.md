@@ -55,8 +55,7 @@ class MaximumPathSum:
     return self.global_max
 
   def find_maximum_path_sum_recursive(self, node):
-    if node is None:
-      return 0
+    if node is None: return 0
 
     L_max = max(self.find_maximum_path_sum_recursive(node.left), 0)
     R_max = max(self.find_maximum_path_sum_recursive(node.right), 0)
