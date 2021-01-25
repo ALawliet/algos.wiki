@@ -33,10 +33,8 @@ class Solution:
 ```python
 class TreeDiameter:
 
-  def __init__(self):
-    self.Diameter = 0
-
   def find_diameter(self, root):
+    self.Diameter = 0
     self.h(root)
     return self.Diameter
 
