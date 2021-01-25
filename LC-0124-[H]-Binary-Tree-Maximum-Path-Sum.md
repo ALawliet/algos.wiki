@@ -50,9 +50,9 @@ similar to finding Diameter
 class MaximumPathSum:
 
   def find_maximum_path_sum(self, root):
-    self.globalMax = -math.inf
+    self.global_max = -math.inf
     self.find_maximum_path_sum_recursive(root)
-    return self.globalMax
+    return self.global_max
 
   def find_maximum_path_sum_recursive(self, node):
     if node is None:
@@ -66,10 +66,10 @@ class MaximumPathSum:
 
     # maximum path sum AT the current node will be equal to the sum from the left subtree +
     # the sum from right subtree + val of current node
-    localMax = L_max + R_max + node.val
+    local_max = L_max + R_max + node.val
 
     # update the global maximum sum
-    self.globalMax = max(self.globalMax, localMax)
+    self.global_max = max(self.global_max, local_max)
 
     # maximum sum of any path FROM the current node will be equal to the maximum of
     # the sums from left or right subtrees plus the value of the current node
