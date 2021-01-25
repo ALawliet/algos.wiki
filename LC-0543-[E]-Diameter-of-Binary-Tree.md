@@ -11,16 +11,16 @@ class Solution:
             if not node.left and not node.right:
                 return 0
             
-            lh = rh = 0
+            L_h = R_h = 0
             diameter = 0
             if node.left:
-                lh = dfs(node.left)
-                diameter += lh + 1
+                L_h = dfs(node.left)
+                diameter += L_h + 1
             if node.right:
-                rh = dfs(node.right)
-                diameter += rh + 1
+                R_h = dfs(node.right)
+                diameter += R_h + 1
                 
-            h = max(lh, rh) + 1
+            h = max(L_h, R_h) + 1
             self.Diameter = max(self.Diameter, diameter)
             return h
 
@@ -43,17 +43,17 @@ class TreeDiameter:
   def h(self, node):
     if node is None: return 0
 
-    lh = self.h(node.left)
-    rh = self.h(node.right)
+    L_h = self.h(node.left)
+    R_h = self.h(node.right)
 
     # diameter at the current node will be equal to
     # the height of left subtree + the height of right sub-trees + '1' for the current node
-    diameter = lh + rh + 1
+    diameter = L_h + R_h + 1
 
     # update the global tree diameter
     self.Diameter = max(self.Diameter, diameter)
 
     # height of the current node will be equal to
     # the maximum of the height of left or right subtrees plus '1' for the current node
-    return max(lh, rh) + 1
+    return max(L_h, R_h) + 1
 ```
