@@ -45,7 +45,7 @@ class Solution:
         return self.global_sum
 ```
 
-similar to finding Diameter
+just like finding Diameter except `max(_, 0)` and `+ node.val` instead of `+ 1`
 ```python
 class MaximumPathSum:
 
