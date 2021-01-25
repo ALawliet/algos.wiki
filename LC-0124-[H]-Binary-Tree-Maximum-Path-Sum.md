@@ -29,15 +29,15 @@ class Solution:
             if not node: return 0
             
             # post-order traversal
-            left_gain = max(max_gain(node.left), 0)
-            right_gain = max(max_gain(node.right), 0)
+            L_gain = max(max_gain(node.left), 0)
+            R_gain = max(max_gain(node.right), 0)
             
             # sum AT current node to check against the global max
-            local_sum = node.val + left_gain + right_gain #
+            local_sum = node.val + L_gain + R_gain #
             self.global_sum = max(self.global_sum, local_sum)
             
             # sum FROM current node to pass onto next
-            next_sum = node.val + max(left_gain, right_gain) #
+            next_sum = node.val + max(L_gain, R_gain) #
             return next_sum
         
         self.global_sum = -math.inf
