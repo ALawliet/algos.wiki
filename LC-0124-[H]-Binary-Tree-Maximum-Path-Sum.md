@@ -58,22 +58,20 @@ class MaximumPathSum:
     if node is None:
       return 0
 
-    L = self.find_maximum_path_sum_recursive(node.left)
-    R = self.find_maximum_path_sum_recursive(node.right)
+    L_max = max(self.find_maximum_path_sum_recursive(node.left), 0)
+    R_max = max(self.find_maximum_path_sum_recursive(node.right), 0)
 
     # ignore paths with negative sums, since we need to find the maximum sum we should
     # ignore any path which has an overall negative sum.
-    L = max(L, 0)
-    R = max(R, 0)
 
     # maximum path sum AT the current node will be equal to the sum from the left subtree +
     # the sum from right subtree + val of current node
-    localMax = L + R + node.val
+    localMax = L_max + R_max + node.val
 
     # update the global maximum sum
     self.globalMax = max(self.globalMax, localMax)
 
     # maximum sum of any path FROM the current node will be equal to the maximum of
     # the sums from left or right subtrees plus the value of the current node
-    return max(L, R) + node.val
+    return max(L_max, R_max) + node.val
 ```
