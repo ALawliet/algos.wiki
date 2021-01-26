@@ -14,7 +14,7 @@ stdout
 ```
 
 % 26 to normalize the wraparound case
-```
+```python
 a + 1 = b
 z + 1 = a
 
