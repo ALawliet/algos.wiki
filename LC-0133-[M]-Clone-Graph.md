@@ -10,14 +10,14 @@ class Solution:
         visited_to_clone = {node: Node(node.val, [])}
 
         while Q:
-            parent = Q.popleft()
+            u = Q.popleft()
 
-            for child in parent.neighbors:
-                if child not in visited_to_clone:
-                    visited_to_clone[child] = Node(child.val, [])
-                    Q.append(child)
+            for v in parent.neighbors:
+                if v not in visited_to_clone:
+                    visited_to_clone[v] = Node(v.val, [])
+                    Q.append(v)
 
-                visited_to_clone[parent].neighbors.append(visited_to_clone[child])
+                visited_to_clone[u].neighbors.append(visited_to_clone[v])
 
         # Return the clone of the node from visited.
         return visited_to_clone[node]
