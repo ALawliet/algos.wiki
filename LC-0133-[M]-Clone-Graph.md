@@ -8,36 +8,35 @@ class Node:
         self.val = val
         self.neighbors = neighbors if neighbors is not None else []
 """
-from queue import Queue
-
 class Solution:
     def cloneGraph(self, node: 'Node') -> 'Node':
         if not node: return node
 
         # Dictionary to save the visited node and it's respective clone
         # as key and value respectively. This helps to avoid cycles.
-        visited = {} # node => clone
+        visited_to_clone = {} # node => clone
 
         # Put the first node in the queue
-        Q = Queue()
-        Q.put(node)
+        Q = deque([node])
         # Clone the node and put it in the visited dictionary.
-        visited[node] = Node(node.val, [])
+        visited_to_clone[node] = Node(node.val, [])
 
         # Start BFS traversal
-        while not Q.empty():
+        while Q:
             # Pop a node say "n" from the from the front of the queue.
-            parent = Q.get()
+            parent = Q.popleft()
+
             # Iterate through all the neighbors of the node
             for child in parent.neighbors:
-                if child not in visited:
+                if child not in visited_to_clone:
                     # Clone the neighbor and put in the visited, if not present already
-                    visited[child] = Node(child.val, [])
+                    visited_to_clone[child] = Node(child.val, [])
                     # Add the newly encountered node to the queue.
-                    Q.put(child)
+                    Q.append(child)
+
                 # Add the clone of the neighbor to the neighbors of the clone node "n".
-                visited[parent].neighbors.append(visited[child])
+                visited_to_clone[parent].neighbors.append(visited_to_clone[child])
 
         # Return the clone of the node from visited.
-        return visited[node]
+        return visited_to_clone[node]
 ```
