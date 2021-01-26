@@ -1,4 +1,34 @@
-use a hashmap of node to clone which also keeps track of visited
+use a hashmap of node to its clone which also keeps track of the visited nodes and just BFS
+
+```python
+"""
+# Definition for a Node.
+class Node:
+    def __init__(self, val = 0, neighbors = None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+"""
+class Solution:
+    def cloneGraph(self, node: 'Node') -> 'Node':
+        if not node: return node
+
+        Q = deque([node])
+
+        visited_to_clone = {node: Node(node.val, [])} # visited node => clone
+
+        while Q:
+            parent = Q.popleft()
+
+            for child in parent.neighbors:
+                if child not in visited_to_clone:
+                    visited_to_clone[child] = Node(child.val, [])
+                    Q.append(child)
+
+                visited_to_clone[parent].neighbors.append(visited_to_clone[child])
+
+        # Return the clone of the node from visited.
+        return visited_to_clone[node]
+```
 
 ```python
 """
@@ -14,7 +44,7 @@ class Solution:
 
         # Dictionary to save the visited node and it's respective clone
         # as key and value respectively. This helps to avoid cycles.
-        visited_to_clone = {} # node => clone
+        visited_to_clone = {} # visited node => clone
 
         # Put the first node in the queue
         Q = deque([node])
