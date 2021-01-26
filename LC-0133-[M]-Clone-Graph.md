@@ -14,7 +14,7 @@ class Solution:
 
         Q = deque([node])
 
-        visited_to_clone = {node: Node(node.val, [])} # visited node => clone
+        visited_to_clone = {node: Node(node.val, [])}
 
         while Q:
             parent = Q.popleft()
@@ -65,7 +65,7 @@ class Solution:
                     Q.append(child)
 
                 # Add the clone of the neighbor to the neighbors of the clone node "n".
-                visited_to_clone[parent].neighbors.append(visited_to_clone[child])
+                visited_to_clone[parent].neighbors.append(visited_to_clone[child]) # copy neighbors
 
         # Return the clone of the node from visited.
         return visited_to_clone[node]
