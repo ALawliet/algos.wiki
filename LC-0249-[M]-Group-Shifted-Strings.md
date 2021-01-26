@@ -29,12 +29,12 @@ z + 1 = a
 ```python
 class Solution:
     def groupStrings(self, strings: List[str]) -> List[List[str]]:
-        hashmap = {}
+        hashmap = defaultdict(list)
         for s in strings:
             key = ''
             for i in range(len(s)):
                 circular_diff = (ord(s[i]) - ord(s[i-1])) % 26
                 key += str(circular_diff)
-            hashmap[key] = hashmap.get(key, []) + [s]
+            hashmap[key].append(s)
         return list(hashmap.values())
 ```
