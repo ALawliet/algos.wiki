@@ -25,17 +25,18 @@ class Solution:
             if idx == len(num):
                 if target == soFar:
                     res.append(path)
-                    return
-                
-            for i in range(idx, len(num)):
-                cur = num[idx:i+1] # check 2 digit numbers e.g. '1' vs. '10'
-                if num[idx] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
-                if idx == 0:
-                    op = int(cur) ;                 helper(f'{cur}', i+1, op, op)
-                else:
-                    op = +int(cur) ;                helper(f'{path}+{cur}', i+1, soFar + op, op)
-                    op = -int(cur) ;                helper(f'{path}-{cur}', i+1, soFar + op, op)
-                    op = int(prev_op) * int(cur) ;  helper(f'{path}*{cur}', i+1, (soFar - prev_op) + op, op)
+            else:
+                for i in range(idx, len(num)):
+                    cur = num[idx:i+1] # check 2 digit numbers e.g. '1' vs. '10'
+                    
+                    if num[idx] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
+
+                    if idx == 0:
+                        op = int(cur) ;                 helper(f'{cur}', i+1, op, op)
+                    else:
+                        op = +int(cur) ;                helper(f'{path}+{cur}', i+1, soFar + op, op)
+                        op = -int(cur) ;                helper(f'{path}-{cur}', i+1, soFar + op, op)
+                        op = int(prev_op) * int(cur) ;  helper(f'{path}*{cur}', i+1, (soFar - prev_op) + op, op)
                 
         res = []
         helper('', 0, 0, 0)
