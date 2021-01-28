@@ -9,15 +9,15 @@ class Solution:
         """
         Do not return anything, modify nums1 in-place instead.
         """
-        while m > 0 and n > 0:
-            k = m + n - 1
-            if A[m-1] >= B[n-1]:
-                A[k] = A[m-1]
-                m -= 1
+        while a > 0 and b > 0:
+            c = a + b - 1
+            if A[a-1] >= B[b-1]:
+                A[c] = A[a-1]
+                a -= 1
             else:
-                A[k] = B[n-1]
-                n -= 1
+                A[c] = B[b-1]
+                b -= 1
                 
         # while loop done early for A but B still remains, copy remaining into other
-        A[:n] = B[:n]
+        A[:a] = B[:b]
 ```
