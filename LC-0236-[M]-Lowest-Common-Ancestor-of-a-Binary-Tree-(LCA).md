@@ -2,11 +2,10 @@
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
         def dfs(node):
-            if not node.left or not node.right:
-                pass
+            # if not node.left or not node.right: pass # leaf don't matter
 
             # bottom-up
-            # if we get an L or R node back, it means it found p or q, else we hit the leaf and didn't find one
+            # if we get an L or R node back, it means that traversal found p or q, else we hit that leaf without finding one
             L_had_p_or_q = R_had_p_or_q = None
             if node.left:
                 L_had_p_or_q = dfs(node.left)
