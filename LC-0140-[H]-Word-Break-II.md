@@ -1,17 +1,17 @@
 https://www.youtube.com/watch?v=uR3RElKnrkU&ab_channel=anotherdigitalnomad
 
 ```
-pine -> ...
-pine -> apple -> ...
-pine -> apple -> pen -> ...
-pine -> apple -> pen -> apple -> ... ''
+pine -> (all other substrs)
+pine -> apple -> (all other substrs)
+pine -> apple -> pen -> (all other substrs)
+pine -> apple -> pen -> apple -> (all other substrs) ''
 
-pine -> applepen -> ...
-pine -> applepen -> apple -> ...
+pine -> applepen -> (all other substrs)
+pine -> applepen -> apple -> (all other substrs) ''
 
-pineapple -> ...
-pineapple -> pen -> ...
-pineapple -> pen -> apple -> ... ''
+pineapple -> (all other substrs)
+pineapple -> pen -> (all other substrs)
+pineapple -> pen -> apple -> (all other substrs) ''
 ```
 
 ```python
@@ -33,7 +33,7 @@ class Solution:
             else:
                 for word in wordDict:
                     if s.startswith(word):
-                        substrings = dp(s[len(word):]) # subsets
+                        substrings = dp(s[len(word):])
                         for substring in substrings:
                             optional_space = '' if not substring else ' '
                             res.append(word + optional_space + substring)
