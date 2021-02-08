@@ -43,27 +43,27 @@ class Solution:
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
         freq = Counter(t)
-        remaining = len(t)
-        min_window = ''
+        rem = len(t)
+        min_win = ''
         l = 0
 
         for r in range(len(s)):
           cl = s[r]
           if freq[cr] > 0: # A
-            remaining -= 1
+            rem -= 1
           freq[cr] -= 1 # B
 
-          while not remaining:
-            if not min_window or (r - l + 1) < len(min_window):
-              min_window = s[l:r+1]
+          while not rem:
+            if not min_win or (r - l + 1) < len(min_win):
+              min_win = s[l:r+1]
 
             cl = s[l]
             # opposite order
             freq[cl] += 1 # B
             if freq[cl] > 0: # A
-              remaining += 1
+              rem += 1
 
             l += 1
 
-        return min_window
+        return min_win
 ```
