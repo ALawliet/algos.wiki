@@ -17,9 +17,9 @@ class Solution(object):
         A = list(map(int, str(num)))
         digit_to_lastindex = {x: i for i, x in enumerate(A)}
         for i, x in enumerate(A):
-            for d in range(9, x, -1):
-                if digit_to_lastindex.get(d, -1) > i:
-                    A[i], A[digit_to_lastindex[d]] = A[digit_to_lastindex[d]], A[i]
+            for digit in range(9, x, -1): # digits greater than x up to 9
+                if digit_to_lastindex.get(digit, -1) > i:
+                    A[i], A[digit_to_lastindex[digit]] = A[digit_to_lastindex[digit]], A[i]
                     return int(''.join(map(str, A)))
         return num
 ```
