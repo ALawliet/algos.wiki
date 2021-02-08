@@ -20,6 +20,11 @@ def binarysearch(A, n, T):
   return -1
 ```
 
+- use `r = n - 1` with `while l <= r`
+- use `r = n` with `while l < r`
+
+(it seems these versions listed on wikipedia are the way to go)
+
 binary search first/leftmost (most common template)
 ```python
 def binarysearch_first_leftmost(A, T):
