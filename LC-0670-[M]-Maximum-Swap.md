@@ -6,7 +6,7 @@ At each digit of the input number in order, if there is a larger digit that occu
 
 Algorithm
 
-We will compute \text{last[d] = i}last[d] = i, the index \text{i}i of the last occurrence of digit \text{d}d (if it exists).
+We will compute last[d] = i, the index i of the last occurrence of digit d (if it exists).
 
 Afterwards, when scanning the number from left to right, if there is a larger digit in the future, we will swap it with the largest such digit; if there are multiple such digits, we will swap it with the one that occurs the latest.
 ```
@@ -15,11 +15,11 @@ Afterwards, when scanning the number from left to right, if there is a larger di
 class Solution(object):
     def maximumSwap(self, num):
         A = list(map(int, str(num)))
-        last = {x: i for i, x in enumerate(A)}
+        digit_to_lastindex = {x: i for i, x in enumerate(A)}
         for i, x in enumerate(A):
             for d in range(9, x, -1):
-                if last.get(d, -1) > i:
-                    A[i], A[last[d]] = A[last[d]], A[i]
-                    return int("".join(map(str, A)))
+                if digit_to_lastindex.get(d, -1) > i:
+                    A[i], A[digit_to_lastindex[d]] = A[digit_to_lastindex[d]], A[i]
+                    return int(''.join(map(str, A)))
         return num
 ```
