@@ -46,16 +46,24 @@ class Solution:
         remaining = len(t)
         min_window = ''
         l = 0
+
         for r in range(len(s)):
-          if freq[s[r]] > 0: # A
+          cl = s[r]
+          if freq[cr] > 0: # A
             remaining -= 1
-          freq[s[r]] -= 1 # B
-          while remaining == 0:
+          freq[cr] -= 1 # B
+
+          while not remaining:
             if not min_window or (r - l + 1) < len(min_window):
               min_window = s[l:r+1]
-            freq[s[l]] += 1 # B
-            if freq[s[l]] > 0: # A
+
+            cl = s[l]
+            # opposite order
+            freq[cl] += 1 # B
+            if freq[cl] > 0: # A
               remaining += 1
+
             l += 1
+
         return min_window
 ```
