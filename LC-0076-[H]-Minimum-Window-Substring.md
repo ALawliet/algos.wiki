@@ -45,8 +45,8 @@ class Solution:
         freq = Counter(t)
         rem = len(t)
         min_win = ''
-        l = 0
 
+        l = 0
         for r in range(len(s)):
           cl = s[r]
           if freq[cr] > 0: # A
