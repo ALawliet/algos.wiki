@@ -16,7 +16,7 @@ class Solution:
             freq[cr] += 1
 
             # exceeds, undo, move l
-            if len(freq) > k:
+            if len(freq) > k: # if is ok, doesn't need while
                 freq[cl] -= 1
                 if freq[cl] == 0: del freq[cl]
                 l += 1
