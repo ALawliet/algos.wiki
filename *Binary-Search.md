@@ -118,32 +118,3 @@ class Solution:
                 R = m 
         return R
 ```
-
-- the mouth of the arrow points to where it should go e.g. leftmost, >=, go left
-- here we are looking for a specific target in the whole array so we use >= and r = m - 1 instead of r = m
-```python
-class Solution:
-    def searchRange(self, nums: List[int], target: int) -> List[int]:
-        def binarysearch_left(A, T):
-            l, r = 0, len(A) - 1
-            while l <= r:
-                m = (l + r) // 2
-                if A[m] >= T:
-                    r = m - 1 # <--
-                else:
-                    l = m + 1
-            return l
-
-        def binarysearch_right(A, T):
-            l, r = 0, len(A) - 1
-            while l <= r:
-                m = (l + r) // 2
-                if A[m] <= T:
-                    l = m + 1 # -->
-                else:
-                    r = m - 1
-            return r
-
-        l, r = binarysearch_left(nums, target), binarysearch_right(nums, target)
-        return (l, r) if l <= r else [-1, -1]
-```
