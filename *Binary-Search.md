@@ -20,12 +20,10 @@ def binarysearch(A, n, T):
   return -1
 ```
 
-- use `r = n` with `while l < r` and `A[m] < T` to set `l`
+- use `r = n` with `while l < r` and `A[m] < T` to set `l` (recommended, on wikipedia)
 - use `r = n - 1` with `while l <= r` and `A[m] >= T` to set `r`
 
 (whichever way the arrow points you want to set that side's variable < = set l, > = set r)
-
-(it seems these versions listed on wikipedia are the way to go)
 
 binary search first/leftmost (most common template)
 ```python
@@ -46,6 +44,19 @@ def binarysearch_first_leftmost(A, T):
 l = bisect.bisect_left(A, T)
 ```
 
+you can also do it with `r = n - 1` and `while l <= r` and `r = m - 1`
+```python
+def firstBadVersion(self, n):
+  l, r = 0, n - 1
+  while l <= r:
+    m = (l + r) // 2
+    if isBadVersion(m) == False:
+      l = m + 1
+    else:
+      r = m - 1
+  return l
+```
+
 binary search last/rightmost
 ```python
 def binarysearch_last_rightmost(A, T):
@@ -63,6 +74,17 @@ def binarysearch_last_rightmost(A, T):
   return r - 1
 
 r = bisect.bisect_right(A, T)
+```
+```python
+def firstBadVersion(self, n):
+  l, r = 0, n - 1
+  while l <= r:
+    m = (l + r) // 2
+    if isBadVersion(m) == True:
+      r = m - 1
+    else:
+      l = m + 1
+  return r
 ```
 
 smallest greater than
@@ -87,59 +109,30 @@ class Solution:
         return ans
 ```
 
+weird `r = n - 1` with `while l < r` cases
 ```python
                        v
 # usually it's like FFFTTT and you want to find the first T met which is after the last F where it fails L = F + 1 or the first where it passes R = m
 
 def binarysearch(A):
-  l, r = 0, cols - 1 # n-1?
+  l, r = 0, cols - 1 # n - 1 WHY!?
   while l < r:
     m = (l + r ) // 2
-    if binaryMatrix.get(row, m) == 0:
+    if binaryMatrix.get(row, m) == 0: # typical first/leftmost binary search where cond not met
       l = m + 1
     else:
       r = m
-  return l
-
-def firstBadVersion(self, n):
-  l, r = 0, n # isBadVersion(n) can be included
-  while l < r:
-    m = (l + r) // 2
-    if isBadVersion(m) == False:
-      l = m + 1
-    else:
-      r = m
-  return l
-
-def firstBadVersion(self, n):
-  l, r = 0, n
-  while l < r:
-    m = (l + r) // 2
-    if isBadVersion(m):
-      r = m
-    else:
-      l = m + 1
-  return l
-
-def firstBadVersion(self, n):
-  l, r = 0, n - 1
-  while l <= r:
-    m = (l + r) // 2
-    if isBadVersion(m) == False:
-      l = m + 1
-    else:
-      r = m - 1
   return l
 
 class Solution:
     def findPeakElement(self, A: List[int]) -> int:
         n = len(A)
-        L, R = 0, n - 1
-        while L < R:
-            m = (L + R) // 2
+        l, r = 0, n - 1
+        while l < r:
+            m = (l + r) // 2
             if A[m] < A[m+1]:
-                L = m + 1
+                l = m + 1
             else:
-                R = m 
-        return R
+                r = m 
+        return r
 ```
