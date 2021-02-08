@@ -2,7 +2,7 @@
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
         char_to_count = Counter(t)
-        t_len_to_find = len(t)
+        len_t_remaining = len(t)
         min_window = ''
         
         l = 0
@@ -10,14 +10,15 @@ class Solution:
           # 1. CHOOSE TO APPROACH CONDITION
 
           # if we see target letter, decrease the total target letter len remaining
-          if char_to_count[s[r]] > 0: t_len_to_find -= 1 # -Step A
+          if char_to_count[s[r]] > 0:
+            len_t_remaining -= 1 # -Step A
 
           # decrease letter count for current letter
           # if not target, count just becomes -ve
           char_to_count[s[r]] -= 1 # -Step B
 
           # if all letters in target are found
-          while t_len_to_find == 0: # 2. THE CONDITION
+          while len_t_remaining == 0: # 2. THE CONDITION HAS BEEN MET
             window_len = r - l + 1
             if not min_window or window_len < len(min_window):
               # found a new smaller window
@@ -31,7 +32,8 @@ class Solution:
             # if all target letters have been seen (start of this loop)
             # and now if we see another target letter with count > 0
             # increase target len to be found back, break out of the loop
-            if char_to_count[s[l]] > 0: t_len_to_find += 1 # +Step A
+            if char_to_count[s[l]] > 0:
+              len_t_remaining += 1 # +Step A
 
             l += 1
 
