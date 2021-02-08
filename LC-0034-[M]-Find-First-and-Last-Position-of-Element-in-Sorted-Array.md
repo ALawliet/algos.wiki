@@ -1,3 +1,5 @@
+arrow points to _most (< = leftmost, set l) (> = rightmost, set r)
+
 ```python
 class Solution:
     def searchRange(self, nums: List[int], target: int) -> List[int]:
