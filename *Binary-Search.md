@@ -20,8 +20,8 @@ def binarysearch(A, n, T):
   return -1
 ```
 
-- use `r = n - 1` with `while l <= r`
-- use `r = n` with `while l < r`
+- use `r = n` with `while l < r` and `A[m] < t` to set `l`
+- use `r = n - 1` with `while l <= r` and `A[m] >= T` to set `r`
 
 (it seems these versions listed on wikipedia are the way to go)
 
