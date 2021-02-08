@@ -1,5 +1,34 @@
 ```python
 class Solution:
+    def searchRange(self, nums: List[int], target: int) -> List[int]:
+        def binarySearchLeft(A, T):
+            n = len(A)
+            l, r = 0, n
+            while l < r:
+                m = (l + r) // 2
+                if A[m] < T:
+                    l = m + 1
+                else:
+                    r = m
+            return l
+
+        def binarySearchRight(A, T):
+            n = len(A)
+            l, r = 0, n
+            while l < r:
+                m = (l + r) // 2
+                if A[m] > T:
+                    r = m 
+                else:
+                    l = m + 1
+            return r - 1
+
+        l, r = binarySearchLeft(nums, target), binarySearchRight(nums, target)
+        return [l, r] if l <= r else [-1, -1]
+```
+
+```python
+class Solution:
     def searchRange(self, A: List[int], T: int) -> List[int]:
         def first_pos(a, x):
             n = len(a)
@@ -19,31 +48,4 @@ class Solution:
         if first <= last:
             return [first, last]
         return [-1, -1]  
-```
-
-```python
-class Solution:
-    def searchRange(self, nums: List[int], target: int) -> List[int]:
-        def binarySearchLeft(A, T):
-            l, r = 0, len(A) - 1
-            while l <= r:
-                m = (l + r) // 2
-                if A[m] >= T:
-                    r = m - 1
-                else:
-                    l = m + 1
-            return l
-
-        def binarySearchRight(A, T):
-            l, r = 0, len(A) - 1
-            while l <= r:
-                m = (l + r) // 2
-                if A[m] <= T:
-                    l = m + 1
-                else:
-                    r = m - 1
-            return r
-
-        l, r = binarySearchLeft(nums, target), binarySearchRight(nums, target)
-        return (l, r) if l <= r else [-1, -1]
 ```
