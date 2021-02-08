@@ -1,4 +1,6 @@
-dfs top-down/preorder
+DFS top-down, preorder
+
+here we just need the ancestor NOT the lowest common ancestor, so we don't have to go down then up (bottom-up, post-order) we just have to go down (top-down, pre-order)
 
 ```python
 class Solution:
