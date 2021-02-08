@@ -20,24 +20,42 @@ def binarysearch(A, n, T):
   return -1
 ```
 
-binary search first (most common template)
+binary search first/leftmost (most common template)
 ```python
-def binarysearch_first(A, T):
+def binarysearch_first_leftmost(A, T):
   l = 0
   r = n
 
   while l < r:
     m = (l + r) // 2
 
-    if cond_not_met():
-      l = m + 1 # check right
+    if cond_not_met(): # A[m] < T
+      l = m + 1 # move right
     else:
-      r = m     # check left
+      r = m     # move left
 
   return l
-```
-```
+
 l = bisect.bisect_left(A, T)
+```
+
+binary search last/rightmost
+```python
+def binarysearch_last_rightmost(A, T):
+  l = 0
+  r = n
+
+  while l < r:
+    m = (l + r) // 2
+
+    if cond_not_met(): # A[m] > T
+      r = m     # move left
+    else:
+      l = m + 1 # move right
+
+  return r - 1
+
+r = bisect.bisect_right(A, T)
 ```
 
 smallest greater than
