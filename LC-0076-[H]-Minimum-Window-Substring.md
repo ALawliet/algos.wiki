@@ -48,8 +48,7 @@ class Solution:
 
         l = 0
         for r, cr in enumerate(s):
-          if freq[cr] > 0: # A
-            rem -= 1
+          if freq[cr] > 0: rem -= 1 # A
           freq[cr] -= 1 # B
 
           while not rem:
@@ -59,8 +58,7 @@ class Solution:
             cl = s[l]
             # undo with opposite order
             freq[cl] += 1 # B
-            if freq[cl] > 0: # A
-              rem += 1
+            if freq[cl] > 0: rem += 1 # A
 
             l += 1
 
