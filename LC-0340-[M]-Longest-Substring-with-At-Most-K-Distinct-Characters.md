@@ -17,8 +17,8 @@ class Solution:
 
             # exceeds, undo, move l
             if len(freq) > k: # if is ok here, doesn't need while
-                freq[cl] -= 1
-                if freq[cl] == 0: del freq[cl]
+                freq[cl] -= 1 ; if freq[cl] == 0: del freq[cl]
+
                 l += 1
 
             max_len = max(max_len, r - l + 1)
