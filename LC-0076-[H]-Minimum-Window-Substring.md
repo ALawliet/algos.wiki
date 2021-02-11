@@ -1,6 +1,32 @@
 ```python
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
+        freq = Counter(t)
+        rem = len(t)
+        min_win = ''
+
+        l = 0
+        for r, cr in enumerate(s):
+          if freq[cr] > 0: rem -= 1 # A
+          freq[cr] -= 1 # B
+
+          while not rem:
+            if not min_win or (r - l + 1) < len(min_win):
+              min_win = s[l:r+1]
+
+            cl = s[l]
+            # undo with opposite order for l
+            freq[cl] += 1 # B
+            if freq[cl] > 0: rem += 1 # A
+
+            l += 1
+
+        return min_win
+```
+
+```python
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
         char_to_count = Counter(t)
         len_t_remaining = len(t)
         min_window = ''
@@ -38,29 +64,4 @@ class Solution:
             l += 1
 
         return min_window
-```
-```python
-class Solution:
-    def minWindow(self, s: str, t: str) -> str:
-        freq = Counter(t)
-        rem = len(t)
-        min_win = ''
-
-        l = 0
-        for r, cr in enumerate(s):
-          if freq[cr] > 0: rem -= 1 # A
-          freq[cr] -= 1 # B
-
-          while not rem:
-            if not min_win or (r - l + 1) < len(min_win):
-              min_win = s[l:r+1]
-
-            cl = s[l]
-            # undo with opposite order for l
-            freq[cl] += 1 # B
-            if freq[cl] > 0: rem += 1 # A
-
-            l += 1
-
-        return min_win
 ```
