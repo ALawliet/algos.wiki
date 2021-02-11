@@ -56,7 +56,7 @@ class Solution:
               min_win = s[l:r+1]
 
             cl = s[l]
-            # undo with opposite order
+            # undo with opposite order for l
             freq[cl] += 1 # B
             if freq[cl] > 0: rem += 1 # A
 
