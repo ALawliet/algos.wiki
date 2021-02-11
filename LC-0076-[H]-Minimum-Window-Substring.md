@@ -47,8 +47,7 @@ class Solution:
         min_win = ''
 
         l = 0
-        for r in range(len(s)):
-          cl = s[r]
+        for r, cr in enumerate(s):
           if freq[cr] > 0: # A
             rem -= 1
           freq[cr] -= 1 # B
