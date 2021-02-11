@@ -1,3 +1,5 @@
+we use (while) because it must be a window that contains all the chars which is more variable than just (if) an at most k thing
+
 ```python
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
