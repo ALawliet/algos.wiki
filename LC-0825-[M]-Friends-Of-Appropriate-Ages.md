@@ -1,5 +1,16 @@
 rightmost = bisect = bisect_right
 
+```
+Person A will NOT friend request person B (B != A) if any of the following conditions are true:
+
+age[B] <= 0.5 * age[A] + 7 (left bound)
+age[B] > age[A] (right bound)
+age[B] > 100 && age[A] < 100 (redundant)
+```
+```
+B = (0.5 * age[A] + 7, age[A])
+```
+
 ```python
 class Solution:
     def numFriendRequests(self, ages: List[int]) -> int:
@@ -13,9 +24,9 @@ class Solution:
         ages.sort()
         count = 0
         for i in range(len(ages)):
-            l = bisect.bisect_right(ages, 0.5 * ages[i]) + 7)
             r = bisect.bisect_right(ages, ages[i])
-            count += max(0, r - l - 1)                       # you cannot have negative count
+            l = bisect.bisect_right(ages, 0.5 * ages[i] + 7)
+            count += max(r - l - 1, 0) # you cannot have negative count
         return count
     
         ## APPROACH : COUNTER ##
