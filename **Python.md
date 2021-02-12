@@ -3,6 +3,7 @@ for w1, w2 in zip(words, words[1:]):
     for c1, c2 in zip(w1, w2):
 ```
 
+rightmost = bisect = bisect_right
 ```python
 bisect.bisect = bisect.bisect_right
 bisect.bisect_left(l, (e.end,))
