@@ -8,7 +8,7 @@ age[B] > age[A] (right bound)
 age[B] > 100 && age[A] < 100 (redundant)
 ```
 ```
-B = (0.5 * age[A] + 7, age[A])
+age[B] = (0.5 * age[A] + 7, age[A])
 ```
 
 ```python
@@ -24,8 +24,7 @@ class Solution:
         ages.sort()
         count = 0
         for i in range(len(ages)):
-            r = bisect.bisect_right(ages, ages[i])
-            l = bisect.bisect_right(ages, 0.5 * ages[i] + 7)
+            l, r = bisect.bisect(ages, 0.5 * ages[i] + 7), bisect.bisect(ages, ages[i])
             count += max(r - l - 1, 0) # you cannot have negative count
         return count
     
