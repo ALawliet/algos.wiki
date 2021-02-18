@@ -1,3 +1,4 @@
+```python
 class Solution:
     def str2tree(self, s: str) -> TreeNode:
         dum = TreeNode(0) # so don't have to check empty stack case
