@@ -3,13 +3,13 @@
 - sort by node val in same col, then sort by col order instead of level-order
 
 ---
+thinking in terms of Y = columns for all levels, y = columns for this level, x = column makes sense e.g. if we sorted(Y) where x = column is the key then we sort by column
 
 Y = col_to_values_all_levels: col => values from all levels
 
 y = col_to_values_cur_level: col => values from cur level
 
 x = col
-
 ---
 
 Nearly identical problems except how it is sorted across the level.
@@ -48,7 +48,6 @@ class Solution:
 LC 987 `If two nodes have the same position, then the value of the node that is reported first is the value that is smaller.`
 When two nodes are in the same position, the order is decided by their values (node with smaller value comes first): node3 -> node6
 
-thinking in terms of Y = columns for all levels, y = columns for this level, x = column makes sense e.g. if we sorted(Y) where x is the key then we sort by column
 ```python
 class Solution:
     def verticalTraversal(self, root: TreeNode) -> List[List[int]]:
@@ -63,12 +62,12 @@ class Solution:
             for _ in range(len(Q)):
                 node, x = Q.popleft()
 
-                y[x] += node.val,
+                y[x].append( node.val )
 
                 if node.left:
-                    Q += (node.left, x-1),
+                    Q.append( (node.left, x-1) )
                 if node.right:
-                    Q += (node.right, x+1),
+                    Q.append( (node.right, x+1) )
                     
             for x in y:
                 Y[x] += sorted(y[x]) # sort values so if two nodes in same level have same col, smaller value comes first
