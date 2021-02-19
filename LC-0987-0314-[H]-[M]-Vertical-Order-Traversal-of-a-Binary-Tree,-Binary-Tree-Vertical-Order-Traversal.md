@@ -57,7 +57,7 @@ class Solution:
         
         Q = deque([(root, 0)])
         while Q:
-            y = defaultdict(list) # col for this current level
+            y = defaultdict(list) # cols for this current level
 
             for _ in range(len(Q)):
                 node, x = Q.popleft()
@@ -70,7 +70,7 @@ class Solution:
                     Q.append( (node.right, x+1) )
                     
             for x in y:
-                Y[x] += sorted(y[x]) # sort values so if two nodes in same level have same col, smaller value comes first
+                Y[x].append( sorted(y[x]) ) # sort values so if two nodes in same level have same col, smaller value comes first
                 
         return [Y[x] for x in sorted(Y)] # sort by col key so they print left to right by vertical-order instead of level-order
 ```
