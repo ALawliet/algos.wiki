@@ -12,8 +12,8 @@ class Solution:
             if node.right:
                 R_had_p_or_q = dfs(node.right)
 
-            # if looking for me, return myself - node can be descendant of itself
-            if node in (p, q):
+            # if looking for me, return myself - node can be LCA of itself
+            if node == p or node == q:
                 return node  
 
             # if BOTH children returned a node, means both p and q found so parent is LCA
