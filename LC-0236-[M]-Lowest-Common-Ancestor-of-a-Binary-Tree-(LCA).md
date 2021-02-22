@@ -1,5 +1,7 @@
 go bottom-up and if we come back up with both found, by the nature of the recursion, then this must be the LCA
 
+https://www.youtube.com/watch?v=py3R23aAPCA&t=607s&ab_channel=BackToBackSWE
+
 ```python
 class Solution:
     def lowestCommonAncestor(self, root, p, q):
