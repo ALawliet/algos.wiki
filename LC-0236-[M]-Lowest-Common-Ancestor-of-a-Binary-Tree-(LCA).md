@@ -1,8 +1,10 @@
+go bottom-up and if we come back up with both found, by the nature of the recursion, then this must be the LCA
+
 ```python
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
         def dfs(node):
-            # if not node.left or not node.right: pass # leaf don't matter
+            # if not node.left or not node.right: pass # leaf don't matter and we know they're in the tree somewhere
 
             # bottom-up
             # if we get an L or R node back, it means that traversal found p or q, else we hit that leaf without finding one
@@ -16,7 +18,7 @@ class Solution:
             if node == p or node == q:
                 return node  
 
-            # if BOTH children returned a node, means both p and q have been found from both sides, so this current parent node is LCA
+            # if BOTH sides returned a node, means both p and q have been found, so this current parent node must be LCA
             if L_had_p_or_q and R_had_p_or_q:
                 return node
 
