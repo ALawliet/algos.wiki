@@ -1,6 +1,23 @@
 go bottom-up and if we come back up with both found, by the nature of the recursion, then this must be the LCA
 
 ```python
+class Solution(object):
+    def lowestCommonAncestor(self, root, p, q):
+        if not root: return None
+        if p == root or q == root:
+            return root
+        left = self.lowestCommonAncestor(root.left, p , q)
+        right = self.lowestCommonAncestor(root.right, p , q)
+        
+        if left and right:
+            return root
+        if not left:
+            return right
+        if not right:
+            return left
+```
+
+```python
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
         def dfs(node):
