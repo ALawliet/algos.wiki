@@ -1,7 +1,7 @@
 go bottom-up and if we come back up with both found, by the nature of the recursion, then this must be the LCA
 
 ```python
-class Solution(object):
+class Solution:
     def lowestCommonAncestor(self, root, p, q):
         if not root: return None
         if p == root or q == root:
