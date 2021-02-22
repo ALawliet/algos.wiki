@@ -16,7 +16,7 @@ class Solution:
             if node == p or node == q:
                 return node  
 
-            # if BOTH children returned a node, means both p and q found so parent is LCA
+            # if BOTH children returned a node, means both p and q have been found from both sides, so this current parent node is LCA
             if L_had_p_or_q and R_had_p_or_q:
                 return node
 
