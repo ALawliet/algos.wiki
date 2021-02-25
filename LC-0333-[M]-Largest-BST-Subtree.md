@@ -1,3 +1,5 @@
+![](https://www.cs.cmu.edu/~fp/courses/15122-f10/recitations/images/bst-ranges.png)
+
 ```python
 class Solution:
     def largestBSTSubtree(self, root: TreeNode) -> int:    
