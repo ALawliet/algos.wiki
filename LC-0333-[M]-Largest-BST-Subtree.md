@@ -22,3 +22,21 @@ class Solution:
 
         return 1 + self.count(node.left) + self.count(node.right)
 ```
+
+```python
+class Solution:
+    def largestBSTSubtree(self, root: TreeNode) -> int:
+        def dfs(node):
+            if not node:
+                return 0, inf, -inf
+            
+            l, l_min, l_max = dfs(node.left)
+            r, r_min, r_max = dfs(node.right)
+            
+            if l_max < node.val < r_min:
+                return l + r + 1, min(l_min, node.val), max(r_max, node.val)
+            else:
+                return max(l, r), -inf, inf
+        
+        return dfs(root)[0]
+```
