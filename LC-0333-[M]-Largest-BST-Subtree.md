@@ -1,5 +1,7 @@
 ![](https://www.cs.cmu.edu/~fp/courses/15122-f10/recitations/images/bst-ranges.png)
 
+This is definitely not O(n) solution. Please mark the complexity in the title, in order to make people not confused. For every node, you did isValid() and count() for it. This means for every node, you traverse all the nodes belong to this node, which is O(n). That is to say, you did O(n) for each node. So, when you finished the calculation, you did O(n) * n = O(n^2).
+
 ```python
 class Solution:
     def largestBSTSubtree(self, root: TreeNode) -> int:    
