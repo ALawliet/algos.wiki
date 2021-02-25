@@ -70,3 +70,31 @@ class Solution(object):
         dfs(root)
         return self.maxsize
 ```
+
+```python
+class Solution(object):
+    def largestBSTSubtree(self, root):
+        """
+        :type root: TreeNode
+        :rtype: int
+        """
+        self.rst = 0
+        self.dfs(root)
+        return self.rst
+        
+    def dfs(self, root):
+        
+        if not root:
+            return 0, float("inf"), float("-inf")
+        
+        left = self.dfs(root.left)
+        right = self.dfs(root.right)
+        
+        if left[2] < root.val < right[1]:
+            n = left[0] + right[0] + 1
+        else:
+            n = float("-inf")
+            
+        self.rst = max(self.rst, n)
+        return n, min(root.val, left[1]), max(root.val, right[2])
+```
