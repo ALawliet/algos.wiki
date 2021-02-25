@@ -42,3 +42,31 @@ class Solution:
         
         return dfs(root)[0]
 ```
+
+```python
+class Solution(object):
+    def largestBSTSubtree(self, root):
+        """
+        :type root: TreeNode
+        :rtype: int
+        """
+        self.maxsize=0
+        def dfs(node):
+            if not node: return 0,float('inf'),float('-inf') # count,mmin,mmax
+            lcount,lmin,lmax=dfs(node.left)
+            rcount,rmin,rmax=dfs(node.right)
+            
+            if lcount>=0 and rcount>=0 and node.val>lmax and node.val<rmin:
+                count=1+lcount+rcount
+                self.maxsize=max(self.maxsize,count)
+                #mmin=lmin if lmin<float('inf') else node.val
+                #mmax=rmax if rmax>float('-inf') else node.val
+                mmin=lmin if lcount else node.val
+                mmax=rmax if rcount else node.val
+                return count, mmin,mmax
+            else:
+                return -1,float('-inf'),float('inf')
+                
+        dfs(root)
+        return self.maxsize
+```
