@@ -6,8 +6,8 @@ class Solution:
         l, r = 0, len(A)
         while l < r:
             m = (l + r) // 2
-            numMissingPositive = A[m] - m - 1
-            if numMissingPositive < k:
+            numMissingPositives = A[m] - m - 1
+            if numMissingPositives < k:
                 l = m + 1
             else:
                 r = m
