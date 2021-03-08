@@ -8,11 +8,9 @@ class Solution:
         Q = deque()
 
         # convert tree (directed acyclic graph) to undirected graph adj list
-        # to do this we need to know the parent
+        # to do undirected we need to know the parent
         def dfs(node, parent):
-            if not node:
-                return
-
+            # undirected
             if parent:
                 adj[node].append(parent)
 
