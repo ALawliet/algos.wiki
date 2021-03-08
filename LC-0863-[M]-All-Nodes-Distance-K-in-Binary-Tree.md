@@ -3,15 +3,12 @@ class Solution:
     def distanceK(self, root: TreeNode, target: TreeNode, K: int) -> List[int]:
         res = []
 
-        adj = defaultdict(list)
-        visited = set()
-        Q = deque()
-
         # convert tree (directed acyclic graph) to undirected graph adj list
         # to do undirected we need to know the parent
+        adj = defaultdict(list)
+
         def dfs(node, parent):
-            # undirected
-            if parent:
+            if parent: # undirected
                 adj[node].append(parent)
 
             if node.left:
@@ -25,7 +22,8 @@ class Solution:
         dfs(root, None)
         
         # now we have a graph, now we can use simply BFS to calculate K distance from node
-        Q.append((target, 0))
+        Q = deque([(target, 0])
+        visited = set([target])
         
         while Q:
             node, distance = Q.popleft()
