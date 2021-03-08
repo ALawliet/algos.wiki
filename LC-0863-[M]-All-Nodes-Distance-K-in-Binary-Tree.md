@@ -27,7 +27,6 @@ class Solution:
         
         while Q:
             node, distance = Q.popleft()
-            visited.add(node)
             
             if distance == K:
                 res.append(node.val)
@@ -35,7 +34,8 @@ class Solution:
             # adjacency list traversal
             for neighbor in adj[node]:
                 if neighbor not in visited:
-                    Q.append((neighbor, distance + 1)) 
+                    Q.append((neighbor, distance + 1))
+                    visited.add(neighbor)
                 
         return res
 ```
