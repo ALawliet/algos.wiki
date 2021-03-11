@@ -1,5 +1,7 @@
 this is kind of like the idea of sliding window but modified to expanding window from i
 
+odd = expand by 1 (i) at a time, even = expand by 2 (i+1) at a time
+
 ```python
 class Solution:
     def longestPalindrome(self, s: str) -> str:
