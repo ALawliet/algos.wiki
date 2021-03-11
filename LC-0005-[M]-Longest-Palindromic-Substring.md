@@ -1,5 +1,21 @@
 this is kind of like the idea of sliding window but modified to expanding window from i
 
+```python
+class Solution:
+    def longestPalindrome(self, s: str) -> str:
+        def expand(l, r):
+            while l >= 0 and r < len(s) and s[l] == s[r]:
+                l -=1 ; r += 1
+            return s[l+1:r]
+
+        res = ''
+        for i in range(len(s)):
+            odd = expand(i, i)
+            even = expand(i, i + 1)
+            res = max(res, odd, even, key=len)
+        return res
+```
+
 ```
 example where even is longest:
 i=0 | expand odd = a => a | expand even = ab => 
@@ -40,8 +56,7 @@ res = ''
 for i in range(len(s)):
     odd = expand(i, i)
     even = expand(i, i + 1)
-    res= max(res, odd, even, key=len)
+    res = max(res, odd, even, key=len)
     print(f'i={i} | expand odd = {s[i]} => {odd} | expand even = {s[i:i+1+1]} => {even}')
-
 print(res)
 ```
