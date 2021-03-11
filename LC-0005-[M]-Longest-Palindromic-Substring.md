@@ -36,12 +36,12 @@ def expand(l, r):
         l -=1 ; r += 1
     return s[l+1:r]
 
-longest_str = ''
+res = ''
 for i in range(len(s)):
     odd = expand(i, i)
     even = expand(i, i + 1)
-    longest = max(longest, odd, even, key=len)
+    res= max(res, odd, even, key=len)
     print(f'i={i} | expand odd = {s[i]} => {odd} | expand even = {s[i:i+1+1]} => {even}')
 
-print(longest_str)
+print(res)
 ```
