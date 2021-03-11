@@ -1,3 +1,5 @@
+same idea as: https://github.com/codewithsenpai/algos/wiki/LC-0005-%5BM%5D-Longest-Palindromic-Substring
+
 ```python
 class Solution:
     def countSubstrings(self, s: str) -> int:
