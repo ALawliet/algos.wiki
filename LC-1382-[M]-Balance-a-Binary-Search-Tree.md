@@ -13,7 +13,7 @@ class Solution:
             inorder(root.right)
         
         def bst(l, r):
-            if not l < r: return None
+            if not l <= r: return None
             m = (l + r ) // 2
             root = A[m]
             root.left = bst(l, m - 1)
