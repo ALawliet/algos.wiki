@@ -1,3 +1,5 @@
+BFS
+
 ```
 4 nodes in a row, depth 3 = pos 0,1,2,3
 8 nodes in a row, depth 4 = pos 0,1,2,3,4,5,6,7
