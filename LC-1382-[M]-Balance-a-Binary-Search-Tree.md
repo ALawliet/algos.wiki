@@ -1,3 +1,6 @@
+1. inorder traversal to convert to sorted array
+2. convert sorted array to BST
+
 ```python
 class Solution:
     def balanceBST(self, root: TreeNode) -> TreeNode:
