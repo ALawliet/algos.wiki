@@ -30,7 +30,7 @@ class Solution:
                 if node.left:
                     Q.append(node.left)
                 if node.right:
-                    Q.append(node.right)'
+                    Q.append(node.right)
 
             level = list(level)
 
