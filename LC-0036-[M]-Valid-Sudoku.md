@@ -22,7 +22,8 @@ class Solution:
                    for r, row in enumerate(board)
                    for c, x in enumerate(row)
                    if x != '.'
-                   for x in ((r,x),(x,c),(r//3,c//3,x)))
+                   for x in [(r,x),(x,c),(r//3,c//3,x)]
+                   )
                         
 ```
 
@@ -33,6 +34,6 @@ class Solution:
         for r, row in enumerate(board):
             for c, x in enumerate(row):
                 if x != '.':
-                    seen += [(x,c),(r,x),(r//3,c//3,x)]
+                    seen += [(r,x),(x,c),(r//3,c//3,x)]
         return len(seen) == len(set(seen))
 ```
