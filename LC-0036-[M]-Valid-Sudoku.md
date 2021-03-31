@@ -4,11 +4,11 @@ class Solution:
         seen = set()
         for r in range(9):
             for c in range(9):
-                cur = board[r][c]
-                if cur != '.':
-                    checkrow = f'{cur} found in row {r}'
-                    checkcol = f'{cur} found in col {c}'
-                    checkbox = f'{cur} found in box {r//3} {c//3}'
+                x = board[r][c]
+                if x != '.':
+                    checkrow = f'{x} found in row {r}'
+                    checkcol = f'{x} found in col {c}'
+                    checkbox = f'{x} found in box {r//3} {c//3}'
                     if checkrow in seen: return False
                     seen.add(checkrow)
                     if checkcol in seen: return False
@@ -23,9 +23,9 @@ class Solution:
         seen = set()
         return not any(x in seen or seen.add(x)
                    for r, row in enumerate(board)
-                   for c, curr in enumerate(row)
-                   if cur != '.'
-                   for x in ((cur, r), (c, cur), (r//3, c//3, cur)))
+                   for c, x in enumerate(row)
+                   if x != '.'
+                   for x in ((x,c),(r,x),(r//3,c//3,x)))
                         
 ```
 
