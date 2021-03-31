@@ -9,12 +9,9 @@ class Solution:
                     checkrow = f'{x} found in row {r}'
                     checkcol = f'{x} found in col {c}'
                     checkbox = f'{x} found in box {r//3} {c//3}'
-                    if checkrow in seen: return False
-                    seen.add(checkrow)
-                    if checkcol in seen: return False
-                    seen.add(checkcol)
-                    if checkbox in seen: return False
-                    seen.add(checkbox)
+                    for check in [checkrow, checkbox, checkcol]:
+                        if check in seen: return False
+                        seen.add(check)
         return True
 ```
 ```python
