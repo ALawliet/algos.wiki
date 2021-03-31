@@ -30,11 +30,12 @@ class Solution:
 ```
 
 ```python
-def isValidSudoku(self, board):
-    seen = []
-    for r, row in enumerate(board):
-        for c, x in enumerate(row):
-            if x != '.':
-                seen += [(x,c),(r,x),(r//3,c//3,x)]
-    return len(seen) == len(set(seen))
+class Solution:
+    def isValidSudoku(self, board):
+        seen = []
+        for r, row in enumerate(board):
+            for c, x in enumerate(row):
+                if x != '.':
+                    seen += [(x,c),(r,x),(r//3,c//3,x)]
+        return len(seen) == len(set(seen))
 ```
