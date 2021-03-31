@@ -10,10 +10,10 @@ subgrid offset calculation
 [1    ][     ][     ]
 [2    ][     ][     ]
 loop 1 -> 9:
-so 1st num of subgrid 2 is [3 * 0 + 0][3 * 1 + 0] = [0][3]
-so 2nd num of subgrid 2 is [3 * 0 + 1][3 * 1 + 1] = [0][4]
-so 3rd num of subgrid 2 is [3 * 0 + 2][3 * 1 + 2] = [0][5]
-so 4th num of subgrid 2 is [3 * 0 + 1][3 * 1 + 0] = [1][3]
+so 1st num of subgrid 2 is [3*0+0][3*1+0] = [0][3]
+so 2nd num of subgrid 2 is [3*0+1][3*1+1] = [0][4]
+so 3rd num of subgrid 2 is [3*0+2][3*1+2] = [0][5]
+so 4th num of subgrid 2 is [3*0+1][3*1+0] = [1][3]
 ```
 
 ```python3
