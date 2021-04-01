@@ -57,7 +57,7 @@ class Solution:
                 if c1 == c2: continue # to next chars
                 
                 # if they are not, then we are out of order
-                if not d[c1] < d[c2]: return False
+                if not d[c1] < d[c2]: return False # can be < or <=
                 
                 # else we are good, skip the rest of chars and go to next word
                 break # to next words
