@@ -1,3 +1,5 @@
+count is like the cumsum of the max subarray equals k where cumsum = count - 0
+
 ```python
 class Solution(object):
     def findMaxLength(self, nums):
