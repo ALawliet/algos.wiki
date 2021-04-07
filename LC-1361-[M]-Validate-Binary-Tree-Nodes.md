@@ -37,7 +37,6 @@ class Solution:
 ```
 
 ```python
-import collections
 class Solution:
     def validateBinaryTreeNodes(self, n: int, leftChild: List[int], rightChild: List[int]) -> bool:
         indegree = [0] * n
