@@ -42,13 +42,13 @@ class Solution:
         indegree = [0] * n
 
         for left, right in zip(leftChild, rightChild):
-            if left > -1: indegree[left] += 1
-            if right > -1: indegree[right] += 1
-            if indegree[left] > 1 or indegree[right] > 1: return False
+            if left != -1: indegree[left] += 1
+            if right != -1: indegree[right] += 1
+            if indegree[left] == 2 or indegree[right] == 2: return False # pointing to same node (2 parents)
 
         Q = deque(i for i, d in enumerate(indegree) if d == 0) # start with root
 
-        if len(Q) > 1: return False # 2 roots
+        if len(Q) == 2: return False # 2 roots
 
         while Q:
             node = Q.popleft()
@@ -58,5 +58,6 @@ class Solution:
                 indegree[child] -= 1
                 if indegree[child] == 0: Q.append(child)
 
+        print(indegree)
         return sum(indegree) == 0
 ```
