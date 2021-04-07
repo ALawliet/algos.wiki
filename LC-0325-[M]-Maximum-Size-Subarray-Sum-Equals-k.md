@@ -1,13 +1,15 @@
 ```python
 class Solution:
     def maxSubArrayLen(self, nums, k):
-        ans, acc = 0, 0               # answer and the accumulative value of nums
-        sum_to_i = {0:-1}                 #key is acc value, and value is the index
+        max_len = 0
+        cumsum_to_i = {0: -1}
+        cumsum = 0
+
         for i in range(len(nums)):
-            sum += nums[i]
-            if sum not in sum_to_i :
-                sum_to_i[sum] = i 
-            if sum-k in sum_to_i:
-                ans = max(ans, i-sum_to_i[sum-k])
-        return ans
+            cumsum += nums[i]
+            if cumsum not in cumsum_to_i :
+                cumsum_to_i[cumsum] = i 
+            if cumsum-k in cumsum_to_i:
+                max_len = max(max_len, i - cumsum_to_i[cumsum-k])
+        return max_len
 ```
