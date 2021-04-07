@@ -1,10 +1,12 @@
 ```python
 class Solution(object):
-    def isValidBST(self, root, lessThan = float('inf'), largerThan = float('-inf')):
+    def isValidBST(self, root, lo=float('-inf'), hi=float('inf')):
         if not root:
             return True
-        if root.val <= largerThan or root.val >= lessThan:
+
+        if not lo < root.val < hi:
             return False
-        return self.isValidBST(root.left, min(lessThan, root.val), largerThan) and \
-               self.isValidBST(root.right, lessThan, max(root.val, largerThan))
+        
+        return self.isValidBST(root.left, lo, min(root.val, hi)) and \
+               self.isValidBST(root.right, max(lo, root.val), hi)
 ```
