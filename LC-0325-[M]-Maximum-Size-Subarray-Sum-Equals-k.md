@@ -7,9 +7,12 @@ class Solution:
 
         for i in range(len(nums)):
             cumsum += nums[i]
+
             if cumsum not in cumsum_to_i :
                 cumsum_to_i[cumsum] = i 
+
             if cumsum-k in cumsum_to_i:
                 max_len = max(max_len, i - cumsum_to_i[cumsum-k])
+
         return max_len
 ```
