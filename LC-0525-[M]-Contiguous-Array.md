@@ -1,5 +1,7 @@
 count is like the cumsum of the max subarray equals k where cumsum = count - 0
 
+note here at i=0 the count is 0 whereas in max subarray at i=0 the cumsum is already > 0 therefore we use a dummy i=-1 is 0
+
 ```python
 class Solution(object):
     def findMaxLength(self, nums):
