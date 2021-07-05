@@ -28,7 +28,7 @@ class Solution:
                 else:
                     r.append(i) # invalid
         
-        lonely = set(l + r)
+        lonely = set(l + r) # you don't really need a set but it speeds up time
 
         return ''.join(s[i] for i in range(len(s)) if i not in lonely)
 ```
