@@ -29,14 +29,14 @@ class Solution:
             for c1, c2 in zip(w1, w2):
                 if c1 == c2: continue
 
-                # don't have to check <= because handled by continue
+                # don't have to check <= because == handled by continue
                 if not d[c1] < d[c2]: 
                     return False
                 else:
                     break
             else:
                 # we exhausted all the characters in one of the words with no failures
-                # now check the len of w1 is shorter or at least the same
+                # now len of w1 must be shorter or at least the same
                 if not len(w1) <= len(w2):
                     return False
 
