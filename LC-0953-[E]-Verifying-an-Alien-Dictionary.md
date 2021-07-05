@@ -1,3 +1,5 @@
+intuitive? N
+
 - build order hashmap of char => index for fast lookups
 - loop zip pairs of word with adjacent word `w1, w2 in zip(words, words[1:])`
 - loop zip pairs of chars in the words `c1, c2 in zip(w1, w2)`
