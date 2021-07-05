@@ -1,3 +1,5 @@
+intuitive? Y
+
 (NOT a recursion/backtracking/DP problem but the classic stack problem!)
 
 - invalid open indexes stack, invalid close indexes stack
