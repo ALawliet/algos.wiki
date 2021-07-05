@@ -8,7 +8,8 @@ check cases:
 3. prefix edge case: if no break (chars in shorter word exhausted) => return False if w1 does not come first because shorter word with blank should be lexico first, but use <= to check for same word because this should not return False
 
 gotchas:
-make sure to check if two words are the same ['hello', 'hello'] and exhausted words ['apple', 'app], ['kuvp', 'q']
+- if two words are the same ['hello', 'hello']
+- if one word is exhausted early ['apple', 'app], ['kuvp', 'q']
 
 ```
 T: O(C) where C is the total content in words
