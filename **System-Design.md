@@ -1,7 +1,11 @@
 ## Resources
+L5:
+- Grokking 1
+
+L6:
 - DDIA
-- Grokking 1 + 2
 - Donne Martin
+- Grokking 2
 
 ## Questions
 - Yelp (Nearby Points of Interest, Check-In)
