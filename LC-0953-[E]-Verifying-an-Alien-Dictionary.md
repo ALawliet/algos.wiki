@@ -33,9 +33,9 @@ class Solution:
                 if not d[c1] < d[c2]: 
                     return False
                 else:
-                    break
+                    break # to next word
             else:
-                # we exhausted all the characters in one of the words with no failures
+                # we exhausted all the characters in the shorter word with no failures
                 # now len of w1 must be shorter or at least the same
                 if not len(w1) <= len(w2):
                     return False
