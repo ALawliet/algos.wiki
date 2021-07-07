@@ -1,7 +1,7 @@
 intuitive? Y
 
 gotcha: 
-keep in mind when we do `while r < n_row` it loops `n_row` times but if we do `while c > 0` it only loops `n_col - 1` so we need >=: `while r < n_row and c >= 0`
+keep in mind when we do `while r < n_row` it loops `n_row` times but if we do `while c > 0` it only loops `n_col - 1` so we need `>=` instead: `while r < n_row and c >= 0`
 
 binary search leftmost on each row and store the min col
 ```
