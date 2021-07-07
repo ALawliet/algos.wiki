@@ -47,7 +47,8 @@ l = bisect.bisect_left(A, T)
 you can also do it with `r = n - 1` and `while l <= r` and `r = m - 1`
 ```python
 def firstBadVersion(self, n):
-  l, r = 0, n - 1
+  l = 0
+  r = n - 1
   while l <= r:
     m = (l + r) // 2
     if isBadVersion(m) == False:
