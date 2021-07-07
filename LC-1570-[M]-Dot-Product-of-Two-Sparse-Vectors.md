@@ -3,7 +3,7 @@ intuitive? Y
 instantiate the SparseVectors with maps of index => non-zero number and only compute those indexes
 
 gotcha:
-- using a map let's you lookup values without having to store the list of nums
+- using a map lets you lookup values without having to store the list of nums
 
 ---
 
