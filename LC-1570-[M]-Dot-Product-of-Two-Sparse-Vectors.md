@@ -1,6 +1,31 @@
+intuitive? Y
+
 instantiate the SparseVectors with maps of index => non-zero number and only compute those indexes
 
+gotcha:
+- using a map let's you lookup values without having to store the list of nums
+
 ---
+
+set() intersection more intuitive but a little slower
+```python
+class SparseVector:
+    def __init__(self, nums: List[int]):
+        self.nonzero = set()
+        for i in range(len(nums)):
+            if nums[i] != 0:
+                self.nonzero.add(i)
+        print(self.nonzero)
+        self.nums = nums
+        
+    # Return the dotProduct of two sparse vectors
+    def dotProduct(self, vec: 'SparseVector') -> int:
+        product = 0
+        both_nonzero = self.nonzero.intersection(vec.nonzero)
+        for i in both_nonzero:
+            product += (self.nums[i] * vec.nums[i])
+        return product
+```
 
 ```python
 class SparseVector:
@@ -16,10 +41,12 @@ class SparseVector:
         # update the dot product if the corresponding index has a non-zero value in the other vector
         for i, x in self.nonzeros.items():
             if i in other.nonzeros:
-                res += x * other.nonzeros[i]
+                res += (x * other.nonzeros[i])
         return res
 ```
 
+
+just no...
 ```python
 class SparseVector:
 	def __init__(self, A: List[int]):
