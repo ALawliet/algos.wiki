@@ -71,7 +71,7 @@ def binarysearch_last_rightmost(A, T):
     else:
       l = m + 1 # move right
 
-  return r - 1
+  return r - 1 # easiest to forget
 
 r = bisect.bisect_right(A, T)
 ```
