@@ -1,10 +1,16 @@
 the classic K elements problem
-- use max heap, so -priority
-- can use simplified distance formula cause ^2
+- use max heap, so -priority for descending order
 ```
 max heap O(nlogk), O(k): pop largest => smallest remain
 quicksort: O(nlogn)
 quickselect: O(n) average-case, O(n^2) worst-case
+```
+
+because it is distance to origin and we just need a priority for the queue, we can simplify the formula
+```
+sqrt( (x2-x1)^2 + (y2-y1) ) 
+=> sqrt( (x2-0)^2 + (y2-0) ) # to 0
+=> x2^2 + y2^2 # don't need sqrt
 ```
 
 ---
