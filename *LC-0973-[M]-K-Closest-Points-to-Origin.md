@@ -37,6 +37,8 @@ class Solution:
 
 if we partition around the target K, then when pivot == K, everything to the left up to :K is sorted to be the closest
 
+quickselect looks like a binary search
+
 ```python
 def distance(point):
     x, y = point
