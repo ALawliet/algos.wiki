@@ -29,7 +29,7 @@ S: O(1)
 ```
 ---
 
-gotcha:
+gotchas:
 - we can return because we check it is a palindrome after deleting AT MOST ONE character from it
 - we create a helper function instead of recursing on the main one because it doesn't accept i, j 
 
