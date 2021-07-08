@@ -47,7 +47,7 @@ class Solution:
         r = n - 1
         
         # self.quicksort(points, l, r, K)
-        self.quickselect(points, l, r, K) # target is K
+        self.quickselect(points, l, r, K) # target is K, when p == K we have sorted the K closest
             
         return points[:K]
     
