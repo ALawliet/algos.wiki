@@ -49,9 +49,10 @@ class Solution:
         n = len(points)
         l = 0
         r = n - 1
-        
-        # self.quicksort(points, l, r, K)
-        self.quickselect(points, l, r, K)
+
+        T = K        
+        # self.quicksort(points, l, r, T)
+        self.quickselect(points, l, r, T)
             
         return points[:K]
     
