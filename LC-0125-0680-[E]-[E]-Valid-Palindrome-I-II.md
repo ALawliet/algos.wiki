@@ -28,6 +28,11 @@ T: O(n)
 S: O(1)
 ```
 ---
+
+gotcha:
+- we can return because we check it is a palindrome after deleting AT MOST ONE character from it
+- we create a helper function because the main one doesn't accept i, j 
+
 ```python
 class Solution:
     def validPalindrome(self, s: str) -> bool:
