@@ -75,7 +75,7 @@ class Solution:
         pivot = A[r]
         i = l
         for j in range(l, r):
-            if distance(A[j]) <= distance(pivot): # A[j] <= p
+            if distance(A[j]) <= distance(pivot): # A[j] <= pivot
                 A.swap(i, j)
                 i += 1
         A.swap(i, r)
