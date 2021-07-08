@@ -8,7 +8,7 @@ quickselect: O(n) average-case, O(n^2) worst-case
 
 because it is distance to origin and we just need a priority for the queue, we can simplify the formula
 ```
-sqrt( (x2-x1)^2 + (y2-y1) ) 
+sqrt( (x2-x1)^2 + (y2-y1)^2 ) 
 => sqrt( (x2-0)^2 + (y2-0) ) # to 0
 => x2^2 + y2^2 # don't need sqrt
 ```
