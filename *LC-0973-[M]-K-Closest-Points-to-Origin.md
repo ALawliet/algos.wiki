@@ -35,6 +35,8 @@ class Solution:
         return [point for (priority, point) in maxH.queue]
 ```
 
+if we partition around the target K, then when pivot == K, everything to the left up to :K is sorted to be the closest
+
 ```python
 def distance(point):
     x, y = point
@@ -47,7 +49,7 @@ class Solution:
         r = n - 1
         
         # self.quicksort(points, l, r, K)
-        self.quickselect(points, l, r, K) # target is K, when p == K we have sorted the K closest
+        self.quickselect(points, l, r, K)
             
         return points[:K]
     
@@ -65,7 +67,7 @@ class Solution:
         while l <= r:
             p = self.partition(points, l, r)
             if p == T:
-                break
+                break # or return
             elif p < T:
                 l = p + 1
             elif p > T:
