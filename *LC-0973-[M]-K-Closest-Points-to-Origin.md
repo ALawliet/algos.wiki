@@ -31,7 +31,8 @@ class Solution:
             maxH.put(item)
             if maxH.qsize() > K:
                 maxH.get()
-        return list(map(lambda item: item[1], maxH.queue))
+        # return list(map(lambda item: item[1], maxH.queue))
+        return [point for (priority, point) in maxH.queue]
 ```
 
 ```python
