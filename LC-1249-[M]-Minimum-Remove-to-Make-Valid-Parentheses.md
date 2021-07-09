@@ -19,10 +19,10 @@ class Solution:
     def minRemoveToMakeValid(self, s: str) -> str:
         l, r = [], []
         
-        for i in range(len(s)):
-            if s[i] == '(':
+        for i, x in enumerate(s):
+            if x == '(':
                 l.append(i)
-            elif s[i] == ')':
+            elif x == ')':
                 if l:
                     l.pop()     # valid, close a pair
                 else:
@@ -30,5 +30,5 @@ class Solution:
         
         lonely = set(l + r) # you don't really need a set but it speeds up time
 
-        return ''.join(s[i] for i in range(len(s)) if i not in lonely)
+        return [x for i, x in enumerate(s) if i not in lonely]
 ```
