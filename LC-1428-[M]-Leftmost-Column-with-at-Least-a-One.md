@@ -60,11 +60,12 @@ class Solution:
         c = n_cols - 1
         leftmost_col = -1
 
+        # r <= n_rows-1
         while r < n_rows and c >= 0:
             if not binaryMatrix.get(r, c) == 1:
                 r += 1 # move down
             else: # == 1
-                leftmost_col = c
+                leftmost_col = c # if we moved left then this has to be the leftmost so far
                 c -= 1 # move left
 
         return leftmost_col
