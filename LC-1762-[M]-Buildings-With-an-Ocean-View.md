@@ -18,3 +18,16 @@ class Solution:
                 res.appendleft(i)
         return res
 ```
+
+```python
+class Solution:
+    def findBuildings(self, heights: List[int]) -> List[int]:
+        n = len(heights)
+        res = deque([n-1])
+        r = n - 1
+        while r >= 0:
+            if heights[r] > heights[res[0]]:
+                res.appendleft(r)
+            r -= 1
+        return res
+```
