@@ -38,3 +38,29 @@ class Solution:
             
         return ''.join(str(d) for d in res)
 ```
+
+```python
+class Solution:
+    def addStrings(self, num1: str, num2: str) -> str:
+        res = deque()
+        carry = 0
+        t = len(num1)-1
+        b = len(num2)-1
+        
+        while t >= 0 or b >= 0:
+            top = bot = 0
+            if t >= 0:
+                top = ord(num1[t]) - ord('0')
+                t -= 1
+            if b >= 0:
+                bot = ord(num2[b]) - ord('0')
+                b -= 1
+            
+            carry, value = divmod(top + bot + carry, 10)
+            
+            res.appendleft(value)
+            
+        if carry: res.appendleft(carry)
+            
+        return ''.join([str(d) for d in res])
+```
