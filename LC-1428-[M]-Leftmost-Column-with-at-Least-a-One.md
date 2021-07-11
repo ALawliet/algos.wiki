@@ -36,7 +36,7 @@ class Solution:
 
         def binarysearch_first(A):
             l = 0
-            r = leftmost # the right pointer is the leftmost so far
+            r = leftmost_c # the right pointer is the leftmost so far
             while l < r:
                 m = (l + r ) // 2
                 if not binaryMatrix.get(row, m) == 1:
