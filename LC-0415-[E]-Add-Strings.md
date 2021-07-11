@@ -32,7 +32,7 @@ class Solution:
             drop = (top + bot + carry) % 10 # must come first
             carry = (top + bot + carry) // 10
             
-            res.appendleft(value)
+            res.appendleft(drop)
             
         if carry: res.appendleft(carry)
             
@@ -56,9 +56,9 @@ class Solution:
                 bot = ord(num2[b]) - ord('0')
                 b -= 1
             
-            carry, value = divmod(top + bot + carry, 10)
+            carry, drop = divmod(top + bot + carry, 10)
             
-            res.appendleft(value)
+            res.appendleft(drop)
             
         if carry: res.appendleft(carry)
             
