@@ -79,9 +79,9 @@ class Solution:
                 r = p - 1
     
     def partition(self, A, l, r):
-        pivot = A[r]
-        i = l
-        for j in range(l, r):
+        pivot = A[r] # compare against the value, not the index
+        i = l # temp
+        for j in range(l, r): # from l to r
             if distance(A[j]) <= distance(pivot): # A[j] <= pivot
                 A.swap(i, j)
                 i += 1
