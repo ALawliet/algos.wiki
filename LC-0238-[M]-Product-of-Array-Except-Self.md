@@ -1,3 +1,5 @@
+the trick is that the product at index i is the product of everything to the left * everything to the right
+
 - array of 1s to hold product answer
 - single bidirectional pass with 2 pointers i => l, j = -1-i => r
 - mult to get the answer to the left so far, then mult the current num
