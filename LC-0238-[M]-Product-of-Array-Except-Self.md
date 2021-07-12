@@ -30,17 +30,17 @@ class Solution:
         n = len(nums)
         res = []
 
-        p = 1
         # first loop: get product before the element
-        for i in range(n):
+        lp = 1
+        for l in range(n):
             res.append(p)
-            p *= nums[i]
+            lp *= nums[l]
 
-        p = 1
         # second loop: get product after the element and multiply by product before the element
-        for i in range(n-1,-1,-1):
-            res[i] *= p
-            p *= nums[i]
+        rp = 1
+        for r in range(n-1,-1,-1):
+            res[r] *= rp
+            rp *= nums[r]
 
         return res
 ```
