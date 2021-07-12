@@ -23,3 +23,24 @@ class Solution:
             res[r] *= rp ; rp *= nums[r]
         return res
 ```
+
+```python
+class Solution:
+    def productExceptSelf(self, nums):
+        n = len(nums)
+        res = []
+
+        p = 1
+        # first loop: get product before the element
+        for i in range(n):
+            res.append(p)
+            p *= nums[i]
+
+        p = 1
+        # second loop: get product after the element and multiply by product before the element
+        for i in range(n-1,-1,-1):
+            res[i] *= p
+            p *= nums[i]
+
+        return res
+```
