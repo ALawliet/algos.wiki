@@ -1,3 +1,5 @@
+naive solution would be to use division
+
 the trick is that the product at index i is the product of everything to the left * everything to the right
 
 - array of 1s to hold product answer
