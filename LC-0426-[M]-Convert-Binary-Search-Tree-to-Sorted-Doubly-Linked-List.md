@@ -1,10 +1,7 @@
 - this is a boundary walk, not top-down or bottom-up, because you have to keep track of the predecessor
 - when you hit the left bottom, the parent will get the pred as info, then pass it back up to the right
 - it's simpler to think of this as just an inorder traversal, without leaves, while keeping track of a predecessor, starting off with a dummy
-
-![](https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/Figures/426/process.png)
-
-![](https://blog.mrinalini.dev/img/binary-search-tree-to-sorted-doubly-linked-list.png)
+- focus on the 1<->2 relationship to grasp the rest of the problem
 
 ---
 
@@ -79,3 +76,7 @@ class Solution:
 
         return head
 ```
+
+![](https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/Figures/426/process.png)
+
+![](https://blog.mrinalini.dev/img/binary-search-tree-to-sorted-doubly-linked-list.png)
