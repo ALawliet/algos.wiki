@@ -9,34 +9,47 @@
 ---
 
 ```python
-class Solution(object):
+class Solution:
     head = None
-    tail = None # prev
+    tail = None
+    
+    def treeToDoublyList(self, root: 'Node') -> 'Node':
+        
+        def inorder(node):
+            if not node: return
+            
+            inorder(node.left)
+            
+            # center inorder meat
+            # focus on the 1<->2 relationship
 
-    def treeToDoublyList(self, root):
-        if not root: return None
-        
-        self.inorder(root)
-        
+            print(node.val)
+            
+            if not self.head: # new
+                self.head = node
+            else: # connect prev<->next
+                print(f'{self.tail.val}<-{node.val}')
+                node.left = self.tail
+                print(f'{self.tail.val}->{node.val}')
+                self.tail.right = node
+
+            self.tail = node # set prev
+            print(f'tail={node.val}')
+                    
+            inorder(node.right)
+                    
+        if not root: return
+                            
+        inorder(root)
+                    
+        # connect ends head<->tail
+        print(f'{self.tail.val}<-{self.head.val}')
         self.head.left = self.tail
+        print(f'{self.tail.val}->{self.head.val}')
         self.tail.right = self.head
         
+        print(f'head={self.head.val}')
         return self.head
-
-    def inorder(self, node):
-        if not node: return
-        
-        self.inorder(node.left)
-        
-        if self.tail:
-            node.left = self.tail
-            self.tail.right = node
-        else:
-            self.head = node
-
-        self.tail = node
-        
-        self.inorder(node.right)
 ```
 
 ```python
