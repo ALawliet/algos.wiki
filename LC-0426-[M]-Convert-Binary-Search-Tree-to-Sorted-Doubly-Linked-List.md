@@ -60,8 +60,10 @@ class Solution:
             if node.left:
                 dfs(node.left) # go all the way left first (1)
             
+            # no head check cause we start with dummy
             node.left = self.tail
             self.tail.right = node # connect the pred to the current node (dum <-> 1)
+
             self.tail = node
 
             if node.right:
