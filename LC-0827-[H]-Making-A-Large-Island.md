@@ -47,7 +47,7 @@ class Solution(object):
         for r in range(n_rows):
             for c in range(n_cols):
                 if grid[r][c] == 0:
-                    # it has to be a set
+                    # it has to be a set so you don't add to the same color
                     color_set = set([
                         get_color(r+1, c),
                         get_color(r-1, c),
