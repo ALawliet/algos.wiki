@@ -12,15 +12,15 @@ class Solution:
         res = deque()
         
         n = max(len(a), len(b))
-        a = list(a.zfill(n)) # prepends 0s up to size n
+        t = list(t.zfill(n)) # prepends 0s up to size n
         b = list(b.zfill(n))
         
         carry = 0
         
-        while a or b:
+        while t or b:
             top = bot = 0
-            if a:
-                top = int(a.pop())
+            if t:
+                top = int(t.pop())
             if b:
                 bot = int(b.pop())
                 
