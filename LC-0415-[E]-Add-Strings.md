@@ -16,27 +16,27 @@ class Solution:
     def addStrings(self, num1: str, num2: str) -> str:
         res = deque()
 
-        a = list(num1)
+        t = list(num1)
         b = list(num2)
         
         carry = 0
         
-        while a or b:
+        while t or b:
             top = bot = 0
-            if a:
-                top = ord(nums1.pop()) - ord('0')
+            if t:
+                top = ord(t.pop()) - ord('0')
             if b:
-                bot = ord(nums2.pop()) - ord('0')
+                bot = ord(b.pop()) - ord('0')
                 
-            # carry, drop = divmod(top + bot + carry, 10)
-            drop = (top + bot + carry) % 10 # must come first
-            carry = (top + bot + carry) // 10
+            carry, drop = divmod(top + bot + carry, 10)
+            # drop = (top + bot + carry) % 10 # must come first
+            # carry = (top + bot + carry) // 10
             
-            res.appendleft(drop)
+            res.appendleft(str(drop))
             
-        if carry: res.appendleft(carry)
+        if carry: res.appendleft(str(carry))
             
-        return ''.join(str(d) for d in res)
+        return ''.join(res)
 ```
 
 ```python
