@@ -12,7 +12,7 @@ class Solution:
         res = deque()
         
         n = max(len(a), len(b))
-        t = list(t.zfill(n)) # prepends 0s up to size n
+        t = list(a.zfill(n)) # prepends 0s up to size n
         b = list(b.zfill(n))
         
         carry = 0
