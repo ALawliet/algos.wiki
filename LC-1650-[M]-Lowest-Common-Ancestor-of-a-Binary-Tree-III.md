@@ -9,7 +9,7 @@ class Node:
         self.parent = None
 """
 
-# recursive set method: O(n) space
+# recursive set method one path at a time: O(n) time, O(n) space
 class Solution2:
     def lowestCommonAncestor(self, p, q):
         p_set = set()
@@ -23,7 +23,7 @@ class Solution2:
         # return traverse_up(p) or traverse_up(q), traverse_up(p) and traverse_up(q) 
         return traverse_up(q) # will return lowest node that was also found in p
     
-# linked list overlap method: O(1) space
+# linked list overlap method both paths at the same time: O(n) time (but faster), O(1) space
 class Solution:
     def lowestCommonAncestor(self, p, q):
         pp, pq = p, q
