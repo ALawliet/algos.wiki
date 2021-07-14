@@ -1,25 +1,35 @@
-recursive set method
-
 ```python
+"""
+# Definition for a Node.
+class Node:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+        self.parent = None
+"""
+
+# recursive set method: O(n) space
 class Solution2:
     def lowestCommonAncestor(self, p, q):
-        pVals = set()
-        def traverse_up(root):
-            if root == None or root in pVals:
-                return root
-            pVals.add(root)
-            return traverse_up(root.parent)
-            
-        return traverse_up(p) or traverse_up(q)
-```
+        p_set = set()
+        def traverse_up(node):
+            if not node or node in p_set:
+                return node
+            p_set.add(node)
+            return traverse_up(node.parent)
+        
+        traverse_up(p) # build p_set
+        # return traverse_up(p) or traverse_up(q), traverse_up(p) and traverse_up(q) 
+        return traverse_up(q) # will return lowest node that was also found in p
     
-```python
+# linked list overlap method: O(1) space
 class Solution:
     def lowestCommonAncestor(self, p, q):
-        p1, p2 = p, q
-        while p1 != p2:
-            p1 = p1.parent if p1.parent else q
-            p2 = p2.parent if p2.parent else p
+        pp, pq = p, q
+        while pp != pq:
+            pp = pp.parent if pp.parent else q
+            pq = pq.parent if pq.parent else p
             
-        return p1
+        return pq # or p1
 ```
