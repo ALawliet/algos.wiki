@@ -4,24 +4,25 @@ math trick (running sum remainder k) and a hashmap
 
 ```python
 class Solution:
-    def checkSubarraySum(self, nums: List[int], k: int) -> bool:
-        cumsum = 0
+    def checkSubarraySum(self, nums: List[int], k: int) -> bool:    
+        cumsumr = 0
+        cumsumr_to_firstindex = {cumsumr: -1}
         
-        cumsum_to_firstindex = {cumsum: -1}
-        
+        # cumsum = 0
         for r, num in enumerate(nums):
-            cumsum += num
+            cumsumr += num
             
             if k:
-                cumsum %= k
+                cumsumr %= k # to find multiples of k, store the remainder
                 
             # true if seen at least 2 indexes ago = subarray size of at least 2
-            if cumsum in cumsum_to_firstindex:
-                l = cumsum_to_firstindex[cumsum]
+            # print(f'{r} {cumsumr} {cumsumr_to_firstindex}')
+            if cumsumr in cumsumr_to_firstindex:
+                l = cumsumr_to_firstindex[cumsumr]
                 if r - l >= 2:
                     return True
             else:
-                cumsum_to_firstindex[cumsum] = r
+                cumsumr_to_firstindex[cumsumr] = r
                 
         return False
 ```
