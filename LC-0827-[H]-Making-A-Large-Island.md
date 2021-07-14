@@ -13,6 +13,8 @@ NO_ISLAND = 0
 ISLAND = 1
 COLOR_ISLAND = 1 # > 1
 
+DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
+
 class Solution(object):
     def largestIsland(self, grid):
         n_rows, n_cols = len(grid),len(grid[0])
@@ -21,7 +23,13 @@ class Solution(object):
         def dfs(r, c, color):
             if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] == ISLAND:
                 grid[r][c] = color # fill color
-                return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color) # append area
+                area = 0
+                for dr, dc in DIRS:
+                    nr = r + dr
+                    nc = c + dc
+                    area += dfs(nr, nc, color)
+                # return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color) # append area
+                return area + 1
             else:
                 return 0
         
@@ -47,8 +55,19 @@ class Solution(object):
         for r in range(n_rows):
             for c in range(n_cols):
                 if grid[r][c] == 0:
-                    # it has to be a set so you don't add to the same color
-                    color_set = set([get_color(r+1, c), get_color(r-1, c), get_color(r, c+1), get_color(r, c-1)])
+                    # it has to be a set
+                    color_set = set()
+                    for dr, dc in DIRS:
+                        nr = r + dr
+                        nc = c + dc
+                        color = get_color(nr, nc)
+                        color_set.add(color)
+                        # color_set = set([
+                        #     get_color(r+1, c),
+                        #     get_color(r-1, c),
+                        #     get_color(r, c+1),
+                        #     get_color(r, c-1)
+                        # ])
                     
                     # get max area if we swapped to sum the adjacent islands changed at most a 0 to a 1
                     max_area = max(max_area, 1 + sum([color_to_area[color] for color in color_set]))
