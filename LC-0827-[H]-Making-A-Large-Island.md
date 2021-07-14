@@ -34,7 +34,7 @@ class Solution(object):
                 return 0
         
         # tag all islands with different color
-        color_to_area = {}
+        color_to_area = {0: NO_ISLAND}
         color = COLOR_ISLAND # why do we start at 1? because 1 means it's an island, so > 1 means its color was set
         for r in range(n_rows):
             for c in range(n_cols):
@@ -50,7 +50,7 @@ class Solution(object):
                 return 0
             
         # check all cell == 0 that was not colored
-        color_to_area[0] = NO_ISLAND
+        # color_to_area[0] = NO_ISLAND
         max_area = max(color_to_area.values())
         for r in range(n_rows):
             for c in range(n_cols):
