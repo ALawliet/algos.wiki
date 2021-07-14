@@ -11,10 +11,10 @@ class Solution:
         
         while a or b:
             top = bot = 0
-            if a.pop() == '1':
-                top = 1
-            if b.pop() == '1':
-                bot = 1
+            if a:
+                top = int(a.pop())
+            if b:
+                bot = int(b.pop())
                 
             carry, drop = divmod(top + bot + carry, 2)
                 
