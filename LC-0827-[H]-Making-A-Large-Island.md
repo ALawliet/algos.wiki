@@ -48,12 +48,7 @@ class Solution(object):
             for c in range(n_cols):
                 if grid[r][c] == 0:
                     # it has to be a set so you don't add to the same color
-                    color_set = set([
-                        get_color(r+1, c),
-                        get_color(r-1, c),
-                        get_color(r, c+1),
-                        get_color(r, c-1)
-                    ])
+                    color_set = set([get_color(r+1, c), get_color(r-1, c), get_color(r, c+1), get_color(r, c-1)])
                     
                     # get max area if we swapped to sum the adjacent islands changed at most a 0 to a 1
                     max_area = max(max_area, 1 + sum([color_to_area[color] for color in color_set]))
