@@ -1,12 +1,34 @@
 doesn't have to be in-order but it's nice because:
 ```
-x > L
-L <= x <= R
-x < R
+x > lo
+lo <= x <= hi
+x < hi
 ```
 
-if x > L, you have room to go lower (left)
-if x < R, you have room to go higher (right)
+if x > lo, you have room to go lower (left)
+if x < hi, you have room to go higher (right)
+
+```python
+class Solution:
+    def rangeSumBST(self, root: TreeNode, lo: int, hi: int) -> int:   
+        self.sum = 0
+
+        def inorder(root):
+            if not root: return
+            
+            # if root.val > lo:
+            inorder(root.left)
+
+            if lo <= root.val <= hi:
+                self.sum += root.val 
+
+            # if root.val < hi:
+            inorder(root.right)  
+        
+        inorder(root)
+        
+        return self.sum
+```
 
 ```python
 class Solution:
