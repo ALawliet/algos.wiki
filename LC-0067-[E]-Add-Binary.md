@@ -1,6 +1,37 @@
 ```python
 class Solution:
     def addBinary(self, a: str, b: str) -> str:
+        res = deque()
+        
+        n = max(len(a), len(b))
+        a = list(a.zfill(n)) # prepends 0s up to size n
+        b = list(b.zfill(n))
+        
+        carry = 0
+        
+        while a or b:
+            top = bot = 0
+            if a.pop() == '1':
+                top = 1
+            if b.pop() == '1':
+                bot = 1
+                
+            carry, drop = divmod(top + bot + carry, 2)
+                
+            res.appendleft(str(drop))
+            # if drop == 1:
+            #     res.appendleft('1')
+            # else:
+            #     res.appendleft('0')
+            
+        if carry: res.appendleft(str(carry))
+                    
+        return ''.join(res)
+```
+
+```python
+class Solution:
+    def addBinary(self, a: str, b: str) -> str:
         ans = deque()
         
         n = max(len(a), len(b))
