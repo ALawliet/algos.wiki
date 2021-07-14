@@ -1,5 +1,9 @@
 ![](https://s3-lc-upload.s3.amazonaws.com/users/votrubac/image_1525310120.png)
 
+1. find the area of each color with a number of islands/DFS approach on the islands and store in hash table that also handles OOB
+2. write a helper function to get the color of a cell that also handles OOB
+3. DFS on the no islands and see check merging them with a colored island
+
 ```
 O(n^2)
 ```
