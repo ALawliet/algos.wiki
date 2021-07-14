@@ -5,31 +5,32 @@ math trick (running sum remainder k) and a hashmap
 ```python
 class Solution:
     def checkSubarraySum(self, nums: List[int], k: int) -> bool:    
-        cumsumr = 0
-        cumsumr_to_firstindex = {cumsumr: -1}
+        remainder = 0
+        remainder_to_firstindex = {remainder: -1}
         
-        # cumsum = 0
+        cumsum = 0
         for r, num in enumerate(nums):
-            cumsumr += num
+            cumsum += num
             
             if k:
-                cumsumr %= k # to find multiples of k, store the remainder
+                remainder = cumsum % k # to find multiples of k, store the remainder
+                cumsum = remainder # decrement the cumsum
                 
             # true if seen at least 2 indexes ago = subarray size of at least 2
             # print(f'{r} {cumsumr} {cumsumr_to_firstindex}')
-            if cumsumr in cumsumr_to_firstindex:
-                l = cumsumr_to_firstindex[cumsumr]
+            if remainder in remainder_to_firstindex:
+                l = remainder_to_firstindex[remainder]
                 if r - l >= 2:
                     return True
             else:
-                cumsumr_to_firstindex[cumsumr] = r
+                remainder_to_firstindex[remainder] = r
                 
         return False
 ```
 
 ```python
 # to simplify the if-else
-l = cumsum_to_firstindex.setdefault(cumsum, r)
+l = remainder_to_firstindex.setdefault(remainder, r)
 ```
 
 We iterate through the input array exactly once, keeping track of the running sum mod k of the elements in the process. If we find that a running sum value at index j has been previously seen before in some earlier index i in the array, then we know that the sub-array (i,j] contains a desired sum.
