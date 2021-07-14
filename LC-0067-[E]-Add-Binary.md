@@ -1,3 +1,11 @@
+exact same idea/format as Add String with some int/str conversion
+
+```python
+>>> a = '123'
+>>> a.zfill(6)
+'000123'
+```
+
 ```python
 class Solution:
     def addBinary(self, a: str, b: str) -> str:
