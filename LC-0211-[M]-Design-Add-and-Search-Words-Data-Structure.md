@@ -41,7 +41,8 @@ class WordDictionary:
             # this has to come first, for example if '.' but no c in children
             if c == '.':
                 for neighbor in cur.children.values():
-                    if self.dfs(neighbor, word[i+1:]): return True
+                    if self.dfs(neighbor, word[i+1:]):
+                        return True
                 return False
             
             if c not in cur.children:
