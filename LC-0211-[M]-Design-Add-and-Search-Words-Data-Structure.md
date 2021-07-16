@@ -2,7 +2,7 @@
 class TrieNode():
     def __init__(self):
         self.word = False
-        self.children = {}
+        self.children = dict() # c => next descendant TrieNodes
 
 class WordDictionary:
 
@@ -18,30 +18,27 @@ class WordDictionary:
         Adds a word into the data structure.
         """
         cur = self.root
-
         for c in word:
             if c not in cur.children:
                 cur.children[c] = TrieNode()
-
-            cur = cur.children[c]
             
+            cur = cur.children[c]
         cur.word = True
         
 
     def dfs(self, cur, word):
-        for i, c in enumerate(word):
-            if c != '.':
-                if c not in cur.children:
-                    return False
-                
-                cur = cur.children[c]
-
-            elif c == '.':
-                for neighbor_c in cur.children.values():
-                    if self.dfs(neighbor_c, word[i+1:]):
-                        return True
+        for i, c in enumerate(word):            
+            # recurse all the way down a path to see if we can match
+            # this has to come first, for example if '.' but no c in children
+            if c == '.':
+                for neighbor in cur.children.values():
+                    if self.dfs(neighbor, word[i+1:]): return True
                 return False
             
+            if c not in cur.children:
+                return False
+            
+            cur = cur.children[c]
         return cur.word
         
 
@@ -52,4 +49,9 @@ class WordDictionary:
         return self.dfs(self.root, word)
         
 
+
+# Your WordDictionary object will be instantiated and called as such:
+# obj = WordDictionary()
+# obj.addWord(word)
+# param_2 = obj.search(word)
 ```
