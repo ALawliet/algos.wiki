@@ -57,13 +57,11 @@ class Solution:
         Q = deque([s])
         visited = set([s])
         
-        while Q:
-            w = len(Q)
-            
+        while Q:            
             valid_level = False
 
-            for _ in range(w):
-                s = Q.popleft()
+            for _ in range(len(Q)):
+                s = Q.popleft() # node
                 
                 # if any s valid in this level so far (keep in mind it doesn't have to be the first s)
                 # we have found the level with the min parens => just process rest of this level and done (because next level is even less parens)
@@ -128,10 +126,10 @@ public class Solution {
       
       boolean found = false;
       
-    while (!queue.isEmpty()) {
+    while (!queue.isEmpty()) { // in queue
         int size = queue.size();
 
-        for (int i = 0; i < size; i++) {
+        for (int i = 0; i < size; i++) { // range across the level
             String cur = queue.remove();
 
             // Valid
@@ -153,7 +151,7 @@ public class Solution {
             }
         }
 
-        if (found) break;
+        if (found) break; // skip the rest of the queue, which is the next level, and must be invalid because it is odd (you need to remove a pair to make it valid)
     }
       
       return res;
