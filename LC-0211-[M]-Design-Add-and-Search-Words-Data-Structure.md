@@ -1,3 +1,12 @@
+```
+M = length of keys
+N = number of keys
+add time: O(M)
+add space: O(M)
+search time: O(M) well-defined, O(N*26^M) undefined
+search space: O(1)
+```
+
 ```python
 class TrieNode():
     def __init__(self):
