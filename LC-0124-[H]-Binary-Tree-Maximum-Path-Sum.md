@@ -1,4 +1,37 @@
+the most important trick is handling the negatives. if a branch has negative, we don't want to explore it because we are only interested in paths with gains. for example [2,-1]. we would just stay at 2 + 0 = 2 instead of going left for 2 - 1 = 1.
+
+```python
+class Solution:
+    def maxPathSum(self, root: TreeNode) -> int:
+        self.global_sum = -math.inf
+        
+        def max_gain(node):
+            if not node: return 0
+            
+            # post-order: we need to explore the branches before we can evaluate the root
+            left_gain = max(max_gain(node.left), 0)
+            right_gain = max(max_gain(node.right), 0)
+            
+            local_sum = left_gain + node.val + right_gain #
+            print(f'{local_sum} = {left_gain}L + {node.val}x + {right_gain}R')
+   
+            self.global_sum = max(self.global_sum, local_sum)
+            
+            # continue exploring the bigger branch
+            # if negative, then just stay put and take the 0
+            print(f'{node.val}x + {max(left_gain, right_gain)}')
+            return node.val + max(left_gain, right_gain) #
+        
+        max_gain(root)
+        
+        return self.global_sum
+```
+
 ![](https://leetcode.com/problems/binary-tree-maximum-path-sum/Figures/124/124_gains.png)
+
+![](https://assets.leetcode.com/users/arkaung/image_1588177343.png)
+
+![](https://assets.leetcode.com/users/arkaung/image_1588177349.png)
 
 post-order traversal
 
