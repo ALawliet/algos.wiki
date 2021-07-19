@@ -1,3 +1,9 @@
+1. find initial locations
+2. heuristic function
+3. out of bounds function
+4. min priority queue with states (heuristic + prev moves, prev moves, player location, box location)
+5. BFS, goal checks, 2 cases moving player into box or not, updating heuristic
+
 ```python
 from queue import PriorityQueue
 
@@ -34,12 +40,14 @@ class Solution:
         visited = set()
         
         while not minPQ.empty():
+            # BFS checks goal first
             _, moves, person, box = minPQ.get()
             
             if box == target: return moves # done, box moved to target
             
             if (person, box) in visited: continue # don't revisit same state
-                
+
+            # then adds visited
             visited.add((person, box))
             
             for dr, dc in DIRS:
