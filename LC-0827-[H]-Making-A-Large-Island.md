@@ -47,7 +47,7 @@ class Solution(object):
         # helper function to get color of cell while checking for OOB
         def get_color(r, c):
             if 0 <= r < n_rows and 0 <= c < n_cols: #and grid[r][c] > 1: # if it's inbounds and has a color set so we can only merge those
-                return grid[r][c]
+                return grid[r][c] # filled from the first step
             else:
                 return 0
             
