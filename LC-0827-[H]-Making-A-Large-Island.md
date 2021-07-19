@@ -43,7 +43,7 @@ class Solution(object):
         color = 1 # why do we start at 1? because 1 means it's an island, so > 1 means its color was set
         for r in range(n_rows):
             for c in range(n_cols):
-                if grid[r][c] == ISLAND:
+                if grid[r][c] == 1:
                     color += 1 # then immediately tag 2?
                     color_to_area[color] = dfs(r, c, color)
             
