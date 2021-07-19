@@ -36,7 +36,7 @@ class Solution:
         # heuristic, number of previous moves, person location, box location
         # H = heuristic + number of previous moves
         minPQ = PriorityQueue()
-        minPQ.put([h(start_box), 0, start_person, start_box])
+        minPQ.put( (h(start_box), 0, start_person, start_box]) )
         visited = set()
         
         while not minPQ.empty():
@@ -65,12 +65,12 @@ class Solution:
                     g = 1 # cost to move
                     H = h(new_box) + moves
                     f = H + g
-                    minPQ.put([f, moves + g, new_person, new_box])
+                    minPQ.put( (f, moves + g, new_person, new_box]) )
                 else:
                     # box remains same
                     H = h(box) + moves
                     f = H
-                    minPQ.put([f, moves, new_person, box])
+                    minPQ.put( (f, moves, new_person, box]) )
         
         return -1
 ```
