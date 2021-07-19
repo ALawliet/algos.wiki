@@ -31,7 +31,7 @@ class Solution(object):
                     nc = c + dc
                     area += dfs(nr, nc, color)
                 # return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color) # append area
-                return area + 1
+                return area + 1 # + the current cell
             else:
                 return 0
         
