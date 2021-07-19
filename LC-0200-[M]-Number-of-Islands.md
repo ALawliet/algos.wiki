@@ -9,12 +9,7 @@ if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == '1': # keep go
 
 
 ```python
-DIRS = {
-    'U': (+1,0),
-    'D': (-1,0),
-    'L': (0,-1),
-    'R': (0,+1),
-}
+DIRS = [(+1,0), (-1,0), (0,-1), (0,+1)]
 
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
@@ -23,14 +18,11 @@ class Solution:
 
         def dfs(r, c):
             # here anything that's not '1' acts as not relevant or visited already
-            inbounds = 0 <= r < n_rows and 0 <= c < n_cols
-            if inbounds:
-                connected = grid[r][c] == '1'
-                if connected:
-                    grid[r][c] = 0 # sink/mark visited
-                    for dir, coord in DIRS:
-                        nr, nc = r + coord[0], c + coord[1]
-                        dfs(nr, nc)
+            if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] == '1': # inbounds and connected
+                grid[r][c] = 0 # sink/mark visited
+                for dr, dc in DIRS:
+                    nr, nc = r + dr, c + dc
+                    dfs(nr, nc)
                       
         for r in range(n_rows):
             for c in range(n_cols):
