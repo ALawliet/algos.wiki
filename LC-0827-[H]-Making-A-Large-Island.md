@@ -1,3 +1,7 @@
+prereq: Number of Islands
+
+---
+
 ![](https://s3-lc-upload.s3.amazonaws.com/users/votrubac/image_1525310120.png)
 
 use colors to track different DFS paths without them interfering with each other and being counted twice
