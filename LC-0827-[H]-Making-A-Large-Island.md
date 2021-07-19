@@ -27,8 +27,7 @@ class Solution(object):
                 grid[r][c] = color # fill color
                 area = 0
                 for dr, dc in DIRS:
-                    nr = r + dr
-                    nc = c + dc
+                    nr, nc = r + dr, c + dc
                     area += dfs(nr, nc, color)
                 # return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color) # append area
                 return area + 1 # + the current cell
@@ -60,8 +59,7 @@ class Solution(object):
                     # it has to be a set so we don't count multiple paths
                     color_set = set()
                     for dr, dc in DIRS:
-                        nr = r + dr
-                        nc = c + dc
+                        nr, nc = r + dr, c + dc
                         color = get_color(nr, nc)
                         color_set.add(color)
                         # color_set = set([
