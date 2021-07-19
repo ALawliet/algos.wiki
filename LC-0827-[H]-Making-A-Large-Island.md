@@ -1,4 +1,4 @@
-prereq: Number of Islands
+prereq: Number of Islands DFS pattern
 
 ---
 
