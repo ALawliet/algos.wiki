@@ -45,7 +45,8 @@ class Solution:
             
             res.appendleft(str(drop))
             
-        if carry: res.appendleft(str(carry))
+        if carry:
+            res.appendleft(str(carry))
             
         return ''.join(res)
 ```
