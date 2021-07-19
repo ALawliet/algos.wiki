@@ -57,7 +57,7 @@ class Solution(object):
                     color_set = set()
                     for dr, dc in DIRS:
                         nr, nc = r + dr, c + dc
-                        if 0 <= nr < n_rows and 0 <= nc < n_cols:
+                        if 0 <= nr < n_rows and 0 <= nc < n_cols and grid[nr][nc] > 1: # > 1 not needed but makes sense to merge into colors
                             color = grid[nr][nc]
                             color_set.add(color)
                         # color_set = set([
