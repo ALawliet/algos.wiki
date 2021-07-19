@@ -46,13 +46,6 @@ class Solution(object):
                 if grid[r][c] == ISLAND:
                     color += 1 # then immediately tag 2?
                     color_to_area[color] = dfs(r, c, color)
-        
-        # helper function to get color of cell while checking for OOB
-        def get_color(r, c):
-            if 0 <= r < n_rows and 0 <= c < n_cols: #and grid[r][c] > 1: # if it's inbounds and has a color set so we can only merge those
-                return grid[r][c] # filled from the first step
-            else:
-                return 0
             
         # check all cell == 0 that was not colored
         # color_to_area[0] = NO_ISLAND
@@ -64,8 +57,9 @@ class Solution(object):
                     color_set = set()
                     for dr, dc in DIRS:
                         nr, nc = r + dr, c + dc
-                        color = get_color(nr, nc)
-                        color_set.add(color)
+                        if 0 <= nr < n_rows and 0 <= nc < n_cols:
+                            color = grid[nr][nc]
+                            color_set.add(color)
                         # color_set = set([
                         #     get_color(r+1, c),
                         #     get_color(r-1, c),
