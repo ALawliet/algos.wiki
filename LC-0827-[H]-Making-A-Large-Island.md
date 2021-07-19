@@ -27,7 +27,7 @@ class Solution(object):
         
         # dfs to get area and set color
         def dfs(r, c, color):
-            if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] == ISLAND:
+            if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] == 1:
                 grid[r][c] = color # fill color
                 area = 0
                 for dr, dc in DIRS:
@@ -39,8 +39,8 @@ class Solution(object):
                 return 0
         
         # tag all islands with different color
-        color_to_area = {0: NO_ISLAND}
-        color = COLOR_ISLAND # why do we start at 1? because 1 means it's an island, so > 1 means its color was set
+        color_to_area = {}
+        color = 1 # why do we start at 1? because 1 means it's an island, so > 1 means its color was set
         for r in range(n_rows):
             for c in range(n_cols):
                 if grid[r][c] == ISLAND:
@@ -48,7 +48,7 @@ class Solution(object):
                     color_to_area[color] = dfs(r, c, color)
             
         # check all cell == 0 that was not colored
-        # color_to_area[0] = NO_ISLAND
+        # color_to_area[0] = 0
         max_area = max(color_to_area.values())
         for r in range(n_rows):
             for c in range(n_cols):
