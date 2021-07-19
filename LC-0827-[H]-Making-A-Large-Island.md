@@ -57,7 +57,7 @@ class Solution(object):
         for r in range(n_rows):
             for c in range(n_cols):
                 if grid[r][c] == 0:
-                    # it has to be a set
+                    # it has to be a set so we don't count multiple paths
                     color_set = set()
                     for dr, dc in DIRS:
                         nr = r + dr
