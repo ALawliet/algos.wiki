@@ -31,7 +31,7 @@ class Solution:
             priority = distance(x, y)
             item = (-priority, point)
             maxH.put(item)
-            if maxH.qsize() > K:
+            if maxH.full():
                 maxH.get()
         # return list(map(lambda item: item[1], maxH.queue))
         return [point for (priority, point) in maxH.queue]
