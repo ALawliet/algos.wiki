@@ -32,7 +32,8 @@ class Solution:
             # else:
             #     res.appendleft('0')
             
-        if carry: res.appendleft(str(carry))
+        if carry:
+            res.appendleft(str(carry))
                     
         return ''.join(res)
 ```
