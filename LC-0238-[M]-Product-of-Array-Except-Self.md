@@ -35,7 +35,7 @@ class Solution:
         # first loop: get product before the element
         lp = 1
         for l in range(n):
-            res.append(p)
+            res.append(lp)
             lp *= nums[l]
 
         # second loop: get product after the element and multiply by product before the element
