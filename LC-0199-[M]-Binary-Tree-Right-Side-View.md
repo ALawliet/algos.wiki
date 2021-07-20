@@ -5,14 +5,15 @@ level-order traversal BFS and just append the rightmost [-1] node at each level
 ```python
 class Solution:
     def rightSideView(self, root: TreeNode) -> List[int]:
-        if not root: return []
+        if not root: return [] # remember the empty case
         res = []
         
         Q = deque([root])
         while Q:
+
             w = len(Q)
-            
             level = []
+
             for _ in range(w):
                 node = Q.popleft()
                 
