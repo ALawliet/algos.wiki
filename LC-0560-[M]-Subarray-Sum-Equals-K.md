@@ -37,8 +37,8 @@ class Solution:
         
         for num in nums:
             cumsum += num
-            res += cumsum_to_freq[cumsum-k]
-            cumsum_to_freq[cumsum] += 1
+            res += cumsum_to_freq[cumsum-k] # this must come first e.g. for args ([1], 0) we want 0 instead of 1
+            cumsum_to_freq[cumsum] += 1 # this must come second
             
         return res
 ```
