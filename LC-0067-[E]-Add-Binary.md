@@ -5,15 +5,15 @@ exact same idea/format as Add String with some int/str conversion
 >>> a.zfill(6)
 '000123'
 ```
+no need for zfill if using pop()
 
 ```python
 class Solution:
     def addBinary(self, a: str, b: str) -> str:
         res = deque()
         
-        n = max(len(a), len(b))
-        t = list(a.zfill(n)) # prepends 0s up to size n
-        b = list(b.zfill(n))
+        t = list(a)
+        b = list(b)
         
         carry = 0
         
@@ -27,10 +27,6 @@ class Solution:
             carry, drop = divmod(top + bot + carry, 2)
                 
             res.appendleft(str(drop))
-            # if drop == 1:
-            #     res.appendleft('1')
-            # else:
-            #     res.appendleft('0')
             
         if carry:
             res.appendleft(str(carry))
