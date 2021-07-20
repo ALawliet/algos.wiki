@@ -57,8 +57,7 @@ class Solution:
         self.tail = dum = TreeNode(-1)
         
         def dfs(node):
-            if node.left:
-                dfs(node.left) # go all the way left first (1)
+            if node.left: dfs(node.left) # go all the way left first (1)
             
             # no head check cause we start with dummy
             node.left = self.tail
@@ -66,8 +65,7 @@ class Solution:
 
             self.tail = node # think of tail as pred
 
-            if node.right:
-                dfs(node.right) # then we can go back up and go right (dum <-> 1 <-> 2)
+            if node.right: dfs(node.right) # then we can go back up and go right (dum <-> 1 <-> 2)
                 
         dfs(root)
         
