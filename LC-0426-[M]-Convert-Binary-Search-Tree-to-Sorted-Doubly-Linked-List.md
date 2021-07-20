@@ -59,11 +59,12 @@ class Solution:
         def dfs(node):
             if node.left: dfs(node.left) # go all the way left first (1)
             
-            # no head check cause we start with dummy
+            # no head/tail check cause we start with dummy tail
             node.left = self.tail
             self.tail.right = node # connect the pred to the current node (dum <-> 1)
+            # this same connection also connects the head and tail later
 
-            self.tail = node # think of tail as pred
+            self.tail = node # think of set tail as predecessor 
 
             if node.right: dfs(node.right) # then we can go back up and go right (dum <-> 1 <-> 2)
                 
