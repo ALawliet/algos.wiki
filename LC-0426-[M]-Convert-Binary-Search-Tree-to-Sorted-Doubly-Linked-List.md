@@ -17,6 +17,38 @@ class Solution:
             
             inorder(node.left)
             
+            if not self.head:
+                self.head = node
+            else:
+                node.left = self.tail
+                self.tail.right = node
+
+            self.tail = node
+                    
+            inorder(node.right)
+                    
+        if not root: return
+                            
+        inorder(root)
+                    
+        self.head.left = self.tail
+        self.tail.right = self.head
+        
+        return self.head
+```
+
+```python
+class Solution:
+    head = None
+    tail = None
+    
+    def treeToDoublyList(self, root: 'Node') -> 'Node':
+        
+        def inorder(node):
+            if not node: return
+            
+            inorder(node.left)
+            
             # center inorder meat
             # focus on the 1<->2 relationship
 
