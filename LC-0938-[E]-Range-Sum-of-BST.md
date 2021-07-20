@@ -11,8 +11,6 @@ if x < hi, you have room to go higher (right)
 ```python
 class Solution:
     def rangeSumBST(self, root: TreeNode, lo: int, hi: int) -> int:   
-        self.sum = 0
-
         def inorder(root):
             if not root: return
             
@@ -25,8 +23,8 @@ class Solution:
             # if root.val < hi:
             inorder(root.right)  
         
+        self.sum = 0
         inorder(root)
-        
         return self.sum
 ```
 
