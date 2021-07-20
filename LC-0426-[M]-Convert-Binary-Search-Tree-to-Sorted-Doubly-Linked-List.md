@@ -54,7 +54,7 @@ class Solution:
 
             print(node.val)
             
-            if not self.head: # new
+            if not self.head: # or self.tail, new
                 self.head = node
             else: # connect prev<->next
                 print(f'{self.tail.val}<-{node.val}')
