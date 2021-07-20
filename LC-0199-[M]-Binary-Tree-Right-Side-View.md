@@ -37,12 +37,12 @@ class Solution:
         res = []
         Q = deque([root])
         while Q:
-            lastVal = None
+            last_val = None
             for _ in range(len(Q)):
                 node = Q.popleft()
-                lastVal = node.val
+                last_val = node.val
                 if node.left:  Q.append(node.left)
                 if node.right: Q.append(node.right)
-            res.append(lastVal)
+            res.append(last_val)
         return res
 ```
