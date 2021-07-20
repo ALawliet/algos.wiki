@@ -12,6 +12,14 @@ T: O(n)
 T: O(1)
 ```
 
+first pass
+```
+1 2 3 4
+1*1 1*1 1*2 2*3 | 6*4
+1   1   2   6
+so index [3] is the product of the numbers before it [:3] = 1*2*3
+```
+
 ---
 
 ```python
