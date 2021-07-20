@@ -64,7 +64,7 @@ class Solution:
             node.left = self.tail
             self.tail.right = node # connect the pred to the current node (dum <-> 1)
 
-            self.tail = node
+            self.tail = node # think of tail as pred
 
             if node.right:
                 dfs(node.right) # then we can go back up and go right (dum <-> 1 <-> 2)
