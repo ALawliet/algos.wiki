@@ -12,11 +12,28 @@ S: O(n)
 ```python
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
+        d = defaultdict(int)
+        d[0] = 1
+
         res = 0
         cumsum = 0
         
+        for i in nums:
+            cumsum += i
+            res += d[cumsum-k]
+            d[cumsum] += 1
+            
+        return res
+```
+
+```python
+class Solution:
+    def subarraySum(self, nums: List[int], k: int) -> int:
         cumsum_to_freq = defaultdict(int)
-        cumsum_to_freq[0] = 1
+        cumsum_to_freq[0] = 1 # there is 1 cont subarray whose sum is 0: the empty list
+
+        res = 0
+        cumsum = 0
         
         for num in nums:
             cumsum += num
