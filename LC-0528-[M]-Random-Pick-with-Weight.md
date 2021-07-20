@@ -74,11 +74,11 @@ prefix_sums = list(itertools.accumulate(input))
 class Solution:
 
     def __init__(self, w: List[int]):
-        self.prefix_sums = [sum(w[:i+1]) for i in range(len(w))]
+        self.prefixsum = list(accumulate(w))
             
     def pickIndex(self):
-        x = self.prefix_sums[-1] * random.random()
-        l = bisect.bisect_left(self.prefix_sums, x)
+        x = self.prefixsum[-1] * random.random()
+        l = bisect.bisect(self.prefixsum, x)
         return l
 ```
 
