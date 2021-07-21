@@ -27,6 +27,8 @@ class Solution:
         return self.global_sum
 ```
 
+![](https://www.techiedelight.com/wp-content/uploads/Postorder-Traversal.png)
+
 ![](https://leetcode.com/problems/binary-tree-maximum-path-sum/Figures/124/124_gains.png)
 
 ![](https://assets.leetcode.com/users/arkaung/image_1588177343.png)
