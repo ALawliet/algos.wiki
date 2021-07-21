@@ -2,6 +2,8 @@ math trick (running sum remainder k) and a hashmap
 
 ---
 
+must set `d[0] = -1` for edge cases like `[2,4,3], [0,1]`
+
 ```python
 class Solution:
     def checkSubarraySum(self, nums: List[int], k: int) -> bool:    
