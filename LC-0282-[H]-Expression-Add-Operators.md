@@ -21,22 +21,22 @@ but with leading zeros we will have:
 ```python
 class Solution:
     def addOperators(self, num: str, target: int) -> List[str]:
-        def helper(path, idx, soFar, prev_op):
-            if idx == len(num):
+        def helper(path, l, soFar, prev_op):
+            if l == len(num):
                 if target == soFar:
                     res.append(path)
             else:
-                for i in range(idx, len(num)): # don't restart from 0, start from the progressed idx
-                    cur = num[idx:i+1] # check 2 digit numbers e.g. '1' vs. '10'
+                for j in range(l, len(num)): # don't restart from 0, start from the progressed idx
+                    cur = num[l:j+1] # check 2 digit numbers e.g. '1' vs. '10'
                     
-                    if num[idx] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
+                    if num[l] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
 
-                    if idx == 0: # first number just put it down
-                        op = int(cur) ;                 helper(f'{cur}', i+1, op, op)
+                    if l == 0: # first number just put it down
+                        op = int(cur) ;                 helper(f'{cur}', j+1, op, op)
                     else:
-                        op = +int(cur) ;                helper(f'{path}+{cur}', i+1, soFar + op, op)
-                        op = -int(cur) ;                helper(f'{path}-{cur}', i+1, soFar + op, op)
-                        op = int(prev_op) * int(cur) ;  helper(f'{path}*{cur}', i+1, (soFar - prev_op) + op, op)
+                        op = +int(cur) ;                helper(f'{path}+{cur}', j+1, soFar + op, op)
+                        op = -int(cur) ;                helper(f'{path}-{cur}', j+1, soFar + op, op)
+                        op = int(prev_op) * int(cur) ;  helper(f'{path}*{cur}', j+1, (soFar - prev_op) + op, op)
                 
         res = []
         helper('', 0, 0, 0)
