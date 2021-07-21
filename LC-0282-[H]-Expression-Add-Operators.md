@@ -31,7 +31,7 @@ class Solution:
                     
                     if num[idx] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
 
-                    if idx == 0:
+                    if idx == 0: # first number just put it down
                         op = int(cur) ;                 helper(f'{cur}', i+1, op, op)
                     else:
                         op = +int(cur) ;                helper(f'{path}+{cur}', i+1, soFar + op, op)
