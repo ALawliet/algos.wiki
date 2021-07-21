@@ -31,5 +31,5 @@ class Solution:
             pp = pp.parent if pp.parent else q
             pq = pq.parent if pq.parent else p
             
-        return pq # or p1
+        return pq # or pp
 ```
