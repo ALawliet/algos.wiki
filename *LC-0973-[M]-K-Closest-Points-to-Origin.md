@@ -52,30 +52,30 @@ class Solution:
         l = 0
         r = n - 1
 
-        T = K        
-        # self.quicksort(points, l, r, T)
-        self.quickselect(points, l, r, T)
+        x = K        
+        # self.quicksort(points, l, r, x)
+        self.quickselect(points, l, r, x)
             
-        return points[:K]
+        return points[:K] # up to K
     
-    def quicksort(self, points, l, r, T):
+    def quicksort(self, points, l, r, x):
         if l <= r:
             p = self.partition(points, l, r)
-            if p == T:
-                return
+            if p == x:
+                return # everything to the left of K is now sorted
             elif p < T:
                 self.quicksort(points, p+1, r, T)
             elif p > T:
                 self.quicksort(points, l, p-1, T)
                 
-    def quickselect(self, points, l, r, T):
+    def quickselect(self, points, l, r, x):
         while l <= r:
             p = self.partition(points, l, r)
-            if p == T:
-                break # or return
-            elif p < T:
+            if p == x:
+                return # everything to the left of K is now sorted
+            elif p < x:
                 l = p + 1
-            elif p > T:
+            elif p > x:
                 r = p - 1
     
     def partition(self, A, l, r):
