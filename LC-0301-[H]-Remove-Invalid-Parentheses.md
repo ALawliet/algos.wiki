@@ -40,7 +40,7 @@ same level will be checked and no shorter strings will be generated for the next
 
 ```python
 # minimum remove to make valid parens
-def isValid(s):
+def is_valid(s):
     l = []
     r = []
     for p in s:
