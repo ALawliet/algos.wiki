@@ -1,3 +1,5 @@
+trick: for the player to move the box, they have to move into the box location, then push the box that same direction
+
 1. find initial locations
 2. heuristic function
 3. out of bounds function
