@@ -5,6 +5,9 @@ add time: O(M)
 add space: O(M)
 search time: O(M) well-defined, O(N*26^M) undefined
 search space: O(1)
+
+or
+O(W x L) {OWL}
 ```
 
 ```python
