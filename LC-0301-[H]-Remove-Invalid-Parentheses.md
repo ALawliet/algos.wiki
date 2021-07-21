@@ -1,3 +1,7 @@
+prereq: minimum remove to make valid parens
+
+---
+
 - check valid by counting parens
 - BFS backtracking to generate next level that consists of nodes with a parens removed with a set to prevent duplicates
 - return the answer when we have any level that has a valid node (cause it is the minimum to remove, that level will also contain the rest of the valid nodes and therefore the answer)
