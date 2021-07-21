@@ -22,21 +22,17 @@ class Solution:
                 if grid[r][c] == 'S':
                     start_person = (r, c)
                     
-        def h(box):
-            return abs(target[0] - box[0]) + abs(target[1] - box[1])
+        def h(box, moves=0):
+            return abs(target[0] - box[0]) + abs(target[1] - box[1]) + moves
         
         def oob(location):  # return whether the location is in the grid and not a wall
             r, c = location
-            if r < 0 or r >= n_rows:
-                return True
-            if c < 0 or c >= n_cols:
-                return True
-            return grid[r][c] == '#' # else '.' ok
+            return r < 0 or r >= n_rows or c < 0 or c >= n_cols or grid[r][c] == '#' # else '.' ok
                         
         # heuristic, number of previous moves, person location, box location
         # H = heuristic + number of previous moves
         minPQ = PriorityQueue()
-        minPQ.put( (h(start_box), 0, start_person, start_box]) )
+        minPQ.put( (h(start_box, 0), 0, start_person, start_box) )
         visited = set()
         
         while not minPQ.empty():
@@ -48,7 +44,7 @@ class Solution:
             if (person, box) in visited: continue # don't revisit same state
 
             # then adds visited
-            visited.add((person, box))
+            visited.add( (person, box) )
             
             for dr, dc in DIRS:
                 new_person = (person[0] + dr, person[1] + dc)
@@ -57,20 +53,17 @@ class Solution:
                                         
                 # to move the box, the player must end up where the box is after a push
                 if new_person == box: # if player moves into box
-                    # then try to move the box
+                    # then try to move the box in same direction (doesn't require another loop)
                     new_box = (box[0] + dr, box[1] + dc)
                     
                     if oob(new_box): continue
                     
-                    g = 1 # cost to move
-                    H = h(new_box) + moves
-                    f = H + g
-                    minPQ.put( (f, moves + g, new_person, new_box]) )
+                    # f = h + g
+                    minPQ.put( (h(new_box, moves) + 1, moves + 1, new_person, new_box) )
                 else:
-                    # box remains same
-                    H = h(box) + moves
-                    f = H
-                    minPQ.put( (f, moves, new_person, box]) )
+                    # person moves, box remains same
+                    # f = h
+                    minPQ.put( (h(box, moves), moves, new_person, box) )
         
         return -1
 ```
