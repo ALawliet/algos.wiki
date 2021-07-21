@@ -26,7 +26,7 @@ class Solution:
                 if target == soFar:
                     res.append(path)
             else:
-                for i in range(idx, len(num)):
+                for i in range(idx, len(num)): # don't restart from 0, start from the progressed idx
                     cur = num[idx:i+1] # check 2 digit numbers e.g. '1' vs. '10'
                     
                     if num[idx] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
