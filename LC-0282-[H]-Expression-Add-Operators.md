@@ -21,6 +21,33 @@ but with leading zeros we will have:
 ```python
 class Solution:
     def addOperators(self, num: str, target: int) -> List[str]:
+        n = len(num)
+        def branch(path, l, soFar, prev_op):
+            if l == n:
+                if target == soFar:
+                    res.append(path)
+            else:
+                for j in range(l, n): # don't restart from 0, start from the progressed idx
+                    cur = num[l:j+1] # check 2 digit numbers e.g. '1'->'2' and '12'
+                    
+                    if num[l] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
+
+                    op = int(cur)
+                    if l == 0: # first number just put it down
+                        branch(f'{cur}', j+1, op, op)
+                    else:
+                        branch(f'{path}+{cur}', j+1, soFar +op,+op)
+                        branch(f'{path}-{cur}', j+1, soFar -op,-op)
+                        branch(f'{path}*{cur}', j+1, (soFar - prev_op) +(prev_op*op),+(prev_op*op))
+                
+        res = []
+        branch('', 0, 0, 0)
+        return res
+```
+
+```python
+class Solution:
+    def addOperators(self, num: str, target: int) -> List[str]:
         def helper(path, l, soFar, prev_op):
             if l == len(num):
                 if target == soFar:
