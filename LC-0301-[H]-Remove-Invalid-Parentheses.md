@@ -35,6 +35,7 @@ same level will be checked and no shorter strings will be generated for the next
 
 
 ```python
+# minimum remove to make valid parens
 def isValid(s):
     l = []
     r = []
@@ -45,8 +46,34 @@ def isValid(s):
             if l:
                 l.pop()
             else:
-                r.append(')')
+                r.append(p)
     return len(l + r) == 0
+```
+
+```python
+        Q = deque([s])
+        visited = set([s])
+
+        valids = []
+
+        while Q:
+            for _ in range(len(Q)):
+                s = Q.popleft()
+
+                if is_valid(s):
+                    valids.append(s)
+                    # do the rest of this level then break
+                else:
+                    for i in range(len(s)):
+                        prefix, suffix = s[:i], s[i+1:]
+                        rest = prefix + suffix
+                        if rest not in visited:
+                            Q.append(rest)
+                            visited.add(rest)
+                            
+            if valids: break
+
+        return valids
 ```
 
 ```python
