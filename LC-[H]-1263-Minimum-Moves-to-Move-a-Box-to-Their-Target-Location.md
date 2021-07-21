@@ -16,7 +16,7 @@ minimize f
 ```python
 from queue import PriorityQueue
 
-DIRS = [[0, 1], [1, 0], [-1, 0], [0, -1]]
+DIRS = [(0,1), (1,0), (-1,0), (0,-1)]
 
 class Solution:
     def minPushBox(self, grid: List[List[str]]) -> int:
