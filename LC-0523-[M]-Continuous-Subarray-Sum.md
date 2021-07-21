@@ -11,7 +11,7 @@ class Solution:
         for r, num in enumerate(nums):
             cumsum += num
             
-            if k:
+            if k != 0:
                 rem = cumsum % k
           
             if rem in d:
