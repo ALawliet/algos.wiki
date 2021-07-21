@@ -51,6 +51,8 @@ def isValid(s):
 ```
 
 ```python
+class Solution:
+    def removeInvalidParentheses(self, s):
         Q = deque([s])
         visited = set([s])
 
