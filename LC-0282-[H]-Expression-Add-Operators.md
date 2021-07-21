@@ -1,5 +1,5 @@
 - "try everything" -> backtracking
-- 4 branches at each level
+- 4 branches at each level for each operation
 - multiplication case needs to undo the previous result due to order of operations
 ```
 10 + 2 * 4 = (10 + 2) * 4 = 48 (wrong)
