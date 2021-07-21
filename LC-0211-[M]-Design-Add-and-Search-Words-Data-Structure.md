@@ -26,13 +26,13 @@ class WordDictionary:
         """
         Adds a word into the data structure.
         """
-        cur = self.root
+        node = self.root
         for c in word:
-            if c not in cur.children:
-                cur.children[c] = TrieNode()
+            if c not in node.children:
+                node.children[c] = TrieNode()
             
-            cur = cur.children[c]
-        cur.word = True
+            node = node.children[c]
+        node.word = True
         
 
     def dfs(self, cur, word):
@@ -40,16 +40,16 @@ class WordDictionary:
             # recurse all the way down a path to see if we can match
             # this has to come first, for example if '.' but no c in children
             if c == '.':
-                for neighbor in cur.children.values():
+                for neighbor in node.children.values():
                     if self.dfs(neighbor, word[i+1:]):
                         return True
                 return False
             
-            if c not in cur.children:
+            if c not in node.children:
                 return False
             
-            cur = cur.children[c]
-        return cur.word
+            node = node.children[c]
+        return node.word
         
 
     def search(self, word: str) -> bool:
