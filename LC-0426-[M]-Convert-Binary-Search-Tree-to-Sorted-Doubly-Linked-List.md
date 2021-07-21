@@ -20,6 +20,7 @@ class Solution:
             if not self.head:
                 self.head = node
             else:
+                # link node + tail
                 node.left = self.tail
                 self.tail.right = node
 
@@ -31,6 +32,7 @@ class Solution:
                             
         inorder(root)
                     
+        # link head + tail
         self.head.left = self.tail
         self.tail.right = self.head
         
