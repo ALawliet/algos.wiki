@@ -5,6 +5,28 @@ math trick (running sum remainder k) and a hashmap
 ```python
 class Solution:
     def checkSubarraySum(self, nums: List[int], k: int) -> bool:    
+        d = {0: -1}
+        
+        cumsum = 0
+        for r, num in enumerate(nums):
+            cumsum += num
+            
+            if k:
+                rem = cumsum % k
+          
+            if rem in d:
+                l = d[rem]
+                if r - l >= 2:
+                    return True
+            else:
+                d[rem] = r
+                
+        return False
+```
+
+```python
+class Solution:
+    def checkSubarraySum(self, nums: List[int], k: int) -> bool:    
         remainder = 0
         remainder_to_firstindex = {remainder: -1}
         
