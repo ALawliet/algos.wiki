@@ -1,6 +1,6 @@
 - "try everything" -> backtracking
 - 4 branches at each level for each operation
-- multiplication case needs to undo the previous result due to order of operations
+- multiplication case needs to track the prev result and undo it due to order of operations
 ```
 10 + 2 * 4 = (10 + 2) * 4 = 48 (wrong)
 10 + 2 * 4 = (10 + 2 - +2) + (2 * 4) = 18 (right)
