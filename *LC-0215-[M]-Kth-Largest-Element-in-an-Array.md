@@ -13,12 +13,12 @@ class Solution:
         x = n - k
         return self.quickselect(A, x)
 
-    def quickselect(self, A, x):
+    def quickselect(self, A, x): # looks just like binary search except the median and found case
         l = 0
         r = len(A) - 1
         while l <= r:
             p = self.partition(A, l, r)
-            if p == T:
+            if p == x:
                 return A[p]
             elif p < T:
                 l = p + 1
