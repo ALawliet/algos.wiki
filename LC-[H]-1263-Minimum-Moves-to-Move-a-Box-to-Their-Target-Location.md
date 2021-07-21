@@ -6,6 +6,13 @@ trick: for the player to move the box, they have to move into the box location, 
 4. min priority queue with states (heuristic + prev moves, prev moves, player location, box location)
 5. BFS, goal checks, 2 cases moving player into box or not, updating heuristic
 
+```
+h(heuristic) = manhattan distance + number of previous moves
+g(cost) = 1
+f = h + g
+minimize f
+```
+
 ```python
 from queue import PriorityQueue
 
@@ -49,23 +56,23 @@ class Solution:
             visited.add( (person, box) )
             
             for dr, dc in DIRS:
-                new_person = (person[0] + dr, person[1] + dc)
+                next_person = (person[0] + dr, person[1] + dc)
                 
-                if oob(new_person): continue
+                if oob(next_person): continue
                                         
                 # to move the box, the player must end up where the box is after a push
-                if new_person == box: # if player moves into box
+                if next_person == box: # if player moves into box
                     # then try to move the box in same direction (doesn't require another loop)
-                    new_box = (box[0] + dr, box[1] + dc)
+                    next_box = (box[0] + dr, box[1] + dc)
                     
-                    if oob(new_box): continue
+                    if oob(next_box): continue
                     
-                    # f = h + g
-                    minPQ.put( (h(new_box, moves) + 1, moves + 1, new_person, new_box) )
+                    # f = h + g, g = 1
+                    minPQ.put( (h(next_box, moves) + 1, moves + 1, next_person, next_box) )
                 else:
                     # person moves, box remains same
                     # f = h
-                    minPQ.put( (h(box, moves), moves, new_person, box) )
+                    minPQ.put( (h(box, moves), moves, next_person, box) )
         
         return -1
 ```
