@@ -57,3 +57,20 @@ for i in items:
     q.append(i) # this is correct because we decremented the old value
     print(q, cumsum)
 ```
+```
+deque([1]) 1
+deque([1, 3]) 3
+deque([1, 3, 6]) 6
+popleft 10 1
+deque([3, 6, 9]) 9
+popleft 14 3
+deque([6, 9, 11]) 11
+***
+deque([1]) 1
+deque([1, 2]) 3
+deque([1, 2, 3]) 6
+popleft 10 1
+deque([2, 3, 4]) 9
+popleft 14 2
+deque([3, 4, 5]) 12
+```
