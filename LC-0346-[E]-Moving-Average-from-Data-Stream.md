@@ -41,7 +41,7 @@ for i in items:
         print('popleft', runsum, minus)
         runsum -= minus # this is wrong because we decremented the old running sum
     q.append(runsum)
-    print(q,runsum)
+    print(q, runsum)
 
 print('***')
 
