@@ -7,10 +7,10 @@ class MovingAverage(object):
         self.cumsum = 0
 
     def next(self, val):
-        self.cumsum += val
-        if len(self.q) == self.len_window:
-            self.cumsum -= self.q.popleft()
         self.q.append(val)
+        if len(self.q) > self.len_window:
+            self.cumsum -= self.q.popleft()
+        self.cumsum += val
         return self.cumsum / len(self.q)
 ```
 
@@ -25,6 +25,25 @@ class MovingAverage(object):
         return sum(q) / len(self.q)
 ```
 
+```python
+class MovingAverage:
+    def __init__(self, size: int):
+        self.size = size
+        self.queue = deque()
+        # number of elements seen so far
+        self.window_sum = 0
+        self.count = 0
+
+    def next(self, val: int) -> float:
+        self.count += 1
+        # calculate the new sum by shifting the window
+        self.queue.append(val)
+        tail = self.queue.popleft() if self.count > self.size else 0
+
+        self.window_sum = self.window_sum - tail + val
+
+        return self.window_sum / min(self.size, self.count)
+```
 
 don't be dumb:
 ```python
