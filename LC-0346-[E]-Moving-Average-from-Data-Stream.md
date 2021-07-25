@@ -3,12 +3,12 @@ class MovingAverage(object):
 
     def __init__(self, size):
         self.q = deque()
-        self.len_window = size
+        self.maxlen = size
         self.cumsum = 0
 
     def next(self, val):
         self.q.append(val)
-        if len(self.q) > self.len_window:
+        if len(self.q) > self.maxlen:
             self.cumsum -= self.q.popleft()
         self.cumsum += val
         return self.cumsum / len(self.q)
@@ -43,6 +43,28 @@ class MovingAverage:
         self.window_sum = self.window_sum - tail + val
 
         return self.window_sum / min(self.size, self.count)
+```
+
+```python
+class MovingAverage:
+    def __init__(self, size: int):
+        self.size = size
+        self.queue = [0] * self.size
+        self.head = self.window_sum = 0
+        # number of elements seen so far
+        self.count = 0
+
+    def next(self, val: int) -> float:
+        self.count += 1 # we need to track count because len(queue) is always size now
+        # calculate the new sum by shifting the window
+        tail = (self.head + 1) % self.size
+        self.window_sum = self.window_sum - self.queue[tail] + val
+        # move on to the next head
+        self.head = (self.head + 1) % self.size
+        self.queue[self.head] = val
+        n = min(self.size, self.count) # n will either be the max size or not there yet
+        print(self.size, self.count, n)
+        return self.window_sum / n
 ```
 
 don't be dumb:
