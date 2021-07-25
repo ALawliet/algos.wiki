@@ -30,10 +30,10 @@ don't be dumb:
 ```python
 from collections import deque
 
-q = deque()
 size = 3
 items = [1,2,3,4,5]
 
+q = deque()
 for i in items:
     runsum = q[-1] + i if q else i
     if len(q) + 1 > size:
@@ -46,7 +46,6 @@ for i in items:
 print('***')
 
 q = deque()
-
 cumsum = 0
 for i in items:
     cumsum += i
