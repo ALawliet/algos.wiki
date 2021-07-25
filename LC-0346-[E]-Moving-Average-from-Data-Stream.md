@@ -18,7 +18,7 @@ class MovingAverage(object):
 class MovingAverage(object):
 
     def __init__(self, size):
-        self.q = deque(maxlen=size)
+        self.q = deque(maxlen=size) # maxlen will popleft() for us
 
     def next(self, val):
         self.q.append(val)
