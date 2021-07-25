@@ -2,27 +2,27 @@
 class MovingAverage(object):
 
     def __init__(self, size):
-        self.queue = deque()
-        self.wsize = size
-        self.cursum = 0
+        self.q = deque()
+        self.len_window = size
+        self.cumsum = 0
 
     def next(self, val):
-        self.cursum += val
-        if len(self.queue) == self.wsize:
-            self.cursum -= self.queue.popleft()
-        self.queue.append(val)
-        return self.cursum / len(self.queue)
+        self.cumsum += val
+        if len(self.q) == self.len_window:
+            self.cumsum -= self.q.popleft()
+        self.q.append(val)
+        return self.cumsum / len(self.q)
 ```
 
 ```python
 class MovingAverage(object):
 
     def __init__(self, size):
-        self.queue = deque(maxlen=size)
+        self.q = deque(maxlen=size)
 
     def next(self, val):
-        self.queue.append(val)
-        return sum(queue) / len(queue)
+        self.q.append(val)
+        return sum(q) / len(q)
 ```
 
 
