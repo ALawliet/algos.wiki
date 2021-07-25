@@ -53,8 +53,8 @@ for i in items:
     if len(q) == size:
         minus = q.popleft()
         print('popleft', cumsum, minus)
-        cumsum -= minus
-    q.append(i) # this is correct because we decremented the old value
+        cumsum -= minus # this is correct because we decremented the old value
+    q.append(i)
     print(q, cumsum)
 ```
 ```python
