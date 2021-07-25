@@ -22,7 +22,7 @@ class MovingAverage(object):
 
     def next(self, val):
         self.q.append(val)
-        return sum(q) / len(q)
+        return sum(q) / len(self.q)
 ```
 
 
