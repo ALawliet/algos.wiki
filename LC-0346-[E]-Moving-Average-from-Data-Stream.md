@@ -35,14 +35,13 @@ class MovingAverage:
         self.count = 0
 
     def next(self, val: int) -> float:
-        self.count += 1
         # calculate the new sum by shifting the window
         self.queue.append(val)
-        tail = self.queue.popleft() if self.count > self.size else 0
+        tail = self.queue.popleft() if len(self.queue) > self.size else 0
 
         self.window_sum = self.window_sum - tail + val
 
-        return self.window_sum / min(self.size, self.count)
+        return self.window_sum / len(self.queue)
 ```
 
 ```python
