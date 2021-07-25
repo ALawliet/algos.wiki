@@ -57,7 +57,7 @@ for i in items:
     q.append(i) # this is correct because we decremented the old value
     print(q, cumsum)
 ```
-```
+```python
 deque([1]) 1
 deque([1, 3]) 3
 deque([1, 3, 6]) 6
