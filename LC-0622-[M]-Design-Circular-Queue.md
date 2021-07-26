@@ -1,9 +1,9 @@
-```python
-'''
+```
 we just need headIndex and the rest can be derived:
 tailIndex = (headIndex + n - 1) % k
-'''
+```
 
+```python
 class MyCircularQueue:
 
     def __init__(self, k: int):
