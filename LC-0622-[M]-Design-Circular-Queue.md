@@ -16,8 +16,8 @@ class MyCircularQueue:
     def enQueue(self, value: int) -> bool:
         if self.n == self.k:
             return False
-        nextHeadIndex = self.headIndex + self.n
-        self.q[nextHeadIndex % self.k] = value # set the head
+        nextHeadIndex = (self.headIndex + self.n) % self.k
+        self.q[nextHeadIndex] = value # set the value at next available spot
         self.n += 1
         return True
         
@@ -25,8 +25,8 @@ class MyCircularQueue:
     def deQueue(self) -> bool:
         if not self.n:
             return False
-        nextHeadIndex = self.headIndex + 1
-        self.headIndex = nextHeadIndex % self.k # just move the head forward
+        nextHeadIndex = (self.headIndex + 1) % self.k
+        self.headIndex = nextHeadIndex # just move the head forward
         self.n -= 1
         return True
         
@@ -40,8 +40,8 @@ class MyCircularQueue:
     def Rear(self) -> int: # where is the current tail?
         if not self.n:
             return -1
-        tailIndex = self.headIndex + self.n - 1
-        return self.q[tailIndex % self.k]
+        tailIndex = (self.headIndex + self.n - 1) % self.k
+        return self.q[tailIndex]
         
 
     def isEmpty(self) -> bool:
