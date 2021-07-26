@@ -1,5 +1,7 @@
 ```
 we just need headIndex and the rest can be derived:
+enqueue: (headIndex + n) % k
+dequeue: (headIndex + 1) % k
 tailIndex = (headIndex + n - 1) % k
 ```
 
