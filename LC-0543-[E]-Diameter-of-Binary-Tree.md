@@ -7,7 +7,7 @@
 ```python
 class Solution:
     def diameterOfBinaryTree(self, root: TreeNode) -> int:
-        self.diameter = 0
+        self.Diameter = 0
         
         def postorder(node):
             if not node: return 0
@@ -15,13 +15,13 @@ class Solution:
             L = postorder(node.left)
             R = postorder(node.right)
             
-            local_diameter = L + R
-            self.diameter = max(self.diameter, local_diameter)
+            diameter = L + R
+            self.Diameter = max(self.Diameter, diameter)
             
             return max(L, R) + 1 # choose bigger path + 1 for current
         
         postorder(root)
-        return self.diameter
+        return self.Diameter
 ```
 
 
