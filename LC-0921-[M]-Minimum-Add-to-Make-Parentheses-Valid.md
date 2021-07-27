@@ -1,3 +1,5 @@
+same algo as minimum remove to make parens valid
+
 ```python
 class Solution:
     def minAddToMakeValid(self, s: str) -> int:
