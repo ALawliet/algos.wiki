@@ -3,6 +3,38 @@
 - sort by node val in same col, then sort by col order instead of level-order
 
 ---
+
+```python
+class Solution:
+    def verticalOrder(self, root: TreeNode) -> List[List[int]]:
+        if not root: return 
+        
+        levels = defaultdict(list)
+        
+        Q = deque([(root, 0)])
+        while Q:
+            level = defaultdict(list)
+            
+            for _ in range(len(Q)):
+                node, c = Q.popleft()
+                
+                level[c].append(node.val)
+                
+                if node.left:
+                    Q.append( (node.left, c-1) )
+                if node.right:
+                    Q.append( (node.right, c+1) )
+                    
+            # keep in that mind that you can have more than one node under the same col e.g. if \x/
+            for c in level:
+                for node in level[c]: levels[c].append(node) # no need to sort so if two nodes have same col, smaller value comes first
+                # levels[c].extend(level[c])
+                # levels[c] += level[c]
+                
+        return [levels[c] for c in sorted(levels)] # sort so they print left to right by col key instead of level-order
+```
+
+---
 thinking in terms of Y = columns for all levels, y = columns for this level, x = column makes sense e.g. if we sorted(Y) where x = column is the key then we sort by column
 
 Y = col_to_values_all_levels: col => values from all levels
