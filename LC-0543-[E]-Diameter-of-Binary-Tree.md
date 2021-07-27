@@ -21,6 +21,7 @@ class Solution:
             return max(L, R) + 1 # choose bigger path + 1 for current
         
         postorder(root)
+
         return self.Diameter
 ```
 
