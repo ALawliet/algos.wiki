@@ -36,12 +36,19 @@ z + 1 = a
 ```python
 class Solution:
     def groupStrings(self, strings: List[str]) -> List[List[str]]:
-        hashmap = defaultdict(list)
+        shifts_to_strs = defaultdict(list)
+
         for s in strings:
-            key = ''
+            shifts = ''
             for i in range(len(s)):
-                circular_diff = (ord(s[i]) - ord(s[i-1])) % 26
-                key += str(circular_diff)
-            hashmap[key].append(s)
-        return list(hashmap.values())
+                c_head, c_tail = s[i], s[i-1] # if 'abc', then 'ac', 'ba', 'cb'
+                circdiff = (ord(c_head) - ord(c_tail)) % 26
+                shifts += str(circdiff)
+
+                print(c_head, c_tail, circdiff)
+            print(shifts)
+
+            shifts_to_strs[shifts].append(s)
+
+        return shifts_to_strs.values()
 ```
