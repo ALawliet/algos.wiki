@@ -32,7 +32,7 @@ class Solution:
                 execution_time = (r_time - l_time) + 1
                 exclusive_time[l] += execution_time
                 
-                if len(stack):
+                if stack:
                     k_id, _= stack[-1]
                     exclusive_time[k_id] -= execution_time
                     
