@@ -42,10 +42,10 @@ class Solution:
             shifts = ''
             for i in range(len(s)):
                 c_head, c_tail = s[i], s[i-1] # if 'abc', then 'ac', 'ba', 'cb'
-                circdiff = (ord(c_head) - ord(c_tail)) % 26
-                shifts += str(circdiff)
+                circ_diff = (ord(c_head) - ord(c_tail)) % 26
+                shifts += str(circ_diff)
 
-                print(c_head, c_tail, circdiff)
+                print(c_head, c_tail, circ_diff)
             print(shifts)
 
             shifts_to_strs[shifts].append(s)
