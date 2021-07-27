@@ -25,15 +25,14 @@ class Solution:
             r, r_time = int(r), int(r_time)
             
             if action == 'start':
-                stack.append([r, r_time])
-                
+                stack.append( (r, r_time) ) # )
             elif action == 'end':
-                l, l_time = stack.pop()
-                execution_time = (r_time - l_time) + 1
+                l, l_time = stack.pop() # (
+                execution_time = (r_time - l_time) + 1 # (...) inclusive +1 for current unit
                 exclusive_time[l] += execution_time
                 
                 if stack:
-                    k_id, _= stack[-1]
+                    k_id, _= stack[-1] # k is unrelated to r or l, but remains the last exclusive_time window was claimed
                     exclusive_time[k_id] -= execution_time
                     
         return exclusive_time
