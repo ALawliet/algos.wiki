@@ -18,7 +18,7 @@ class Solution:
             local_diameter = L + R
             self.diameter = max(self.diameter, local_diameter)
             
-            return max(L, R) + 1
+            return max(L, R) + 1 # choose bigger path + 1 for current
         
         postorder(root)
         return self.diameter
