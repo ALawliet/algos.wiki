@@ -5,24 +5,24 @@ class Solution:
     def maxPathSum(self, root: TreeNode) -> int:
         self.global_sum = -math.inf
         
-        def max_gain(node):
+        def postorder(node):
             if not node: return 0
             
             # post-order: we need to explore the branches before we can evaluate the root
-            left_gain = max(max_gain(node.left), 0)
-            right_gain = max(max_gain(node.right), 0)
+            L = max(postorder(x.left), 0)
+            R = max(postorder(x.right), 0)
             
-            local_sum = left_gain + node.val + right_gain #
-            print(f'{local_sum} = {left_gain}L + {node.val}x + {right_gain}R')
+            local_sum = L + x.val + R #
+            print(f'{local_sum} = {L}L + {x.val}x + {R}R')
    
             self.global_sum = max(self.global_sum, local_sum)
             
             # continue exploring the bigger branch
             # if negative, then just stay put and take the 0
-            print(f'{node.val}x + {max(left_gain, right_gain)}')
-            return node.val + max(left_gain, right_gain) #
+            print(f'{max(L, R)} + {x.val}x')
+            return max(L, R) + x.val #
         
-        max_gain(root)
+        postorder(root)
         
         return self.global_sum
 ```
