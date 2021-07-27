@@ -5,8 +5,8 @@ class Solution:
     def maxPathSum(self, root: TreeNode) -> int:
         self.global_sum = -math.inf
         
-        def postorder(node):
-            if not node: return 0
+        def postorder(x):
+            if not x: return 0
             
             # post-order: we need to explore the branches before we can evaluate the root
             L = max(postorder(x.left), 0)
