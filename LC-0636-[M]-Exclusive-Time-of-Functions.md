@@ -26,7 +26,7 @@ class Solution:
             
             if action == 'start':
                 stack.append( (r, r_time) ) # )
-            elif action == 'end':
+            elif action == 'end': # close the parens
                 l, l_time = stack.pop() # (
 
                 execution_time = (r_time - l_time) + 1 # (...) inclusive +1 for current unit
