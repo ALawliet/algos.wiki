@@ -9,11 +9,11 @@ class Solution:
     def diameterOfBinaryTree(self, root: TreeNode) -> int:
         self.Diameter = 0
         
-        def postorder(node):
-            if not node: return 0
+        def postorder(x):
+            if not x: return 0
             
-            L = postorder(node.left)
-            R = postorder(node.right)
+            L = postorder(x.left)
+            R = postorder(x.right)
             
             diameter = L + R
             self.Diameter = max(self.Diameter, diameter)
