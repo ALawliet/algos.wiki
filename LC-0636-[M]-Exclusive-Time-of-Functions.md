@@ -28,7 +28,9 @@ class Solution:
                 stack.append( (r, r_time) ) # )
             elif action == 'end':
                 l, l_time = stack.pop() # (
+
                 execution_time = (r_time - l_time) + 1 # (...) inclusive +1 for current unit
+
                 exclusive_time[l] += execution_time # ( -> ...
                 
                 if stack:
