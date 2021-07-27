@@ -1,19 +1,19 @@
 ```python
 class Solution:
-    def minAddToMakeValid(self, S: str) -> int:
-        opens = 0
-        closes = 0
+    def minAddToMakeValid(self, s: str) -> int:
+        l = 0
+        r = 0
         
-        for p in S:
-            if p == '(':
-                opens += 1
-            elif p == ')':
-                if opens == 0:
-                    closes += 1
+        for i, x in enumerate(s):
+            if x == '(':
+                l += 1
+            elif x == ')':
+                if l:
+                    l -= 1
                 else:
-                    opens -= 1
-                
-        invalids = opens + closes
+                    r += 1
         
-        return invalids
+        lonely = l + r
+        
+        return lonely
 ```
