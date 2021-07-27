@@ -7,6 +7,27 @@
 ```python
 class Solution:
     def diameterOfBinaryTree(self, root: TreeNode) -> int:
+        self.diameter = 0
+        
+        def postorder(node):
+            if not node: return 0
+            
+            L = postorder(node.left)
+            R = postorder(node.right)
+            
+            local_diameter = L + R
+            self.diameter = max(self.diameter, local_diameter)
+            
+            return max(L, R) + 1
+        
+        postorder(root)
+        return self.diameter
+```
+
+
+```python
+class Solution:
+    def diameterOfBinaryTree(self, root: TreeNode) -> int:
         def dfs(node):
             if not node.left and not node.right:
                 return 0
@@ -16,6 +37,7 @@ class Solution:
             if node.left:
                 L_h = dfs(node.left)
                 diameter += L_h + 1
+
             if node.right:
                 R_h = dfs(node.right)
                 diameter += R_h + 1
