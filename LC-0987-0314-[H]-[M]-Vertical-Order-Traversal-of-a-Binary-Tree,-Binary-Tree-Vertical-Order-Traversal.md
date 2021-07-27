@@ -11,7 +11,7 @@ class Solution:
         
         levels = defaultdict(list)
         
-        Q = deque([(root, 0)])
+        Q = deque([ (root, 0) ])
         while Q:
             level = defaultdict(list)
             
