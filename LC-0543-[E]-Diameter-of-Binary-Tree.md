@@ -42,8 +42,8 @@ class Solution:
                 R_h = dfs(node.right)
                 diameter += R_h + 1
                 
-            h = max(L_h, R_h) + 1
             self.Diameter = max(self.Diameter, diameter)
+            h = max(L_h, R_h) + 1
             return h
 
         if not root: return 0
