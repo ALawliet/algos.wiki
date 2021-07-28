@@ -6,7 +6,7 @@ DFS connected components on the account indexes where the neighbors are the emai
 ---
 
 ```python
-# i is the index of the account
+# i is the index of the account and the id, account[0] is the name of that account, account[1:] are the emails for that account
 [
 ["John", "johnsmith@mail.com", "john00@mail.com"], # Account 0
 ["John", "johnnybravo@mail.com"], # Account 1
