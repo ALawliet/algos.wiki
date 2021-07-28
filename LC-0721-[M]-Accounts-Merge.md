@@ -27,6 +27,36 @@ DFS connected components on the account indexes where the neighbors are the emai
 ```python
 class Solution:
     def accountsMerge(self, accounts: List[List[str]]) -> List[List[str]]:
+        # [[name/account, email1, email2]]
+        visited = [False] * len(accounts)
+        email_to_accounts = defaultdict(list) # where we use account index like an account id
+        res = []
+        
+        for i, account in enumerate(accounts): # [name/account, email1, email2], []
+            for _, email in enumerate(account[1:]): # [email1, email2]
+                email_to_accounts[email].append(i)
+
+        def dfs(i, emails):
+            visited[i] = True
+            account = accounts[i]
+            for _, email in enumerate(account[1:]):
+                emails.add(email)
+                for neighbor in email_to_accounts[email]:
+                    if not visited[neighbor]:
+                        dfs(neighbor, emails)
+                    
+        for i, account in enumerate(accounts):
+            name, emails = account[0], set()
+            if not visited[i]:
+                dfs(i, emails)
+                res.append([name] + sorted(emails))
+            
+        return res
+```
+
+```python
+class Solution:
+    def accountsMerge(self, accounts: List[List[str]]) -> List[List[str]]:
         # i: [name/account, email1, email2, emailn...]
         visited = [False] * len(accounts)
         email_to_accounts = defaultdict(list)
