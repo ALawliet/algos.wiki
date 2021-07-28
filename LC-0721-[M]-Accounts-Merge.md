@@ -6,12 +6,12 @@ DFS connected components on the account indexes where the neighbors are the emai
 ---
 
 ```python
-# i is the index of the account and the id, account[0] is the name of that account, account[1:] are the emails for that account
+# i is the index of the account and the id, account[0] is the name for that account, account[1:] are the emails for that account
 [
-["John", "johnsmith@mail.com", "john00@mail.com"], # Account 0
-["John", "johnnybravo@mail.com"], # Account 1
-["John", "johnsmith@mail.com", "john_newyork@mail.com"],  # Account 2
-["Mary", "mary@mail.com"] # Account 3
+["John", "johnsmith@mail.com", "john00@mail.com"], # Account i=0
+["John", "johnnybravo@mail.com"], # Account i=1
+["John", "johnsmith@mail.com", "john_newyork@mail.com"],  # Account i=2, note this has a common email with i=0
+["Mary", "mary@mail.com"] # Account i=3
 ]
 
 # emails_accounts_map of email to account ID
