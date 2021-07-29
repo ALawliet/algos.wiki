@@ -15,31 +15,61 @@ pineapple -> pen -> apple -> (all other substrs) ''
 ```
 
 ```python
+class Solution(object):
+    def wordBreak(self, s, wordDict):
+        memo = {}
+    
+        def helper(s):
+            if s in memo: return memo[s]
+            if not s: return []
+
+            sentences = []
+            for word in wordDict:
+                if s.startswith(word):
+                    if len(word) == len(s): # ...dog == dog, it'll always end in a dict word
+                        sentences.append(word)
+                    else:
+                        suffix = s[len(word):]
+                        suffix_sentences = helper(suffix)
+                        for sentence in suffix_sentences:
+                            sentence = word + ' ' + sentence
+                            sentences.append(sentence)
+            memo[s] = sentences
+            return sentences
+        
+        return helper(s)
+```
+
+```python
 class Solution:
     def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:
-        memo_s_to_res = {}
+        s_to_sentences = {}
         
         def dp(s):
-            if s in memo_s_to_res:
-                return memo_s_to_res[s]
+            if s in s_to_sentences: # check if we already broke this word into sentences
+                return s_to_sentences[s]
             
-            res = []
+            sentences = []
+            
+            period = '' # if we used . instead, have to replace it later when adding the reuslt
+        
             # base case
             if not s:
-                res.append('')
-                return res
+                sentences.append(period)
+                return sentences
             
             # break str apart and append the substrings to the first word(s)
             else:
-                for word in wordDict:
-                    if s.startswith(word):
-                        substrings = dp(s[len(word):])
-                        for substring in substrings:
-                            optional_space = '' if not substring else ' '
-                            res.append(word + optional_space + substring)
+                for word in wordDict: # cat
+                    if s.startswith(word): # catsandog, cat
+                        suffix = s[len(word):]
+                        suffix_sentences = dp(suffix) # sanddog, compute the word break for the rest of the word
+                        for sentence in suffix_sentences:
+                            space_between = ' ' if sentence != period else '' # 'cats _' vs. 'cats_and_dog.'
+                            sentences.append(word + space_between + sentence)
     
-            memo_s_to_res[s] = res
-            return res
+            s_to_sentences[s] = sentences # store the word break we were able to get
+            return sentences
             
         return dp(s)
 ```
