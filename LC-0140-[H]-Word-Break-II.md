@@ -19,7 +19,7 @@ class Solution(object):
     def wordBreak(self, s, wordDict):
         memo = {}
     
-        def helper(s):
+        def branch(s):
             if s in memo: return memo[s]
             if not s: return []
 
@@ -37,7 +37,7 @@ class Solution(object):
             memo[s] = sentences
             return sentences
         
-        return helper(s)
+        return branch(s)
 ```
 
 ```python
