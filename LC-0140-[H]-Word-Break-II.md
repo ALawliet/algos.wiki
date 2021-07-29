@@ -30,7 +30,7 @@ class Solution(object):
                         sentences.append(word)
                     else:
                         suffix = s[len(word):]
-                        suffix_sentences = helper(suffix)
+                        suffix_sentences = branch(suffix)
                         for sentence in suffix_sentences:
                             sentence = word + ' ' + sentence
                             sentences.append(sentence)
