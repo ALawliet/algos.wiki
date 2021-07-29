@@ -14,6 +14,29 @@ class Solution:
 
     def pick(self, target):
         res = None
+        chance = 0 # chance to occur
+        for i in range(len(self.nums)):
+            if self.nums[i] == target:
+                chance += 1
+                roll = random.randint(1, chance)
+                if roll == chance:
+                    res = i
+        return res
+
+
+# Your Solution object will be instantiated and called as such:
+# obj = Solution(nums)
+# param_1 = obj.pick(target)
+```
+
+```python
+class Solution:
+
+    def __init__(self, nums):
+        self.nums = nums
+
+    def pick(self, target):
+        res = None
         k = 0
         for i, x in enumerate(self.nums):
             if x == target:
