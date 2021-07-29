@@ -17,7 +17,7 @@ class Solution:
         chance = 0 # chance to occur
         for i in range(len(self.nums)):
             if self.nums[i] == target:
-                chance += 1
+                chance += 1 # with possible duplicates 
                 roll = random.randint(1, chance)
                 if roll == chance:
                     res = i
