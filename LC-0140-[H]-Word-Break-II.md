@@ -32,8 +32,7 @@ class Solution(object):
                         suffix = s[len(word):]
                         suffix_sentences = branch(suffix)
                         for sentence in suffix_sentences:
-                            sentence = word + ' ' + sentence
-                            sentences.append(sentence)
+                            sentences.append(word + ' ' + sentence)
             memo[s] = sentences
             return sentences
         
