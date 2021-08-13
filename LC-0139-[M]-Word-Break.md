@@ -33,13 +33,13 @@ class Solution:
     def wordBreak(self, s: str, wordDict: List[str]) -> bool:
         n = len(s)
         
-        T = [False] * (n+1)
-        T[0] = True
+        T = [0] * (n+1)
+        T[0] = 1
 
         for r in range(1, n+1):
             for l in range(r):
                 if T[l] and s[l:r] in wordDict:
-                    T[r] = True
+                    T[r] = 1
                     break
                     
         return T[-1]
