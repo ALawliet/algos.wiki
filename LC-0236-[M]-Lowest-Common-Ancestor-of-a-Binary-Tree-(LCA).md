@@ -2,6 +2,22 @@ go bottom-up and if we come back up with both found, by the nature of the recurs
 
 https://www.youtube.com/watch?v=py3R23aAPCA&t=607s&ab_channel=BackToBackSWE
 
+`(x == p or x == q) => return x` because node can be LCA of itself
+
+```python
+class Solution:
+    def lowestCommonAncestor(self, x, p, q):
+        if not x: return None
+
+        L = self.lowestCommonAncestor(x.left, p , q)
+        R = self.lowestCommonAncestor(x.right, p , q)
+
+        if (x == p or x == q) or (L and R):
+            return x
+        else:
+            return L or R
+```
+
 ```python
 class Solution:
     def lowestCommonAncestor(self, root, p, q):
