@@ -28,6 +28,12 @@ the trickiest part of this problem is just keeping the indexes straight :P
 
 ---
 
+```
+ 0  1  2  3  4  5  6  7
+[1, 0, 0, 1, 0, 0, 0, 1]
+ l  e  e  t  c  o  d  e
+```
+
 ```python
 class Solution:
     def wordBreak(self, s: str, wordDict: List[str]) -> bool:
