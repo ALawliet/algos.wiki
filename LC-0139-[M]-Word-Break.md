@@ -1,3 +1,5 @@
+similar to LIS
+
 - loop through each character while checking each word
 - try to find a valid word at that index minus the length of the current word we're checking
 - if we found a valid word, try "erasing" that word, and see if the remaining string before it can also be broken (or we're already at the head and there are no more characters left to check)
@@ -26,7 +28,6 @@ the trickiest part of this problem is just keeping the indexes straight :P
 
 ---
 
-similar to LIS
 ```python
 class Solution:
     def wordBreak(self, s: str, wordDict: List[str]) -> bool:
