@@ -49,7 +49,6 @@ class Solution:
                     break
                     
         return T[-1]
-    
 ```
 
 ```python
