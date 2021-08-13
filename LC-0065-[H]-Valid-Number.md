@@ -10,6 +10,30 @@ We use three flags: met_dot, met_e, met_digit, mark if we have met ., e or any d
 'e' or 'E'
 
 ```python
+class Solution:
+    def isNumber(self, s: str) -> bool:
+        dot = e = digit = False # store the last met
+        for i, char in enumerate(s):
+            # check the for 'e' types
+            if char == 'E': char = char.lower()
+            if char in '+-':
+                if i > 0 and s[i-1] != 'e': return False # sign must come after e, must be like 'e+7', 'e-1'
+            elif char == '.' : # not dot and not e
+                if dot or e: return False # digit must come before ., can't be '..' or 'e.'
+                dot = True
+            elif char == 'e': # not e and digit
+                if e or not digit: return False # can't be like 'ee', must be like '1e'
+                e = True
+                digit = False # consume digit
+            # if we get here it must be a digit or not
+            elif char.isdigit():
+                digit = True
+            else:
+                return False
+        return digit
+```
+
+```python
 class Solution(object):
     def isNumber(self, s):
         """
