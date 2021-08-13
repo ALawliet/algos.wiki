@@ -1,4 +1,4 @@
-same algo as minimum remove to make parens valid except no need to translate the string, just count it
+same algo as minimum remove to make parens valid except no need to map the string, just count it
 
 ```python
 class Solution:
