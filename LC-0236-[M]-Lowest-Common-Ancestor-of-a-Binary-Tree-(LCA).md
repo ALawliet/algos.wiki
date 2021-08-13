@@ -10,7 +10,7 @@ class Solution:
         left = self.lowestCommonAncestor(root.left, p , q)
         right = self.lowestCommonAncestor(root.right, p , q)
 
-        if p == root or q == root:
+        if root == p or root == q:
             return root
         if left and right:
             return root
