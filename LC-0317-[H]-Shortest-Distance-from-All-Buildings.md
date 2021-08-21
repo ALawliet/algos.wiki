@@ -18,7 +18,7 @@ class Solution(object):
         for r in range(len(n_rows)):
             for c in range(len(n_cols)):
                 if grid[r][c] == 1:
-                    self.bfs((r,c), grid, matrix, buildings )
+                    self.bfs([r,c], grid, matrix, buildings)
                     buildings += 1
 
         res = float('inf')
@@ -29,7 +29,7 @@ class Solution(object):
 
         return res if res != float('inf') else -1
 
-    def bfs(self, start, grid, grid2, buildings ):
+    def bfs(self, start, grid, grid2, buildings):
         Q = deque([(start, 0)])
         while Q:
             node = Q.popleft()
@@ -41,6 +41,6 @@ class Solution(object):
                 # only the position be visited by buildings times will append to queue
                 if 0 <= r < n_rows and 0 <= c < n_cols and grid2[r][c][1] == buildings and grid[r][c] == 0:
                     grid2[r][c][0] += distance + 1
-                    grid2[r][c][1] = buildings  + 1
-                    Q.append( ((r,c), distance + 1) )
+                    grid2[r][c][1] = buildings + 1
+                    Q.append( ([r,c], distance + 1) )
 ```
