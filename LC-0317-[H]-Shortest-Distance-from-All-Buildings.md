@@ -1,38 +1,36 @@
 ```python
-class Solution:
+class Solution(object):
     def shortestDistance(self, grid):
-        """
-        :type grid: List[List[int]]
-        :rtype: int
-        """
-        m = len(grid)
-        if m: n = len(grid[0])
-        if not m or not n:
+        if not grid or not grid[0]:
             return -1
-        dist = [[0]*n for i in range(m)]
-        totalB = 0
-        for i in range(m):
-            for j in range(n):
-                if grid[i][j]==1: totalB+=1
-        ## do BFS from each building, and decrement all empty place for every building visit
-        ## when grid[i][j] == -totalB, it means that grid[i][j] are already visited from all buildings
-        ## and use dist to record distances from buildings
-        def bfs(i, j, bIndex):
-            queue = collections.deque([(i, j, 0)])
-            while queue:
-                i, j, d = queue.popleft()
-                for x,y in [(i+1, j), (i-1, j), (i, j-1), (i, j+1)]:
-                    if 0<=x<m and 0<=y<n and grid[x][y]==bIndex:
-                        dist[x][y] += d+1
-                        grid[x][y] -= 1
-                        queue.append((x, y, d+1))
 
-        bIndex = 0
-        for i in range(m):
-            for j in range(n):
-                if grid[i][j]==1:
-                    bfs(i, j, bIndex)
-                    bIndex -= 1
-        res = [dist[i][j] for i in range(m) for j in range(n) if grid[i][j]+totalB==0]
-        return min(res) if res else -1
+        matrix = [[[0,0] for i in range(len(grid[0]))] for j in range(len(grid))]
+
+        cnt = 0    # count how many building we have visited
+        for i in range(len(grid)):
+            for j in range(len(grid[0])):
+                if grid[i][j] == 1:
+                    self.bfs([i,j], grid, matrix, cnt)
+                    cnt += 1
+
+        res = float('inf')
+        for i in range(len(matrix)):
+            for j in range(len(matrix[0])):
+                if matrix[i][j][1]==cnt:
+                    res = min(res, matrix[i][j][0])
+
+        return res if res!=float('inf') else -1
+
+    def bfs(self, start, grid, matrix, cnt):
+        q = [(start, 0)]
+        while q:
+            tmp = q.pop(0)
+            po, step = tmp[0], tmp[1]
+            for dp in [(-1,0), (1,0), (0,1), (0,-1)]:
+                i, j = po[0]+dp[0], po[1]+dp[1]
+                # only the position be visited by cnt times will append to queue
+                if 0<=i<len(grid) and 0<=j<len(grid[0]) and matrix[i][j][1]==cnt and grid[i][j]==0:
+                    matrix[i][j][0] += step+1
+                    matrix[i][j][1] = cnt+1
+                    q.append(([i,j], step+1))
 ```
