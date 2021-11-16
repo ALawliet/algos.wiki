@@ -1,5 +1,6 @@
 - the rightmost building always has an ocean view and we need to keep track of the tallest building so far
 - go backwards from right to left to check if any other buildings to the left can see above the last building with an ocean view which has the max height
+- since we iterated backwards we should use a deque to append to the front to get the correct order
 
 ```python
 class Solution:
