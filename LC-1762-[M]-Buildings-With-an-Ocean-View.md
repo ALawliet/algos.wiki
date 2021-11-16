@@ -1,5 +1,5 @@
-- the rightmost building always has an ocean view
-- go from right to left to check if any other buildings to the left can see above the last building with an ocean view which has the max height
+- the rightmost building always has an ocean view and we need to keep track of the tallest building so far
+- go backwards from right to left to check if any other buildings to the left can see above the last building with an ocean view which has the max height
 
 ```python
 class Solution:
