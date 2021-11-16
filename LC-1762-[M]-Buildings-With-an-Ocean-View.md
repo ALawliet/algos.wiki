@@ -10,7 +10,7 @@ class Solution:
         # print(res)
         for i in range(len(heights) - 2, -1, -1):
             # print(i, heights[i])
-            if heights[i] <= tallest:
+            if heights[i] <= tallest: # just do heights[i] > tallest... 
                 continue
             else:
                 res.appendleft(i)
