@@ -7,6 +7,26 @@ gotcha:
 
 ---
 
+```python
+class SparseVector:
+    def __init__(self, nums: List[int]):
+        self.nums = nums
+        self.nonzeros = set()
+        for i, x in enumerate(nums):
+            if x != 0:
+                self.nonzeros.add(i)
+        # print(self.nonzeros)
+
+    # Return the dotProduct of two sparse vectors
+    def dotProduct(self, vec: 'SparseVector') -> int:
+        dot = 0
+        for i in self.nonzeros:
+            for j in vec.nonzeros:
+                if i == j:
+                    dot += (self.nums[i] * vec.nums[i])
+        return dot
+```
+
 set() intersection more intuitive but a little slower
 ```python
 class SparseVector:
