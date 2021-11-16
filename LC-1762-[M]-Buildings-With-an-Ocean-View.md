@@ -4,6 +4,23 @@
 ```python
 class Solution:
     def findBuildings(self, heights: List[int]) -> List[int]:
+        tallest = heights[-1]
+        res = deque([len(heights)-1])
+        # print(res)
+        for i in range(len(heights) - 2, -1, -1):
+            # print(i, heights[i])
+            if heights[i] <= tallest:
+                continue
+            else:
+                res.appendleft(i)
+                tallest = heights[i]
+        return res
+            
+```
+
+```python
+class Solution:
+    def findBuildings(self, heights: List[int]) -> List[int]:
         n = len(heights)
         res = deque([n-1])
         maxHeight = heights[n-1]
