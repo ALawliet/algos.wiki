@@ -9,16 +9,16 @@ class Solution:
     def verticalOrder(self, root: TreeNode) -> List[List[int]]:
         if not root: return 
         
-        levels = defaultdict(list)
+        all_levels = defaultdict(list)
         
         Q = deque([ (root, 0) ])
         while Q:
-            level = defaultdict(list)
+            this_level = defaultdict(list)
             
             for _ in range(len(Q)):
                 node, c = Q.popleft()
                 
-                level[c].append(node.val)
+                this_level[c].append(node.val)
                 
                 if node.left:
                     Q.append( (node.left, c-1) )
@@ -26,12 +26,13 @@ class Solution:
                     Q.append( (node.right, c+1) )
                     
             # keep in that mind that you can have more than one node under the same col e.g. if \x/
-            for c in level:
-                for node in level[c]: levels[c].append(node) # no need to sort so if two nodes have same col, smaller value comes first
-                # levels[c].extend(level[c])
-                # levels[c] += level[c]
+            for c in this_level:
+                for node in this_level[c]:
+                    all_levels[c].append(node) # no need to sort so if two nodes have same col, smaller value comes first
+                    # all_levels[c].extend(level[c])
+                    # all_levels[c] += level[c]
                 
-        return [levels[c] for c in sorted(levels)] # sort so they print left to right by col key instead of level-order
+        return [all_levels[c] for c in sorted(all_levels)] # sort so they print left to right by col key instead of level-order
 ```
 
 ---
