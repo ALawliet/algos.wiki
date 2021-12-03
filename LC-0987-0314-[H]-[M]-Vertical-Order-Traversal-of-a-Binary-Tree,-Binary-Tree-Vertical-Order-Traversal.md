@@ -11,7 +11,7 @@ class Solution:
         
         all_levels = defaultdict(list)
         
-        # BFS---
+        # ===BFS===
         Q = deque([ (root, 0) ])
         while Q:
             this_level = defaultdict(list)
@@ -25,7 +25,7 @@ class Solution:
                     Q.append( (node.left, c-1) )
                 if node.right:
                     Q.append( (node.right, c+1) )
-            # BFS---
+            # ===BFS===
                     
             # keep in that mind that you can have more than one node under the same col e.g. if \x/
             for c in this_level:
