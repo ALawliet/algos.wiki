@@ -62,7 +62,7 @@ class Solution:
 
             # if EITHER one of the children returned a node, meaning either p or q found on left or right branch
             # Ex: assuming 'p' found in left child and right child returned 'None'. This means 'q' is
-            # somewhere below node where 'p' was found so we don't need to search all the way, 
+            # somewhere below node where 'p' was found so we don't need to search the right path all the way, 
             # because in such scenarios, node where 'p' found is LCA
             return L_had_p_or_q or R_had_p_or_q
             
