@@ -32,10 +32,9 @@ class Solution2:
 # move to next while you can, then switch to the other pointer
 class Solution:
     def lowestCommonAncestor(self, p, q):
-        pp, pq = p, q
-        while pp != pq:
-            pp = pp.parent if pp.parent else q
-            pq = pq.parent if pq.parent else p
-            
-        return pq # or pp
+        _p, _q = p, q # pointers
+        while _p != _q:
+            _p = _p.parent if _p.parent else q
+            _q = _q.parent if _q.parent else p
+        return _q # or _p
 ```
