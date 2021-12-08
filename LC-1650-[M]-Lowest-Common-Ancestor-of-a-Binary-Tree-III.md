@@ -1,3 +1,8 @@
+here we are only given p, q (x is missing)
+
+- store the path from p to root
+- then check q to root, first that matches the p path is the LCA
+
 ```python
 """
 # Definition for a Node.
