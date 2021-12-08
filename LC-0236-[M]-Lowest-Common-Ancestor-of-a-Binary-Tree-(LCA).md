@@ -4,7 +4,7 @@ go bottom-up and if we come back up with both found, by the nature of the recurs
 
 https://www.youtube.com/watch?v=py3R23aAPCA&t=607s&ab_channel=BackToBackSWE
 
-`(x == p or x == q) => return x` because node can be LCA of itself
+`(x == p or x == q) => return x` because the LCA of a node is the node itself
 
 ```python
 class Solution:
