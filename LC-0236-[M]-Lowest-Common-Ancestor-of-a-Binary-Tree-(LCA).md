@@ -1,4 +1,4 @@
-here we are given x, p, q
+here we are given p, q, AND x (so we can use recursion)
 
 go bottom-up and if we come back up with both found, by the nature of the recursion, then this must be the LCA
 
@@ -11,10 +11,10 @@ class Solution:
     def lowestCommonAncestor(self, x, p, q):
         if not x: return None
 
-        L = self.lowestCommonAncestor(x.left, p , q)
-        R = self.lowestCommonAncestor(x.right, p , q)
+        L = self.lowestCommonAncestor(x.left, p,q)
+        R = self.lowestCommonAncestor(x.right, p,q)
 
-        if (x == p or x == q) or (L and R):
+        if x in (p,q) or (L and R):
             return x
         else:
             return L or R
