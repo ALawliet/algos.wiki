@@ -23,7 +23,7 @@ class Solution:
             if token == '..':
                 if stack:
                     stack.pop()
-            elif token == '.' or not portion:
+            elif token == '.' or not token:
                 # A no-op for a '.' or an empty string
                 continue
             else:
