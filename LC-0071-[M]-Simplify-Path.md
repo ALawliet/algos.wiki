@@ -1,6 +1,8 @@
+```python
 `path.split('/')` translates '/' -> '' and handles '//' -> '/'
 
-'//' and start and end '/'` get included as '', but not the ones in between
+'//' and start and end '/' get included as '', but not the ones in between
+```
 
 ```python
 "/a/../../b/../c//.//"
