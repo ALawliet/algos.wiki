@@ -30,11 +30,13 @@ class Solution:
     def partition(self, A, l, r):
         pivot = A[r]
         i = l
+
         for j in range(l, r):
             if A[j] <= pivot:
                 A.swap(i, j)
                 i += 1
-        A.swap(i, r)
+
+        A.swap(i, r) # outside of the for loop
         return i
 ```
 
