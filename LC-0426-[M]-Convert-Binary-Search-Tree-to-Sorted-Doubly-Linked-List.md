@@ -30,7 +30,7 @@ class Solution:
                             
         inorder(root)
                     
-        # link head + tail at the end
+        # link head + tail at the end to complete the loop
         self.head.left = self.tail
         self.tail.right = self.head
         
