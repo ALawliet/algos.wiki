@@ -1,3 +1,5 @@
+`path.split('/')` translates `'/' -> ''` and handles `'//' -> '/'`
+
 ```python
 class Solution:
     def simplifyPath(self, path: str) -> str:
