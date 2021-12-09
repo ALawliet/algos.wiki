@@ -49,7 +49,7 @@ class Solution:
             '+': lambda x: stack.append(x),
             '-': lambda x: stack.append(-x),
             '*': lambda x: stack.append(stack.pop() * x),
-            '/': lambda x: stack.append(math.trunc(stack.pop() / x))
+            '/': lambda x: stack.append(math.trunc(stack.pop() / x)) # int() also works
         }
 
         for i, x in enumerate(x):
