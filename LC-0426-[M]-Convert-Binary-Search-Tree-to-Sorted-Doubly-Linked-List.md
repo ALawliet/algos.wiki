@@ -32,7 +32,7 @@ class Solution:
                             
         inorder(root)
                     
-        # link head + tail
+        # link head + tail at the end
         self.head.left = self.tail
         self.tail.right = self.head
         
