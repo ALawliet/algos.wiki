@@ -23,7 +23,6 @@ class Solution:
                 # link node + tail
                 node.left = self.tail
                 self.tail.right = node
-
             self.tail = node
                     
             inorder(node.right)
