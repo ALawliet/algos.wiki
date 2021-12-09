@@ -19,7 +19,7 @@ class Solution:
         r = n - 1
         while l <= r:
             p = self.partition(A, l, r)
-            if p == x:
+            if p == T:
                 return A[p]
             elif p < T:
                 l = p + 1
