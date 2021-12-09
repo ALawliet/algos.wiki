@@ -43,25 +43,29 @@ if it were 3/2 it would be 1 because we want to truncate the postive answer towa
 class Solution:
     def calculate(self, s):
         stack = []
-        num, prev_op = 0, '+'
+        num = 0
+        prev_op = '+'
         ops = {
             '+': lambda x: stack.append(x),
             '-': lambda x: stack.append(-x),
             '*': lambda x: stack.append(stack.pop() * x),
             '/': lambda x: stack.append(math.trunc(stack.pop() / x))
         }
-        for i in range(len(s)):
-            # print(i, s[i]) # debug
-            if s[i].isdigit():
+
+        for i, x in enumerate(x):
+            # print(i, x) # debug
+
+            if x.isdigit():
                 num *= 10 # handle tens places
-                num += int(s[i]) # add the actual number
-                # print(i, s[i], num) # debug
-            elif s[i] in ops:
+                num += int(x) # add the actual number
+                # print(i, x, num) # debug
+            elif x in ops:
                 ops[prev_op](num) # op is actually the previous op and num is already calculated, we just push it on the stack
                 # print(stack) # debug
                 # reset
                 num = 0
                 prev_op = s[i]
+
             if i == len(s) - 1: # if we're at the end, we still need to add the last op we calculated
                 ops[prev_op](num)
                 
