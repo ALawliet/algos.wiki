@@ -17,13 +17,12 @@ class Solution:
             
             inorder(node.left)
             
-            if not self.head:
+            if not self.head: # create a starting point by just putting down the node
                 self.head = node
-            else:
-                # link node + tail
+            else: # add the node to the tail end
                 node.left = self.tail
                 self.tail.right = node
-            self.tail = node
+            self.tail = node # set the node just added as the new tail
                     
             inorder(node.right)
                     
