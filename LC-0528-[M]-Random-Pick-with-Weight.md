@@ -67,19 +67,26 @@ The question can also be asked in reverse.
 ---
 
 ```python
-prefix_sums = list(itertools.accumulate(input))
+self.prefixsums = list(accumulate(w))
+
+self.prefixsums = [sum(w[:i+1]) for i in range(len(w))]
+
+self.prefixsums = []
+prefixsum = 0
+for weight in w:
+    prefixsum += weight
+    self.prefixsums.append(prefixsum)
 ```
 
 ```python
 class Solution:
 
     def __init__(self, w: List[int]):
-        self.prefixsum = list(accumulate(w))
+        self.prefixsums = list(accumulate(w))
             
     def pickIndex(self):
-        x = self.prefixsum[-1] * random.random()
-        l = bisect.bisect(self.prefixsum, x)
-        return l
+        x = self.prefixsums[-1] * random.random() # totalsum * 0-1 decimal
+        return bisect.bisect(self.prefixsums, x) # binary search left => l
 ```
 
 ```python
