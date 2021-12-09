@@ -66,6 +66,7 @@ The question can also be asked in reverse.
 
 ---
 
+`def __init__(self, w: List[int]):`
 ```python
 self.prefixsums = list(accumulate(w))
 
@@ -78,6 +79,22 @@ for weight in w:
     self.prefixsums.append(prefixsum)
 ```
 
+`def pickIndex(self):`
+```python
+l = bisect.bisect(self.prefixsums, x)
+
+n = len(self.prefixsums)
+l = 0
+r = n
+while l < r:
+    m = (l + r) // 2
+    if self.prefixsums[m] < T:
+        l = m + 1
+    else:
+        r = m
+return l
+```
+
 ```python
 class Solution:
 
@@ -87,43 +104,4 @@ class Solution:
     def pickIndex(self):
         x = self.prefixsums[-1] * random.random() # totalsum * 0-1 decimal
         return bisect.bisect(self.prefixsums, x) # binary search left => l
-```
-
-```python
-class Solution:
-
-    def __init__(self, w: List[int]):
-        # self.prefix_sums = []
-        # prefix_sum = 0
-        # for weight in w:
-        #     prefix_sum += weight
-        #     self.prefix_sums.append(prefix_sum)
-        # self.total_sum = prefix_sum
-        
-        self.prefix_sums = [sum(w[:i+1]) for i in range(len(w))]
-        self.total_sum = self.prefix_sums[-1]
-
-#     def pickIndex(self) -> int:
-#         target = self.total_sum * random.random()
-#         for i, prefix_sum in enumerate(self.prefix_sums):
-#             if prefix_sum < T:
-#                 return i
-            
-    def pickIndex(self):
-        target = self.total_sum * random.random()
-        n = len(self.prefix_sums)
-        l, r = 0, n
-        while l < r:
-            m = (l + r) // 2
-            if self.prefix_sums[m] < T:
-                l = m + 1
-            else:
-                r = m
-        return l
-        
-
-
-# Your Solution object will be instantiated and called as such:
-# obj = Solution(w)
-# param_1 = obj.pickIndex()
 ```
