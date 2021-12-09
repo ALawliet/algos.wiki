@@ -10,12 +10,13 @@ if want kth smallest, then T = k - 1 or partition with A[j] >= pivot
 class Solution:
     def findKthLargest(self, A: List[int], k: int) -> int:
         n = len(A)
-        x = n - k
-        return self.quickselect(A, x)
+        T = n - k
+        return self.quickselect(A, T)
 
-    def quickselect(self, A, x): # looks just like binary search except the median and found case
+    def quickselect(self, A, T): # looks just like binary search except the median and found case
+        n = len(A)
         l = 0
-        r = len(A) - 1
+        r = n - 1
         while l <= r:
             p = self.partition(A, l, r)
             if p == x:
