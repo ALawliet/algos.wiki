@@ -1,4 +1,5 @@
 `path.split('/')` translates '/' -> '' and handles '//' -> '/'
+
 '//' and start and end '/'` get included as '', but not the ones in between
 
 ```python
