@@ -81,7 +81,10 @@ for weight in w:
 
 `def pickIndex(self):`
 ```python
-l = bisect.bisect(self.prefixsums, x)
+T = self.prefixsums[-1] * random.random() # totalsum * 0-1 decimal
+
+# binary search left
+l = bisect.bisect(self.prefixsums, T)
 
 n = len(self.prefixsums)
 l = 0
