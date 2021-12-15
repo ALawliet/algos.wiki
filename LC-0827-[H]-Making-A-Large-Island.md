@@ -32,7 +32,7 @@ class Solution(object):
             else:
                 return 0
         
-        color_to_area = {0:0}
+        color_to_area = {}
         color = 1
         for r in range(n_rows):
             for c in range(n_cols):
@@ -40,6 +40,7 @@ class Solution(object):
                     color += 1
                     color_to_area[color] = dfs(r, c, color)
 
+        color_to_area[0] = 0
         max_area = max(color_to_area.values())
 
         def get_color(r, c):
