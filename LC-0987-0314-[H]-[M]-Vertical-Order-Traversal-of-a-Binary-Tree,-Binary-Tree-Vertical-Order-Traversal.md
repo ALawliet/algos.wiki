@@ -27,6 +27,7 @@ class Solution:
                     Q.append( (node.right, c+1) )
             # *** BFS ***
                     
+            # update the result after every BFS
             # keep in that mind that you can have more than one node under the same col e.g. if \x/
             for c in this_level:
                 for node in this_level[c]: # this is where we would sort by value if needed
