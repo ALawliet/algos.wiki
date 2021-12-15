@@ -3,6 +3,13 @@ rightmost = while not, ptr--
 non-increasing = descending
 ```
 
+1. i = longest non-increasing (descending) suffix from right
+2. if i = 0, reverse suffix and bail early 
+2. p = the furthest ascending position from left = 1 behind the suffix (suffix - 1)
+3. j = rightmost successor (ascending) to pivot in the suffix
+4. Swap rightmost successor with pivot (j <-> p)
+5. Reverse the suffix (after p+1)
+
 ```python
 class Solution:
     def nextPermutation(self, nums: List[int]) -> None:
