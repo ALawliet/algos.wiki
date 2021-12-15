@@ -24,7 +24,7 @@ class Solution:
         # 2. Identify pivot = the furthest ascending position from left or 1 behind the suffix
         p = i - 1
 
-        # 3. Find rightmost successor to pivot in the suffix
+        # 3. Find rightmost successor (ascending) to pivot in the suffix
         while not nums[j] > nums[p]:
             j -= 1
 
