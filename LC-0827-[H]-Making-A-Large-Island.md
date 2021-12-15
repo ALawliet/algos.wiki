@@ -20,9 +20,39 @@ O(n^2)
 new_area = 0
 for color in color_set:
     new_area += color_to_area[color]
-new_area += 1
+new_area = 1 + new_area
 if new_area > max_area:
     max_area = new_area
+```
+
+```python
+        def dfs(r, c, color):
+            if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] == 1:
+                grid[r][c] = color # fill color
+
+                area = 0
+                for dr, dc in DIRS:
+                    nr, nc = r + dr, c + dc
+                    area += dfs(nr, nc, color)
+                return 1 + area
+
+                # return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color)
+```
+
+```python
+                    color_set = set()
+                    for dr, dc in DIRS:
+                        nr, nc = r + dr, c + dc
+                        if 0 <= nr < n_rows and 0 <= nc < n_cols and grid[nr][nc] > 1: # > 1 not needed but makes sense to merge into colors
+                            color = grid[nr][nc]
+                            color_set.add(color)
+
+                        # color_set = set([
+                        #     get_color(r+1, c),
+                        #     get_color(r-1, c),
+                        #     get_color(r, c+1),
+                        #     get_color(r, c-1)
+                        # ])
 ```
 
 ```python
@@ -59,7 +89,10 @@ class Solution(object):
                     color_to_area[color] = dfs(r, c, color)
             
         # check all cell == 0 that was not colored
-        # color_to_area[0] = 0
+
+        color_to_area[0] = 0
+        if not color_to_area.values(): return 1
+
         max_area = max(color_to_area.values())
         for r in range(n_rows):
             for c in range(n_cols):
