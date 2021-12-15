@@ -26,36 +26,6 @@ if new_area > max_area:
 ```
 
 ```python
-        def dfs(r, c, color):
-            if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] == 1:
-                grid[r][c] = color # fill color
-
-                area = 0
-                for dr, dc in DIRS:
-                    nr, nc = r + dr, c + dc
-                    area += dfs(nr, nc, color)
-                return 1 + area
-
-                # return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color)
-```
-
-```python
-                    color_set = set()
-                    for dr, dc in DIRS:
-                        nr, nc = r + dr, c + dc
-                        if 0 <= nr < n_rows and 0 <= nc < n_cols and grid[nr][nc] > 1: # > 1 not needed but makes sense to merge into colors
-                            color = grid[nr][nc]
-                            color_set.add(color)
-
-                        # color_set = set([
-                        #     get_color(r+1, c),
-                        #     get_color(r-1, c),
-                        #     get_color(r, c+1),
-                        #     get_color(r, c-1)
-                        # ])
-```
-
-```python
 NO_ISLAND = 0
 ISLAND = 1
 COLOR_ISLAND = 1 # > 1
@@ -104,6 +74,7 @@ class Solution(object):
                         if 0 <= nr < n_rows and 0 <= nc < n_cols and grid[nr][nc] > 1: # > 1 not needed but makes sense to merge into colors
                             color = grid[nr][nc]
                             color_set.add(color)
+
                         # color_set = set([
                         #     get_color(r+1, c),
                         #     get_color(r-1, c),
