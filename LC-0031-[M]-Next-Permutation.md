@@ -1,3 +1,8 @@
+```
+rightmost = while not
+non-increasing = descending
+```
+
 ```python
 class Solution:
     def nextPermutation(self, nums: List[int]) -> None:
