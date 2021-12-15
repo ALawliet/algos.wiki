@@ -28,7 +28,7 @@ if new_area > max_area:
 ```python
 NO_ISLAND = 0
 ISLAND = 1
-COLOR_ISLAND = 1 # > 1
+# COLOR_ISLAND = 1 # > 1
 
 DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
 
