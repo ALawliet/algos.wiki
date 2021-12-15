@@ -29,7 +29,7 @@ class Solution:
                     
             # keep in that mind that you can have more than one node under the same col e.g. if \x/
             for c in this_level:
-                for node in this_level[c]:
+                for node in this_level[c]: # this is where we would sort by value if needed
                     all_levels[c].append(node) # no need to sort so if two nodes have same col, smaller value comes first
                     # all_levels[c].extend(level[c])
                     # all_levels[c] += level[c]
