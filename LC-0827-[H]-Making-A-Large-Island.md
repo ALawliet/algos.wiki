@@ -15,14 +15,54 @@ O(n^2)
 ```
 
 ```python
-new_area = 0
-for color in color_set:
-    new_area += color_to_area[color]
-new_area = 1 + new_area
-if new_area > max_area:
-    max_area = new_area
+NO_ISLAND = 0
+ISLAND = 1
+# COLOR_ISLAND = 1 # > 1
 
-# max_area = max(max_area, 1 + sum([color_to_area[color] for color in color_set]))
+DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
+
+class Solution(object):
+    def largestIsland(self, grid):
+        n_rows, n_cols = len(grid),len(grid[0])
+        
+        def dfs(r, c, color):
+            if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] == 1:
+                grid[r][c] = color
+                return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color)
+            else:
+                return 0
+        
+        color_to_area = {}
+        color = 1
+        for r in range(n_rows):
+            for c in range(n_cols):
+                if grid[r][c] == 1:
+                    color += 1
+                    color_to_area[color] = dfs(r, c, color)
+            
+        color_to_area[0] = 0
+
+        max_area = max(color_to_area.values())
+
+        def get_color(r, c):
+            if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] > 1:
+                return grid[r][c]
+            else:
+                return 0
+
+        for r in range(n_rows):
+            for c in range(n_cols):
+                if grid[r][c] == 0:
+                    color_set = set([
+                        get_color(r+1,c),
+                        get_color(r-1,c),
+                        get_color(r,c+1),
+                        get_color(r,c-1)
+                    ])
+                        
+                    max_area = max(max_area, 1 + sum([color_to_area[color] for color in color_set]))
+        
+        return max_area
 ```
 
 ```python
@@ -87,10 +127,10 @@ class Solution(object):
                             color_set.add(color)
 
                         # color_set = set([
-                        #     get_color(r+1, c),
-                        #     get_color(r-1, c),
-                        #     get_color(r, c+1),
-                        #     get_color(r, c-1)
+                        #     get_color(r+1,c),
+                        #     get_color(r-1,c),
+                        #     get_color(r,c+1),
+                        #     get_color(r,c-1)
                         # ])
                     
                     # get max area if we swapped to sum the adjacent islands changed at most a 0 to a 1
