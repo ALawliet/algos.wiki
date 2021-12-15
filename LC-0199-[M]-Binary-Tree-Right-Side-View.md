@@ -10,21 +10,19 @@ class Solution:
         
         Q = deque([root])
         while Q:
-
-            w = len(Q)
             level = []
 
-            for _ in range(w):
+            for _ in range(len(Q)):
                 node = Q.popleft()
                 
-                level += node.val,
+                level.append(node.val)
                 
                 if node.left:
-                    Q += node.left,
+                    Q.append(node.left)
                 if node.right:
-                    Q += node.right,
+                    Q.append(node.right)
                     
-            res += level[-1],
+            res.append(level[-1])
             
         return res
 ```
