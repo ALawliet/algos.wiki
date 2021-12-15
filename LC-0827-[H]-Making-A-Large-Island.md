@@ -40,12 +40,14 @@ class Solution(object):
         def dfs(r, c, color):
             if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] == 1:
                 grid[r][c] = color # fill color
+
                 area = 0
                 for dr, dc in DIRS:
                     nr, nc = r + dr, c + dc
                     area += dfs(nr, nc, color)
-                # return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color) # append area
                 return area + 1 # + the current cell
+
+                # return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color) # append area
             else:
                 return 0
         
@@ -60,8 +62,9 @@ class Solution(object):
             
         # check all cell == 0 that was not colored
 
-        color_to_area[0] = 0
+        # handle [[0,0],[0,0]]
         if not color_to_area.values(): return 1
+        # color_to_area[0] = 0
 
         max_area = max(color_to_area.values())
         for r in range(n_rows):
