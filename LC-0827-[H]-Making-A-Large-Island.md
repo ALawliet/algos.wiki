@@ -66,13 +66,14 @@ class Solution(object):
         if not color_to_area.values(): return 1
         # color_to_area[0] = 0
 
+        max_area = max(color_to_area.values())
+
         def get_color(r, c):
             if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] > 1:
                 return grid[r][c]
             else:
                 return 0
 
-        max_area = max(color_to_area.values())
         for r in range(n_rows):
             for c in range(n_cols):
                 if grid[r][c] == 0:
