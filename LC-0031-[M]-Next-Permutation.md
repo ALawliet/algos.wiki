@@ -1,5 +1,5 @@
 ```
-rightmost = while not
+rightmost = while not, ptr--
 non-increasing = descending
 ```
 
