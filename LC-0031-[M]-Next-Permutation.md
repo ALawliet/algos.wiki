@@ -7,7 +7,7 @@ class Solution:
         n = len(nums)
         i = j = n - 1
 
-        # 1. Find longest non-increasing suffix from right
+        # 1. Find longest non-increasing (descending) suffix from right
         while i > 0 and not nums[i-1] < nums[i]:
             i -= 1
 
