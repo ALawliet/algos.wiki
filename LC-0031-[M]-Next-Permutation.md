@@ -8,7 +8,7 @@ non-increasing = descending
 ```
 
 1. i = longest non-increasing (descending) suffix from right
-2. if i = 0, everything is already descending, reverse suffix and bail early 
+2. if i = 0, everything is already descending, reverse the whole thing so it's ascending and return early
 2. p = the furthest ascending position from left = 1 behind the suffix (suffix - 1)
 3. j = rightmost successor (ascending) to pivot in the suffix
 4. Swap rightmost successor with pivot (j <-> p)
