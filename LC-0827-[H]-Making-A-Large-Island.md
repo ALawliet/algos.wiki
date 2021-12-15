@@ -15,6 +15,17 @@ O(n^2)
 ```
 
 ```python
+# max_area = max(max_area, 1 + sum([color_to_area[color] for color in color_set]))
+
+new_area = 0
+for color in color_set:
+    new_area += color_to_area[color]
+new_area += 1
+if new_area > max_area:
+    max_area = new_area
+```
+
+```python
 NO_ISLAND = 0
 ISLAND = 1
 COLOR_ISLAND = 1 # > 1
