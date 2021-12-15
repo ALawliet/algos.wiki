@@ -32,15 +32,13 @@ class Solution(object):
             else:
                 return 0
         
-        color_to_area = {}
+        color_to_area = {0:0}
         color = 1
         for r in range(n_rows):
             for c in range(n_cols):
                 if grid[r][c] == 1:
                     color += 1
                     color_to_area[color] = dfs(r, c, color)
-            
-        color_to_area[0] = 0
 
         max_area = max(color_to_area.values())
 
@@ -59,7 +57,6 @@ class Solution(object):
                         get_color(r,c+1),
                         get_color(r,c-1)
                     ])
-                        
                     max_area = max(max_area, 1 + sum([color_to_area[color] for color in color_set]))
         
         return max_area
