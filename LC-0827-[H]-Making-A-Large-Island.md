@@ -94,7 +94,14 @@ class Solution(object):
                         # ])
                     
                     # get max area if we swapped to sum the adjacent islands changed at most a 0 to a 1
-                    max_area = max(max_area, 1 + sum([color_to_area[color] for color in color_set]))
+                    new_area = 0
+                    for color in color_set:
+                        new_area += color_to_area[color]
+                    new_area = 1 + new_area
+                    if new_area > max_area:
+                        max_area = new_area
+                        
+                    # max_area = max(max_area, 1 + sum([color_to_area[color] for color in color_set]))
         
         return max_area
 ```
