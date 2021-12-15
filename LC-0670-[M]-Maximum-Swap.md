@@ -43,7 +43,7 @@ class Solution:
 
 Backwards, find the max, if the current value less than max, it will be our candidate. If the current value bigger than max, we update max. If the current val equals to max, do nothing, because switch a number to the last occurance of max will maximize the results, since that number is less than max. If later another number less than max, we update our candidate, because switch at the front will give bigger result. Done!
 
-```
+```python
 class Solution:
     def maximumSwap(self, num):
         """
