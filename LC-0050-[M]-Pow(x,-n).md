@@ -1,11 +1,12 @@
 3 cases
 
+
 `A = n/2`
-- negative = `1/x^-n`
+1. negative = `1/x^-n`
   - `2^-2 = 1/2^2 = 1/4 = 0.25`
-- positive even = `A * A = x^n`
+2. positive even = `A * A = x^n`
   - `4^2 = 4^2/2 * 4^2/2 = 4 * 4`
-- positive odd = `A * A * x = x^(n-1) * x = x^n`
+3. positive odd = `A * A * x = x^(n-1) * x = x^n`
   - `4^1 = 4^1/2 * 4^1/2 = 2 * 2 * 1`
   
 
