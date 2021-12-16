@@ -28,7 +28,7 @@ class Solution:
         if n == 0: return 1
         if n < 0:
             # n is negative
-            return self.myPow(1/x, -n)
+            return self.myPow(1/x, -n) # 1/x^(-n)
         else:
             # n is positive
             x_ndiv2 = self.myPow(x, n // 2) # x^(n/2)
