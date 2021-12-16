@@ -31,13 +31,12 @@ class Solution:
             return self.myPow(1/x, -n)
         
         elif n > 0:
-            y = self.myPow(x, n//2)
-            y2 = y*y
+            A = self.myPow(x, n//2)
             
             if n % 2 == 0:
-                return y2
+                return A * A
             else:
-                return y2*x
+                return A * A * x
 ```
 
 ```python
