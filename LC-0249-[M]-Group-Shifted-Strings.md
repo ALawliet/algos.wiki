@@ -36,19 +36,19 @@ z + 1 = a
 ```python
 class Solution:
     def groupStrings(self, strings: List[str]) -> List[List[str]]:
-        shifts_to_strs = defaultdict(list)
+        shifted_to_strs = defaultdict(list)
 
         for s in strings:
-            shifts = ''
+            shifted = ''
             for i in range(len(s)):
                 b, a = s[i], s[i-1] # if 'abc', then 'ac', 'ba', 'cb'
                 circ_diff = (ord(b) - ord(a)) % 26
-                shifts += str(circ_diff)
+                shifted += str(circ_diff)
 
-                print(c_head, c_tail, circ_diff)
-            print(shifts)
+                print(b, a, circ_diff)
+            print(shifted)
 
-            shifts_to_strs[shifts].append(s)
+            shifted_to_strs[shifted].append(s)
 
-        return shifts_to_strs.values()
+        return shifted_to_strs.values()
 ```
