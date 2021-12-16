@@ -1,4 +1,4 @@
-hashmap with collections of circular diffs as keys
+hashmap where the key is the shifted string and the values are the original strings
 ```
 Your input
 ["abc","bcd","acef","xyz","az","ba","a","z"]
