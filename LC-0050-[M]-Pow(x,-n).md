@@ -26,6 +26,24 @@ x^(2*n) = x^4 = 16 : we do not have to multiply x by another n times
 class Solution:
     def myPow(self, x: float, n: int) -> float:
         if n == 0: return 1
+        
+        elif n < 0:
+            return self.myPow(1/x, -n)
+        
+        elif n > 0:
+            y = self.myPow(x, n//2)
+            y2 = y*y
+            
+            if n % 2 == 0:
+                return y2
+            else:
+                return y2*x
+```
+
+```python
+class Solution:
+    def myPow(self, x: float, n: int) -> float:
+        if n == 0: return 1
         if n < 0:
             # n is negative
             return self.myPow(1/x, -n) # 1/x^(-n)
