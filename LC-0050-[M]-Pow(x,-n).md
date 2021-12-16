@@ -1,9 +1,13 @@
 3 cases
 
 `A = n/2`
-- negative = `1/x^(-n)`
+- negative = `1/x^-n`
+  - `2^-2 = 1/2^2 = 1/4 = 0.25`
 - positive even = `A * A = x^n`
+  - `4^2 = 4^2/2 * 4^2/2 = 4 * 4`
 - positive odd = `A * A * x = x^(n-1) * x = x^n`
+  - `4^1 = 4^1/2 * 4^1/2 = 2 * 2 * 1`
+  
 
 ---
 
@@ -31,7 +35,7 @@ class Solution:
             return self.myPow(1/x, -n)
         
         elif n > 0:
-            A = self.myPow(x, n//2)
+            A = self.myPow(x, n // 2)
             
             if n % 2 == 0:
                 return A * A
