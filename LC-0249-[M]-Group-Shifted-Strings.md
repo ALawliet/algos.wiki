@@ -41,8 +41,8 @@ class Solution:
         for s in strings:
             shifts = ''
             for i in range(len(s)):
-                c_head, c_tail = s[i], s[i-1] # if 'abc', then 'ac', 'ba', 'cb'
-                circ_diff = (ord(c_head) - ord(c_tail)) % 26
+                b, a = s[i], s[i-1] # if 'abc', then 'ac', 'ba', 'cb'
+                circ_diff = (ord(b) - ord(a)) % 26
                 shifts += str(circ_diff)
 
                 print(c_head, c_tail, circ_diff)
