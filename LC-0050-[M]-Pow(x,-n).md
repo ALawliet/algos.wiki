@@ -33,7 +33,7 @@ class Solution:
         if n == 0: return 1
         
         elif n < 0:
-            return self.myPow(1/x, -n)
+            return self.myPow(1 / x, -n)
         
         elif n > 0:
             A = self.myPow(x, n // 2)
