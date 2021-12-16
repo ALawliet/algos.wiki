@@ -1,7 +1,7 @@
 3 cases
 
 `A = n/2`
-- negative = `1/x, -n`
+- negative = `1/x^(-n)`
 - positive even = `A * A = x^n`
 - positive odd = `A * A * x = x^(n-1) * x = x^n`
 
