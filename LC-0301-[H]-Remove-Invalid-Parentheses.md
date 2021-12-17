@@ -57,7 +57,7 @@ class Solution:
         visited = set([s])
                 
         while Q:
-            level = [] # we only have to check this level
+            level = [] # we only have to use the first valid level
 
             for _ in range(len(Q)):
                 s = Q.popleft()
@@ -72,7 +72,7 @@ class Solution:
                             Q.append(rest)
                             visited.add(rest)
                             
-            if level: return level # we only have to check this level
+            if level: return level # we only have to use the first valid level
 ```
 
 ```python
