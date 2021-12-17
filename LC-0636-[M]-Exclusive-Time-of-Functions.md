@@ -26,6 +26,7 @@ class Solution:
             
             if action == 'start':
                 stack.append( (r, r_time) ) # )
+
             elif action == 'end': # close the parens
                 l, l_time = stack.pop() # (
 
