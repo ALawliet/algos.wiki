@@ -21,7 +21,6 @@ class Solution(object):
     
         def branch(s):
             if s in memo: return memo[s]
-            if not s: return []
 
             sentences = []
             for word in wordDict:
@@ -37,6 +36,7 @@ class Solution(object):
             memo[s] = sentences
             return sentences
         
+        if not s: return []
         return branch(s)
 ```
 
