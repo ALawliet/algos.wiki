@@ -4,15 +4,15 @@ from queue import PriorityQueue
 
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        num_to_frequency = Counter(nums)  
-        min_H = PriorityQueue(k+1)
+        num_to_freq = Counter(nums)
+        minH = PriorityQueue(k+1)
         
-        for num, frequency in num_to_frequency.items():
-            min_H.put((frequency, num))
-            if min_H.qsize() > k:
-                min_H.get()
+        for num, freq in num_to_freq.items():
+            minH.put( (freq, num) )
+            if minH.full():
+                minH.get()
                 
-        return list(map(lambda frequency_num: frequency_num[1], min_H.queue))
+        return list(map(lambda freq_num: freq_num[1], minH.queue))
 ```
 
 bucket sort: O(n)
