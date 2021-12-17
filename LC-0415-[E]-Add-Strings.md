@@ -1,4 +1,4 @@
-- use ord('digit') - ord('0') to convert str to int
+- use `ord('digit') - ord('0')` to convert str to int
 - use 2 pointers or pop off a stack to add from the ends while nums1 or nums2
 - start with 0 and compute (top + bot + carry) value (% 10) before carry (// 10)
 - add leftover carry at the end if any for last digit
