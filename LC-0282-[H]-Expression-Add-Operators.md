@@ -38,6 +38,7 @@ class Solution:
                     else:
                         branch(f'{path}+{cur}', r+1, soFar +op,+op)
                         branch(f'{path}-{cur}', r+1, soFar -op,-op)
+
                         branch(f'{path}*{cur}', r+1, (soFar - prev_op) +(prev_op*op),+(prev_op*op))
                 
         res = []
