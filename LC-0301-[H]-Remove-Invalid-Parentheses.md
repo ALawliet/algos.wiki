@@ -57,13 +57,13 @@ class Solution:
         visited = set([s])
                 
         while Q:
-            level_valids = [] # we only have to check this level
+            level = [] # we only have to check this level
 
             for _ in range(len(Q)):
                 s = Q.popleft()
                 
                 if is_valid(s):
-                    level_valids.append(s)
+                    level.append(s)
                 else:
                     for i in range(len(s)):
                         prefix, suffix = s[:i], s[i+1:]
@@ -72,7 +72,7 @@ class Solution:
                             Q.append(rest)
                             visited.add(rest)
                             
-            if level_valids: return level_valids # we only have to check this level
+            if level: return level # we only have to check this level
 ```
 
 ```python
