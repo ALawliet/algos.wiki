@@ -1,7 +1,7 @@
 the key parts are:
-1. having to build a solution matrix
-2. what it contains: `[total travel distance, buildings reached]`
-3. pruning step: `matrix[nr][nc][1] == buildings_reached`
+- having to build a solution matrix
+- what it contains: `[total travel distance, buildings reached]`
+- pruning step: `matrix[nr][nc][1] == buildings_reached`
 
 ```python
 EMPTY = 0
