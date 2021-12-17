@@ -55,15 +55,15 @@ class Solution:
 
         Q = deque([s])
         visited = set([s])
-        
-        valids = []
-        
+                
         while Q:
+            level_valids = [] # we only have to check this level
+
             for _ in range(len(Q)):
                 s = Q.popleft()
                 
                 if is_valid(s):
-                    valids.append(s)
+                    level_valids.append(s)
                 else:
                     for i in range(len(s)):
                         prefix, suffix = s[:i], s[i+1:]
@@ -72,7 +72,7 @@ class Solution:
                             Q.append(rest)
                             visited.add(rest)
                             
-            if valids: return valids # we just have to check this level
+            if level_valids: return level_valids # we only have to check this level
 ```
 
 ```python
