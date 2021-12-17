@@ -26,6 +26,21 @@ There are solution, using quickselect with O(n) complexity in average, but I thi
     Finally, take the k last elements from this list, these elements will be top K frequent elements.
 
 Complexity: time complexity is O(n), because we first iterate over nums once and create buckets, then we flatten list of lists with total number of elements O(n) and finally we return last k elements. Space complexity is also O(n).
+
+```python
+print(buckets)
+[[], [3], [2], [1], [], [], []]
+
+print(*buckets)
+[] [3] [2] [1] [] [] []
+
+print(chain(*buckets))
+<itertools.chain object at 0x7f5af1513550>
+
+print(list(chain(*buckets)))
+[3, 2, 1]
+```
+
 ```python
 class Solution:
     def topKFrequent(self, nums, k):
