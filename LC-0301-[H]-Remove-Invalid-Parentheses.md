@@ -77,9 +77,7 @@ class Solution:
                             Q.append(rest)
                             visited.add(rest)
                             
-            if valids: break
-
-        return valids
+            if valids: return valids
 ```
 
 ```python
