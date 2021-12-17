@@ -34,7 +34,7 @@ class Solution:
 
                     op = int(cur)
                     if l == 0: # first number just put it down
-                        branch(f'{cur}', j+1, op, op)
+                        branch(f'{cur}', r+1, op, op)
                     else:
                         branch(f'{path}+{cur}', r+1, soFar +op,+op)
                         branch(f'{path}-{cur}', r+1, soFar -op,-op)
