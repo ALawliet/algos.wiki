@@ -1,3 +1,8 @@
+the key parts are:
+1. having to build a matrix
+2. what it contains: `[total travel distance, buildings reached]`
+3. pruning step: `matrix[nr][nc][1] == buildings_reached`
+
 ```python
 EMPTY = 0
 BUILDING = 1
