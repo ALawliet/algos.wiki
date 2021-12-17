@@ -24,7 +24,7 @@ class Solution:
         n = len(num)
         def branch(path, l, soFar, prev_op):
             if l == n:
-                if target == soFar:
+                if soFar == target:
                     res.append(path)
             else:
                 for r in range(l, n): # don't restart from 0, start from the progressed idx
@@ -50,7 +50,7 @@ class Solution:
     def addOperators(self, num: str, target: int) -> List[str]:
         def helper(path, l, soFar, prev_op):
             if l == len(num):
-                if target == soFar:
+                if soFar == target:
                     res.append(path)
             else:
                 for j in range(l, len(num)): # don't restart from 0, start from the progressed idx
