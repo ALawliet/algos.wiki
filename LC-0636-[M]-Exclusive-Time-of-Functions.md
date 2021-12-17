@@ -29,12 +29,12 @@ class Solution:
             elif action == 'end': # close the parens
                 l, l_time = stack.pop() # (
 
-                execution_time = (r_time - l_time) + 1 # (...) inclusive +1 for current unit
+                execution_time = r_time - l_time + 1 # (...) inclusive +1 for current unit, like r - l + 1
 
                 exclusive_time[l] += execution_time # ( -> ...
                 
                 if stack: # decrement last 
-                    k_id, _= stack[-1] # k(...), k is unrelated to r or l, but remains the last exclusive_time window was claimed
+                    k_id, _ = stack[-1] # k(...), k is unrelated to r or l, but remains the last exclusive_time window was claimed
                     exclusive_time[k_id] -= execution_time # k
                     
         return exclusive_time
