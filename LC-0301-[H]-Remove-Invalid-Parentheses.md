@@ -72,7 +72,7 @@ class Solution:
                             Q.append(rest)
                             visited.add(rest)
                             
-            if valids: return valids
+            if valids: return valids # we just have to check this level
 ```
 
 ```python
