@@ -39,6 +39,11 @@ print(chain(*buckets))
 
 print(list(chain(*buckets)))
 [3, 2, 1]
+
+filled_buckets = []
+for l in buckets:
+    if l:
+        filled_buckets += l # filled_buckets.extend(l), add each item
 ```
 
 ```python
