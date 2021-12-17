@@ -22,6 +22,7 @@ but with leading zeros we will have:
 class Solution:
     def addOperators(self, num: str, target: int) -> List[str]:
         n = len(num)
+
         def branch(path, l, soFar, prev_op):
             if l == n:
                 if soFar == target:
@@ -54,7 +55,7 @@ class Solution:
                 if soFar == target:
                     res.append(path)
             else:
-                for j in range(l, len(num)): # don't restart from 0, start from the progressed idx
+                for r in range(l, len(num)): # don't restart from 0, start from the progressed idx
                     cur = num[l:r+1] # check 2 digit numbers e.g. '1' vs. '10'
                     
                     if num[l] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
