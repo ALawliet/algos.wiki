@@ -44,11 +44,11 @@ print(list(chain(*buckets)))
 ```python
 class Solution:
     def topKFrequent(self, nums, k):
-        bucket = [[] for _ in range(len(nums) + 1)]
-        Count = Counter(nums).items()  
-        for num, freq in Count: bucket[freq].append(num) 
-        flat_list = list(chain(*bucket))
-        return flat_list[::-1][:k]
+        buckets = [[] for _ in range(len(nums) + 1)]
+        for num, freq in Counter(nums).items():
+            buckets[freq].append(num) 
+        filled_buckets = list(chain(*buckets))
+        return filled_buckets[::-1][:k]
 ```
 
 quickselect: O(n) average
