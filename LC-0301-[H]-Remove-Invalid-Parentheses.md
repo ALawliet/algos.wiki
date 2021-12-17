@@ -37,38 +37,33 @@ Read More
 I think the key point is the bool variable "found". Once a string is found to be valid in a level, the variable "found" will be set to true. That means only other strings in the
 same level will be checked and no shorter strings will be generated for the next level.
 
-
-```python
-# minimum remove to make valid parens
-def is_valid(s):
-    l = []
-    r = []
-    for p in s:
-        if p == '(':
-            l.append(p)
-        elif p == ')':
-            if l:
-                l.pop()
-            else:
-                r.append(p)
-    return len(l + r) == 0
-```
-
 ```python
 class Solution:
-    def removeInvalidParentheses(self, s):
+    def removeInvalidParentheses(self, s: str) -> List[str]:
+        def is_valid(s):
+            l = []
+            r = []
+            for p in s:
+                if p == '(':
+                    l.append(p)
+                elif p == ')':
+                    if l:
+                        l.pop()
+                    else:
+                        r.append(p)
+            return len(l + r) == 0
+
         Q = deque([s])
         visited = set([s])
-
+        
         valids = []
-
+        
         while Q:
             for _ in range(len(Q)):
                 s = Q.popleft()
-
+                
                 if is_valid(s):
                     valids.append(s)
-                    # do the rest of this level then break
                 else:
                     for i in range(len(s)):
                         prefix, suffix = s[:i], s[i+1:]
