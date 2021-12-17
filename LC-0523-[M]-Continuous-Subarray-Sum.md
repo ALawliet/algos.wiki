@@ -28,32 +28,31 @@ class Solution:
 ```python
 class Solution:
     def checkSubarraySum(self, nums: List[int], k: int) -> bool:    
-        remainder = 0
-        remainder_to_firstindex = {remainder: -1}
+        rem_to_firstindex = {0: -1}
         
         cumsum = 0
         for r, num in enumerate(nums):
             cumsum += num
             
             if k:
-                remainder = cumsum % k # to find multiples of k, store the remainder
-                cumsum = remainder # decrement the cumsum
+                rem = cumsum % k # to find multiples of k, store the remainder
+                cumsum = rem # decrement the cumsum
                 
             # true if seen at least 2 indexes ago = subarray size of at least 2
             # print(f'{r} {cumsumr} {cumsumr_to_firstindex}')
-            if remainder in remainder_to_firstindex:
-                l = remainder_to_firstindex[remainder]
+            if rem in rem_to_firstindex:
+                l = rem_to_firstindex[rem]
                 if r - l >= 2:
                     return True
             else:
-                remainder_to_firstindex[remainder] = r
+                rem_to_firstindex[rem] = r
                 
         return False
 ```
 
 ```python
 # to simplify the if-else
-l = remainder_to_firstindex.setdefault(remainder, r)
+l = rem_to_firstindex.setdefault(rem, r)
 ```
 
 We iterate through the input array exactly once, keeping track of the running sum mod k of the elements in the process. If we find that a running sum value at index j has been previously seen before in some earlier index i in the array, then we know that the sub-array (i,j] contains a desired sum.
