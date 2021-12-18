@@ -26,8 +26,8 @@ class Solution:
 
             elif char == 'e': # not e and digit
                 if e or not digit: return False # can't be like 'ee', must be like '1e'
-                e = True
-                digit = False # consume digit
+                e = True # set next e
+                digit = False # consume prev digit
 
             # if we get here it must be a digit or not
             elif char.isdigit():
