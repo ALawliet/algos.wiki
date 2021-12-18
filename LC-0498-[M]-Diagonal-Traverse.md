@@ -14,11 +14,11 @@ class Solution(object):
                 d[r+c].append(matrix[r][c])
 
         ans = []
-        for entry in d.items():
-            if entry[0] % 2 == 0:
-                [ans.append(x) for x in entry[1][::-1]]
+        for rc, diag in d.items():
+            if rc % 2 == 0:
+                ans += reversed(diag)
             else:
-                [ans.append(x) for x in entry[1]]
+                ans += diag
         return ans
 ```
 
