@@ -7,12 +7,12 @@ class Solution:
       dum = ListNode(None)
         
       for node in lists:
-        while node is not None:
+        while node:
           Q.put(node.val)
           node = node.next
             
       cur = dum
-      while not Q.empty():
+      while Q.qsize():
         cur.next = ListNode(Q.get())
         cur = cur.next
       
