@@ -1,8 +1,8 @@
 ```python
 class Solution:
-    def removeDuplicates(self, S: str) -> str:
+    def removeDuplicates(self, s: str) -> str:
         stack = []
-        for c in S:
+        for c in s:
             if stack and c == stack[-1]: 
                 stack.pop()
             else: 
