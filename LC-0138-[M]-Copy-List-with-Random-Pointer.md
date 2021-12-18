@@ -1,3 +1,5 @@
+![](https://raw.githubusercontent.com/hot13399/leetcode-graphic-answer/master/138.%20Copy%20List%20with%20Random%20Pointer.jpg)
+
 ```python
 T: O(n)
 S: O(n)
