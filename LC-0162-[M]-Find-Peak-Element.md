@@ -1,6 +1,8 @@
 ```python
         T T T F
 nums = [1,2,3,1]
+
+assume [1,2,3,3] is an invalid testcase (we can use > instead of >=)
 ```
 
 find the first F (leftmost)
