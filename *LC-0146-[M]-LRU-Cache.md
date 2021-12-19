@@ -35,7 +35,7 @@ class LRUCache:
             
         # add it to DLL with dict
         node = Node(key, value)
-        self.push(Node(key, value)) 
+        self.push(node) 
 
     def pop(self, node): # skip over it and remove the key
         p = node.prev
