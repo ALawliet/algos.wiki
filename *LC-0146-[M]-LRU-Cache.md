@@ -9,55 +9,55 @@ class Node:
 class LRUCache:
     def __init__(self, capacity):
         self.capacity = capacity
-        self.dic = dict()
+        self.d = dict() # key to node
         # build dummy nodes and connect
-        self.head = Node(0, 0)
-        self.tail = Node(0, 0)
+        self.head = Node(-1, -1)
+        self.tail = Node(-1, -1)
         self.head.next = self.tail
         self.tail.prev = self.head
 
     def get(self, key): # check dict, get, refresh, return
-        if key in self.dic:
-            got_node = self.dic[key]
+        if key in self.d:
+            node = self.d[key] # got existing node
             
-            # refresh this node to the most recent at LL tail
-            self._remove(got_node)
-            self._add(got_node)
+            # refresh this node to the most recent at DLL tail
+            self.pop(node)
+            self.push(node)
             
-            return got_node.val
+            return node.val
         
         return -1
 
     def put(self, key, value): # check dict, remove stale, add new
         # remove stale key first from dict
-        if key in self.dic:
-            self._remove(self.dic[key])
+        if key in self.d:
+            self.pop(self.d[key])
             
-        # add it to LL with dict
-        new_node = Node(key, value)
-        self._add(new_node) 
+        # add it to DLL with dict
+        node = Node(key, value)
+        self.push(Node(key, value)) 
 
-    def _remove(self, node):
+    def pop(self, node): # skip over it and remove the key
         p = node.prev
         n = node.next
         p.next = n
         n.prev = p
         
-        self.dic.pop(node.key, None)
+        self.d.pop(node.key)
 
-    def _add(self, node):
+    def push(self, node): # add it to the end, add the key, make space at the front
         p = self.tail.prev
         p.next = node
         self.tail.prev = node
         node.prev = p
         node.next = self.tail
         
-        self.dic[node.key] = node
+        self.d[node.key] = node
         
         # remove LL oldest node (after head) if out of capacity to sync with dict
-        if len(self.dic) > self.capacity:
-            oldest_node = self.head.next
-            self._remove(oldest_node)
+        if len(self.d) > self.capacity:
+            node = self.head.next
+            self.pop(node)
 
 
 
