@@ -4,23 +4,22 @@ use a hashmap of node to its clone which also keeps track of the visited nodes a
 class Solution:
     def cloneGraph(self, node: 'Node') -> 'Node':
         if not node: return node
-
+        
         Q = deque([node])
-
-        visited_to_clone = {node: Node(node.val, [])}
-
+        
+        node_to_clone = {node: Node(node.val, [])} # also acts as visited set
+        
         while Q:
             u = Q.popleft()
-
-            for v in parent.neighbors:
-                if v not in visited_to_clone:
-                    visited_to_clone[v] = Node(v.val, [])
+            
+            for v in u.neighbors:
+                if v not in node_to_clone:
+                    node_to_clone[v] = Node(v.val, [])
                     Q.append(v)
-
-                visited_to_clone[u].neighbors.append(visited_to_clone[v])
-
-        # Return the clone of the node from visited.
-        return visited_to_clone[node]
+                    
+                node_to_clone[u].neighbors.append(node_to_clone[v])
+                
+        return node_to_clone[node]
 ```
 
 ```python
