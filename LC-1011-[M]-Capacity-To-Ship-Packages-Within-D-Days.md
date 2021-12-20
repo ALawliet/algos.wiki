@@ -9,7 +9,7 @@ class Solution:
             for weight in weights:
                 total += weight
                 if total > capacity:
-                    total = weight
+                    total = weight # reset to the last weight that we couldn't fit
                     days += 1
                     if days > D:
                         return False
@@ -18,12 +18,12 @@ class Solution:
         def binarysearch_left(l, r):
             # l = min search space is the biggest single weight because we need to ship it
             # r = max search space is the total weight if we needed the biggest bag possible
-            while l <= r:
+            while l < r:
                 m = (l + r) // 2
-                if big_enough(m):
-                    r = m - 1
-                else:
+                if not big_enough(m):
                     l = m + 1
+                else:
+                    r = m
             return l
         
         return binarysearch_left(max(weights), sum(weights))
