@@ -13,13 +13,13 @@ class Solution:
         num = ''
         root = None
         
-        for i in range(len(s)):
+        for i, c in enumerate(s):
             c = s[i]
 
             if c.isdigit() or c == '-':
                 num += c
                 
-                # 2nd to last or next is not digit
+                # on last or next is not digit
                 if i+1 == len(s) or not s[i+1].isdigit():
                     node = TreeNode(int(num))
 
