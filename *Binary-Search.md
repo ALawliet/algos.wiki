@@ -67,7 +67,7 @@ def binarysearch_last_rightmost(A, T):
   while l < r:
     m = (l + r) // 2
 
-    if not cond(): # A[m] > T
+    if not notcond(): # A[m] > T
       r = m     # move left
     else:
       l = m + 1 # move right
