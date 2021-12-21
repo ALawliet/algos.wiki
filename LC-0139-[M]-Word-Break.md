@@ -46,7 +46,7 @@ class Solution:
             for l in range(r):
                 if T[l] and s[l:r] in wordDict:
                     T[r] = 1
-                    break
+                    break # not needed but speeds it up
                     
         return T[-1]
 ```
