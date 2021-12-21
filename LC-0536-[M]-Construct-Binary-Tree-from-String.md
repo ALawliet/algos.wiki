@@ -14,8 +14,6 @@ class Solution:
         root = None
         
         for i, c in enumerate(s):
-            c = s[i]
-
             if c.isdigit() or c == '-':
                 num += c
                 
