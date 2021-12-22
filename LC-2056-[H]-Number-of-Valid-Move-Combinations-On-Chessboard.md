@@ -12,7 +12,7 @@ TypeError: unsupported operand type(s) for +: 'set' and 'set'
 {4, 5}
 ```
 
-```
+```python
 LINE = [(0, 1), (1, 0), (0, -1), (-1, 0)]
 DIAG = [(1, 1), (1, -1), (-1, 1), (-1, -1)]         
 
