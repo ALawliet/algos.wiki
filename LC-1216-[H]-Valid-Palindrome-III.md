@@ -31,7 +31,7 @@ class Solution:
         # the distance == total number of deletions in one string + total number of deletions in the other
         # implies it has to be <= 2 * k
         # (removing at most k in each)
-        return T[n][n] <= k * 2 # 
+        return T[n][n] <= k * 2
 ```
 
 ```python
