@@ -3,7 +3,7 @@ class Solution:
     def canPermutePalindrome(self, s: str) -> bool:
         # return sum(v % 2 for v in collections.Counter(s).values()) < 2
 
-        counter = collections.Counter(s)
+        counter = Counter(s)
         
         odd = 0
         
