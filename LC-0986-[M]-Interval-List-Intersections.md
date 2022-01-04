@@ -13,20 +13,20 @@ Output: [[1,2],[5,5],[8,10],[15,23],[24,24],[25,25]]
 ```python
 class Solution:
     def intervalIntersection(self, A: List[List[int]], B: List[List[int]]) -> List[List[int]]:
-        intersections = []
+        res = []
         a = b = 0
-
+        
         while a < len(A) and b < len(B):
-            lo = max(A[i][0], B[j][0])
-            hi = min(A[i][1], B[j][1])
-
+            lo = max(A[a][0], B[b][0])
+            hi = min(A[a][1], B[b][1])
+            
             if lo <= hi:
-                intersections += [lo, hi],
-
-            if A[i][1] < B[j][1]:
+                res.append( [lo, hi] )
+            
+            if A[a][1] < B[b][1]:
                 a += 1
             else:
                 b += 1
-
-        return intersections 
+        
+        return res
 ```
