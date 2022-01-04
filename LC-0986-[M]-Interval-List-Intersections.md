@@ -17,13 +17,16 @@ class Solution:
         a = b = 0
         
         while a < len(A) and b < len(B):
-            lo = max(A[a][0], B[b][0])
-            hi = min(A[a][1], B[b][1])
+            A_start, A_end = A[a][0], A[a][1]
+            B_start, B_end = B[b][0], B[b][1]
             
-            if lo <= hi:
+            lo = max(A_start, B_start) # bigger start
+            hi = min(A_end, B_end) # smaller end
+            
+            if lo <= hi: # is an intersection
                 res.append( [lo, hi] )
             
-            if A[a][1] < B[b][1]:
+            if A_end < B_end: # increment smaller end
                 a += 1
             else:
                 b += 1
