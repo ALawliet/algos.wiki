@@ -9,9 +9,9 @@ class Solution:
         
         for start in starts:
             if start >= ends[first_avail_room]: 
-                first_avail_room += 1 # free
+                first_avail_room += 1 # free, consume room
             else: 
-                new_rooms += 1 # unavailable
+                new_rooms += 1 # unavailable, add room
 
         return new_rooms
 ```
