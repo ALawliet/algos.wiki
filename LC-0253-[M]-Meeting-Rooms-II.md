@@ -7,8 +7,8 @@ class Solution:
         new_rooms = 0
         first_avail_room = 0
         
-        for i in range(len(intervals)):
-            if starts[i] >= ends[first_avail_room]: 
+        for start in starts:
+            if start >= ends[first_avail_room]: 
                 first_avail_room += 1
             else: 
                 new_rooms += 1
