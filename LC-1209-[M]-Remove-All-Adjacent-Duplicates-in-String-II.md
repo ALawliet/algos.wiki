@@ -13,5 +13,5 @@ class Solution:
             else: # diff char => push
                 stack.append([c, 1])
 
-        return ''.join(c * freq for c, freq in stack)
+        return ''.join([c * freq for c, freq in stack])
 ```
