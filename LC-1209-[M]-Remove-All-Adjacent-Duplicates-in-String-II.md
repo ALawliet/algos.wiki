@@ -4,7 +4,7 @@ class Solution:
         stack = [['#', 0]] # stack of char:freq pairs, dummy pair to avoid empty stack
 
         for c in s:
-            if stack[-1][0] == c: # same char => increment
+            if stack[-1][0] == c: # same char => increment count
                 stack[-1][1] += 1
 
                 if stack[-1][1] == k: # max duplicates => remove
@@ -13,5 +13,5 @@ class Solution:
             else: # diff char => push
                 stack.append([c, 1])
 
-        return ''.join(c * k for c, k in stack)
+        return ''.join(c * freq for c, freq in stack)
 ```
