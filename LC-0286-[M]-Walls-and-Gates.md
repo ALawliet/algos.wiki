@@ -10,14 +10,12 @@ EMPTY = 2147483647
 
 class Solution(object):
     def wallsAndGates(self, rooms: List[List[int]]) -> None:
-        if not rooms: return []
+        n_rows, n_cols = len(rooms), len(rooms[0])
+        Q = deque()
         
-        R, C = len(rooms), len(rooms[0])
-        Q = collections.deque()
-        
-        for r in range(R):
-            for c in range(C):
-                if rooms[r][c] == 0:
+        for r in range(n_rows):
+            for c in range(n_cols):
+                if rooms[r][c] == GATE:
                     Q.append((r, c))
 
         while Q:
@@ -25,7 +23,7 @@ class Solution(object):
             for dr, dc in DIRS:
                 nr = r + dr
                 nc = c + dc
-                if 0 <= nr < R and 0 <= nc < C and rooms[nr][nc] == EMPTY:
+                if 0 <= nr < n_rows and 0 <= nc < n_cols and rooms[nr][nc] == EMPTY:
                     rooms[nr][nc] = rooms[r][c] + 1
                     Q.append((nr, nc))
 ```
