@@ -11,7 +11,7 @@ class Solution:
             if start >= ends[first_avail_room]: 
                 first_avail_room += 1 # free
             else: 
-                new_rooms += 1 # add new
+                new_rooms += 1 # unavailable
 
         return new_rooms
 ```
