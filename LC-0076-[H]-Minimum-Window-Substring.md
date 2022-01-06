@@ -20,7 +20,6 @@ class Solution:
             # undo with opposite order for l
             freq[cl] += 1 # B
             if freq[cl] > 0: rem += 1 # A
-
             l += 1
 
         return min_win
