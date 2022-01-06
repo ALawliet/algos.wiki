@@ -13,7 +13,7 @@ class Solution:
         res = ''
         for i in range(len(s)):
             odd = expand(i, i)
-            even = expand(i, i + 1)
+            even = expand(i, i+1)
             res = max(res, odd, even, key=len)
         return res
 ```
