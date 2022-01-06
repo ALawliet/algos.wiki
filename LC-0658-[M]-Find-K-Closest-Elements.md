@@ -21,7 +21,8 @@ since k < len(A) we can use len(A) - k as max search space
 ```python
 class Solution:
     def findClosestElements(self, A: List[int], k: int, x: int) -> List[int]:
-        l, r = 0, len(A) - k
+        l = 0
+        r = len(A) - k
         while l < r:
             m = (l + r) // 2
             dist_x_to_l = x - A[m]
