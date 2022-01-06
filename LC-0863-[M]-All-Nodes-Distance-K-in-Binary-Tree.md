@@ -1,3 +1,5 @@
+use dfs to convert the tree to an undirected graph, then do a graph (not tree) BFS
+
 ```python
 class Solution:
     def distanceK(self, root: TreeNode, target: TreeNode, K: int) -> List[int]:
