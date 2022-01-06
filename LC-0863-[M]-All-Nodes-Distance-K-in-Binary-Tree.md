@@ -1,6 +1,4 @@
-```
 Trees have direction (parent / child relationships) and don't contain cycles. They fit with in the category of Directed Acyclic Graphs (or a DAG). So Trees are DAGs with the restriction that a child can only have one parent.
-```
 
 use DFS to convert the tree to an undirected graph, then do a graph (not tree) BFS
 
