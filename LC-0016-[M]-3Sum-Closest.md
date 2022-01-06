@@ -4,7 +4,7 @@ class Solution:
       arr.sort()
       min_diff = math.inf
       n = len(arr)
-      for i in range(n - 2):
+      for i in range(n - (3-1)):
         l = i + 1
         r = n - 1
         while l < r:
