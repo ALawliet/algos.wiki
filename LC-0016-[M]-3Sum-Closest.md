@@ -5,7 +5,8 @@ class Solution:
       min_diff = math.inf
       n = len(arr)
       for i in range(n - 2):
-        l, r = i + 1, n - 1
+        l = i + 1
+        r = n - 1
         while l < r:
           s = arr[i] + arr[l] + arr[r]
           target_diff = target_sum - s
