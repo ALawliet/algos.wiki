@@ -8,7 +8,7 @@ class Solution:
         res = []
         nums.sort()
         n = len(nums)
-        for i in range(n - (3-1)):
+        for i in range(n - (3-1)): # 3 for 3Sum
             if i > 0 and nums[i] == nums[i-1]: continue
             l, r = i + 1, n - 1
             while l < r: # 2Sum
