@@ -9,7 +9,7 @@ class Solution:
 
         def dfs(node, parent):
             # undirected
-            if node and parent: # just have to check parent
+            if node and parent: # just have to check parent because there is always a node
                 adj[node].append(parent)
                 adj[parent].append(node)
 
