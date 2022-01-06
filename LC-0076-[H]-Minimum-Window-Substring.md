@@ -8,7 +8,8 @@ class Solution:
         min_win = ''
 
         l = 0
-        for r, cr in enumerate(s):
+        for r in range(len(s)):
+          cr = s[r]
           if freq[cr] > 0: rem -= 1 # A
           freq[cr] -= 1 # B
 
@@ -16,8 +17,7 @@ class Solution:
             if not min_win or (r - l + 1) < len(min_win):
               min_win = s[l:r+1]
 
-            cl = s[l]
-            # undo with opposite order for l
+            cl = s[l] # undo with opposite order for l
             freq[cl] += 1 # B
             if freq[cl] > 0: rem += 1 # A
             l += 1
