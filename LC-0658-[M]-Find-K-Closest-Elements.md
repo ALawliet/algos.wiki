@@ -1,14 +1,14 @@
 first binary search
 
 ```python
-x - A[mid] < A[mid + k] - x, need to move window go left
+x - A[mid] < A[mid + k] - x, need to move window go left (r = m)
 case 1: outside left
 -------(x)----A[mid]-----------------A[mid + k]----------
 
 case 2: inside left is smaller:
 -------A[mid]----(x)-----------------A[mid + k]----------
 
-*** x - A[mid] > A[mid + k] - x, need to move window go right ***
+*** x - A[mid] > A[mid + k] - x, need to move window go right *** (l = m + 1)
 case 3: inside left
 -------A[mid]------------------(x)---A[mid + k]----------
 
