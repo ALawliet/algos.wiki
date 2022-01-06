@@ -1,3 +1,5 @@
+consecutive => sliding window
+
 ```python
 class Solution:
     def longestOnes(self, A: List[int], k: int) -> int:
