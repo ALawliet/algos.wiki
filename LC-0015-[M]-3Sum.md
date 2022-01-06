@@ -10,7 +10,8 @@ class Solution:
         n = len(nums)
         for i in range(n - (3-1)): # 3 for 3Sum
             if i > 0 and nums[i] == nums[i-1]: continue
-            l, r = i + 1, n - 1
+            l = i + 1
+            r = n - 1
             while l < r: # 2Sum
                 s = nums[i] + nums[l] + nums[r]
                 if s == 0:
