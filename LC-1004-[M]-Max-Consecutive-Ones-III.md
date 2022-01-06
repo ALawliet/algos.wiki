@@ -1,6 +1,6 @@
 ```python
 class Solution:
-    def longestOnes(self, A: List[int], K: int) -> int:
+    def longestOnes(self, A: List[int], k: int) -> int:
         max_len = 0
         max_repeat = 0
 
@@ -9,10 +9,9 @@ class Solution:
             if A[r] == 1:
                 max_repeat += 1
 
-            if (r - l + 1) - max_repeat > K:
+            if (r - l + 1) - max_repeat > k:
                 if A[l] == 1:
                     max_repeat -= 1
-
                 l += 1
 
             max_len = max(max_len, r - l + 1)
