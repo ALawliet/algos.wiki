@@ -15,7 +15,7 @@ class Solution:
             while l < r: # 2Sum
                 s = nums[i] + nums[l] + nums[r]
                 if s == 0:
-                    res.append((nums[i], nums[l], nums[r]))
+                    res.append( (nums[i], nums[l], nums[r]) )
                     while l < r and nums[l] == nums[l+1]: l += 1
                     while l < r and nums[r] == nums[r-1]: r -= 1
                     l += 1; r -= 1
