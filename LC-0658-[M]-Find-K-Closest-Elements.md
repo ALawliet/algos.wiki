@@ -33,3 +33,19 @@ class Solution:
                 r = m
         return A[l:l+k]
 ```
+
+```python
+class Solution:
+    def findClosestElements(self, A: List[int], k: int, x: int) -> List[int]:
+        l = 0
+        r = len(A) - k
+        while l < r:
+            m = (l + r) // 2
+            dist_l_to_x = abs(A[m] - x)
+            dist_r_to_x = A[m+k] - x
+            if dist_l_to_x > dist_r_to_x:
+                l = m + 1
+            else:
+                r = m
+        return A[l:l+k]
+```
