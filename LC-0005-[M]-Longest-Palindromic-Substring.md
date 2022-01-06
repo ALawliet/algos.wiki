@@ -1,4 +1,4 @@
-this is kind of like the idea of sliding window but modified to expanding window from i
+this is kind of like the idea of sliding window but modified to expanding window from i (like start from the middle)
 
 odd = expand by 1 (i) at a time, even = expand by 2 (i+1) at a time
 
