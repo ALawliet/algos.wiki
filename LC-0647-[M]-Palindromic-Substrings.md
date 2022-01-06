@@ -12,7 +12,7 @@ class Solution:
 
         for i in range(len(s)):
             odd = expand(i, i)
-            even = expand(i, i + 1)
+            even = expand(i, i+1)
         
         return self.count
 ```
