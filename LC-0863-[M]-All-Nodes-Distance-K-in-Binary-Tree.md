@@ -8,21 +8,21 @@ class Solution:
         adj = defaultdict(list)
 
         def dfs(node, parent):
-            if parent: # undirected
+            # undirected
+            if node and parent: # just have to check parent
                 adj[node].append(parent)
+                adj[parent].append(node)
 
             if node.left:
-                adj[node].append(node.left)
                 dfs(node.left, node)
 
             if node.right:
-                adj[node].append(node.right)
                 dfs(node.right, node)
         
         dfs(root, None)
         
         # now we have a graph, now we can use simply BFS to calculate K distance from node
-        Q = deque([(target, 0])
+        Q = deque([(target, 0)])
         visited = set([target])
         
         while Q:
@@ -38,6 +38,49 @@ class Solution:
                     visited.add(neighbor)
                 
         return res
+```
+
+```python
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, x):
+#         self.val = x
+#         self.left = None
+#         self.right = None
+
+class Solution:
+    def distanceK(self, root, target, K):
+        conn = defaultdict(list)
+        def connect(node, parent):
+            # both parent and child are not empty
+            if node and parent:
+                # building an undirected graph representation, assign the
+                # child value for the parent as the key and vice versa
+                conn[node.val].append(parent.val)
+                conn[parent.val].append(node.val)
+            # in-order traversal
+            if node.left: connect(node.left, node)
+            if node.right: connect(node.right, node)
+                
+        # the initial parent node of the root is None
+        connect(root, None)
+        
+        # start the breadth-first search from the target, hence the starting level is 0
+        bfs = [target.val]
+        seen = set(bfs)
+        # all nodes at (k-1)th level must also be K steps away from the target node
+        for _ in range(K):
+            # expand the list comprehension to strip away the complexity
+            level = []
+            for q_node_val in bfs:
+                for connected_node_val in conn[q_node_val]:
+                    if connected_node_val not in seen:
+                        level.append(connected_node_val)
+            bfs = level
+            # add all the values in bfs into seen
+            seen |= set(bfs)
+            
+        return bfs
 ```
 
 ```python
