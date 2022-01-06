@@ -32,7 +32,7 @@ class TicTacToe:
 
 
     def move(self, row: int, col: int, player: int) -> int:
-        offset = -1 if player==1 else 1
+        offset = 1 if player==1 else -1
         self.row[row] += offset
         self.col[col] += offset
         if row == col:
@@ -40,9 +40,9 @@ class TicTacToe:
         if row + col == self.n - 1:
             self.anti_diag += offset
         # if self.n in [self.row[row], self.col[col], self.diag, self.anti_diag]:
-        #     return 2
-        # if -self.n in [self.row[row], self.col[col], self.diag, self.anti_diag]:
         #     return 1
+        # if -self.n in [self.row[row], self.col[col], self.diag, self.anti_diag]:
+        #     return 2
         # return 0
         if offset * self.n in [self.row[row], self.col[col], self.diag, self.anti_diag]:
             return player
