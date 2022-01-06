@@ -1,3 +1,9 @@
+this is the only difference from regular 3Sum
+```python
+if abs(target_diff) < abs(min_diff):
+   min_diff = target_diff # save the closest and positive difference
+```
+
 ```python
 class Solution:
     def threeSumClosest(self, arr: List[int], target_sum: int) -> int:
