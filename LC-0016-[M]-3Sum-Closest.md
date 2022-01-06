@@ -22,7 +22,6 @@ class Solution:
           if target_diff == 0: # we've found a triplet with an exact sum
             return s # return sum of all the numbers
 
-          # *** this is the only difference from regular 3Sum
           # the second part of the following 'if' is to handle the smallest sum when we have more than one solution
           if abs(target_diff) < abs(min_diff):
             min_diff = target_diff # save the closest and positive difference
