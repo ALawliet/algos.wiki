@@ -15,7 +15,7 @@ class Solution:
                 diff = target - s
 
                 if diff == 0: # s == 0
-                    trips.append( (nums[i], nums[l], nums[r]) )
+                    threes.append( (nums[i], nums[l], nums[r]) )
                     while l < r and nums[l] == nums[l+1]: l += 1
                     while l < r and nums[r] == nums[r-1]: r -= 1
                     l += 1; r -= 1
@@ -26,7 +26,7 @@ class Solution:
                 elif diff < 0: # s > target
                     r -= 1
 
-        trips = []
+        threes = []
         nums.sort()
         target = 0
         
@@ -35,7 +35,7 @@ class Solution:
                 
             search_pairs(i)
 
-        return trips
+        return threes
 ```
 
 ```
