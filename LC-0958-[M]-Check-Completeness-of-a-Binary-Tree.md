@@ -25,13 +25,13 @@ class Solution:
         level = 0
         
         while level < len(Q):
-            node, x = Q[level]
+            node, count = Q[level]
             level += 1
 
             if node.left:
-                Q.append( (node.left, 2*x) )
+                Q.append( (node.left, 2 * count) )
             if node.right:
-                Q.append( (node.right, 2*x+1) )
+                Q.append( (node.right, 2 * count + 1) )
                 
         return Q[-1][1] == len(Q)
 ```
