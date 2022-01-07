@@ -31,13 +31,13 @@ GOOD
 ```python
 class Solution:
     def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
-        def helper(target, idx, path):
+        def helper(target, start, path):
             if target == 0:
                 coll.append(path)
             elif target < 0: # exceed the scope, stop exploration.
                 return
             else:
-                for i in range(idx, len(candidates)):
+                for i in range(start, len(candidates)):
                     helper(target - candidates[i], i, path + [candidates[i]]) # i not i+1 because we can use many times, give the current number another chance, rather than moving on
         
         coll = []
