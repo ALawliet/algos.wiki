@@ -6,31 +6,6 @@ pay attention to the ordering e.g. [0,1] means you gotta take course 1 before co
 
 ```python
 class Solution:
-    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:
-        order = []
-
-        adj   = {i: [] for i in range(numCourses)}
-        indeg = {i: 0 for i in range(numCourses)}
-        
-        for nxt, pre in prerequisites:
-            adj[pre].append(nxt)
-            indeg[nxt] += 1
-            
-        Q = deque([i for i in indeg if indeg[i] == 0])
-        
-        while Q:
-            u = Q.popleft()
-            order.append(u)
-            for v in adj[u]:
-                indeg[v] -= 1
-                if indeg[v] == 0:
-                    Q.append(v)
-                    
-        return len(order) == numCourses
-```
-
-```
-class Solution:
     def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:
         order = []
 
@@ -50,6 +25,7 @@ class Solution:
                 indeg[v] -= 1
                 if indeg[v] == 0:
                     Q.append(v)
-                    
-        return order if len(order) == numCourses else [] 
+
+        return len(order) == numCourses # Course Schedule       
+        return order if len(order) == numCourses else [] # Course Schedule II
 ```
