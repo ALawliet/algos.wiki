@@ -1,6 +1,6 @@
 ```python
 class Solution(object):
-    def multiply(self, a, b):
+    def multiply(self, num1, num2):
         res = [0] * (len(num1)+len(num2))
 
         for i in range(len(num1)-1, -1, -1):
@@ -13,8 +13,8 @@ class Solution(object):
                 res[i+j+1] = r
             res[i] += carry
 
-        res = ''.join(map(str, res))
+        res = ''.join(map(str, res)).lstrip('0')
         # e.g., num1='123', num2='456'; then result = [0, 5, 6, 0, 8, 8], res = [5, 6, 0, 8, 8]
         # deal with leading 0 issue
-        return '0' if not res.lstrip('0') else res.lstrip('0')
+        return res if res else '0'
 ```
