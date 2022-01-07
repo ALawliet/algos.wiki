@@ -37,6 +37,7 @@ looks more like a DFS like this:
             res.append(path)
             for neighbor in range(parent, len(nums)): # builds the next level in the tree
                 dfs(neighbor + 1, path + [nums[neighbor]])
+
         res = []
         dfs(0, [])
         return res
@@ -54,7 +55,7 @@ def dfs(idx, path):
     for i in range(idx, len(nums)):
         dfs(i+1, path + [nums[i]])
 
-Subsets II
+# Subsets II
 def subsetsWithDup(self, nums):
     res = []
     nums.sort()
@@ -74,6 +75,7 @@ class Solution:
     def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:
         self.res = []
         nums.sort()
+
         def dfs(path, nums):
             self.res.append(path)
             dup = set() # sorted level cache
