@@ -15,7 +15,7 @@ class Solution:
                 diff = target - s
 
                 if diff == 0: # s == 0
-                    threes.append( (nums[i], nums[l], nums[r]) )
+                    threes.append( [nums[i], nums[l], nums[r]] )
                     while l < r and nums[l] == nums[l+1]: l += 1
                     while l < r and nums[r] == nums[r-1]: r -= 1
                     l += 1; r -= 1
