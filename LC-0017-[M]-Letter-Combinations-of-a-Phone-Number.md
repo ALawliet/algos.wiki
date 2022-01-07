@@ -28,9 +28,8 @@ class Solution:
             if len(path) == len(digits):
                 combinations.append(path)
             else:
-                node = digit
                 level = phone[digits[i]]
-                for node in level:
+                for node in level: # node = digit
                     branch(i + 1, path + node)
                    
         combinations = [] 
