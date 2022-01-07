@@ -5,12 +5,14 @@ class Solution(object):
 
         for i in range(len(num1)-1, -1, -1):
             carry = 0
+            
             for j in range(len(num2)-1, -1, -1):
                 tmp = (ord(num1[i])-ord('0'))*(ord(num2[j])-ord('0')) + carry
                 # carry = (res[i+j+1]+tmp) // 10
                 # r = (res[i+j+1]+tmp) % 10
                 carry, r = divmod(res[i+j+1]+tmp, 10)
                 res[i+j+1] = r
+                
             res[i] += carry
 
         res = ''.join(map(str, res)).lstrip('0')
