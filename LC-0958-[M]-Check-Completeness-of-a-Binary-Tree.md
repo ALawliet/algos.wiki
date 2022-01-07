@@ -29,9 +29,9 @@ class Solution:
             level += 1
 
             if node.left:
-                Q.append( (node.left, 2 * pos) )
+                Q.append( (node.left, 2*pos) )
             if node.right:
-                Q.append( (node.right, 2 * pos + 1) )
+                Q.append( (node.right, 2*pos + 1) )
                 
         return Q[-1][1] == len(Q)
 ```
