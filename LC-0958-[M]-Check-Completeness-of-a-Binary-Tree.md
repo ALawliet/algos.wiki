@@ -10,6 +10,8 @@ right (depth, pos) -> (depth + 1, pos * 2 + 1)
 completeness = left-justified -> last node position is equal to len of nodes
 ```
 
+use `while level < len(Q):` so we can skip the last level and check it at the end
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
@@ -25,6 +27,7 @@ class Solution:
         while level < len(Q):
             node, x = Q[level]
             level += 1
+
             if node.left:
                 Q.append( (node.left, 2*level) )
             if node.right:
