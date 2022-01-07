@@ -10,7 +10,7 @@ class Solution:
         order = []
 
         adj   = {i:[] for i in range(numCourses)}
-        indeg = {i:0 for i in range(numCourses)}
+        indeg = {i:0  for i in range(numCourses)}
         
         for nxt, pre in prerequisites:
             adj[pre].append(nxt)
