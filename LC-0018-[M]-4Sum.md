@@ -22,8 +22,8 @@ class Solution:
 
                 if s == target: 
                   quads.append([arr[i], arr[j], arr[l], arr[r]]) # just add another variable
-                  while l < r and arr[l] == arr[l + 1]: l += 1 
-                  while l < r and arr[r] == arr[r - 1]: r -= 1
+                  while l < r and arr[l] == arr[l+1]: l += 1 
+                  while l < r and arr[r] == arr[r-1]: r -= 1
                   l += 1 ; r -= 1
 
                 elif s < target:
