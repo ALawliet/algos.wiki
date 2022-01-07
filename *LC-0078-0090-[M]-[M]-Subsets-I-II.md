@@ -5,7 +5,7 @@ class Solution:
     def subsets(self, nums: List[int]) -> List[List[int]]:
         def branch(i, path):
             if i == len(nums):
-                res.append(soFar)
+                res.append(path)
             else:
                 branch(i + 1, path)             # exclude
                 branch(i + 1, path + [nums[i]]) # include
