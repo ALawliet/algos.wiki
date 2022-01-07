@@ -8,14 +8,14 @@ class Solution:
         n = len(arr)
 
         def search_pairs(i, j): # same as 3Sum
-          l = j + 1 # if we have i and j, then use the rightmost which is j, and + 1
+          l = j + 1 # if we have i and j, then use the rightmost which is j, and +1
           r = n - 1
 
           while l < r:
             s = arr[i] + arr[j] + arr[l] + arr[r]
 
             if s == target: 
-              quadruplets.append([arr[i], arr[j], arr[l], arr[r]])
+              quads.append([arr[i], arr[j], arr[l], arr[r]])
               while l < r and arr[l] == arr[l + 1]: l += 1 
               while l < r and arr[r] == arr[r - 1]: r -= 1
               l += 1 ; r -= 1
@@ -27,17 +27,14 @@ class Solution:
               r -= 1 
         
         arr.sort()
-        quadruplets = []
+        quads = []
         for i in range(0, n - (4-1)):
             if i > 0 and arr[i] == arr[i-1]: continue
 
-            for j in range(i + 1, n - (4-2)): # new 
-              if j > i + 1 and arr[j] == arr[j - 1]: continue # new
+            for j in range(i+1, n - (4-2)): # new 
+              if j > i+1 and arr[j] == arr[j - 1]: continue # new, check past left bound which is i+1
 
-              search_pairs(i, j) # same as 3Sum
+              search_pairs(i, j) # same as 3Sum but add j
 
-        return quadruplets
-
-
-
+        return quads
 ```
