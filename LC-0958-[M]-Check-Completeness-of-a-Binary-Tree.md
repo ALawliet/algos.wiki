@@ -19,15 +19,16 @@ completeness = left-justified -> last node position is equal to len of nodes
 #         self.right = right
 class Solution:
     def isCompleteTree(self, root: TreeNode) -> bool:
-        nodes = [ (root, 1) ] # pos
-        y = 0
+        Q = [ (root, 1) ] # pos
+        level = 0
         
-        while y < len(nodes):
-            node, x = nodes[y]
-            y += 1
-            if node:
-                nodes.append( (node.left, 2*x) )
-                nodes.append( (node.right, 2*x+1) )
+        while level < len(Q):
+            node, x = Q[level]
+            level += 1
+            if node.left:
+                Q.append( (node.left, 2*level) )
+            if node.right:
+                Q.append( (node.right, 2*level+1) )
                 
-        return nodes[-1][1] == len(nodes)
+        return Q[-1][1] == len(Q)
 ```
