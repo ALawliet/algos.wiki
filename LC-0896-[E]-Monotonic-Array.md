@@ -10,7 +10,4 @@ class Solution:
                 dec = False
                 
         return inc or dec
-    
-    def isMonotonic2Pass(self, A):
-        return (all(A[i] <= A[i+1] for i in range(len(A)-1)) or all(A[i] >= A[i+1] for i in range(len(A)-1)))
 ```
