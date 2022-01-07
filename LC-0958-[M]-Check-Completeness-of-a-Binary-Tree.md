@@ -1,8 +1,8 @@
 BFS
 
 ```
-4 nodes in a row, depth 3 = pos 0,1,2,3
-8 nodes in a row, depth 4 = pos 0,1,2,3,4,5,6,7
+depth 3, 4 nodes in a row = pos 0,1,2,3
+depth 4, 8 nodes in a row = pos 0,1,2,3,4,5,6,7
 
 left (depth, pos) -> (depth + 1, pos * 2)
 right (depth, pos) -> (depth + 1, pos * 2 + 1)
@@ -10,7 +10,7 @@ right (depth, pos) -> (depth + 1, pos * 2 + 1)
 completeness = left-justified -> last node position is equal to len of nodes
 ```
 
-use `while level < len(Q):` so we can skip the last level and check it at the end
+use `while level < len(Q):` instead of `while Q: node = Q.popleft()`so we can skip the last level and check it at the end
 
 ```python
 # Definition for a binary tree node.
