@@ -9,8 +9,10 @@ class Solution:
         n = len(arr)
 
         def threesum(i): # same as 3Sum
-          for j in range(i+1, n - (4-2)): # new 
-              if j > i+1 and arr[j] == arr[j - 1]: continue # new, check past left bound which is i+1
+          from = i+1
+
+          for j in range(from, n - (4-2)): # new 
+              if j > from and arr[j] == arr[j-1]: continue # new, check past left bound which is i+1
                 
               l = j + 1 # if we have i and j, then use the rightmost which is j, and +1
               r = n - 1
