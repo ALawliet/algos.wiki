@@ -44,29 +44,31 @@ looks more like a DFS like this:
 ```
 
 ```python
-# Subsets 1
-def subsets1(self, nums):
-    res = []
-    dfs(0, [])
-    return res
-    
-def dfs(idx, path):
-    res.append(path)
-    for i in range(idx, len(nums)):
-        dfs(i+1, path + [nums[i]])
+# Subsets
+class Solution:
+    def subsets(self, nums: List[int]) -> List[List[int]]:
+        def dfs(start, path):
+            res.append(path)
+            for i in range(len(nums)):
+                dfs(i + 1, path + [nums[i]])
+        
+        res = []
+        dfs(0, [])
+        return res
 
 # Subsets II
-def subsetsWithDup(self, nums):
-    res = []
-    nums.sort()
-    self.dfs(nums, 0, [], res)
-    return res
-    
-def dfs(self, nums, idx, path, res):
-    res.append(path)
-    for i in range(idx, len(nums)):
-        if i > idx and nums[i] == nums[i-1]: continue
-        self.dfs(nums, i+1, path + [nums[i]], res)
+class Solution:
+    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:
+        def dfs(start, path):
+            res.append(path)
+            for i in range(start, len(nums)):
+                if i > start and nums[i] == nums[i-1]: continue # new
+                dfs(i + 1, path + [nums[i]])
+        
+        nums.sort() # new
+        res = []
+        dfs(0, [])
+        return res
 ```
 
 why does this level cache require sorted whereas permutations does not? draw the trees
