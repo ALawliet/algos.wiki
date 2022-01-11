@@ -3,8 +3,11 @@ arrow points to _most (< = leftmost, set l) (> = rightmost, set r)
 to make it even fast, you can also pass the binary search left index into the binary search right to constrain the search space
 
 ```python
-l = binarysearchleft(A, 0, x)
-r = binarysearchright(A ,l, x)
+class Solution:
+    def searchRange(self, A: List[int], T: int) -> List[int]:
+        l = bisect_left(A, T)
+        r = bisect_right(A, T, l)
+        return [l, r-1] if l < r else [-1, -1]
 ```
 
 ```python
