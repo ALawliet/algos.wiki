@@ -1,6 +1,6 @@
 here we are given p, q, AND x (so we can use recursion)
 
-go bottom-up and if we come back up with both found, by the nature of the recursion, then this must be the LCA
+go bottom-up (post-order) and if we come back up with both found, by the nature of the recursion, then this must be the LCA
 
 https://www.youtube.com/watch?v=py3R23aAPCA&t=607s&ab_channel=BackToBackSWE
 
