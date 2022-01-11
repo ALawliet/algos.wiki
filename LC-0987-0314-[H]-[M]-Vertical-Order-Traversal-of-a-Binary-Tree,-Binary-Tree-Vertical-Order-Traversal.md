@@ -9,33 +9,33 @@ class Solution:
     def verticalOrder(self, root: TreeNode) -> List[List[int]]:
         if not root: return 
         
-        all_levels = defaultdict(list)
+        col_to_levels = defaultdict(list)
         
         # *** BFS ***
         Q = deque([ (root, 0) ])
         while Q:
-            this_level = defaultdict(list)
+            col_to_level = defaultdict(list)
             
             for _ in range(len(Q)):
-                node, c = Q.popleft()
+                node, col = Q.popleft()
                 
-                this_level[c].append(node.val)
+                col_to_level[col].append(node.val)
                 
                 if node.left:
-                    Q.append( (node.left, c-1) )
+                    Q.append( (node.left, col-1) )
                 if node.right:
-                    Q.append( (node.right, c+1) )
+                    Q.append( (node.right, col+1) )
             # *** BFS ***
                     
             # update the result after every BFS
             # keep in that mind that you can have more than one node under the same col e.g. if \x/
-            for c in this_level:
-                for node in this_level[c]: # this is where we would sort by value if needed
-                    all_levels[c].append(node) # no need to sort so if two nodes have same col, smaller value comes first
-                    # all_levels[c].extend(level[c])
-                    # all_levels[c] += level[c]
+            for col in col_to_level:
+                for node in col_to_level[col]: # this is where we would sort by value if needed
+                    col_to_levels[col].append(node) # no need to sort so if two nodes have same col, smaller value comes first
+                    # col_to_levels[col].extend(col_to_level[col])
+                    # col_to_levels[col] += col_to_level[col]
                 
-        return [all_levels[c] for c in sorted(all_levels)] # sort so they print left to right by col key instead of level-order
+        return [col_to_levels[col] for col in sorted(col_to_levels)] # sort so they print left to right by col key instead of level-order
 ```
 
 ---
