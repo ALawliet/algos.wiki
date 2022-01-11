@@ -11,6 +11,14 @@ Now, we need to find the first digit in our ending, which is less or equal to di
 Complexity: time complexity is O(m), where m is number of digits in our number, space complexity O(m) as well.
 ```
 
+```
+i = start of decreasing suffix 5[7]641
+i-1 = smaller number before the decreasing suffix [5]7641
+j = first bigger number than i-1 in the decreasing suffix 57[6]41
+swap i-1, j [6]7[5]41
+reverse everything starting from i to the end of the decreasing suffix 6[1457]
+```
+
 ```python
 class Solution:
     def nextGreaterElement(self, n):
