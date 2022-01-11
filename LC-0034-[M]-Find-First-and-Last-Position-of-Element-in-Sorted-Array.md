@@ -33,6 +33,35 @@ class Solution:
                     r = m 
                 else:
                     l = m + 1
+            return r
+
+        l, r = binarySearchLeft(nums, target), binarySearchRight(nums, target)
+        return [l, r-1] if l < r else [-1, -1]
+```
+
+```python
+class Solution:
+    def searchRange(self, nums: List[int], target: int) -> List[int]:
+        def binarySearchLeft(A, T):
+            n = len(A)
+            l, r = 0, n
+            while l < r:
+                m = (l + r) // 2
+                if A[m] < T:
+                    l = m + 1
+                else:
+                    r = m
+            return l
+
+        def binarySearchRight(A, T):
+            n = len(A)
+            l, r = 0, n
+            while l < r:
+                m = (l + r) // 2
+                if A[m] > T:
+                    r = m 
+                else:
+                    l = m + 1
             return r - 1
 
         l, r = binarySearchLeft(nums, target), binarySearchRight(nums, target)
