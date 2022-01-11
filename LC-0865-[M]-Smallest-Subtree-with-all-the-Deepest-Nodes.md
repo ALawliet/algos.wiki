@@ -1,3 +1,5 @@
+trick is to calculate the height from the bottom up
+
 ```java
 /**
  * The question is unclear. For example, if we did not have nodes 7 and 4, the answer would
