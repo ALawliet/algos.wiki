@@ -39,3 +39,6 @@ class Solution:
         
         return ret if ret < 1<<31 else -1
 ```
+```
+1<<31 == 2**31
+```
