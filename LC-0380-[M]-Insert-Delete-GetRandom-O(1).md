@@ -20,10 +20,13 @@ class RandomizedSet:
         if val in self.pos:
             pos = self.pos[val] # find pos to remove
             last = self.nums[-1] # get last value
+
             self.nums[pos] = last # set value at pos to the last value
             self.pos[last] = pos # set pos of last value to pos removed
+
             self.nums.pop() # remove last value
             del self.pos[val] # delete pos of value
+
             return True
         return False
         
