@@ -29,11 +29,9 @@ class Solution:
                     
             # update the result after every BFS
             # keep in that mind that you can have more than one node under the same col e.g. if \x/
-            for col in col_to_level:
-                for node in col_to_level[col]: # this is where we would sort by value if needed
-                    col_to_levels[col].append(node) # no need to sort so if two nodes have same col, smaller value comes first
-                    # col_to_levels[col].extend(col_to_level[col])
-                    # col_to_levels[col] += col_to_level[col]
+            for col, nodes in col_to_level.items():
+                col_to_levels[col] += nodes # no need to sort so if two nodes have same col, smaller value comes first
+                # col_to_levels[col].extend(nodes)
                 
         return [col_to_levels[col] for col in sorted(col_to_levels)] # sort so they print left to right by col key instead of level-order
 ```
