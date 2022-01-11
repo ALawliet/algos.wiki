@@ -1,5 +1,12 @@
 arrow points to _most (< = leftmost, set l) (> = rightmost, set r)
 
+to make it even fast, you can also pass the binary search left index into the binary search right to constrain the search space
+
+```python
+l = binarysearchleft(A, 0, x)
+r = binarysearchright(A ,l, x)
+```
+
 ```python
 class Solution:
     def searchRange(self, nums: List[int], target: int) -> List[int]:
