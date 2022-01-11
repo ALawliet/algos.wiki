@@ -10,11 +10,6 @@ move left: turnRight, turnRight, turnRight, move; orientation (x + 3) % 4 (<)
 
 this `new_d = (d + i) % 4` is required because it is not a regular DFS, it is a DFS that uses right-hand rule so we always turn right/clockwise, the order is important
 
-```
-curDirection 0 is up, 1 is right, 2 is down and 3 is left.
-Taking and example, if you have reached the current cell and curDirection is 2, you need to further explore 3, 0 and 1 after you've explored the direction 2 (the dfs recursive call with curDirection).
-```
-
 ```python
 # going clockwise : 0: 'up', 1: 'right', 2: 'down', 3: 'left'
 DIRS = [(-1, 0), (0, 1), (1, 0), (0, -1)]
