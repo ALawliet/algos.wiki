@@ -38,12 +38,11 @@ class Solution:
             L, R = 0, n - 1
             while L <= R:
                 m = (L + R) // 2
-                if a[m] >= x:
-                    ans = m
-                    R = m - 1
-                else:
+                if a[m] < x:
                     L = m + 1
-            return ans
+                else: # a[m] >= x
+                    R = m - 1
+            return L
         
         first = first_pos(A, T)
         last = first_pos(A, T + 1) - 1 # magic index
