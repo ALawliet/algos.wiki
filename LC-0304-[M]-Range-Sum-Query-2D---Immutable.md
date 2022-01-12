@@ -24,6 +24,10 @@ Substract the sum of region matrix[0][2] -> 4
 Substract the sum of region matrix[2][0] -> 9
 But we've substracted twice the sum of matrix[0][0]
 So we have to add matrix[0][0] to answer
+
+So anwer will be:
+
+sumRegion(1,1,2,2) -> 21 - 4 - 9 + 3 = 11
 ```
 
 ![](https://assets.leetcode.com/users/hiepit/image_1578762431.png)
