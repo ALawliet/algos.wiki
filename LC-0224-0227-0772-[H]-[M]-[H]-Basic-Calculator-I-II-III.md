@@ -39,6 +39,7 @@ if it were 3/2 it would be 1 because we want to truncate the postive answer towa
 >>> math.trunc(-3/2)
 -1
 '''
+```
 
 ```
 I: +- and ()
@@ -63,12 +64,6 @@ class Solution:
         stack = []
         num = 0
         prev_op = '+'
-        ops = {
-            '+': lambda x: stack.append(x),
-            '-': lambda x: stack.append(-x),
-            '*': lambda x: stack.append(stack.pop() * x),
-            '/': lambda x: stack.append(math.trunc(stack.pop() / x)) # int() also works
-        }
 
         for i, x in enumerate(s):
             # print(i, x) # debug
