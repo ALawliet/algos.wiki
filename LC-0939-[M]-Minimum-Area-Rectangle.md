@@ -22,7 +22,7 @@ class Solution:
         points_table = set()
         
         for x, y in points:
-            points_table.add((x,y))
+            points_table.add( (x, y) )
             
         for x1, y1 in points:
             for x2, y2 in points:
