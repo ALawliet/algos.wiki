@@ -41,7 +41,7 @@ class Solution:
                 if ageA * 0.5 + 7 >= ageB: continue
                 if ageA < ageB: continue
 
-                if ageA == ageB: ans -= countA # skip dupes
+                if ageA == ageB: ans -= countA # undo dupes, only count one-way
                 ans += countA * countB
         return ans
 ```
