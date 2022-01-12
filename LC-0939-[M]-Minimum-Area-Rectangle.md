@@ -18,7 +18,7 @@ We calculate the area of this rectangle. If this area is smaller than the minimu
 ```python
 class Solution:
     def minAreaRect(self, points: List[List[int]]) -> int:
-        min_area = float('inf')
+        min_area = sys.maxsize
         points_table = set()
         
         for x, y in points:
@@ -32,7 +32,7 @@ class Solution:
                         # if area:
                         min_area = min(area, min_area)
                         
-        return 0 if min_area == float('inf') else min_area
+        return 0 if min_area == sys.maxsize else min_area
 ```
 
 ```python
