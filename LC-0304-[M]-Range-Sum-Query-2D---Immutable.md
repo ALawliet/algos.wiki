@@ -55,7 +55,7 @@ class NumMatrix:
         # make prefix sums for rows
         for r in range(n_rows):
             for c in range(1, n_cols):
-                matrix[r][c] = matrix[r][c] + matrix[r][c -1]
+                matrix[r][c] = matrix[r][c] + matrix[r][c-1]
                 
         # make prefix sums for regions
         for r in range(1, n_rows):
@@ -65,7 +65,7 @@ class NumMatrix:
         self.matrix = matrix
         
     def sumRegion(self, r1: int, c1: int, r2: int, c2: int) -> int:
-        current_region_sum = self.matrix[r2][c2] # 
+        current_region_sum = self.matrix[r2][c2]
         top_region_sum = self.matrix[r1-1][c2] if r1 != 0 else 0
         left_region_sum = self.matrix[r2][c1-1] if c1 != 0 else 0
         origin = self.matrix[r1-1][c1-1] if r1 != 0 and c1 != 0 else 0
