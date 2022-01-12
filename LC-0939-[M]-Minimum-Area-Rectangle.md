@@ -24,9 +24,6 @@ class Solution:
         for x, y in points:
             points_table.add( (x, y) )
             
-        print(points)
-        print(points_table)
-            
         for x1, y1 in points: # 1st point
             for x2, y2 in points: # 2nd point
                 if x2 > x1 and y2 > y1: # skip dupes
