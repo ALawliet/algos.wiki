@@ -49,22 +49,26 @@ class NumMatrix:
 class NumMatrix:
 
     def __init__(self, matrix: List[List[int]]):
+        n_rows = len(matrix)
+        n_cols = len(matrix[0])
+        
         # make prefix sums for rows
-        for row in range(len(matrix)):
-            for col in range(1, len(matrix[0])):
-                matrix[row][col] = matrix[row][col - 1] + matrix[row][col]
+        for r in range(n_rows):
+            for c in range(1, n_cols):
+                matrix[r][c] = matrix[r][c] + matrix[r][c -1]
                 
         # make prefix sums for regions
-        for row in range(1, len(matrix)):
-            for col in range(len(matrix[0])):
-                matrix[row][col] = matrix[row][col] + matrix[row - 1][col]
+        for r in range(1, n_rows):
+            for c in range(n_cols):
+                matrix[r][c] = matrix[r][c] + matrix[r-1][c]
+                
         self.matrix = matrix
         
-    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:
-        current_region_sum = self.matrix[row2][col2]
-        origin = self.matrix[row1 - 1][col1 - 1] if row1 != 0 and col1 != 0 else 0
-        left_region_sum = self.matrix[row2][col1 - 1] if col1 != 0 else 0
-        top_region_sum = self.matrix[row1 - 1][col2] if row1 != 0 else 0
+    def sumRegion(self, r1: int, c1: int, r2: int, c2: int) -> int:
+        current_region_sum = self.matrix[r2][c2] # 
+        top_region_sum = self.matrix[r1-1][c2] if r1 != 0 else 0
+        left_region_sum = self.matrix[r2][c1-1] if c1 != 0 else 0
+        origin = self.matrix[r1-1][c1-1] if r1 != 0 and c1 != 0 else 0
         return current_region_sum - top_region_sum - left_region_sum + origin
 ```
 
