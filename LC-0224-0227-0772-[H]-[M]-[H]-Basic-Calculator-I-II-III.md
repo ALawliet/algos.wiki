@@ -110,11 +110,11 @@ class Solution:
 
             i += 1
 
-        ops[op](num)
+        ops[op](num) # still need to do last operation
         return sum(stack)
 ```
 
-wrap it all in a helper method
+wrap it all in a helper method for recursion (better to stick to iterative, it is easier than this)
 ```python
 class Solution:
     def calculate(self, s):
