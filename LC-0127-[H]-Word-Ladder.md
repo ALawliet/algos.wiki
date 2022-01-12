@@ -1,3 +1,7 @@
+use a set so we can lookup and remove used words
+
+shortest path BFS where the neighbors are swapping the char at the index and trying out every other letter in the alphabet
+
 ```python
 # ALPHABET = 'abcdefghijklmnopqrstuvwxyz'
 ALPHABET = string.ascii_lowercase
