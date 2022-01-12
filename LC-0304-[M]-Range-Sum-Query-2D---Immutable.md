@@ -3,6 +3,7 @@ Given array:
  [3, 0, 1],
  [5, 6, 3],
  [1, 2, 0]
+
 Firstly, let's calculate prefix sums for each row:
 
 matrix[row][col] = matrix[row][col] + matrix[row][col - 1] 
@@ -10,6 +11,7 @@ matrix[row][col] = matrix[row][col] + matrix[row][col - 1]
  [3,  3,  4],
  [5, 11, 14],
  [1,  3,  3],
+
 Secondly, let's calculate sums for each region:
 
 matrix[row][col] = matrix[row][col] + matrix[row - 1][col]
@@ -17,6 +19,7 @@ matrix[row][col] = matrix[row][col] + matrix[row - 1][col]
   [3,  3,  4],
   [8, 14, 18],
   [9, 17, 21],
+
 Let's calculate sum for region row1=1, col1=1, row2=2, col2=2
 
 Take sum of the region matrix[2][2] -> 21
