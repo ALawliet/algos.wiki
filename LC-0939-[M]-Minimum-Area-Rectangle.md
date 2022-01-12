@@ -3,6 +3,8 @@ T: O(n^2)
 S: O(n)
 ```
 
+**we use a tuple (x,y) so we can hash the coords in a set and fast lookup to prune for valid points**
+
 a rectangle has 90 degree points: `(x1, y1), (x2, y2), (x1, y2), (x2, y1)`
 
 In order to form a rectangle, you need four points all positioned at 90 degrees to each other.
