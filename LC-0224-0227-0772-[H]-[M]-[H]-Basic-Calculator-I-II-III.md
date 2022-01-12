@@ -48,6 +48,16 @@ III: +-*/ and ()
 so III works for all 3
 ```
 
+```python
+ops = {
+    '+': lambda x: stack.append(x),
+    '-': lambda x: stack.append(-x),
+    '*': lambda x: stack.append(stack.pop() * x),
+    '/': lambda x: stack.append(math.trunc(stack.pop() / x)) # int() also works
+}
+```
+
+```python
 class Solution:
     def calculate(self, s):
         stack = []
