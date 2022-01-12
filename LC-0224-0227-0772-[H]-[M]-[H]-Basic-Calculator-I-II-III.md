@@ -1,3 +1,10 @@
+```
+I: +- and ()
+II: +-*/
+III: +-*/ and () 
+```
+so best to study III because it works for I + II + III
+
 - num = num*10 + int(s[i]) to handle tenths place
 - for addition/subtraction, just loop and add/subtract
 - for multiplication and division, use a stack to get the previous value
@@ -39,14 +46,6 @@ if it were 3/2 it would be 1 because we want to truncate the postive answer towa
 >>> math.trunc(-3/2)
 -1
 '''
-```
-
-```
-I: +- and ()
-II: +-*/
-III: +-*/ and () 
-
-so III works for all 3
 ```
 
 ```python
@@ -97,9 +96,10 @@ class Solution:
         while i < len(s):
             if s[i].isdigit():
                 num = num*10 + int(s[i])
-            elif s[i] in '+-*/':
+            elif s[i] in ops:
                 ops[op](num)
                 num, op = 0, s[i]
+
             elif s[i] == '(':                                   # for BC I and BC III
                 num, j = self.calculate(s[i+1:])
                 i += j # the recursive call returns and we move past the grouped expression: (+j).
@@ -107,6 +107,7 @@ class Solution:
                 ops[op](num)
                 j = i + 1 # j represents the end of the grouped expression after it is parsed: ).
                 return sum(stack), j
+
             i += 1
 
         ops[op](num)
