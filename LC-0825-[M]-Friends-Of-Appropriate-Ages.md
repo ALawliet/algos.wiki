@@ -40,7 +40,7 @@ class Solution:
             for ageB, countB in counter.items():
                 if ageA * 0.5 + 7 >= ageB: continue
                 if ageA < ageB: continue
+                if ageA == ageB: ans -= countA # skip dupes
                 ans += countA * countB
-                if ageA == ageB: ans -= countA
         return ans
 ```
