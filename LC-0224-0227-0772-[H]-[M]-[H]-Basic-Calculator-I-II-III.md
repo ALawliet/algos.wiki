@@ -40,6 +40,14 @@ if it were 3/2 it would be 1 because we want to truncate the postive answer towa
 -1
 '''
 
+```
+I: +- and ()
+II: +-*/
+III: +-*/ and () 
+
+so III works for all 3
+```
+
 class Solution:
     def calculate(self, s):
         stack = []
@@ -52,7 +60,7 @@ class Solution:
             '/': lambda x: stack.append(math.trunc(stack.pop() / x)) # int() also works
         }
 
-        for i, x in enumerate(x):
+        for i, x in enumerate(s):
             # print(i, x) # debug
 
             if x.isdigit():
