@@ -1,4 +1,4 @@
-like finding diameter but the most important trick is handling the negatives. if a branch has negative, we don't want to explore it because we are only interested in exploring a path if it gives us gains. for example [2,-1]. we would just stay at 2 + 0 = 2 instead of going left for 2 - 1 = 1.
+just like finding diameter but the most important trick is handling the negatives. if a branch has negative, we don't want to explore it because we are only interested in exploring a path if it gives us gains. for example [2,-1]. we would just stay at 2 + 0 = 2 instead of going left for 2 - 1 = 1.
 
 ```
 2 = 0L + 2x + 0R
