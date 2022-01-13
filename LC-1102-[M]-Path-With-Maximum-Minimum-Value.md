@@ -1,6 +1,20 @@
+it is greedy and uses weight like Dijkstra
+
 using the priority and visited, we can store the min and choose the max at the same time
 
-it is greedy and uses weight like Dijkstra
+```
+5 (-5, (0, 0)) [[1, 0, 0], [0, 0, 0], [0, 0, 0]]
+	 -1 (1, 0)
+	 -4 (0, 1)
+4 (-4, (0, 1)) [[1, 1, 0], [1, 0, 0], [0, 0, 0]]
+	 -2 (1, 1)
+	 -5 (0, 2)
+5 (-4, (0, 2)) [[1, 1, 1], [1, 1, 0], [0, 0, 0]]
+	 -6 (1, 2)
+6 (-4, (1, 2)) [[1, 1, 1], [1, 1, 1], [0, 0, 0]]
+	 -6 (2, 2)
+6 (-4, (2, 2)) [[1, 1, 1], [1, 1, 1], [0, 0, 1]]
+```
 
 ```python
 from queue import PriorityQueue
