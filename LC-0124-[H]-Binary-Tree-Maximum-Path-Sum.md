@@ -1,11 +1,11 @@
 just like finding diameter but the most important trick is handling the negatives. if a branch has negative, we don't want to explore it because we are only interested in exploring a path if it gives us gains. for example [2,-1]. we would just stay at 2 + 0 = 2 instead of going left for 2 - 1 = 1.
 
 ```
-2 = 0L + 2x + 0R
+2 = 0L + 0R + 2x
 0 + 2x
-3 = 0L + 3x + 0R
+3 = 0L + 0R + 3x
 0 + 3x
-6 = 2L + 1x + 3R
+6 = 2L + 3R + 1x
 3 + 1x
 ```
 
@@ -21,8 +21,8 @@ class Solution:
             L = max(postorder(x.left), 0)
             R = max(postorder(x.right), 0)
             
-            local_sum = L + x.val + R #
-            # print(f'{local_sum} = {L}L + {x.val}x + {R}R')
+            local_sum = L + R + x.val #
+            # print(f'{local_sum} = {L}L + {R}R + {x.val}x')
    
             self.global_sum = max(self.global_sum, local_sum)
             
