@@ -27,5 +27,5 @@ class Solution:
             stack.append(c)
             visited.add(c)    
             
-        return "".join(stack)[1:]
+        return ''.join(stack)[1:]
 ```
