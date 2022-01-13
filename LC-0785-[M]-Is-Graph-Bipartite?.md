@@ -15,7 +15,7 @@ class Solution:
         visited = set()
         level = dict()
         
-        def bfs_detect_cycle_crossedge(i):
+        def bfs_detected_cycle_crossedge(i):
             Q = deque([i])
             visited.add(i)
             level[i] = 0 #
@@ -30,12 +30,12 @@ class Solution:
                         Q.append(v)
 
                     else:
-                        if level[v] == level[u]: return True #
+                        if level[v] == level[u]: return True # same level has a cross edge
             return False
         
         for i in range(n):
             if i not in visited:
-                if bfs_detect_cycle_crossedge(i): return False
+                if bfs_detected_cycle_crossedge(i): return False
         return True
 ```
 
