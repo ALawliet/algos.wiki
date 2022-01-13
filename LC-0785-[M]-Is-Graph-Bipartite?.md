@@ -28,9 +28,9 @@ class Solution:
                         visited.add(v)
                         level[v] = level[u] + 1 #
                         Q.append(v)
-
                     else:
                         if level[v] == level[u]: return True # same level has a cross edge
+
             return False
         
         for i in range(n):
