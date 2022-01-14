@@ -1,5 +1,7 @@
 https://www.youtube.com/watch?v=84a8fQp5hJA&ab_channel=Errichto
 
+Notice that there is always a half of the array sorted, so we only need to see whether the target is in the sorted part or rotated part
+
 find the first T greater than x
 ```python
         T T T T F F F
