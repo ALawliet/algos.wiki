@@ -1,5 +1,10 @@
 3-way partition around the middle [w]
 
+```
+T: O(n)
+S: O(1)
+```
+
 ```python
 class Solution:
     def sortColors(self, A: List[int]) -> None:
