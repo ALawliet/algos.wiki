@@ -35,7 +35,7 @@ class Solution(object):
         buckets = [0 for _ in range(n + 1)]
         
         for num in citations:
-            if num >= n:
+            if num >= n: # can't be bigger than n
                 buckets[n] += 1
             elif num < n:
                 buckets[num] += 1
