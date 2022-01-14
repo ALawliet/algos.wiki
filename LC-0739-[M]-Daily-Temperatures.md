@@ -1,12 +1,17 @@
 ```python
 class Solution:
-    def dailyTemperatures(self, T):
-        ans = [0] * len(T)
+    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
+        n = len(temperatures)
+        answer = [0] * n
         stack = []
-        for i, x in enumerate(T):
-          while stack and T[stack[-1]] < x:
-            unmatched_i = stack.pop()
-            ans[unmatched_i] = i - unmatched_i
-          stack.append(i)
-        return ans
+        
+        for curr_day, curr_temp in enumerate(temperatures):
+            # Pop until the current day's temperature is not
+            # warmer than the temperature at the top of the stack
+            while stack and temperatures[stack[-1]] < curr_temp:
+                prev_day = stack.pop()
+                answer[prev_day] = curr_day - prev_day
+            stack.append(curr_day)
+        
+        return answer
 ```
