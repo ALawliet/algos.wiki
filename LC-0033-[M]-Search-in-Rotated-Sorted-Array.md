@@ -21,18 +21,18 @@ class Solution:
             if A[m] == T:
                 return m # found early
             
-            mid_over_start = A[m] >= A[0]
-            target_over_start = T >= A[0]
+            mid_biggerthan_start = A[m] >= A[0]
+            target_biggerthan_start = T >= A[0]
             
-            if mid_over_start == target_over_start: # check both the same, not (and), could be False == False
+            if mid_biggerthan_start == target_biggerthan_start: # check both the same, not (and), could be False == False
                 if A[m] < T:
                     l = m + 1
                 elif A[m] > T:
                     r = m - 1
             else:
-                if mid_over_start:
+                if mid_biggerthan_start:
                     l = m + 1
-                elif target_over_start:
+                elif target_biggerthan_start:
                     r = m - 1
                     
         return -1
