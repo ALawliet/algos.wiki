@@ -22,7 +22,7 @@ class Solution:
             mid_over_start = A[m] >= A[0]
             target_over_start = T >= A[0]
             
-            if mid_over_start == target_over_start: # (and) gives TLE
+            if mid_over_start == target_over_start:
                 if A[m] < T:
                     l = m + 1
                 elif A[m] > T:
