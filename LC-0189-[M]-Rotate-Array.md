@@ -1,3 +1,8 @@
+```
+T: O(n)
+S: O(1)
+```
+
 ```python
 class Solution(object):
     def rotate(self, nums, k):
