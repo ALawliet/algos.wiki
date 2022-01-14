@@ -2,17 +2,22 @@
 
 ```python
 class Solution:
-    def sortColors(self, nums: List[int]) -> None:
-        r, w, b = 0, 0, len(nums) - 1
-    
+    def sortColors(self, A: List[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        r, w, b = 0, 0, len(A) - 1
+        
         while w <= b:
-            if nums[w] == 0:
-                nums[w], nums[r] = nums[r], nums[w]
-                w += 1
+            if A[w] == 0:
+                A[r], A[w] = A[w], A[r]
                 r += 1
-            elif nums[w] == 1:
                 w += 1
-            elif nums[w] == 2:
-                nums[w], nums[b] = nums[b], nums[w]
+                
+            elif A[w] == 1:
+                w += 1
+                
+            elif A[w] == 2:
+                A[w], A[b] = A[b], A[w]
                 b -= 1
 ```
