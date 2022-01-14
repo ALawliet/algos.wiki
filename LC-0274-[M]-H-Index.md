@@ -42,11 +42,11 @@ class Solution(object):
                 
         count = 0
         
-        for i in reversed(range(len(buckets))):
-            count += buckets[i]
+        for pos in reversed(range(len(buckets))):
+            count += buckets[pos]
             
-            if count >= i: # reverse total = h exceeds index pos
-                return i
+            if count >= pos: # reverse count total = h exceeds index pos
+                return pos
                 
         return 0
 ```
