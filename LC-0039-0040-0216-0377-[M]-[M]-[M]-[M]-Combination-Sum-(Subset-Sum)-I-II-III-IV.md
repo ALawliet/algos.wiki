@@ -1,4 +1,4 @@
-a combination is a subset because order doesn't matter for both
+a combination is a subsets problem because order doesn't matter for both
 
 so this problem is similar to generate **Subsets** but with more conditions
 
