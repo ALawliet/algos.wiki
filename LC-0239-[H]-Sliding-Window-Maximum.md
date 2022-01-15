@@ -15,7 +15,7 @@ class Solution:
             ideq.append(r)
 
             l = r - k + 1
-            if d[0] < l:
+            if ideq[0] < l:
                 ideq.popleft()
 
             if r >= k - 1:
