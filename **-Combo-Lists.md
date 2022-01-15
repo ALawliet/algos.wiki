@@ -4,8 +4,7 @@ HackerNoon 14: https://hackernoon.com/14-patterns-to-ace-any-coding-interview-qu
 
 Grokking: https://www.educative.io/courses/grokking-the-coding-interview
 
-## Blind 75:
-
+## Blind 75
 https://www.teamblind.com/post/New-Year-Gift---Curated-List-of-Top-100-LeetCode-Questions-to-Save-Your-Time-OaM1orEU
 
 Array
