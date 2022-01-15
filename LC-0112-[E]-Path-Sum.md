@@ -6,10 +6,10 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def hasPathSum(self, root: TreeNode, sum: int) -> bool:
+    def hasPathSum(self, root: TreeNode, targetSum: int) -> bool:
         def dfs(node, slatesum):
             if not node.left and not node.right:
-                if slatesum + node.val == sum:
+                if slatesum + node.val == targetSum:
                     self.global_ans = True
                 return
 
