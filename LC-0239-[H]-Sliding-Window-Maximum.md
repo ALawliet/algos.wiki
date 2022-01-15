@@ -6,16 +6,20 @@ https://youtu.be/ShbRCjvB_yQ
 ```python
 class Solution:
     def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:
-        d = deque()
+        ideq = deque()
         res = []
+
         for r, x in enumerate(nums):
-            while d and x > nums[d[-1]]:
-                d.pop()
-            d.append(r)
+            while ideq and x > nums[d[-1]]:
+                ideq.pop()
+            ideq.append(r)
+
             l = r - k + 1
             if d[0] < l:
-                d.popleft()
+                ideq.popleft()
+
             if r >= k - 1:
-                res.append(nums[d[0]])
+                res.append(nums[ideq[0]])
+
         return res
 ```
