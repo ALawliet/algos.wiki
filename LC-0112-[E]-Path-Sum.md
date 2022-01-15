@@ -12,8 +12,10 @@ class Solution:
                 if slatesum + node.val == sum:
                     self.global_ans = True
                 return
+
             if node.left:
                 dfs(node.left, slatesum + node.val)
+
             if node.right:
                 dfs(node.right, slatesum + node.val)
                 
