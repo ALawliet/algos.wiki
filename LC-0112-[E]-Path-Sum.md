@@ -13,7 +13,7 @@ class Solution:
             if not node.left and not node.right:
                 if slatesum + node.val == targetSum:
                     self.has_sum = True
-                return
+                    return
 
             if node.left:
                 dfs(node.left, slatesum + node.val)
