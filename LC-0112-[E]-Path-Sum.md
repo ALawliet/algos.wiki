@@ -7,10 +7,12 @@
 #         self.right = right
 class Solution:
     def hasPathSum(self, root: TreeNode, targetSum: int) -> bool:
+        self.has_sum = False
+
         def dfs(node, slatesum):
             if not node.left and not node.right:
                 if slatesum + node.val == targetSum:
-                    self.global_ans = True
+                    self.has_sum = True
                 return
 
             if node.left:
@@ -20,9 +22,8 @@ class Solution:
                 dfs(node.right, slatesum + node.val)
                 
         if root is None: return False
-        self.global_ans = False
         dfs(root, 0)
-        return self.global_ans
+        return self.has_sum
 ```
 
 ```python
