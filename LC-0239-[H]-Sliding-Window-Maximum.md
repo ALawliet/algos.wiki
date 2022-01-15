@@ -20,7 +20,7 @@ class Solution:
             if ideq[0] < l:
                 ideq.popleft()
 
-            # keep appending front of deq to build the window
+            # keep appending front of deq to build the answer
             if r >= k - 1:
                 res.append(nums[ideq[0]])
 
