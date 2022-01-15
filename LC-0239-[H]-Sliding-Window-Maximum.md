@@ -10,7 +10,7 @@ class Solution:
         res = []
 
         for r, x in enumerate(nums):
-            while ideq and x > nums[d[-1]]:
+            while ideq and x > nums[ideq[-1]]:
                 ideq.pop()
             ideq.append(r)
 
