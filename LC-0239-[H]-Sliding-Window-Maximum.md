@@ -10,14 +10,17 @@ class Solution:
         res = []
 
         for r, x in enumerate(nums):
+            # keep the index of the biggest number on the end of deq while moving r
             while ideq and x > nums[ideq[-1]]:
                 ideq.pop()
             ideq.append(r)
 
+            # just make sure we move l
             l = r - k + 1
             if ideq[0] < l:
                 ideq.popleft()
 
+            # keep adding the front of deq
             if r >= k - 1:
                 res.append(nums[ideq[0]])
 
