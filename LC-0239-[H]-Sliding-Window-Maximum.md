@@ -1,6 +1,6 @@
 https://youtu.be/ShbRCjvB_yQ
 
-- keep the max at the front of the deque by popping the right
+- keep the max at the front of the deque by popping the right (greedy)
 - we store the index instead of value in the deque so we can move the left of the window
 
 ```python
@@ -10,7 +10,7 @@ class Solution:
         res = []
 
         for r, x in enumerate(nums):
-            # keep the index of the biggest number on the end of deq while moving r
+            # keep the index of the biggest number on the end of deq while moving r (greedy)
             while ideq and x > nums[ideq[-1]]:
                 ideq.pop()
             ideq.append(r)
@@ -20,7 +20,7 @@ class Solution:
             if ideq[0] < l:
                 ideq.popleft()
 
-            # keep adding the front of deq
+            # keep appending front of deq to build the window
             if r >= k - 1:
                 res.append(nums[ideq[0]])
 
