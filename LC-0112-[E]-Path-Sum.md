@@ -10,7 +10,7 @@ class Solution:
         self.has_sum = False
 
         def dfs(node, slatesum):
-            if not node.left and not node.right: # isLeaf
+            if not node.left and not node.right: # leaf
                 if slatesum + node.val == targetSum:
                     self.has_sum = True
                     return
