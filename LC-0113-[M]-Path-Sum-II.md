@@ -6,37 +6,20 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def pathSum(self, root: TreeNode, sum: int) -> List[List[int]]:
-        def dfs(node, slate, slatesum):
+    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> List[List[int]]:
+        def dfs(node, path, pathsum):
             if not node.left and not node.right:
-                if slatesum + node.val == sum:
-                    self.global_ans.append(slate + [node.val])
-                
+                if pathsum + node.val == targetSum:
+                    self.global_ans.append(path + [node.val])
+                    
             if node.left:
-                dfs(node.left, slate + [node.val], slatesum + node.val)
-            if node.right:
-                dfs(node.right, slate + [node.val], slatesum + node.val)
+                dfs(node.left, path + [node.val], pathsum + node.val)
             
-        if root is None: return []
+            if node.right:
+                dfs(node.right, path + [node.val], pathsum + node.val)
+                
+        if not root: return []
         self.global_ans = []
         dfs(root, [], 0)
-        return self.global_ans
-```
-```python
-class Solution:
-    def pathSum(self, root: TreeNode, s: int) -> List[List[int]]:
-        def dfs(node, slate):
-            if not node.left and not node.right:
-                if sum(s) + node.val == s:
-                    self.global_ans.append(slate + [node.val])
-                
-            if node.left:
-                dfs(node.left, slate + [node.val])
-            if node.right:
-                dfs(node.right, slate + [node.val])
-            
-        if root is None: return []
-        self.global_ans = []
-        dfs(root, [])
         return self.global_ans
 ```
