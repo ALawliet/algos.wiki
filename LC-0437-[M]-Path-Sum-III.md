@@ -10,6 +10,29 @@ Check the graph below for easy visualization.
 ![](https://s3-lc-upload.s3.amazonaws.com/users/wonderlives/image_1529701359.png)
 
 ```python
+class Solution:
+    def pathSum(self, root: TreeNode, target: int) -> int:        
+        pre_sums = defaultdict(int, {0: 1})
+        self.ans = 0
+        
+        def dfs(node, cursum):
+            if not node: return
+
+            cursum += node.val
+            self.ans += pre_sums[cursum - target]
+
+            pre_sums[cursum] += 1
+            
+            dfs(node.left, cursum)
+            dfs(node.right, cursum)
+            
+            pre_sums[cursum] -= 1
+        
+        dfs(root, 0)
+        return self.ans
+```
+
+```python
 # Definition for a binary tree node.
 # class TreeNode:
 #     def __init__(self, val=0, left=None, right=None):
