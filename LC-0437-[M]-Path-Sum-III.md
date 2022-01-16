@@ -1,3 +1,14 @@
+```
+2.1 High level walk through
+In order to optimize from the brutal force solution, we will have to think of a clear way to memorize the intermediate result. Namely in the brutal force solution, we did a lot repeated calculation. For example 1->3->5, we calculated: 1, 1+3, 1+3+5, 3, 3+5, 5.
+This is a classical 'space and time tradeoff': we can create a dictionary (named cache) which saves all the path sum (from root to current node) and their frequency.
+Again, we traverse through the tree, at each node, we can get the currPathSum (from root to current node). If within this path, there is a valid solution, then there must be a oldPathSum such that currPathSum - oldPathSum = target.
+We just need to add the frequency of the oldPathSum to the result.
+During the DFS break down, we need to -1 in cache[currPathSum], because this path is not available in later traverse.
+Check the graph below for easy visualization.
+```
+![](https://s3-lc-upload.s3.amazonaws.com/users/wonderlives/image_1529701359.png)
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
@@ -6,32 +17,33 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def pathSum(self, root, targetSum):
+    def pathSum(self, root, target):
         self.res = 0
         
-        self.cache = {}
+        # store the addend/diff of oldPathSum to its count, similar idea to 2Sum
+        self.cache = {} 
         
-        def dfs(root, curSum):
+        def dfs(root, currPathSum):
             if not root: return None
             
-            curSum += root.val
+            currPathSum += root.val
 
-            if curSum == targetSum:
+            if currPathSum == target:
                 self.res += 1
 
-            addend = curSum - targetSum # store the diff to the old path sum count, similar idea to 2Sum
-            if addend in self.cache:
-                self.res += self.cache[addend]
+            oldPathSum = currPathSum - target 
+            if oldPathSum in self.cache:
+                self.res += self.cache[oldPathSum]
 
-            if curSum in self.cache:
-                self.cache[curSum] +=1
+            if currPathSum in self.cache:
+                self.cache[currPathSum] +=1
             else:
-                self.cache[curSum] = 1
+                self.cache[currPathSum] = 1
 
-            dfs(root.left, curSum)
-            dfs(root.right, curSum)
+            dfs(root.left, currPathSum)
+            dfs(root.right, currPathSum)
 
-            self.cache[curSum] -=1 # when move to diff branch the cur path sum is longer available
+            self.cache[currPathSum] -=1 # undo
         
         dfs(root, 0)
         
