@@ -6,20 +6,34 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def pathSum(self, root: TreeNode, S: int) -> int:
-        return self.helper(root, S, [])
+    def pathSum(self, root, targetSum):
+        self.res = 0
         
-    def helper(self, node, S, path):
-        if node is None: return 0
-        path.append(node.val)
-        pathCount, pathSum = 0, 0
-        for i in reversed(path):
-            pathSum += i
-            if pathSum == S:
-                pathCount += 1
-        pathCount += self.helper(node.left, S, path)
-        pathCount += self.helper(node.right, S, path)
-        path.pop()
-        return pathCount
+        self.cache = {}
+        
+        def dfs(root, curSum):
+            if not root: return None
             
+            curSum += root.val
+
+            if curSum == targetSum:
+                self.res += 1
+
+            addend = curSum - targetSum # store the diff to the old path sum count, similar idea to 2Sum
+            if addend in self.cache:
+                self.res += self.cache[addend]
+
+            if curSum in self.cache:
+                self.cache[curSum] +=1
+            else:
+                self.cache[curSum] = 1
+
+            dfs(root.left, curSum)
+            dfs(root.right, curSum)
+
+            self.cache[curSum] -=1 # when move to diff branch the cur path sum is longer available
+        
+        dfs(root, 0)
+        
+        return self.res
 ```
