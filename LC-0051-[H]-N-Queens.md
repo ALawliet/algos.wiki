@@ -40,7 +40,7 @@ class Solution:
                     
                     dfs(r + 1)
                     
-                    # backtrack undo
+                    # undo (backtracking)
                     col.remove(c)
                     posDiag.remove(r + c)
                     negDiag.remove(r - c)
