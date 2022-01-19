@@ -26,7 +26,7 @@ class Solution:
         
         def dfs(r):
             if r == n:
-                res.append([''.join(row) for row in board])
+                res.append( [''.join(row) for row in board] )
             else:
                 for c in range(n):
                     if c in col or (r + c) in posDiag or (r - c) in negDiag:
