@@ -39,7 +39,7 @@ class Solution(object):
         """
         cache, st = {}, []
         for idx,x in enumerate(nums + nums):
-            while st and st[-1][1] < x:
+            while st and x > st[-1][1]:
                 a,b = st.pop()
                 cache[a] = x
             st.append((idx,x))
