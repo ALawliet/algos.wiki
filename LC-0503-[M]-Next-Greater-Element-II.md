@@ -44,7 +44,7 @@ class Solution(object):
                 cache[a] = x
             st.append((idx,x))
 
-        result = [-1]*len(nums)
+        result = [-1] * len(nums)
         for idx,x in enumerate(nums):
             if idx in cache:
                 result[idx] = cache[idx]
