@@ -38,13 +38,7 @@ class Solution(object):
         :rtype: List[int]
         """
         cache, st = {}, []
-        for idx,x in enumerate(nums):
-            while st and st[-1][1] < x:
-                a,b = st.pop()
-                cache[a] = x
-            st.append((idx,x))
-
-        for idx,x in enumerate(nums):
+        for idx,x in enumerate(nums + nums):
             while st and st[-1][1] < x:
                 a,b = st.pop()
                 cache[a] = x
