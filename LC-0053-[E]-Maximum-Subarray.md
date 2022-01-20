@@ -1,3 +1,4 @@
+greedy / optimized without DP, S: O(1)
 ```python
 class Solution:
     def maxSubArray(self, nums):
@@ -9,6 +10,7 @@ class Solution:
         return res 
 ```
 
+DP, S: O(n)
 ```python
 class Solution:
     def maxSubArray(self, nums: List[int]) -> int:
