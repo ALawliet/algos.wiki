@@ -1,3 +1,4 @@
+https://leetcode.com/problems/minimum-cost-for-tickets/discuss/810749/Python-by-DP-w-Visualization
 https://leetcode.com/problems/minimum-cost-for-tickets/discuss/228421/Python-solution
 
 ```python
