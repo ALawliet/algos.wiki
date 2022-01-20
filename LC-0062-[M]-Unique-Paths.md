@@ -37,5 +37,5 @@ class Solution:
         return T[0][0]
 ```
 ```
-T/S: O(num rows * num cols)
+T/S: O(n_rows * n_cols)
 ```
