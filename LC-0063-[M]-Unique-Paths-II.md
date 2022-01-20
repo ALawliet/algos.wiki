@@ -21,43 +21,45 @@ ans w/ obs:  [2,1,1]
 ```python
 class Solution:
     def uniquePathsWithObstacles(self, obstacleGrid: List[List[int]]) -> int:
-        rows = len(obstacleGrid)
-        cols = len(obstacleGrid[0])
+        n_rows = len(obstacleGrid)
+        n_cols = len(obstacleGrid[0])
         
-        T = [ [0 for c in range(cols)] for r in range(rows) ]
+        T = [ [0 for _ in range(n_cols)] for _ in range(n_rows) ]
         
         if obstacleGrid[0][0] != 1: #
             T[0][0] = 1
-        for r in range(1, rows):
+        for r in range(1, n_rows):
             if obstacleGrid[r][0] != 1: #
                 T[r][0] = T[r-1][0] #
-        for c in range(1, cols):
+        for c in range(1, n_cols):
             if obstacleGrid[0][c] != 1: #
                 T[0][c] = T[0][c-1] #
             
-        for r in range(1, rows):
-            for c in range(1, cols):
+        for r in range(1, n_rows):
+            for c in range(1, n_cols):
                 if obstacleGrid[r][c] != 1: #
                     T[r][c] = T[r][c-1] + T[r-1][c]
                 
         return T[-1][-1]
-    
-    def backwardsPadding(self, obstacleGrid: List[List[int]]) -> int:
-            rows = len(obstacleGrid)
-            cols = len(obstacleGrid[0])
+```
+```python
+class Solution:
+    def uniquePathsWithObstacles(self, obstacleGrid: List[List[int]]) -> int:
+            n_rows = len(obstacleGrid)
+            n_cols = len(obstacleGrid[0])
 
-            T = [ [0 for c in range(cols + 1)] for r in range(rows + 1) ]
+            T = [ [0 for _ in range(n_cols + 1)] for _ in range(n_rows + 1) ]
 
-            if obstacleGrid[rows-1][cols-1] != 1: #
-                T[rows-1][cols-1] = 1
+            if obstacleGrid[n_rows-1][n_cols-1] != 1: #
+                T[n_rows-1][n_cols-1] = 1
 
-            for r in range(rows - 1, -1, -1):
-                for c in range(cols - 1, -1, -1):
+            for r in range(n_rows - 1, -1, -1):
+                for c in range(n_cols - 1, -1, -1):
                     if obstacleGrid[r][c] != 1: #
                         T[r][c] += T[r+1][c] + T[r][c+1]
 
             return T[0][0]
 ```
 ```
-T/S: O(num rows * num cols)
+T/S: O(n_rows * n_cols)
 ```
