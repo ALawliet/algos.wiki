@@ -31,7 +31,8 @@ class WordDictionary:
         """
         node = self.root
         for c in word:
-            if c not in node.children: node.children[c] = TrieNode()
+            if c not in node.children:
+                node.children[c] = TrieNode()
             node = node.children[c]
         node.word = True
         
@@ -41,9 +42,12 @@ class WordDictionary:
             # recurse all the way down a path to see if we can match
             # this has to come first, for example if '.' but no c in children
             if c == '.':
-                for neighbor in node.children.values(): if self.dfs(neighbor, word[i+1:]): return True
+                for neighbor in node.children.values():
+                    if self.dfs(neighbor, word[i+1:]):
+                        return True
                 return False
-            if c not in node.children: return False
+            if c not in node.children:
+                return False
             node = node.children[c]
         return node.word
         
