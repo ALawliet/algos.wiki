@@ -22,8 +22,10 @@ class Solution:
                 T[r][c] = T[r-1][c] + T[r][c-1]
             
         return T[-1][-1]
-    
-    def backwardsPadding(self, cols: int, rows: int) -> int:
+```
+```python
+class Solution:
+    def uniquePaths(self, cols: int, rows: int) -> int:
         T = [ [0 for c in range(cols + 1)] for r in range(rows + 1) ]
 
         T[rows-1][cols-1] = 1
