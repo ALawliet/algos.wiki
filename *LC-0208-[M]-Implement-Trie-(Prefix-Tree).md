@@ -21,7 +21,8 @@ class Trie:
     def search(self, word):
         cur = self.root
         for c in word:
-            if c not in cur.children: return False
+            if c not in cur.children:
+                return False
             cur = cur.children[c]
         return cur.word
 
@@ -29,7 +30,8 @@ class Trie:
     def startsWith(self, prefix):
         cur = self.root
         for c in prefix:
-            if c not in cur.children: return False
+            if c not in cur.children:
+                return False
             cur = cur.children[c]
         return True
             
