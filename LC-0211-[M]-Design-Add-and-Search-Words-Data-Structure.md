@@ -33,6 +33,7 @@ class WordDictionary:
         for c in word:
             if c not in node.children:
                 node.children[c] = TrieNode()
+
             node = node.children[c]
         node.word = True
         
@@ -46,8 +47,10 @@ class WordDictionary:
                     if self.dfs(neighbor, word[i+1:]):
                         return True
                 return False
+
             if c not in node.children:
                 return False
+
             node = node.children[c]
         return node.word
         
