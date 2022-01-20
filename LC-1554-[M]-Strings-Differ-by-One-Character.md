@@ -9,7 +9,7 @@ class Solution:
         seens = set()
         for word in dict:
             for i, c in enumerate(word):
-			    # change 'abcd' into the form of '*bcd', 'a*cd' ...
+		# change 'abcd' into the form of '*bcd', 'a*cd' ...
                 masked_word = word[:i] + '*' + word[i+1:]
                 if masked_word in seens:
                     return True
