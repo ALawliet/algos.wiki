@@ -1,3 +1,5 @@
+https://leetcode.com/problems/house-robber/discuss/156523/From-good-to-great.-How-to-approach-most-of-DP-problems.
+
 ```
 f(0) = nums[0]
 f(1) = max(num[0], num[1])
