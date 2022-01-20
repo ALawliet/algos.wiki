@@ -1,4 +1,4 @@
-greedy / optimized without DP, S: O(1)
+greedy / optimized DP, S: O(1)
 ```python
 class Solution:
     def maxSubArray(self, nums):
