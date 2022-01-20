@@ -8,30 +8,30 @@ each cell represents the num paths to get to the end from that cell
 
 ```python
 class Solution:
-    def uniquePaths(self, cols: int, rows: int) -> int:
-        T = [ [0 for c in range(cols)] for r in range(rows) ]
+    def uniquePaths(self, n_cols: int, n_rows: int) -> int:
+        T = [ [0 for _ in range(n_cols)] for _ in range(n_rows) ]
         
         T[0][0] = 1
-        for r in range(1, rows):
+        for r in range(1, n_rows):
             T[r][0] = 1
-        for c in range(1, cols):
+        for c in range(1, n_cols):
             T[0][c] = 1
 
-        for r in range(1, rows):
-            for c in range(1, cols):
+        for r in range(1, n_rows):
+            for c in range(1, n_cols):
                 T[r][c] = T[r-1][c] + T[r][c-1]
             
         return T[-1][-1]
 ```
 ```python
 class Solution:
-    def uniquePaths(self, cols: int, rows: int) -> int:
-        T = [ [0 for c in range(cols + 1)] for r in range(rows + 1) ]
+    def uniquePaths(self, n_cols: int, n_rows: int) -> int:
+        T = [ [0 for _ in range(n_cols + 1)] for _ in range(n_rows + 1) ]
 
-        T[rows-1][cols-1] = 1
+        T[n_rows-1][n_cols-1] = 1
 
-        for r in range(rows - 1, -1, -1):
-            for c in range(cols - 1, -1, -1):
+        for r in range(n_rows - 1, -1, -1):
+            for c in range(n_cols - 1, -1, -1):
                 T[r][c] += T[r+1][c] + T[r][c+1]
 
         return T[0][0]
