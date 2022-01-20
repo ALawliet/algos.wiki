@@ -1,5 +1,8 @@
+similar to House Robber
+
 https://leetcode.com/problems/minimum-cost-for-tickets/discuss/810749/Python-by-DP-w-Visualization
 https://leetcode.com/problems/minimum-cost-for-tickets/discuss/228421/Python-solution
+https://leetcode.com/problems/minimum-cost-for-tickets/discuss/227321/Top-down-DP-Logical-Thinking
 
 ```python
 class Solution:
@@ -24,4 +27,43 @@ class Solution:
                 )
        
         return T[-1]
+```
+
+```java
+private int[] memo;
+    
+    public int mincostTickets(int[] days, int[] costs) {
+        memo = new int[days.length];
+        return mincostTickets(0, days, costs);
+    }
+    
+    private int mincostTickets(int dayIndex, int[] days, int[] costs) {
+        if (dayIndex == days.length) {
+            return 0;
+        }
+        
+        if (memo[dayIndex] != 0) {
+            return memo[dayIndex];
+        }
+        
+        // Choose a pass, update dayIndex, and accumulate totalCost
+        int totalCostDay = costs[0] + mincostTickets(getNextDayToBuy(dayIndex, days, 1), days, costs);   
+        int totalCostWeek = costs[1] + mincostTickets(getNextDayToBuy(dayIndex, days, 7), days, costs);
+        int totalCostMonth = costs[2] + mincostTickets(getNextDayToBuy(dayIndex, days, 30), days, costs);
+        
+        // Return the one with min totalCost
+        memo[dayIndex] = Math.min(totalCostMonth, Math.min(totalCostDay, totalCostWeek));
+        return memo[dayIndex];
+    }
+    
+    private int getNextDayToBuy(int dayIndex, int[] days, int duration) {
+        int endDay = days[dayIndex] + duration - 1;
+        int newDayIndex = dayIndex;
+		
+        while (newDayIndex < days.length && days[newDayIndex] <= endDay) {
+            newDayIndex++;
+        }
+        
+        return newDayIndex;
+    }
 ```
