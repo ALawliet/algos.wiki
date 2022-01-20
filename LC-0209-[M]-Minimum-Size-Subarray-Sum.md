@@ -4,11 +4,14 @@ class Solution:
         cumsum = 0
         min_len = float('inf')
         l = 0
+
         for r in range(len(nums)):
             cumsum += nums[r]
+
             while cumsum >= s:
                 min_len = min(min_len, r - l + 1)
                 cumsum -= nums[l]
                 l += 1
+
         return min_len if min_len != float('inf') else 0
 ```
