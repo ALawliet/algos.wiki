@@ -50,12 +50,12 @@ class Solution:
 
             T = [ [0 for _ in range(n_cols + 1)] for _ in range(n_rows + 1) ]
 
-            if obstacleGrid[n_rows-1][n_cols-1] != 1: #
+            if obstacleGrid[n_rows-1][n_cols-1] != 1: # prefill if not an obstacle
                 T[n_rows-1][n_cols-1] = 1
 
             for r in range(n_rows - 1, -1, -1):
                 for c in range(n_cols - 1, -1, -1):
-                    if obstacleGrid[r][c] != 1: #
+                    if obstacleGrid[r][c] != 1: # build path if not an obstacle
                         T[r][c] += T[r+1][c] + T[r][c+1]
 
             return T[0][0]
