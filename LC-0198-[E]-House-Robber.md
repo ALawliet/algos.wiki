@@ -7,6 +7,25 @@ f(i) = max(f(i-2) + nums[i], f(i-1))
 ```python
 class Solution:
     def rob(self, nums: List[int]) -> int:
+        memo = {}
+
+        def dp(i):
+            if i in memo:
+                return memo[i]
+            
+            if i < 0:
+                return 0
+            
+            choice = max(dp(i-2) + nums[i], dp(i-1))
+            memo[i] = choice
+            return choice
+            
+        return dp(len(nums)-1)
+```
+
+```python
+class Solution:
+    def rob(self, nums: List[int]) -> int:
         if not nums: return 0
         if len(nums) == 1: return nums[0]
         
