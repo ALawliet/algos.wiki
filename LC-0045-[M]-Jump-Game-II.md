@@ -40,7 +40,7 @@ start 1,2
 
 https://www.youtube.com/watch?v=dJ7sWiOoK7g&ab_channel=NeetCode
 
-BFS
+BFS O(n)
 ```python
 class Solution:
     def jump(self, nums: List[int]) -> int:
