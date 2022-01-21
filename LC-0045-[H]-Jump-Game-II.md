@@ -38,6 +38,26 @@ start 1,2
 --------------------------------------level 2
 ```
 
+https://www.youtube.com/watch?v=dJ7sWiOoK7g&ab_channel=NeetCode
+
+BFS
+```python
+class Solution:
+    def jump(self, nums: List[int]) -> int:
+        jumps = 0
+        l = r = 0
+        
+        while r < len(nums) - 1: # 2nd to last
+            farthest = 0 # level size = global max = 0 = r
+            for i in range(l, r+1):
+                farthest = max(farthest, i + nums[i]) # local max
+            l, r = r + 1, farthest # level window
+            jumps += 1
+            
+        return jumps
+            
+```
+
 ```python
 class Solution:
     def jump(self, nums: List[int]) -> int:
