@@ -11,7 +11,6 @@ class Solution:
             # base case: we used all the parens and it's even for both L and R
             if len(path) == 2*n:
                 combinations.append(path)
-                return
             else:
                 # the most ( we can have is n
                 if n_left < n:
