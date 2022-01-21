@@ -10,6 +10,6 @@ class Solution(object):
                 for i in range(len(nums)):
                     dfs(nums[i+1:], k, path + [nums[i]])
                     
-        dfs(list(range(1, n+1)), k, [])
+        dfs(range(1, n+1), k, [])
         return res
 ```
