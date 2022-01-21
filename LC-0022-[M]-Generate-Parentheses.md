@@ -7,7 +7,7 @@ non-graph DFS
 ```python
 class Solution:
     def generateParenthesis(self, n: int) -> List[str]:
-        def branch(path, n_left, n_right):
+        def branch(n_left, n_right, path):
             # base case: we used all the parens and it's even for both L and R
             if len(path) == 2*n:
                 combinations.append(path)
@@ -15,12 +15,13 @@ class Solution:
             else:
                 # the most ( we can have is n
                 if n_left < n:
-                    branch(path + '(', n_left + 1, n_right)
+                    branch(n_left + 1, n_right, path + '(')
+
                 # we can add ) to close a pair if we opened an L without an R
                 if n_left > n_right:
-                    branch(path + ')', n_left, n_right + 1)
+                    branch(n_left, n_right + 1, path + ')')
             
         combinations = []
-        branch('', 0, 0)
+        branch(0, 0, '')
         return combinations
 ```
