@@ -45,13 +45,14 @@ BFS O(n)
 class Solution:
     def jump(self, nums: List[int]) -> int:
         jumps = 0
-        l = r = 0
+        l = r = 0 # r is global max
         
         while r < len(nums) - 1: # 2nd to last
-            farthest = 0 # level size = global max = 0 = r
+            farthest = 0 # level size = r = global max, or just 0
             for i in range(l, r+1):
                 farthest = max(farthest, i + nums[i]) # local max
             l, r = r + 1, farthest # level window
+
             jumps += 1
             
         return jumps
