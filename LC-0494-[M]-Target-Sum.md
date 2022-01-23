@@ -1,6 +1,8 @@
 https://leetcode.com/problems/target-sum/discuss/455024/DP-IS-EASY!-5-Steps-to-Think-Through-DP-Questions.
 https://leetcode.com/discuss/general-discussion/458695/dynamic-programming-patterns
 
+cache the total pos ways + neg ways
+
 ```python
 class Solution:
     def findTargetSumWays(self, nums, S):
