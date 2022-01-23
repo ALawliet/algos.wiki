@@ -18,9 +18,9 @@ class Solution:
         T[0] = 1
 
         for denom in coins:
-            for i in range(1, amount + 1):
-                if denom <= i:
-                  T[i] += T[i-denom]
+            for a in range(1, amount + 1):
+                if denom <= a:
+                  T[a] += T[a-denom]
                 
         return T[-1]
 ```
