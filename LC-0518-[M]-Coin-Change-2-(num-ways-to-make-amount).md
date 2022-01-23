@@ -1,6 +1,6 @@
 * combination sum
 
-classic knapsack
+classic unbounded knapsack
 
 collect the ways as we go through the denoms
 
