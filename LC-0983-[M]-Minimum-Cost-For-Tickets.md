@@ -17,8 +17,8 @@ class Solution:
             
             dp[i] = float('inf')
             for d, c in zip([1,7,30], costs):
-                next_i = i
-                while next_i < len(days) and days[next_i] < days[i] + d: # jump to the final day we got to and only store that
+                next_i = i # jump to the next day we need to travel and only store that, skip the ones we already passed
+                while next_i < len(days) and days[next_i] < days[i] + d:
                     next_i += 1 
                 dp[i] = min(dp[i], dfs(next_i) + c)
                 
