@@ -4,8 +4,13 @@ HackerNoon 14: https://hackernoon.com/14-patterns-to-ace-any-coding-interview-qu
 
 Grokking: https://www.educative.io/courses/grokking-the-coding-interview
 
+LC list of common patterns: https://leetcode.com/discuss/career/448285/List-of-questions-sorted-by-common-patterns
+
+lee215: https://leetcode.com/discuss/general-discussion/710547/problem-set-recommended-by-lee215
+
 ## Blind 75
 https://www.teamblind.com/post/New-Year-Gift---Curated-List-of-Top-100-LeetCode-Questions-to-Save-Your-Time-OaM1orEU
+
 
 Array
 
