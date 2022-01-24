@@ -5,4 +5,5 @@
 https://www.teamblind.com/post/Companies-to-use-for-interview-practice-RVRBUiww
 https://www.teamblind.com/post/How-would-you-rank-these-companies-in-terms-of-hiring-bar-XMtRg712
 https://www.teamblind.com/post/Ranking-the-SWE-Technical-Bars-of-Tech-Companies-oJ1hDQDH
+https://www.teamblind.com/post/FINAL-ULTIMATE-SWE-Company-Tier-List-Dwf5QFdw
 
