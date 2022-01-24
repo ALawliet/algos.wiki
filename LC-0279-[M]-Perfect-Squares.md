@@ -6,7 +6,7 @@ class Solution:
         dp = [n] * (n + 1)
         dp[0] = 0
 
-        squares = [x**2 for x in range(0, n) if x**2<=n]
+        squares = [x**2 for x in range(0, n) if x**2 <= n] # passes TLE
 
         for target in range(1, n + 1):
             dp[target] = target
