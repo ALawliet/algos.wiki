@@ -35,7 +35,7 @@ class Solution:
                 return 0
             
             res = dfs(i+1)
-            if (i + 1 < len(s) and (s[i] == '1' or s[i] == '2' and s[i+1] in '0123456')): # int(s[i]+s[i+1]) <= 26)
+            if (i + 1 < len(s) and (s[i] == '1' or s[i] == '2' and s[i+1] in '0123456')): # int(s[i] + s[i+1]) <= 26)
                 res += dfs(i + 2)
             dp[i] = res
             return res
