@@ -3,4 +3,6 @@
 - N: varies by team, usually no LC but they can
 
 https://www.teamblind.com/post/Companies-to-use-for-interview-practice-RVRBUiww
+https://www.teamblind.com/post/How-would-you-rank-these-companies-in-terms-of-hiring-bar-XMtRg712
+https://www.teamblind.com/post/Ranking-the-SWE-Technical-Bars-of-Tech-Companies-oJ1hDQDH
 
