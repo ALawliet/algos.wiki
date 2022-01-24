@@ -1,3 +1,7 @@
+similar to product of array except self trick
+
+we need to track the min too because multiplying opposite signs makes it smaller
+
 ```python
 class Solution:
     def maxProduct(self, nums: List[int]) -> int:
