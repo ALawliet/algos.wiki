@@ -1,4 +1,4 @@
-Bellman-Ford for shortest path with (+)/- weights given k stops
+Bellman-Ford solves shortest path with (+)/- weights given k stops
 
 ```python
 class Solution:
