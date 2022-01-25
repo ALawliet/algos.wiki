@@ -1,5 +1,7 @@
 same idea as house robber
 
+we can simplify the problem by storing number counts then it reduces to house robber where instead of checking adjacent we check -1 
+
 ```python
 class Solution:
     def deleteAndEarn(self, nums: List[int]) -> int:
