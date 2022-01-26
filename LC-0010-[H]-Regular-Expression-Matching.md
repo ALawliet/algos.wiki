@@ -1,4 +1,4 @@
-i think the recursive solution is a little easier to understand, tricking part is the base case, index out of bounds
+i think the recursive solution is a little easier to understand, tricky part is base case and to get the indexes and edge cases right
 
 ```
 think in edge cases:
