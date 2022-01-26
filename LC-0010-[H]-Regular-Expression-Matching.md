@@ -54,7 +54,6 @@ class Solution(object):
         
         return dfs(0, 0)
 ```
-```
 
 ```python
 class Solution(object):
