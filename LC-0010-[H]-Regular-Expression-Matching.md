@@ -30,6 +30,70 @@ a
 x
 ```
 
+```python
+```python
+class Solution(object):
+    def isMatch(self, s, p):
+        
+        @lru_cache()
+        def dfs(i, j):
+            if i >= len(s) and j >= len(p):
+                return True
+            if j >= len(p):
+                return False
+            
+            match = i < len(s) and (s[i] == p[j] or p[j] == '.')
+            
+            if (j + 1) < len(p) and p[j + 1] == '*':
+                # don't use * or use *
+                return dfs(i, j + 2) or (match and dfs(i + 1, j))
+            
+            if match:
+                return dfs(i + 1, j + 1)
+            
+            return False
+        
+        return dfs(0, 0)
+```
+```
+
+```python
+class Solution(object):
+    def isMatch(self, s, p):
+        # i points str, j points pattern
+        
+        cache = {}
+        def dfs(i, j):
+            if (i, j) in cache:
+                return cache[(i, j)]
+            
+            # reached end at same time
+            if i >= len(s) and j >= len(p):
+                return True
+            
+            # ran out of the pattern before finishing str
+            if j >= len(p):
+                return False
+            
+            match = i < len(s) and (s[i] == p[j] or p[j] == '.')
+            
+            # check * first, it takes precedence 
+            if (j + 1) < len(p) and p[j + 1] == '*':
+                # don't use * or use *
+                # double jump horizontal or jump vertical
+                cache[(i,j)] = dfs(i, j + 2) or (match and dfs(i + 1, j))
+                return cache[(i,j)]
+            
+            if match:
+                # jump diagonal
+                cache[(i,j)] = dfs(i + 1, j + 1)
+                return cache[(i,j)]
+            
+            cache[(i,j)] = False
+            return False
+        
+        return dfs(0, 0)
+```
 
 ```python
 cache = {}
