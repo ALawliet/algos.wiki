@@ -4,14 +4,14 @@ think in edge cases:
 match = s[i] == p[j] or p[j] == '.'
 
 if there is a *:
-  don't use it => dfs(i, j+1)
-  or use it => match and dfs(i+1, j)
+  don't use it (iterate pattern) => dfs(i, j+2)
+  or use it (iterate str) => match and dfs(i+1, j)
 
-if there is a match:
-  take diag => dfs(i+1, j+1)
+else if there is a match:
+  (iterate both) => dfs(i+1, j+1)
   
+else no match:
 return False
-  
 ```
 
 ```
