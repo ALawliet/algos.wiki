@@ -12,10 +12,10 @@ class Solution:
             
             res = 1
             res = max(res, 
-                      1 + dfs(r + 1, c, matrix[r][c]), 
-                      1 + dfs(r - 1, c, matrix[r][c]), 
-                      1 + dfs(r, c + 1, matrix[r][c]), 
-                      1 + dfs(r, c - 1, matrix[r][c])
+                      1 + dfs(r+1, c, matrix[r][c]), 
+                      1 + dfs(r-1, c, matrix[r][c]), 
+                      1 + dfs(r, c+1, matrix[r][c]), 
+                      1 + dfs(r, c-1, matrix[r][c])
                      )
             
             dp[(r, c)] = res
