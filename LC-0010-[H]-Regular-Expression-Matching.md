@@ -59,6 +59,7 @@ def isMatch(self, s, p):
     return dp[-1][-1]
 ```
 
+i think the easiest solutions to understand are below because they are use the -2 index
 ```python
 class Solution(object):
     def isMatch(self, s, p):
