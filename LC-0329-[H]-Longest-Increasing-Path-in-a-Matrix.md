@@ -1,3 +1,5 @@
+even though it's brute force we end up reusing previous cells that we stored so it's still pretty efficient
+
 ```python
 class Solution:
     def longestIncreasingPath(self, matrix: List[List[int]]) -> int:
