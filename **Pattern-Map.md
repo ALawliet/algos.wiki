@@ -1,3 +1,7 @@
+edge cases
+- check values or pointers for 0 and n-1 and n
+- try to initialize/assume any values that you can for base cases
+
 DP
 - min, max, optimize, longest, shortest, subsequence
 - if it's 2 strings put them on an xy grid
