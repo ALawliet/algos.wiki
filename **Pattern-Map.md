@@ -19,6 +19,7 @@ Prefix Sums
 - subarrays
 - products with two pointers from both ends
 - squares
+- random pick problems
 
 Binary Search
 - if it's sorted
