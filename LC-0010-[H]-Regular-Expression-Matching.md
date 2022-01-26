@@ -31,7 +31,6 @@ x
 ```
 
 ```python
-```python
 class Solution(object):
     def isMatch(self, s, p):
         
