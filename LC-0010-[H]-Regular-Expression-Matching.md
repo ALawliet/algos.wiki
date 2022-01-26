@@ -15,11 +15,14 @@ return False
 ```
 
 ```
-T[i-1][j-1] if str[i] == pattern[j] || pattern[j] == '.' # take diag
+(check for a match)
+T[i-1][j-1] if str[i] == pattern[j] or pattern[j] == '.' # take diag
 ---
+(check for a *, use it or don't use it)
 T[i][j-2] if pattern[j] == '*' # try without this char so take 2 back
-|| T[i-1][j] if str[i] == pattern[j-1] || pattern[j-1] == '.' # if that fails then check 1 back and take 1 up if they match
+OR T[i-1][j] if str[i] == pattern[j-1] or pattern[j-1] == '.' # if that fails then check 1 pattern back and take 1 str up if they match
 ---
+(no match and no *)
 False
 ```
 ```
