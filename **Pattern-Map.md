@@ -1,6 +1,7 @@
 DP
 - min, max, optimize, longest, shortest, subsequence
 - if it's 2 strings put them on an xy grid
+- giving it extra room +1 row/col helps with out of bounds cases
 - 0/1 knapsack, unbounded (unlimited picks) knapsack
 - problems where you can intuitively draw a decision tree and have a list of choices where you gotta go through a bunch of choices but there end up being repeated subproblems that can be cached
 - come up with the recursive relation first
