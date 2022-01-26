@@ -1,0 +1,22 @@
+DP
+- min, max, optimize, longest, shortest, subsequence
+- if it's 2 strings put them on an xy grid
+- 0/1 knapsack, unbounded (unlimited picks) knapsack
+- problems where you can intuitively draw a decision tree and have a list of choices where you gotta go through a bunch of choices but there end up being repeated subproblems that can be cached
+- come up with the recursive relation first
+
+Hashmap
+- a subsequence is an ordering that has skips, not contiguous, so it's helpful to store the last position for lookup usually
+- more obvious: char to count, char to index
+- more obscure: subseq to index, (r,c) coordinates, num - diff
+
+Binary Search
+- if it's sorted
+
+Sliding Window
+- min substring
+- some use deque like sliding window max
+
+DLL
+- LRU cache
+
