@@ -7,8 +7,8 @@ else:
   eliminate (take vertical or vertical vertical)
   if there is a .:
     propagate (take horizontal)
-
 ```
+
 T[i-1][j-1] if str[i] == pattern[j] || pattern[j] == '.' # take diag
 ---
 T[i][j-2] if pattern[j] == '*' # try without this char so take 2 back
