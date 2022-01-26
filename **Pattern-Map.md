@@ -15,6 +15,11 @@ Hashmap
 - more obvious: char to count, char to index
 - more obscure: subseq to index, (r,c) coordinates, num - diff
 
+Prefix Sums
+- subarrays
+- products with two pointers from both ends
+- squares
+
 Binary Search
 - if it's sorted
 
