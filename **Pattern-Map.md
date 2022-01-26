@@ -5,6 +5,10 @@ DP
 - problems where you can intuitively draw a decision tree and have a list of choices where you gotta go through a bunch of choices but there end up being repeated subproblems that can be cached
 - come up with the recursive relation first
 
+Backtracking
+- if, else, for, recursion format usually
+- subsets, combinations
+
 Hashmap
 - a subsequence is an ordering that has skips, not contiguous, so it's helpful to store the last position for lookup usually
 - more obvious: char to count, char to index
