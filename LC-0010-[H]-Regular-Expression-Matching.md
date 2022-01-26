@@ -1,12 +1,17 @@
 ```
 think in edge cases:
 
+match = s[i] == p[j] or p[j] == '.'
+
 if there is a *:
-  take diag
-else:
-  eliminate (take vertical or vertical vertical)
-  if there is a .:
-    propagate (take horizontal)
+  don't use it => dfs(i, j+1)
+  or use it => match and dfs(i+1, j)
+
+if there is a match:
+  take diag => dfs(i+1, j+1)
+  
+return False
+  
 ```
 
 ```
