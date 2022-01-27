@@ -1,3 +1,4 @@
+TLE but clearest idea
 ```python
 class Solution:
     def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:
@@ -28,6 +29,8 @@ class Solution:
     
         return backtrack(0, k, 0)
 ```
+
+TLE
 ```python
 def canPartitionKSubsets(self, A, k):
         if len(A) < k:
@@ -40,15 +43,20 @@ def canPartitionKSubsets(self, A, k):
 
         def dfs(pos):
             if pos == len(A): return True
+
             for i in range(k):
                 if target[i] >= A[pos]:
+
                     target[i] -= A[pos]
                     if dfs(pos + 1):
                         return True
                     target[i] += A[pos]
+
             return False
         return dfs(0)
 ```
+
+pass
 ```python
 def canPartitionKSubsets(self, nums, k):
         sums = [0]*k
@@ -59,11 +67,13 @@ def canPartitionKSubsets(self, nums, k):
         def walk(i):
             if i == l:
                 return len(set(sums)) == 1
+
             for j in range(k):
                 sums[j] += nums[i]
                 if sums[j] <= subsum and walk(i+1):
                     return True
                 sums[j] -= nums[i]
+
                 if sums[j] == 0:
                     break
             return False        
