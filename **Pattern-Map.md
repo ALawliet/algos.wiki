@@ -17,8 +17,8 @@ Backtracking
 
 Hashmap
 - a subsequence is an ordering that has skips, not contiguous, so it's helpful to store the last position for lookup usually
-- more obvious: char to count, char to index
-- more obscure: subseq to index, (r,c) coordinates, num - diff
+- more obvious: char to count, char to index, (r,c) coordinates,
+- more obscure: subseq to index, num - diff, prefixsum - k, prefixsum % k
 
 Prefix Sums
 - subarrays
