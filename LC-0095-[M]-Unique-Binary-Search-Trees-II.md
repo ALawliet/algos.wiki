@@ -11,15 +11,15 @@ this is just postorder + double nested for loop template you memorize to generat
 #         self.right = right
 class Solution:
     def generateTrees(self, n: int) -> List[TreeNode]:
-        def helper(start, end):
+        def dfs(start, end):
             if start > end:
                 return [None]
 
             res = []
 
             for i in range(start, end + 1):
-                left_subtrees = helper(start, i - 1) # (i - 1) - 0 + 1
-                right_subtrees = helper(i + 1, end) # (n) - i + 1
+                left_subtrees = dfs(start, i - 1) # (i - 1) - 0 + 1
+                right_subtrees = dfs(i + 1, end) # (n) - i + 1
 
                 for left_subtree in left_subtrees:
                     for right_subtree in right_subtrees:
@@ -30,5 +30,5 @@ class Solution:
 
             return res
         
-        return helper(1, n) if n else []
+        return dfs(1, n) if n else []
 ```
