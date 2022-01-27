@@ -1,4 +1,4 @@
-TLE but clearest idea
+pass
 ```python
 class Solution:
     def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:
@@ -25,6 +25,9 @@ class Solution:
                 if backtrack(j + 1, k, subsetSum + nums[j]):
                     return True
                 used[j] = False
+
+                if subsetSum == 0:
+                    break
             return False
     
         return backtrack(0, k, 0)
