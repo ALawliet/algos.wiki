@@ -1,8 +1,20 @@
+```python
+if sums[j] == 0:
+    break
+```
+```
+This sentence is pure magic. Decrease the time from 2300ms to 30 ms!
+Without this sentence, we are actually making each bucket unique.
+However, it doesn't make sense because all buckets have the same size and they are the same.
+If a single number couldn't fit into one bucket, it is a waste of time to put it into the other bucket.
+adamzjk also mentioned the reason and it helps.
+```
+
 pass
 ```python
 class Solution:
     def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:
-        # optimization
+        # TLE optimization
         if sum(nums) % k:
             return False
         nums.sort(reverse=True)
@@ -26,6 +38,7 @@ class Solution:
                     return True
                 used[j] = False
 
+                # TLE optimization
                 if subsetSum == 0:
                     break
             return False
