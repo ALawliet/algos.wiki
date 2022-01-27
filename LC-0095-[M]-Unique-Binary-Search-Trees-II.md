@@ -1,4 +1,4 @@
-this is just postorder + double nested for loop template that you need to memorize to generate combinations of trees
+this is just postorder + double nested for loop template that you need to memorize to generate combinations of BSTs
 
 ![](https://leetcode.com/problems/unique-binary-search-trees-ii/Figures/96_BST.png)
 
