@@ -36,3 +36,7 @@ Sliding Window
 
 Trees
 - know how to generate BST combinations from an array of numbers (DFS with LR subtree nested for loop)
+
+Reduction
+- if you need to do it with 2 or 3, how would do it with 1 first? then expand it out to build the full answer
+- e.g. 3sum, max sum of 3 non-overlapping subarrays
