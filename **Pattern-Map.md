@@ -34,4 +34,4 @@ Sliding Window
 - some use deque like sliding window max
 
 Trees
-- know how to generate BST combinations (DFS with LR subtree nested for loop)
+- know how to generate BST combinations from an array of numbers (DFS with LR subtree nested for loop)
