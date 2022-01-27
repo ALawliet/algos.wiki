@@ -39,14 +39,14 @@ class Solution:
             if subsetSum == target:
                 return backtrack(0, k - 1, 0)
             
-            for j in range(i, len(nums)):
-                if used[j] or subsetSum + nums[j] > target:
+            for i in range(start, len(nums)):
+                if used[i] or subsetSum + nums[i] > target:
                     continue
                     
-                used[j] = True
-                if backtrack(j + 1, k, subsetSum + nums[j]):
+                used[i] = True
+                if backtrack(i + 1, k, subsetSum + nums[i]):
                     return True
-                used[j] = False
+                used[i] = False
 
                 # TLE optimization
                 if subsetSum == 0:
