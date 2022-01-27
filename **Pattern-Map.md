@@ -27,7 +27,7 @@ Prefix Sums
 - random pick problems
 
 Binary Search
-- if it's sorted
+- if it's sorted and you need to find a value
 
 Sliding Window
 - min substring
