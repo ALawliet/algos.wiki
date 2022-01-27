@@ -1,3 +1,10 @@
+```
+The time complexity of the 2nd solution is actually O(2^ (k*n)), because if we have K trees stacked on top of each other, the new height of the tree is K * n.
+```
+```
+I think that the worst time complexitiy is O(k*2^n). Because for each bucket, we have to check whether one specific subset of the nums array can be put into it. But as we have visited some of the numbers, and doing some optimization, like sorting the array or pruning, the time complexitiy will be much smaller than the worst case. Maybe we can get the average time complexity using the amortized analysis, but I have no idea.
+```
+
 ```python
 if sums[j] == 0:
     break
