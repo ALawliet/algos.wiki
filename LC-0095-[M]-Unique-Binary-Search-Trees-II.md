@@ -1,5 +1,7 @@
 ![](https://leetcode.com/problems/unique-binary-search-trees-ii/Figures/96_BST.png)
 
+this is just postorder + double nested for loop template you memorize to generate combinations of trees
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
