@@ -21,7 +21,7 @@ class Solution:
                 for a in dp(i, sign-1): # left side
                     for b in dp(sign+1, j): # right side
                         res = a * b if s[sign] == '*' else a + b
-                        if res <= 1000: # TLE optimization throw away too big values to reduce left/right sides to a manageble count
+                        if res <= 1000: # TLE optimization using constraint throw away too big values to reduce left/right sides to a manageable count
                             cand.add(res)
             
             return cand
