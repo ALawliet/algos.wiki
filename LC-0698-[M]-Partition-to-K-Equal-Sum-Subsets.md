@@ -2,9 +2,10 @@ TLE but clearest idea
 ```python
 class Solution:
     def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:
-        # if sum(nums) % k:
-        #     return False
-        # nums.sort(reverse=True)
+        # optimization
+        if sum(nums) % k:
+            return False
+        nums.sort(reverse=True)
         
         target = sum(nums) / k
         used = [False] * len(nums)
