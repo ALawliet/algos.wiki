@@ -1,9 +1,12 @@
-```python
-'''
+this problem is similar to the idea of Unique Binary Search Trees where you basically try all the roots to split them between a left and right side in this case to calculate the expressions
+
+```
 number of state * time complexity for each of dp function
 
 m^2 (recursion) * m (sign operators) * k^2 (correct answer in range of 1000)
-'''
+```
+
+```python
 class Solution:
     def scoreOfStudents(self, s: str, answers: List[int]) -> int:
         @lru_cache(None)
