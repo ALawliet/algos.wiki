@@ -2,6 +2,12 @@
 O(n^2) because if we had the numbers 1 2 3 4 5
 we much consider each as the root node
 ```
+```
+numTree[4] = numTree[0] * numTree[3] +
+             numTree[1] * numTree[2] +
+             numTree[2] * numTree[1] +
+             numTree[3] * numTree[1]
+```
 idea is to count at the root combinations = numTrees(number in left) * numTrees(number in right)
 
 so it's a bottom-up solution so post-order/DP
