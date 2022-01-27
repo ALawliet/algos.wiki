@@ -10,7 +10,6 @@ class Solution:
         target = sum(nums) / k
         used = [False] * len(nums)
         
-        # @lru_cache()
         def backtrack(i, k, subsetSum):
             # print(i,k,subsetSum)
             if k == 0:
