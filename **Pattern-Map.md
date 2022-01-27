@@ -13,7 +13,7 @@ DP
 Backtracking
 - if, else, for, recursion format usually
 - subsets, combinations
-- backtracking is just dfs but where you change state -> call recursion on that path with the changed state -> undo state for the next path to explore, the state can be kept as a variable or object that you change like an array that is mutated and undone or a fresh copy passed into the recursive call
+- backtracking is just DFS but where you change state -> call recursion on that path with the changed state -> undo state for the next path to explore, the state can be kept as a variable or object that you change like an array that is mutated and undone or a fresh copy passed into the recursive call
 
 Hashmap
 - a subsequence is an ordering that has skips, not contiguous, so it's helpful to store the last position for lookup usually
@@ -32,3 +32,6 @@ Binary Search
 Sliding Window
 - min substring
 - some use deque like sliding window max
+
+Trees
+- know how to generate BST combinations (DFS with LR subtree nested for loop)
