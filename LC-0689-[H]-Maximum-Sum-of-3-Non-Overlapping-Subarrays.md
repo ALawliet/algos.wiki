@@ -6,7 +6,7 @@ how to find the max of 2 subarray? => max of 1 subarray + value of 2 subarray > 
 
 so take 1 subarray, then build it it to 2, then to 3.
 
-for each, keep the best indexes, the max total sums for each set of windows, and the current sum for that one window
+for each, keep the best indexes, the max total sums for each set of consecutive windows, and the current sum for that one window
 
 hardest part is getting the indexes straight
 
