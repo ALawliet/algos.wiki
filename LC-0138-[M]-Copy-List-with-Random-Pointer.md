@@ -16,7 +16,7 @@ class Solution:
     def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
         if not head: return head
 
-        # make a ' copy next to each
+        # 1) make a ' copy next to each original
         c = head
         while c:
             next = c.next # temp
@@ -24,22 +24,24 @@ class Solution:
             c.next.next = next
             c = next
         
-        # assign the random pointers for the copies using the original
+        # 2) assign the random pointers for the copies using the originals
         c = head
         while c:
             if c.random:
                 c.next.random = c.random.next
             c = c.next.next
             
+        # 3) split off the copy
+
         # c = head
         copyHead = head.next
-        copy = copyHead
-        while copy.next:
+        _c = copyHead
+        while _c.next: # we're starting at the 2nd and want to go 1 past the last so check .next
             # c.next = c.next.next
             # c = c.next
             
-            copy.next = copy.next.next
-            copy = copy.next
+            _c.next = copy.next.next
+            _c = _c.next
         # c.next = c.next.next
         
         return copyHead
