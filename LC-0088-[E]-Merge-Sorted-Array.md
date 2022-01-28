@@ -3,6 +3,10 @@
 
 ---
 
+guarantees there is enough space in A for B and they are sorted
+
+we don't want to make a copy for space O(m+n), we want in-place space O(1)
+
 ```python
 class Solution:
     def merge(self, A: List[int], m: int, B: List[int], n: int) -> None:
