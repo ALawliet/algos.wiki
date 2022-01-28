@@ -1,11 +1,11 @@
 - combine the lengths and do it backwards to save space
-- if one is done early, copy it over into the longer one
+- if one is done early, copy that shorter one over into the longer one
 
 ---
 
 ```python
 class Solution:
-    def merge(self, A: List[int], m: int, B: List[int], n: int) -> None:
+    def merge(self, A: List[int], a: int, B: List[int], b: int) -> None:
         """
         Do not return anything, modify nums1 in-place instead.
         """
