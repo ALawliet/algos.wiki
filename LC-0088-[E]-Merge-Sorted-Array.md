@@ -58,7 +58,7 @@ class Solution:
                 del nums1[-n:]
 ```
 
-```python
+```java
 public void merge(int[] nums1, int m, int[] nums2, int n) {
     //make a new array to get the answer
     int[] result = new int[m + n];
