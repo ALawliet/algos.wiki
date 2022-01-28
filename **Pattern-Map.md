@@ -43,3 +43,7 @@ Reduction
 
 Graph
 - Dijkstra and Bellman-Ford both solve single weighted shortest path, but Dijkstra can only handle + weights whereas B-F can also handle - weights
+
+Parentheses
+- probably use a stack to solve the problem
+- unless it's parsing () in a calculator, then use recursion
