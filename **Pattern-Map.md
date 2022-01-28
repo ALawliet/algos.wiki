@@ -49,3 +49,6 @@ Graph
 Parentheses
 - probably use a stack to solve the problem
 - unless it's parsing () in a calculator, then use recursion
+
+Stacks
+- sometimes you want to push the index instead of the value
