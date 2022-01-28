@@ -1,6 +1,8 @@
 constraint: p and q do not always exist
 
-trick is regular LCA postorder but to also store the count of p or q so return [root, count of p or q so far]
+you could just check p and q exist first (1st pass), then call the regular LCA (2nd pass), but how can we do it in just 1 pass first time?
+
+trick is to also store the count of p or q so return [root, count of p or q so far] while doing the regular LCA postorder
 
 if it is 2, both p and q are found. if less than 2, one or both were missing.
 
