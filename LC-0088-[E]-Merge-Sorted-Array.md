@@ -13,18 +13,20 @@ class Solution:
         """
         Do not return anything, modify nums1 in-place instead.
         """
-        while m and n:
-            end = m + n - 1
-            if A[m-1] >= B[n-1]:
-                A[end] = A[m-1]
-                m -= 1
+        a = m
+        b = n
+        while a and b:
+            end = a + b - 1
+            if A[a-1] >= B[b-1]:
+                A[end] = A[a-1]
+                a -= 1
             else:
-                A[end] = B[n-1]
-                n -= 1
+                A[end] = B[b-1]
+                b -= 1
 
         # if B is larger so B gets exhausted first it is ok and we are done
         # A is large so A gets exhausted first, B remains, so we need to copy remaining B into A
-        A[:n] = B[:n]
+        A[:b] = B[:b]
 ```
 
 ```python
