@@ -1,3 +1,7 @@
+```
+A matrix is Toeplitz if every diagonal from top-left to bottom-right has the same elements.
+```
+
 ```python
 class Solution:
     def isToeplitzMatrix(self, matrix: List[List[int]]) -> bool:
