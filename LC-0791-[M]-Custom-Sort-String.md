@@ -9,7 +9,7 @@ class Solution:
             if c in counter:
                 freq = counter[c]
                 res += c*freq
-                counter.pop(c) # del counter[c]
+                counter.pop(c) # del counter[c] # weird step where you remove it completely on first encounter
                 
         for c, freq in counter.items():
             res += c*freq
