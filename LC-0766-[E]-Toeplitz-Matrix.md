@@ -10,8 +10,7 @@ class Solution:
         
         for r in range(n_rows):
             for c in range(n_cols):
-                nr = r + 1
-                nc = c + 1
+                nr, nc = r + 1, c + 1 # next diag
                 if 0 <= nr < n_rows and 0 <= nc < n_cols:
                     if matrix[nr][nc] != matrix[r][c]:
                         return False
