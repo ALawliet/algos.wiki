@@ -22,6 +22,6 @@ class Solution:
                 prevEnd = end # update earliest end time
             else:
                 res += 1
-                prevEnd = min(end, prevEnd) # remove the one that ends first
+                prevEnd = min(end, prevEnd) # pick the one that ends first (greedy)
         return res
 ```
