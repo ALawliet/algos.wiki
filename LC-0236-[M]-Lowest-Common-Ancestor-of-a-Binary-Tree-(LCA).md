@@ -10,12 +10,16 @@ https://www.youtube.com/watch?v=py3R23aAPCA&t=607s&ab_channel=BackToBackSWE
 class Solution:
     def lowestCommonAncestor(self, x, p, q):
         if not x: return None
+        
+        # node is p or q so descendant of itself
+        if x == p or x == q:
+            return x
 
         L = self.lowestCommonAncestor(x.left, p,q)
         R = self.lowestCommonAncestor(x.right, p,q)
 
         # x is the ancestor node we are checking and now has info about L and R subtree descendants
-        if x in (p,q) or (L and R): # node (is p or q so descendant of itself) or (has both p and q as descendants)
+        if L and R: # node has both p and q as descendants
             return x
         else: # only one or the other subtree has
             return L or R
