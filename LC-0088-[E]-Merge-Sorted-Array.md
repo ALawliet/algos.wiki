@@ -3,9 +3,9 @@
 
 ---
 
-guarantees there is enough space in A for B and they are sorted, and empty space is at the end of A
+guarantees there is enough space in A for B and they are sorted, and empty space is at the end of A, so we merge in reverse
 
-we don't want to make a copy for space O(m+n), we want in-place space O(1)
+we don't want to make a copy for space: O(m+n), we want in-place constant space: O(1)
 
 ```python
 class Solution:
