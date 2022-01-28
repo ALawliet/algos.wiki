@@ -24,6 +24,7 @@ class Solution:
             c.next.next = next
             c = next
         
+        # assign the random pointers for the copies using the original
         c = head
         while c:
             if c.random:
