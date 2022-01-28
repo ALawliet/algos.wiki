@@ -17,7 +17,7 @@ class Solution:
                 res += c*freq
                 counter.pop(c) # del counter[c] # weird step where you remove it completely on first encounter
                 
-        # then it's in order so we can just dump the rest
+        # then it's in already ordered above so we can just dump the remaining
         for c, freq in counter.items():
             res += c*freq
         # print(res)
