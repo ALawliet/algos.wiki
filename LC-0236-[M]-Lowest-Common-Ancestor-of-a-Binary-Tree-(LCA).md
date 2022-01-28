@@ -14,9 +14,10 @@ class Solution:
         L = self.lowestCommonAncestor(x.left, p,q)
         R = self.lowestCommonAncestor(x.right, p,q)
 
-        if x in (p,q) or (L and R):
+        # x is the ancestor node we are checking and now has info about L and R subtree descendants
+        if x in (p,q) or (L and R): # node (is p or q so descendant of itself) or (has both p and q as descendants)
             return x
-        else:
+        else: # only one or the other subtree has
             return L or R
 ```
 
