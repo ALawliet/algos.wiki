@@ -6,6 +6,8 @@ https://www.youtube.com/watch?v=py3R23aAPCA&t=607s&ab_channel=BackToBackSWE
 
 `(x == p or x == q) => return x` because the LCA of a node is the node itself
 
+constraint: p and q always exist
+
 ```python
 class Solution:
     def lowestCommonAncestor(self, x, p, q):
