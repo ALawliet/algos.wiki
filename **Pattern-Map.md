@@ -41,7 +41,7 @@ Trees
 
 Reduction
 - if you need to do it with 2 or 3, how would do it with 1 first? then expand it out to build the full answer
-- e.g. 3sum, max sum of 3 non-overlapping subarrays
+- e.g. 3sum, 4sum, max sum of 3 non-overlapping subarrays
 
 Graph
 - Dijkstra and Bellman-Ford both solve single weighted shortest path, but Dijkstra can only handle + weights whereas B-F can also handle - weights
