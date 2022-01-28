@@ -60,3 +60,7 @@ Intervals
 - try sorting, usually by the start time
 - try taking min end times
 - do a case analysis
+
+One-off Unique Memorization
+- next permutation
+- copy random pointer
