@@ -10,12 +10,14 @@ class Solution:
         # print(counter)
         res = []
         
+        # match he order first
         for c in order:
             if c in counter:
                 freq = counter[c]
                 res += c*freq
                 counter.pop(c) # del counter[c] # weird step where you remove it completely on first encounter
                 
+        # then it's in order so we can just dump the rest
         for c, freq in counter.items():
             res += c*freq
         # print(res)
