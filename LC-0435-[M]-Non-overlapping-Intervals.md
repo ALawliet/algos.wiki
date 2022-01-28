@@ -1,5 +1,9 @@
 https://www.youtube.com/watch?v=nONCGxWoUfM
 
+```
+time: O(nlogn)
+```
+
 ```python
 class Solution:
     def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:
@@ -12,6 +16,6 @@ class Solution:
                 prevEnd = end
             else:
                 res += 1
-                prevEnd = min(end, prevEnd)
+                prevEnd = min(end, prevEnd) # remove the one that ends first
         return res
 ```
