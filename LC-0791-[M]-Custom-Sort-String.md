@@ -10,7 +10,7 @@ class Solution:
         # print(counter)
         res = []
         
-        # match he order first
+        # match the order first
         for c in order:
             if c in counter:
                 freq = counter[c]
