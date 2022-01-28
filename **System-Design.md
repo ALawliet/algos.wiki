@@ -1,11 +1,24 @@
 https://leetcode.com/discuss/career/229177/my-system-design-template
 
+https://www.youtube.com/c/SystemDesignInterview
+https://www.youtube.com/c/codeKarle
+https://www.youtube.com/c/GauravSensei
+https://www.youtube.com/nctv
+
+https://github.com/keyvanakbary/learning-notes/blob/master/books/designing-data-intensive-applications.md
+
+https://github.com/donnemartin/system-design-primer
+
 ## Resources
-L5:
+YouTube + 
+
+L4 or L5:
 - Grokking 1
+- DDIA (notes)
+- Alex Xu
 
 L6:
-- DDIA
+- DDIA (read it)
 - Donne Martin
 - Grokking 2
 
