@@ -45,6 +45,7 @@ Reduction
 
 Graph
 - Dijkstra and Bellman-Ford both solve single weighted shortest path, but Dijkstra can only handle + weights whereas B-F can also handle - weights
+- sometimes it's helpful to BFS backwards from source <- target instead of source -> target
 
 Parentheses
 - probably use a stack to solve the problem
