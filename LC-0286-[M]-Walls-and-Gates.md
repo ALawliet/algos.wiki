@@ -3,6 +3,8 @@ start from gates 0, use traversal to fill nearby rooms with distances if not OOB
 - `rooms[nr][nc] == 2147483647` # is empty INF
 - `not rooms[nr][nc] == -1 and rooms[nr][nc] == 2147483647` # is not -1 (wall) and is empty
 
+we want to fill the EMPTY rooms, so start BFS from each GATEs
+
 ```python
 GATE = 0
 DIRS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
