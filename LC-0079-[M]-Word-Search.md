@@ -14,7 +14,7 @@ class Solution:
         n_cols = len(board[0])
         
         def dfs(board, r, c, word):
-            if len(word) == 0: # all the characters are checked
+            if len(word) == 0: # all the characters are checked so found the word
                 return True
             
             # out of bounds or no match, stop exploring this path
@@ -22,9 +22,9 @@ class Solution:
                 return False
             
             tmp = board[r][c]  # first character is found, check the remaining part
-            board[r][c] = "#"  # avoid visit agian 
+            board[r][c] = '!'  # avoid visit agian 
             # check whether can find "word" along one direction
-            res = any([
+            res = any([ # 'or each dir
                 dfs(board, r+1, c, word[1:]),
                 dfs(board, r-1, c, word[1:]),
                 dfs(board, r, c+1, word[1:]),
