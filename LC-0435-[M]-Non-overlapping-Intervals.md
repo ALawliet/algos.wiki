@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=nONCGxWoUfM
+
 ```python
 class Solution:
     def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:
