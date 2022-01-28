@@ -5,19 +5,17 @@
 
 ```python
 class Solution:
-    def merge(self, A: List[int], a: int, B: List[int], b: int) -> None:
+    def merge(self, A: List[int], m: int, B: List[int], n: int) -> None:
         """
         Do not return anything, modify nums1 in-place instead.
         """
-        while a > 0 and b > 0:
-            c = a + b - 1
-            if A[a-1] >= B[b-1]:
-                A[c] = A[a-1]
-                a -= 1
+        while m and n:
+            k = m + n - 1
+            if A[m-1] >= B[n-1]:
+                A[k] = A[m-1]
+                m -= 1
             else:
-                A[c] = B[b-1]
-                b -= 1
-                
-        # while loop done early for A but B still remains, copy remaining into other
-        A[:a] = B[:b]
+                A[k] = B[n-1]
+                n -= 1
+        A[:n] = B[:n]
 ```
