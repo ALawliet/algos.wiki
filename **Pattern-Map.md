@@ -55,3 +55,8 @@ Stacks
 
 Strings
 - if you want to find substring lengths, try storing the indexes somehow
+
+Intervals
+- try sorting, usually by the start time
+- try taking min end times
+- do a case analysis
