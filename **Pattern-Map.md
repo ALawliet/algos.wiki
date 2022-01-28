@@ -36,7 +36,7 @@ Sliding Window
 
 Trees
 - know how to generate BST combinations from an array of numbers (DFS with LR subtree nested for loop)
-- know how to validate a BST with ranges
+- know how to validate a BST with min, max ranges
 - the tricky problems tend to be post-order/bottom-up where the parent needs answers from the subtrees first 
 
 Reduction
