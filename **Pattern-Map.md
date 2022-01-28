@@ -52,3 +52,6 @@ Parentheses
 
 Stacks
 - sometimes you want to push the index instead of the value
+
+Strings
+- if you want to find substring lengths, try storing the indexes somehow
