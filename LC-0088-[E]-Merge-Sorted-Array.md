@@ -21,6 +21,9 @@ class Solution:
             else:
                 A[end] = B[n-1]
                 n -= 1
+
+        # if B is larger so B gets exhausted first it is ok and we are done
+        # A is large so A gets exhausted first, B remains, so we need to copy remaining B into A
         A[:n] = B[:n]
 ```
 
