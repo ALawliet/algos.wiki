@@ -9,6 +9,8 @@ https://github.com/keyvanakbary/learning-notes/blob/master/books/designing-data-
 
 https://github.com/donnemartin/system-design-primer
 
+Whitepapers
+
 ## Resources
 YouTube + 
 
@@ -21,6 +23,7 @@ L6:
 - DDIA (read it)
 - Donne Martin
 - Grokking 2
+- Whitepapers 
 
 ## Questions
 - Yelp (Nearby Points of Interest, Check-In)
