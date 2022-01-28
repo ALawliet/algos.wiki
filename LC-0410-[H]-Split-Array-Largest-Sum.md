@@ -20,10 +20,10 @@ class Solution:
             # r = max search space is the total weight if we needed the biggest bag possible
             while l <= r:
                 m = (l + r) // 2
-                if big_enough(m):
-                    r = m - 1
-                else:
+                if not big_enough(m):
                     l = m + 1
+                else:
+                    r = m - 1
             return l
         
         return binarysearch_left(max(weights), sum(weights))
