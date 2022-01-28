@@ -2,6 +2,7 @@
 
 This is definitely not O(n) solution. Please mark the complexity in the title, in order to make people not confused. For every node, you did isValid() and count() for it. This means for every node, you traverse all the nodes belong to this node, which is O(n). That is to say, you did O(n) for each node. So, when you finished the calculation, you did O(n) * n = O(n^2).
 
+O(n^2)
 ```python
 class Solution:
     def largestBSTSubtree(self, root: TreeNode) -> int:    
@@ -25,20 +26,30 @@ class Solution:
         return 1 + self.count(node.left) + self.count(node.right)
 ```
 
+O(n)
 ```python
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
 class Solution:
     def largestBSTSubtree(self, root: TreeNode) -> int:
         def dfs(node):
             if not node:
                 return 0, inf, -inf
             
-            l, l_min, l_max = dfs(node.left)
-            r, r_min, r_max = dfs(node.right)
+            # postorder
+            l_size, l_min, l_max = dfs(node.left)
+            r_size, r_min, r_max = dfs(node.right)
             
             if l_max < node.val < r_min:
-                return l + r + 1, min(l_min, node.val), max(r_max, node.val)
+                # subtrees is valid BST, we can keep counting the l and r subtree (required both subtrees are also BST)
+                return l_size + r_size + 1, min(l_min, node.val), max(r_max, node.val)
             else:
-                return max(l, r), -inf, inf
+                # subtrees not valid BST, just return parent the biggest from l or r subtrees
+                return max(l_size, r_size), -inf, inf
         
         return dfs(root)[0]
 ```
