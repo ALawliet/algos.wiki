@@ -20,10 +20,10 @@ class Solution:
                     while l < r and nums[r] == nums[r-1]: r -= 1
                     l += 1; r -= 1
 
-                elif diff > 0: # s < target
+                elif diff > 0: # too small/go bigger right, s < target
                     l += 1
 
-                elif diff < 0: # s > target
+                elif diff < 0: # too big/go smaller left, s > target
                     r -= 1
 
         threes = []
