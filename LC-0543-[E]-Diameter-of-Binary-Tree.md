@@ -1,3 +1,5 @@
+https://leetcode.com/problems/tree-diameter/discuss/973584/Generalization-of-four-other-tree-problems.-Reuse-your-knowledge
+
 - inverted-V where the final diameter is the max of the / and \ height paths
 - global problem: max diameter
 - local problem: max height
