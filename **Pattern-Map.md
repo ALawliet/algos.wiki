@@ -38,6 +38,7 @@ Trees
 - know how to generate BST combinations from an array of numbers (DFS with LR subtree nested for loop)
 - know how to validate a BST with min, max ranges
 - the tricky problems tend to be post-order/bottom-up where the parent needs answers from the subtrees first 
+- you can store additional info as you iterate the tree such as leve[col] or [node, count of something]
 
 Reduction
 - if you need to do it with 2 or 3, how would do it with 1 first? then expand it out to build the full answer
