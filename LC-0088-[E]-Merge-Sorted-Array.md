@@ -14,12 +14,12 @@ class Solution:
         Do not return anything, modify nums1 in-place instead.
         """
         while m and n:
-            k = m + n - 1
+            end = m + n - 1
             if A[m-1] >= B[n-1]:
-                A[k] = A[m-1]
+                A[end] = A[m-1]
                 m -= 1
             else:
-                A[k] = B[n-1]
+                A[end] = B[n-1]
                 n -= 1
         A[:n] = B[:n]
 ```
