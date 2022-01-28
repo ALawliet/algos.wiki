@@ -15,9 +15,11 @@ class Node:
 class Solution:
     def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
         if not head: return head
+
+        # make a ' copy next to each
         c = head
         while c:
-            next = c.next
+            next = c.next # temp
             c.next = Node(c.val)
             c.next.next = next
             c = next
