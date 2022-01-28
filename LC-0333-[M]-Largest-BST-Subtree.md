@@ -1,5 +1,35 @@
 ![](https://www.cs.cmu.edu/~fp/courses/15122-f10/recitations/images/bst-ranges.png)
 
+https://www.youtube.com/watch?v=t3kHAoRT5iQ
+O(n)
+```python
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def largestBSTSubtree(self, root: TreeNode) -> int:
+        self.res = 0
+        
+        def dfs(root):
+            if not root:
+                return [True, float('inf'), float('-inf'), 0] # isBST, min, max, size
+            
+            leftIsBST, leftMin, leftMax, leftSize = dfs(root.left)
+            rightIsBST, rightMin, rightMax, rightSize = dfs(root.right)
+            
+            if leftIsBST and rightIsBST and leftMax < root.val < rightMin:
+                self.res = max(self.res, leftSize + rightSize + 1)
+                return [True, min(leftMin, root.val), max(rightMax, root.val), leftSize + rightSize + 1]
+            else:
+                return [False, float('inf'), float('-inf'), 0]
+            
+        dfs(root)
+        return self.res
+```
+
 This is definitely not O(n) solution. Please mark the complexity in the title, in order to make people not confused. For every node, you did isValid() and count() for it. This means for every node, you traverse all the nodes belong to this node, which is O(n). That is to say, you did O(n) for each node. So, when you finished the calculation, you did O(n) * n = O(n^2).
 
 O(n^2)
