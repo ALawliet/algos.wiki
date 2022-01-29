@@ -1,3 +1,5 @@
+n-ary tree, where we have more than just left and right so only want to check the 2 biggest because the rest gotta be smaller
+
 ```python
 """
 # Definition for a Node.
