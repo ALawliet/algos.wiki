@@ -1,3 +1,5 @@
+convert list of edges graph to tree, then is just "diameter of n-ary tree", but since it is graph also need to check for cycles like "graph valid tree"
+
 ```python
 class Solution:
     def treeDiameter(self, edges: List[List[int]]) -> int:
