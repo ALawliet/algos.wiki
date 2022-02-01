@@ -38,7 +38,7 @@ Trees
 - know how to generate BST combinations from an array of numbers (DFS with LR subtree nested for loop)
 - know how to validate a BST with min, max ranges
 - the tricky problems tend to be post-order/bottom-up where the parent needs answers from the subtrees first 
-- you can store additional info as you traverse the tree such as leve[col] or [node, count of something]
+- you can store additional info as you traverse the tree such as level[col] or [node, count of something]
 - sometimes you have to convert the tree to a graph format (a tree is an undirected graph with no cycles) and do graph stuff on it like check for cycles
 - sometimes are there are uncommon traversals like reverse postorder (right - left - root)
 - try storing examining the parent-child relationship and storing the parent
