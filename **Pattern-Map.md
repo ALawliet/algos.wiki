@@ -69,3 +69,5 @@ Intervals
 One-off Unique Memorization
 - next permutation
 - copy random pointer
+- quickselect (lomuto partition)
+- 3-way partition
