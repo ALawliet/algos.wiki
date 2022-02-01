@@ -6,9 +6,9 @@ and so if it arrives at a current child that is not to be deleted and that node 
 
 ```
 parent (is_deleted)
-|
-v
+=
 child (is_root)`
+
 and if child (not to_delete)
 =
 disjoint union tree
