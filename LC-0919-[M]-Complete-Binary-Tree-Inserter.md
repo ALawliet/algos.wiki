@@ -1,6 +1,6 @@
 in order to make the nodes as far left as possible, we do BFS but we only append/popleft the queue after we check the right side
 
-we don't need the for _ in range(len(Q)) loop
+we don't need the for _ in range(len(Q)) loop because we don't need to store the level
 
 ```python
 class CBTInserter:
