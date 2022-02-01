@@ -9,12 +9,12 @@ class Solution(object):
                 curString = ''
                 curNum = 0
             elif c == ']':
-                num = stack.pop()
+                prevNum = stack.pop()
                 prevString = stack.pop()
-                curString = prevString + num*curString
+                curString = prevString + prevNum*curString
             elif c.isdigit():
                 curNum = curNum*10 + int(c)
-            else:
+            elif c.isalpha():
                 curString += c
         return curString
 ```
