@@ -15,8 +15,8 @@ class Solution:
             
         print(root.val)
         
-        root.val += self.suffixsum
-        self.suffixsum += root.val
+        root.val = root.val + self.suffixsum
+        self.suffixsum = root.val
         
         if root.left:
             self.bstToGst(root.left)
