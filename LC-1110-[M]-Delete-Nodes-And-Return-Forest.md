@@ -2,10 +2,9 @@ this question is testing how we pass values down through arguments and up throug
 
 we are essentially "deleting" the node with the return value as the child notifies the parent up that it was deleted
 
-and so if it arrives at a node that was not deleted and the node has no parent, then it must be a root 
+and so if it arrives at a current child that is not to be deleted and that node has no parent (the parent was deleted), then it must be a root 
 
-if the parent was deleted, then the child must be a root
-
+`parent (is_deleted) -> child (is_root)`
 
 ```python
 # Definition for a binary tree node.
