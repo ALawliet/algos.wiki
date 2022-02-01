@@ -4,6 +4,8 @@ we are essentially "deleting" the node with the return value as the child notifi
 
 and so if it arrives at a node that was not deleted and the node has no parent, then it must be a root 
 
+if the parent was deleted, then the child must be a root
+
 
 ```python
 # Definition for a binary tree node.
