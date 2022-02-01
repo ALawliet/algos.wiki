@@ -16,7 +16,7 @@ class Solution:
         self.prev = None
 
     def flatten(self, root):
-        if not root:return None
+        if not root: return None
         
         # right
         self.flatten(root.right)
