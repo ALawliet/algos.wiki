@@ -32,6 +32,8 @@ class Solution:
         self.prev = root
 ```
 
+
+iterative
 ![](https://assets.leetcode.com/users/images/1c892c17-ff56-4740-8a81-47f40d38d36e_1620996109.3450835.png)
 
 ```python
