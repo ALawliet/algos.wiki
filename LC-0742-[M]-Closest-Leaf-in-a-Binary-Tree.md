@@ -54,10 +54,13 @@ class Solution(object):
         while Q:
             for _ in range(len(Q)):
                 node = Q.popleft()
+
+                # first leaf found in shortest path
                 if node in leaves:
                     return node
+
                 if node not in visited:
                     # Q.extend(G[node])
-                    Q += G[node]
+                    Q += G[node] # add both the left and right children
                     visited.add(node)
 ```
