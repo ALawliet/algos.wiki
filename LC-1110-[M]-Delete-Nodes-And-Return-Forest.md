@@ -4,7 +4,15 @@ we are essentially "deleting" the node with the return value as the child notifi
 
 and so if it arrives at a current child that is not to be deleted and that node has no parent (the parent was deleted), then it must be a root 
 
-`parent (is_deleted) -> child (is_root)`
+```
+parent (is_deleted)
+|
+v
+child (is_root)`
+and if child (not to_delete)
+=
+disjoint union tree
+```
 
 ```python
 # Definition for a binary tree node.
