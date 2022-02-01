@@ -36,7 +36,7 @@ class Solution:
                 root.left = walk(root.left, False)
                 root.right = walk(root.right, False)
                 
-                return None # child notify parent up that it was deleted
+                return None # child notify parent up that it was deleted, stop exploring
             else:
                 # arrived at a node with no parent, this is a disjoint union of trees
                 # node is removed and parent notify child down
@@ -46,7 +46,7 @@ class Solution:
                 root.left = walk(root.left, True)
                 root.right = walk(root.right, True)
                                  
-                return root # child notify parent up that it exists and was not deleted
+                return root # child notify parent up that it exists and was not deleted, keep exploring
             
         walk(root, False)
         
