@@ -1,5 +1,7 @@
 in order to make the nodes as far left as possible, we do BFS but we only append/popleft the queue after we check the right side
 
+but it is a modified BFS without the for range loop
+
 ```python
 class CBTInserter:
 
