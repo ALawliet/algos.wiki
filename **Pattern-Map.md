@@ -42,7 +42,6 @@ Trees
 - sometimes you have to convert the tree to a graph format with DFS (a tree is an u-v undirected graph with no cycles) and do graph stuff on it like check for cycles
 - sometimes are there are uncommon traversals like reverse postorder (right - left - root)
 - try storing examining the parent-child relationship and storing the parent
-- there are cases when building iterators that you BFS without the for range loop
 
 Reduction
 - if you need to do it with 2 or 3, how would do it with 1 first? then expand it out to build the full answer
