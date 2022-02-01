@@ -14,11 +14,15 @@ class Solution:
         self.prev = None
 
     def flatten(self, root):
-        if not root:
-            return None
+        if not root:return None
+        
+        # right
         self.flatten(root.right)
+
+        # left
         self.flatten(root.left)
 
+        # root
         root.right = self.prev
         root.left = None
         self.prev = root
