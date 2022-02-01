@@ -57,6 +57,7 @@ Parentheses
 
 Stacks
 - sometimes you want to push the index instead of the value
+- sometimes you push a tuple e.g. (num, c) or push/pop twice in a row to get 2 values
 
 Strings
 - if you want to find substring lengths, try storing the indexes somehow
@@ -65,6 +66,11 @@ Intervals
 - try sorting, usually by the start time
 - try taking min end times
 - do a case analysis
+
+Calculator/Parsing
+- can use a hashmap and one-pass to find the ) for (, then use recursion to parse the ()
+- try a stack if it might be easier, but usually need recursion
+- num*10 + int(c) to parse double digits
 
 One-off Unique Memorization
 - next permutation
