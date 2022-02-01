@@ -31,3 +31,24 @@ class Solution:
         root.left = None
         self.prev = root
 ```
+
+![](https://assets.leetcode.com/users/images/1c892c17-ff56-4740-8a81-47f40d38d36e_1620996109.3450835.png)
+
+```python
+class Solution:
+    def flatten(self, root: TreeNode) -> None:
+        curr = root
+        
+        while curr:
+            if curr.left != None:
+                p = curr.left
+                while p.right != None:
+                    p = p.right
+                    
+                p.right = curr.right
+                
+                curr.right = curr.left
+                curr.left = None
+            
+            curr = curr.right
+```
