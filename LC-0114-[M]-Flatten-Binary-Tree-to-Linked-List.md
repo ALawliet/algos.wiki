@@ -1,3 +1,5 @@
+preorder is: root - left - right, so this reverse preorder: right - left - root
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
