@@ -11,7 +11,7 @@ class Solution:
         root = TreeNode(preorder[0])
         stack = [root]
         
-        for v in preorder[1:]:
+        for x in preorder[1:]:
             node = TreeNode(x)
             
             if node.val < stack[-1].val:
