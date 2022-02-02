@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=F76LIKzluKE&ab_channel=HappyCoding
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
@@ -34,9 +36,9 @@ class Solution:
             if not node.left and not node.right:
                 return
             
-            if node.right:
+            if node.right: # want to go as right as possible
                 dfs_rightmost(node.right)
-            elif node.left:
+            elif node.left: # only go left if there is no right
                 dfs_rightmost(node.left)
                 
             res.append(node.val) # add last
