@@ -12,7 +12,7 @@ class Solution:
         stack = [root]
         
         for v in preorder[1:]:
-            node = TreeNode(v)
+            node = TreeNode(x)
             
             if node.val < stack[-1].val:
                 stack[-1].left = node
