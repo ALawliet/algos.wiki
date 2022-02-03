@@ -8,7 +8,8 @@
 class Solution:
     def pruneTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
         def postorder(node):
-            if not node: return 0
+            if not node:
+                return 0
             
             L = postorder(node.left)
             R = postorder(node.right)
