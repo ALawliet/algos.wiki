@@ -13,7 +13,7 @@ without the check:
 ```python
 if not self.successor or node.val < self.successor.val
 ```
-it returns 5 because though it found the 2, even if you try to return that answer early, the recursion for the right side already fired, so it will still run and find 5 and replace the 2
+it returns 5 because though it found the 2, even if you try to return that answer early, the recursion for the right side already fired, so it will still run and find 5 and incorrectly replace the 2
 
 ```python
 # Definition for a binary tree node.
