@@ -45,7 +45,7 @@ def pruneTree(self, root):
         return root
 ```
 
-```
+```python
 class Solution:
     def pruneTree(self, root):
         def dfs(node):
