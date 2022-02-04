@@ -16,8 +16,8 @@ class Solution:
         if not s: # if no root, then it obviously won't have the subRoot
             return False
         
-        if isMatch(s, t): # check if the next left and right are identical
+        if isMatch(s, t): # check if the current root and subTree are identical
             return True
-        else:
+        else: # otherwise go down the root with the same subTree
             return self.isSubtree(s.left, t) or self.isSubtree(s.right, t)
 ```
