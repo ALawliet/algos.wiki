@@ -1,4 +1,4 @@
-this is a math problem with the formulas:
+this is more a math problem than a tree problem with the formulas:
 ```
 level_min = 2**(level-1)
 level_max = 2**(level) - 1
