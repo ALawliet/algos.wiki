@@ -1,3 +1,8 @@
+```
+T: O(b)
+S: O(logn)
+```
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
