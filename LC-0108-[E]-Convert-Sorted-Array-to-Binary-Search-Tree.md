@@ -1,3 +1,8 @@
+```
+- -  -  - -
+(L)  M  (R)
+```
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
