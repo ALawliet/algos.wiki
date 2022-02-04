@@ -13,7 +13,7 @@
 class Solution:
     def sortedArrayToBST(self, nums: List[int]) -> Optional[TreeNode]:
         def binarysplit(l, r):
-            if l > r: # opposite of while l <= r
+            if l > r: # not l <= r
                 return None
             
             m = (l + r) // 2
