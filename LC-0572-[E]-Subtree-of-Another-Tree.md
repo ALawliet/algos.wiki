@@ -7,6 +7,7 @@
 #         self.right = right
 class Solution:
     def isSubtree(self, s, t):
+        # this helper function will keep going down the tree until there's a combo break before the main function goes next
         def isMatch(s, t):
             if not s or not t:
                 return s is t
