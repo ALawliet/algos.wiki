@@ -1,3 +1,10 @@
+this is a math problem with the formulas:
+```
+level_min = 2**(level-1)
+level_max = 2**(level) - 1
+label = int((level_min + level_max - label) / 2)
+```
+
 ```python
 class Solution:
     def pathInZigZagTree(self, label):
