@@ -6,6 +6,28 @@
 #         self.left = left
 #         self.right = right
 class Solution:
+    def sortedArrayToBST(self, nums: List[int]) -> Optional[TreeNode]:
+        def binarysplit(l, r):
+            if l > r:
+                return None
+            
+            m = (l + r) // 2
+            root = TreeNode(nums[m])
+            root.left = binarysplit(l, m - 1)
+            root.right = binarysplit(m + 1, r)
+            return root
+        
+        return binarysplit(0, len(nums) - 1)
+```
+
+```python
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
     def buildTree(self, preorder: List[int], inorder: List[int]) -> TreeNode:
         def helper(P, startP, endP, I, startI, endI):
             if startP > endP: return None
