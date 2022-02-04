@@ -26,10 +26,10 @@ class Solution:
                   while l < r and arr[r] == arr[r-1]: r -= 1
                   l += 1 ; r -= 1
 
-                elif s < target:
+                elif s < target: # total is too small, go bigger values
                   l += 1
 
-                elif s > target:
+                elif s > target: # total is too big, go smaller values
                   r -= 1 
         
         arr.sort()
