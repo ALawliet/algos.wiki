@@ -39,7 +39,7 @@ class Solution:
           if not root:
               return True
         
-          stack = [(root.left, root.right)]
+          stack = [ (root.left, root.right) ]
           while stack:
               left, right = stack.pop()
                 
