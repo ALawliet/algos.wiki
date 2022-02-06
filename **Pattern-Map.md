@@ -77,3 +77,6 @@ One-off Unique Memorization
 - copy random pointer
 - quickselect (lomuto partition)
 - 3-way partition
+
+Matrix/Grid
+- can we use the offsets to make anything easier? like check diagonals?
