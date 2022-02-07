@@ -1,5 +1,7 @@
 https://www.youtube.com/watch?v=OsvbLAaRmu8&ab_channel=HappyCoding
 
+leaf removal topological sort
+
 ```python
 class Solution:
     def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:
