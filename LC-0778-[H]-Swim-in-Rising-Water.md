@@ -2,6 +2,13 @@ Dijkstra's is just BFS with a min heap, but instead of finding the shortest path
 
 time is max height to get to the end
 
+```
+Translation:
+From top left to right bottom, there are many paths. For each path we have one maximum value. Let's find the minimal one of such maximum value.
+So the minimal maximum value in each path.
+The exactly same question is 1102
+```
+
 t: O(n^2logn) average
 
 ```python
