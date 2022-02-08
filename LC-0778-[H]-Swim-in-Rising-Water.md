@@ -1,4 +1,4 @@
-Dijkstra's is just BFS with a min heap, but instead of finding the shortest path, we want to find the path with min height
+Dijkstra's is just BFS with a min heap, but instead of finding the shortest path, we want to find the path with min height/time
 
 time is max height to get to the end
 
