@@ -7,6 +7,10 @@ Translation:
 From top left to right bottom, there are many paths. For each path we have one maximum value. Let's find the minimal one of such maximum value.
 So the minimal maximum value in each path.
 The exactly same question is 1102
+
+What is the earliest time t when coordinate (0,0) and (n-1,n-1) are connected?
+Two adjacent coordinates are connected if and only if their values are both less than or equal to t.
+We are looking for the smallest possible t.
 ```
 
 t: O(n^2logn) average
