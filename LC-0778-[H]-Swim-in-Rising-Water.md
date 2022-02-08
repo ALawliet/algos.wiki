@@ -13,7 +13,7 @@ Two adjacent coordinates are connected if and only if their values are both less
 We are looking for the smallest possible t.
 ```
 
-t: O(n^2logn) average
+T: O(n^2logn) average
 
 ```python
 from queue import PriorityQueue
