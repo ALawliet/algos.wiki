@@ -23,7 +23,7 @@ class Solution:
                 if 0 <= nr < n_rows and 0 <= nc < n_cols:
                     if A[nr][nc] == 0:
                         bounds.add( (r, c) )
-                    elif A[nr][nc] == 1:
+                    elif A[nr][nc] == 1: # flood fill/mark visited it the whole island 1
                         dfs(nr, nc)
                         
         dfs(r, c)
