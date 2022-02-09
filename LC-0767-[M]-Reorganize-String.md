@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=2g_b1aYTHeg
+
 ```python
 from queue import PriorityQueue
 
