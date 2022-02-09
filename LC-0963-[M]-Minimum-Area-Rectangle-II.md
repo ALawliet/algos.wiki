@@ -1,3 +1,4 @@
+https://www.youtube.com/watch?v=FcWK8CJReUo&ab_channel=HappyCoding
 ```python
 class Solution:
     def minAreaFreeRect(self, points: List[List[int]]) -> float:
