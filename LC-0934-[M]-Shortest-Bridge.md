@@ -6,7 +6,7 @@ class Solution:
         bounds = set()
         n_rows, n_cols = len(A), len(A[0])
         
-        # get root of islands
+        # get root of island 1
         def getfirst():
             for r in range(n_rows):
                 for c in range(n_cols):
@@ -15,7 +15,7 @@ class Solution:
                     
         r, c = getfirst()
                     
-        # get boundary of islands
+        # get boundary of island 1
         def dfs(r, c):
             A[r][c] = -1 # mark visited
             for dr, dc in DIRS:
