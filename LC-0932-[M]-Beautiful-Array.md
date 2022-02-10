@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=O-1ucu8ErEo&ab_channel=HappyCoding
+
 ```python
 class Solution:
     def beautifulArray(self, n: int) -> List[int]:
