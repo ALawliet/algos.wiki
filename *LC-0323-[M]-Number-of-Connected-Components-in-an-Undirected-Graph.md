@@ -64,7 +64,7 @@ class Solution:
         return num_components
 ```
 ```
-DFS/BFS can also be used to find connected components, so screw union-find
+DFS/BFS can also be used to find connected components, so screw union-find, which was made exactly for connected components/disjoint sets problem
 
 O(n) implicit + O(m) explicit
 where n is the stack/queue push/pop
