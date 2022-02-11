@@ -79,4 +79,4 @@ One-off Unique Memorization
 - 3-way partition
 
 Matrix/Grid
-- can we use the offsets to make anything easier? like check diagonals?
+- can we use the offsets to make anything easier? like check and store diagonals with r+c or sort by (r+c, c)
