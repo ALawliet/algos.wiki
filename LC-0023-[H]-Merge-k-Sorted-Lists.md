@@ -4,7 +4,7 @@ from queue import PriorityQueue
 class Solution:
     def mergeKLists(self, lists: List[ListNode]) -> ListNode:
       Q = PriorityQueue()
-      dum = ListNode(None)
+      dum = ListNode(-1)
         
       for head in lists:
         cur = head
@@ -30,7 +30,9 @@ def mergeKLists(self, lists):
     return self.merge(l, r)
 
 def merge(self, l, r):
-    cur = dum = ListNode(-1)
+    dum = ListNode(-1)
+    cur = dum
+
     while l and r:
         if l.val < r.val:
             cur.next = l
@@ -39,6 +41,8 @@ def merge(self, l, r):
             cur.next = r
             r = r.next
         cur = cur.next
+
     cur.next = l or r
+
     return dum.next
 ```
