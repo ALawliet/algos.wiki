@@ -8,17 +8,17 @@ class Solution(object):
         n_rows = len(matrix)
         n_cols = len(matrix[0])
 
-        d = defaultdict(list)
+        rc_to_diaglist = defaultdict(list)
         for r in range(n_rows):
             for c in range(n_cols):
-                d[r+c].append(matrix[r][c])
+                rc_to_diaglist[r+c].append(matrix[r][c])
 
         ans = []
-        for rc, diag in d.items():
+        for rc, diaglist in rc_to_diaglist.items():
             if rc % 2 == 0:
-                ans += reversed(diag)
+                ans += reversed(diaglist)
             else:
-                ans += diag
+                ans += diaglist
         return ans
 ```
 
