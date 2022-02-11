@@ -93,16 +93,16 @@ class Solution:
             if p1 == p2:
                 return 0
 
-            if rank[p2] > rank[p1]:
+            if rank[p1] > rank[p2]:
+                parent[p2] = p1 # union child to higher rank parent
+                rank[p1] += rank[p2] # increase the rank of parent
+            else:
                 parent[p1] = p2
                 rank[p2] += rank[p1]
-            else:
-                parent[p2] = p1
-                rank[p1] += rank[p2]
             return 1
     
-        res = n
+        num_connected = n
         for n1, n2 in edges:
-            res -= union(n1, n2)
-        return res
+            num_connected -= union(n1, n2) # -1 from n whenever we get a successful union
+        return num_connected
 ```
