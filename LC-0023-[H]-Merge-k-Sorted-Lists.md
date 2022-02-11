@@ -6,13 +6,14 @@ class Solution:
       Q = PriorityQueue()
       dum = ListNode(None)
         
-      for node in lists:
-        while node:
-          Q.put(node.val)
-          node = node.next
+      for head in lists:
+        cur = head
+        while cur:
+          Q.put(cur.val)
+          cur = cur.next
             
       cur = dum
-      while Q.qsize():
+      while not Q.empty():
         cur.next = ListNode(Q.get())
         cur = cur.next
       
