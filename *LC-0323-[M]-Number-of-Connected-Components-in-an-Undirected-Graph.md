@@ -72,6 +72,8 @@ trees m = n - 1
 = O(m+n)
 ```
 
+union-find can handle the edges in any order, especially if they cannot fit in memory
+
 https://www.youtube.com/watch?v=8f1XPm4WOUc&ab_channel=NeetCode
 ```python
 class Solution:
