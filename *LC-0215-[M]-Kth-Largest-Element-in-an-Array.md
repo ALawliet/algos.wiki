@@ -15,10 +15,10 @@ class Solution:
 
             for j in range(l, r):
                 if A[j] <= pivot:
-                    A[i], A[j] = A[j], A[i]
+                    A[i], A[j] = A[j], A[i] # swap ij
                     i += 1
 
-            A[i], A[r] = A[r], A[i] # outside of the for loop
+            A[i], A[r] = A[r], A[i] # swap ir, outside of the for loop
             return i
         
         shuffle(A)
