@@ -8,17 +8,29 @@ if want kth smallest, then T = k - 1 or partition with A[j] >= pivot
 
 ```python
 class Solution:
-    def findKthLargest(self, A: List[int], k: int) -> int:
+    def findKthLargest(self, A: List[int], k: int) -> int:  
+        def partition(l, r):
+            pivot = A[r]
+            i = l
+
+            for j in range(l, r):
+                if A[j] <= pivot:
+                    A[i], A[j] = A[j], A[i]
+                    i += 1
+
+            A[i], A[r] = A[r], A[i] # outside of the for loop
+            return i
+        
+        shuffle(A)
+
+        # looks just like binary search except the median and found case
         n = len(A)
         T = n - k
-        return self.quickselect(A, T)
-
-    def quickselect(self, A, T): # looks just like binary search except the median and found case
-        n = len(A)
+        
         l = 0
         r = n - 1
         while l <= r:
-            p = self.partition(A, l, r)
+            p = partition(l, r)
             if p == T:
                 return A[p]
             elif p < T:
@@ -26,18 +38,6 @@ class Solution:
             elif p > T:
                 r = p - 1
         return -1
-    
-    def partition(self, A, l, r):
-        pivot = A[r]
-        i = l
-
-        for j in range(l, r):
-            if A[j] <= pivot:
-                A.swap(i, j)
-                i += 1
-
-        A.swap(i, r) # outside of the for loop
-        return i
 ```
 
 
