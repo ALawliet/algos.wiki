@@ -45,8 +45,6 @@ class Solution:
                 # Matching ( for ) or ))
                 if open_bracket_count:
                     open_bracket_count -= 1
-
-
                 # No Matching ( for ) or ))
                 # Need to insert ( to balance string
                 else:
