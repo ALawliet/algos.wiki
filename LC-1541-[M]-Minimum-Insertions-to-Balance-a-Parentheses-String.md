@@ -23,6 +23,8 @@ class Solution:
 ```
 
 replace trick
+
+python
 ```
 class Solution:
     def minInsertions(self, s: str) -> int:
