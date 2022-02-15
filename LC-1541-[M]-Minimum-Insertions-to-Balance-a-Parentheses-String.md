@@ -24,8 +24,7 @@ class Solution:
 
 replace trick
 
-python
-```
+```python
 class Solution:
     def minInsertions(self, s: str) -> int:
         
