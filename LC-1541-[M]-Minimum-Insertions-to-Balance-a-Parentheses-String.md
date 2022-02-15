@@ -50,5 +50,5 @@ class Solution:
                 else:
                     added += 1
 
-        return added + (l * 2)
+        return added + (2 * l) # added + )) for every (
 ```
