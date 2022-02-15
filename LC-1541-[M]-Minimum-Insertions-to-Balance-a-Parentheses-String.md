@@ -27,28 +27,28 @@ replace trick
 ```python
 class Solution:
     def minInsertions(self, s: str) -> int:
-        
-        count = 0
         s = s.replace('))', '}')
-        open_bracket_count = 0
+
+        added = 0
+        l = 0
 
         for c in s:
             if c == '(':
-                open_bracket_count += 1
+                l += 1
                 
             else:
 			
                 # For ) you need to add 1 char to get ))
                 if c == ')': 
-                    count += 1
+                    added += 1
 
                 # Matching ( for ) or ))
-                if open_bracket_count:
-                    open_bracket_count -= 1
+                if l:
+                    l -= 1
                 # No Matching ( for ) or ))
                 # Need to insert ( to balance string
                 else:
-                    count += 1
+                    added += 1
 
-        return count + open_bracket_count * 2
+        return added + (l * 2)
 ```
