@@ -11,7 +11,7 @@ intuitive? Y
 T: O(n)
 S: O(n)
 
-there is a S: O(1) solution but it's probably not needed
+there is a S: O(1) solution if you just count but it's probably not needed
 ```
 
 ---
