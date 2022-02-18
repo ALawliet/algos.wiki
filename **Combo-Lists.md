@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=XfSgQvKfcys&ab_channel=SWEasyTech
+
 https://www.teamblind.com/blog/index.php/2022/02/15/whiteboard-interview-software-engineer-leetcode/
 
 Sean Prashad: https://seanprashad.com/leetcode-patterns/
