@@ -1,4 +1,4 @@
-Blind 75 -> 14 Patterns -> Sean Prashad
+Blind 75 -> 14 Patterns -> Grokking -> Sean Prashad
 
 https://www.youtube.com/watch?v=XfSgQvKfcys&ab_channel=SWEasyTech
 
