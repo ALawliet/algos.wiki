@@ -1,3 +1,7 @@
+https://www.oreilly.com/library/view/distributed-systems-in/9781491924914/
+
+https://www.youtube.com/watch?v=cQP8WApzIQQ
+
 https://leetcode.com/discuss/career/229177/my-system-design-template
 
 https://www.youtube.com/c/SystemDesignInterview
