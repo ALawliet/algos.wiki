@@ -13,6 +13,12 @@ https://github.com/keyvanakbary/learning-notes/blob/master/books/designing-data-
 
 https://github.com/donnemartin/system-design-primer
 
+- exponent
+- gaurev sen
+- system design interview
+ - tech dummies
+- codekarle
+
 Whitepapers
 
 ## Resources
