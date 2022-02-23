@@ -1,35 +1,35 @@
 we can't use BFS because it tries to find the optimal/shortest path and we want to make sure we cover all edges at least once
 
-intuitive O(E^2)
+intuitive: O(E^2)
 ```python
 class Solution:
     def findItinerary(self, tickets: List[List[str]]) -> List[str]:
-        adj = { src : [] for src, dst in tickets }
+        adj = defautldict(list)
         
         tickets.sort() # sort based on the pair
         
-        for src, dst in tickets:
-            adj[src].append(dst)
+        for u, v in tickets:
+            adj[u].append(v)
             
         res = ['JFK']
-        def dfs(src):
+        def dfs(u):
             # edges + 1 (JFK)
             if len(res) == len(tickets) + 1:
                 return True
             
             # no outgoing edges
-            if src not in adj:
+            if u not in adj:
                 return False
             
-            temp = list(adj[src])
+            temp = list(adj[u])
             for i, v in enumerate(temp):
-                adj[src].pop(i)
+                adj[u].pop(i)
                 res.append(v)
                 
                 if dfs(v): return True
                 
                 # backtrack O((V+E)^2) = O(E^2)
-                adj[src].insert(i, v)
+                adj[u].insert(i, v)
                 res.pop()
             return False
         
@@ -37,7 +37,7 @@ class Solution:
         return res
 ```
 
-optimized Euler Path
+optimized Euler Path: O(E)
 
 (adds in order of no more edges then backtracks so we need to reverse sort both the input and the output)
 
