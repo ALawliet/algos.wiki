@@ -39,22 +39,22 @@ class Solution:
 
 optimized Euler Path
 
-(adds in order of no more edges then backtracks so we need to reverse the sort order and then the result order)
+(adds in order of no more edges then backtracks so we need to reverse sort both the input and the output)
 
 recursive
 ```python
 def findItinerary(self, tickets):
-    targets = defaultdict(list)
+    adj = defaultdict(list)
 
-    for a, b in sorted(tickets)[::-1]:
-        targets[a].append(b)
+    for u, v in sorted(tickets)[::-1]:
+        adj[u].append(v)
 
     route = []
 
-    def visit(airport):
-        while targets[airport]:
-            visit(targets[airport].pop())
-        route.append(airport)
+    def visit(u):
+        while adj[u]:
+            visit(adj[u].pop())
+        route.append(u)
 
     visit('JFK')
 
@@ -64,17 +64,17 @@ def findItinerary(self, tickets):
 iterative
 ```python
 def findItinerary(self, tickets):
-    targets = defaultdict(list)
+    adj = defaultdict(list)
 
-    for a, b in sorted(tickets)[::-1]:
-        targets[a].append(b)
+    for u, v in sorted(tickets)[::-1]:
+        adj[u].append(v)
 
     route = []
     S = ['JFK']
 
     while S:
-        while targets[S[-1]]: # has neighbors, traverse them
-            S.append(targets[S[-1]].pop()) # grab the last neighbor (first lexico after sorting)
+        while adj[S[-1]]: # has neighbors, traverse them
+            S.append(adj[S[-1]].pop()) # grab the last neighbor (first lexico after sorting)
         route.append(S.pop()) # no more edges, add to result
 
     return route[::-1]
