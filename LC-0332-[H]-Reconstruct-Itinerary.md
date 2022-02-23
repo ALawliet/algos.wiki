@@ -37,7 +37,7 @@ class Solution:
         return res
 ```
 
-optimized Euler Path: O(E)
+optimized Euler Path: O(ElogE)
 
 (adds in order of no more edges then backtracks so we need to reverse sort both the input and the output)
 
