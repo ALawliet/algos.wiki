@@ -1,6 +1,6 @@
 we can't use BFS because it tries to find the optimal/shortest path and we want to make sure we cover all edges at least once
 
-intuitive: O(E^2)
+intuitive Fleury's Algorithm: O(E^2)
 ```python
 class Solution:
     def findItinerary(self, tickets: List[List[str]]) -> List[str]:
@@ -37,7 +37,7 @@ class Solution:
         return res
 ```
 
-optimized Euler Path: O(ElogE)
+optimized Euler Path Hierholzer’s Algorithm: O(E)
 
 (adds in order of no more edges then backtracks so we need to reverse sort both the input and the output)
 
