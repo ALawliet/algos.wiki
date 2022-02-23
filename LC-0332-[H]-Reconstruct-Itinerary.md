@@ -56,13 +56,18 @@ def findItinerary(self, tickets):
 iterative
 ```python
 def findItinerary(self, tickets):
-    targets = collections.defaultdict(list)
+    targets = defaultdict(list)
+
     for a, b in sorted(tickets)[::-1]:
-        targets[a] += b,
-    route, stack = [], ['JFK']
+        targets[a].append(b)
+
+    route = []
+    stack = ['JFK']
+
     while stack:
-        while targets[stack[-1]]:
-            stack += targets[stack[-1]].pop(),
-        route += stack.pop(),
+        while targets[stack[-1]]: # has neighbors
+            stack.append(targets[stack[-1]].pop()) # grab the last neighbor (first lexico after sorting)
+        route.append(stack.pop()) # no more edges, add to result
+
     return route[::-1]
 ```
