@@ -10,8 +10,7 @@ class Solution:
         
         count = 0
         for u, v in connections:
-            G[u].append(v)
-            G[v].append(u)
+            G[u].append(v) ; G[v].append(u)
             
         def dfs(u):
             visited.add(u)
