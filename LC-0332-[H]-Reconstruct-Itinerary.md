@@ -1,5 +1,6 @@
 we can't use BFS because it tries to find the optimal/shortest path and we want to make sure we cover all edges at least once
 
+intuitive O(E^2)
 ```python
 class Solution:
     def findItinerary(self, tickets: List[List[str]]) -> List[str]:
@@ -34,4 +35,34 @@ class Solution:
         
         dfs('JFK')
         return res
+```
+
+optimized Euler Path
+recursive
+```python
+def findItinerary(self, tickets):
+    targets = collections.defaultdict(list)
+    for a, b in sorted(tickets)[::-1]:
+        targets[a] += b,
+    route = []
+    def visit(airport):
+        while targets[airport]:
+            visit(targets[airport].pop())
+        route.append(airport)
+    visit('JFK')
+    return route[::-1]
+```
+
+iterative
+```python
+def findItinerary(self, tickets):
+    targets = collections.defaultdict(list)
+    for a, b in sorted(tickets)[::-1]:
+        targets[a] += b,
+    route, stack = [], ['JFK']
+    while stack:
+        while targets[stack[-1]]:
+            stack += targets[stack[-1]].pop(),
+        route += stack.pop(),
+    return route[::-1]
 ```
