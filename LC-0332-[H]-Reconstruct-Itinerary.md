@@ -51,12 +51,13 @@ def findItinerary(self, tickets):
 
     route = []
 
-    def visit(u):
+    def dfs(u):
         while adj[u]:
-            visit(adj[u].pop())
+            v = adj[u].pop()
+            dfs(v)
         route.append(u)
 
-    visit('JFK')
+    dfs('JFK')
 
     return route[::-1]
 ```
@@ -74,7 +75,8 @@ def findItinerary(self, tickets):
 
     while S:
         while adj[S[-1]]: # has neighbors, traverse them
-            S.append(adj[S[-1]].pop()) # grab the last neighbor (first lexico after sorting)
+            v = adj[S[-1]].pop()
+            S.append(v) # grab the last neighbor (first lexico after sorting)
         route.append(S.pop()) # no more edges, add to result
 
     return route[::-1]
