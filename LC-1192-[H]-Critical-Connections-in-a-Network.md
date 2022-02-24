@@ -21,11 +21,11 @@ https://www.youtube.com/watch?v=erlX-1MJlv8&ab_channel=CrisaG.
             
             for v in G[u]:
                 if v == parent: continue
-                if v not in visited:
+                if v not in visited: # it can't be a backedge
                     dfs(v, u)
                     low[u] = min(low[u], low[v])
                 
-                    # bridge at start of cycle
+                    # bridge at start of cycle, not a backedge
                     if low[v] > dis[u]:
                         critical_connections.append( [u, v] )
                 else:
