@@ -52,6 +52,9 @@ Graph
 - sometimes it's helpful to BFS backwards from source <- target instead of source -> target
 - sometimes we need to store multiple states and append multiple to the queue e.g. (r, c, obstacles_smashed, path_len)
 - word transformation is also a graph problem, we can use wordSet = set(wordList) for faster lookups
+- in DFS, how would you detect a backedge?
+- Tarjan's Critical Connections algo
+- Hierholzer's Eulerian Path algo
 
 Parentheses
 - probably use a stack to solve the problem
