@@ -11,7 +11,7 @@ https://www.youtube.com/watch?v=erlX-1MJlv8&ab_channel=CrisaG.
         critical_connections = []
         G = defaultdict(list)
         
-        for u,v in connections:
+        for u, v in connections:
             G[u].append(v) ; G[v].append(u)
             
         def dfs(u, parent):
