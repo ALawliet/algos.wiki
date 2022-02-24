@@ -13,6 +13,8 @@ https://github.com/keyvanakbary/learning-notes/blob/master/books/designing-data-
 
 https://github.com/donnemartin/system-design-primer
 
+https://www.teamblind.com/post/No-leetcode-top-offer-550K-WAzdvpp4
+
 - exponent
 - gaurev sen
 - system design interview
