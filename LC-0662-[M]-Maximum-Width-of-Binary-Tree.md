@@ -8,7 +8,7 @@
 class Solution:
     def widthOfBinaryTree(self, root: Optional[TreeNode]) -> int:  
         max_width = 0
-        Q = deque([ (root, 1 )]) # node, i (index of this node if this binary tree were represented as an array so it includes nulls)
+        Q = deque([ (root, 1)]) # node, i (index of this node if this binary tree were represented as an array so it includes nulls)
 
         while Q:
             end_level = Q[-1][1]
