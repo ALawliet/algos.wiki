@@ -16,11 +16,11 @@ so 3rd num of subgrid 2 is [3*0+2][3*1+2] = [0][5]
 so 4th num of subgrid 2 is [3*0+1][3*1+0] = [1][3]
 ```
 
-```
+```python
 for i in range(9):
   if board[i][c] == num: return False # already in row, row is invalid
   if board[r][i] == num: return False # already in col, col is invalid
-  if board[3 * (r//3) + i//3][3 * (c//3( + i%3] == num: return False
+  if board[3 * (r//3) + i//3][3 * (c//3) + i%3] == num: return False
 
 for i in range(3):
   for j in range(3):
