@@ -31,25 +31,25 @@ for i in range(3):
 ```python3
 class Solution:
     def solveSudoku(self, board: List[List[str]]) -> None:
-        self.helper(board)
-    
-    def valid(self, board, r, c, num):
-        for i in range(9):
-            if board[i][c] == num: return False # already in row, row is invalid
-            if board[r][i] == num: return False # already in col, col is invalid
-            if board[3 * (r//3) + i//3][3 * (c//3) + i%3] == num: return False # already in box, box is invalid
-        return True
+        def valid(r, c, num):
+            for i in range(9):
+                if board[i][c] == num: return False # already in row, row is invalid
+                if board[r][i] == num: return False # already in col, col is invalid
+                if board[3 * (r//3) + i//3][3 * (c//3) + i%3] == num: return False # already in box, box is invalid
+            return True
         
-    def helper(self, board):
-        for r in range(9):
-            for c in range(9):
-                if board[r][c] == '.':
-                    for num in range(1, 9+1):
-                        num = str(num)
-                        if self.valid(board, r, c, num):
-                            board[r][c] = num # choose
-                            if self.helper(board): return True # recurse
-                            board[r][c] = '.' # unchoose
-                    return False
-        return True                        
+        def helper(board):
+            for r in range(9):
+                for c in range(9):
+                    if board[r][c] == '.':
+                        for num in range(1, 9+1):
+                            num = str(num)
+                            if valid(r, c, num):
+                                board[r][c] = num # choose
+                                if helper(board): return True # recurse
+                                board[r][c] = '.' # unchoose
+                        return False
+            return True                        
+        
+        return helper(board)                    
 ```
