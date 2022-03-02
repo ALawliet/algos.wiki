@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=P6RZZMu_maU&ab_channel=NeetCode
+
 ```python
 class Solution:
     def longestConsecutive(self, nums: List[int]) -> int:
