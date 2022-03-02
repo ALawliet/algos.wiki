@@ -23,9 +23,9 @@ class Solution:
     
     def valid(self, board, r, c, num):
         for i in range(9):
-            if board[i][c] == num: return False # row is valid
-            if board[r][i] == num: return False # col is valid
-            if board[3 * r//3 + i//3][3 * c//3 + i%3] == num: return False # subgrid is valid
+            if board[i][c] == num: return False # already in row, row is invalid
+            if board[r][i] == num: return False # already in col, col is invalid
+            if board[3 * r//3 + i//3][3 * c//3 + i%3] == num: return False # already in box, box is invalid
         return True
         
     def helper(self, board):
