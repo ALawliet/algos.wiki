@@ -16,6 +16,18 @@ so 3rd num of subgrid 2 is [3*0+2][3*1+2] = [0][5]
 so 4th num of subgrid 2 is [3*0+1][3*1+0] = [1][3]
 ```
 
+```
+for i in range(9):
+  if board[i][c] == num: return False # already in row, row is invalid
+  if board[r][i] == num: return False # already in col, col is invalid
+  if board[3 * (r//3) + i//3][3 * (c//3( + i%3] == num: return False
+
+for i in range(3):
+  for j in range(3):
+    if board[3 * (r//3) + i][3 * (c//3) + j] == num: return False
+      return True
+```
+
 ```python3
 class Solution:
     def solveSudoku(self, board: List[List[str]]) -> None:
@@ -25,14 +37,15 @@ class Solution:
         for i in range(9):
             if board[i][c] == num: return False # already in row, row is invalid
             if board[r][i] == num: return False # already in col, col is invalid
-            if board[3 * r//3 + i//3][3 * c//3 + i%3] == num: return False # already in box, box is invalid
+            if board[3 * (r//3) + i//3][3 * (c//3( + i%3] == num: return False # already in box, box is invalid
         return True
         
     def helper(self, board):
         for r in range(9):
             for c in range(9):
                 if board[r][c] == '.':
-                    for num in map(str, range(1, 9+1)):
+                    for num in range(1, 9+1):
+                        num = str(num)
                         if self.valid(board, r, c, num):
                             board[r][c] = num # choose
                             if self.helper(board): return True # recurse
