@@ -15,7 +15,7 @@ class Solution:
         R = n - 1
         while L < R:
             m = (L + R) // 2
-            downslope = A[m] > A[m+1] # down slope \
+            downslope = A[m] > A[m+1] # \
             if not downslope:
                 L = m + 1
             else:
