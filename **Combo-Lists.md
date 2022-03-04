@@ -14,6 +14,8 @@ LC list of common patterns: https://leetcode.com/discuss/career/448285/List-of-q
 
 lee215: https://leetcode.com/discuss/general-discussion/710547/problem-set-recommended-by-lee215
 
+yangshun (blind75 -> 50): https://www.techinterviewhandbook.org/best-practice-questions/
+
 ## Blind 75
 https://www.teamblind.com/post/New-Year-Gift---Curated-List-of-Top-100-LeetCode-Questions-to-Save-Your-Time-OaM1orEU
 
