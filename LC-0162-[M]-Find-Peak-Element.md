@@ -11,10 +11,11 @@ find the first F (leftmost) so `[m] > [m+1]`
 class Solution:
     def findPeakElement(self, A: List[int]) -> int:
         n = len(A)
-        L, R = 0, n - 1
+        L = 0
+        R = n - 1
         while L < R:
             m = (L + R) // 2
-            peak = A[m] > A[m+1]
+            peak = A[m] > A[m+1] # down slope \
             if not peak:
                 L = m + 1
             else:
