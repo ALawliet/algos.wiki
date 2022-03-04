@@ -1,11 +1,13 @@
 * https://www.oreilly.com/library/view/distributed-systems-in/9781491924914/
+* https://www.youtube.com/watch?v=-W9F__D3oY4&ab_channel=JorgeScott
+* https://www.youtube.com/watch?v=cQP8WApzIQQ
+
+---
 
 * https://www.youtube.com/c/SystemDesignInterview
 * https://www.youtube.com/c/codeKarle
 * https://www.youtube.com/c/GauravSensei
 * https://www.youtube.com/nctv
-* https://www.youtube.com/watch?v=-W9F__D3oY4&ab_channel=JorgeScott
-* https://www.youtube.com/watch?v=cQP8WApzIQQ
 
 ---
 
@@ -18,6 +20,9 @@
 
 * https://www.techinterviewhandbook.org/system-design
 
+
+---
+
 * exponent
 * gaurev sen
 * system design interview
@@ -25,7 +30,11 @@
 * codekarle
 * infoQ
 
+---
+
 Whitepapers
+
+---
 
 ## Resources
 YouTube + 
