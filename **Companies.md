@@ -11,3 +11,4 @@
 * https://www.teamblind.com/post/2022-Tier-list-of-companies-in-semiconductors-4RNZP1Rb
 * https://www.teamblind.com/post/No-leetcode-top-offer-550K-WAzdvpp4
 * https://www.teamblind.com/post/Companies-Paying-300k-For-Senior-SWE-gsWVftMq
+* https://www.teamblind.com/post/45k-to-300k-in-2-years-gruxy1ch
