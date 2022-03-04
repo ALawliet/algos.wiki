@@ -29,12 +29,12 @@ Whitepapers
 ## Resources
 YouTube + 
 
-L4 or L5:
+L4/L5 (Senior):
 - Grokking 1
 - DDIA (notes)
 - Alex Xu
 
-L6:
+L6 (Staff):
 - DDIA (read it)
 - Donne Martin
 - Grokking 2
