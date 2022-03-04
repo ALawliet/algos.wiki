@@ -3,11 +3,11 @@
 - N: varies by team, usually no LC but they can
 - Dropbox: concurrency
 
-https://www.teamblind.com/post/Companies-to-use-for-interview-practice-RVRBUiww
-https://www.teamblind.com/post/How-would-you-rank-these-companies-in-terms-of-hiring-bar-XMtRg712
-https://www.teamblind.com/post/Ranking-the-SWE-Technical-Bars-of-Tech-Companies-oJ1hDQDH
-https://www.teamblind.com/post/FINAL-ULTIMATE-SWE-Company-Tier-List-Dwf5QFdw
-https://www.teamblind.com/post/Tech-Company-Tier-Rankings-by-Hiring-Bar-2022-GqfcfTQt
-https://www.teamblind.com/post/2022-Tier-list-of-companies-in-semiconductors-4RNZP1Rb
-https://www.teamblind.com/post/No-leetcode-top-offer-550K-WAzdvpp4
-https://www.teamblind.com/post/Companies-Paying-300k-For-Senior-SWE-gsWVftMq
+* https://www.teamblind.com/post/Companies-to-use-for-interview-practice-RVRBUiww
+* https://www.teamblind.com/post/How-would-you-rank-these-companies-in-terms-of-hiring-bar-XMtRg712
+* https://www.teamblind.com/post/Ranking-the-SWE-Technical-Bars-of-Tech-Companies-oJ1hDQDH
+* https://www.teamblind.com/post/FINAL-ULTIMATE-SWE-Company-Tier-List-Dwf5QFdw
+* https://www.teamblind.com/post/Tech-Company-Tier-Rankings-by-Hiring-Bar-2022-GqfcfTQt
+* https://www.teamblind.com/post/2022-Tier-list-of-companies-in-semiconductors-4RNZP1Rb
+* https://www.teamblind.com/post/No-leetcode-top-offer-550K-WAzdvpp4
+* https://www.teamblind.com/post/Companies-Paying-300k-For-Senior-SWE-gsWVftMq
