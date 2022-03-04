@@ -18,7 +18,7 @@ class Solution:
     def climbStairs(self, n: int) -> int:
         if n == 1: return 1
     
-        T = [0 for i in range(n)]
+        T = [0 for _ in range(n)]
         T[0] = 1
         T[1] = 2
     
