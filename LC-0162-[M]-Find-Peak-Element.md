@@ -15,8 +15,8 @@ class Solution:
         R = n - 1
         while L < R:
             m = (L + R) // 2
-            peak = A[m] > A[m+1] # down slope \
-            if not peak:
+            downslope = A[m] > A[m+1] # down slope \
+            if not downslope:
                 L = m + 1
             else:
                 R = m 
