@@ -1,12 +1,15 @@
 ```python
 class Solution:
     def peakIndexInMountainArray(self, A: List[int]) -> int:
-        L, R = 0, len(A) - 1
+        n = len(A)
+        L = 0
+        R = n - 1
         while L < R:
             m = (L + R) // 2
-            if A[m] < A[m + 1]:
+            upslope = A[m] < A[m+1] # /
+            if not upslope:
                 L = m + 1
             else:
-                R = m
+                R = m 
         return L
 ```
