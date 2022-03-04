@@ -15,3 +15,4 @@
 * https://www.teamblind.com/post/Best-Tech-company-for-coasters-bBFQWrsp
 * https://www.teamblind.com/post/Best-place-to-coast-VYhQo18P
 * https://www.teamblind.com/post/Best-Companies-that-pay-500k-for-Staff-Engineers-uUSB8cX5
+* https://www.teamblind.com/post/mega-poll--ddia-important-chapters-for-design-interviews-zhgJwXGS
