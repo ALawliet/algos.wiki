@@ -15,6 +15,9 @@ https://github.com/donnemartin/system-design-primer
 
 https://www.teamblind.com/post/No-leetcode-top-offer-550K-WAzdvpp4
 
+
+https://www.youtube.com/watch?v=-W9F__D3oY4&ab_channel=JorgeScott
+
 - exponent
 - gaurev sen
 - system design interview
