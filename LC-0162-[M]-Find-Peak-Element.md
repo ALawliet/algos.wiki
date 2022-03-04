@@ -12,11 +12,11 @@ class Solution:
     def findPeakElement(self, A: List[int]) -> int:
         n = len(A)
         L = 0
-        R = n - 1
+        R = n - 1 # to check [m+1]
         while L < R:
             m = (L + R) // 2
-            downslope = A[m] > A[m+1] # \
-            if not downslope:
+            dnslope = A[m] > A[m+1] # \
+            if not dnslope:
                 L = m + 1
             else:
                 R = m 
