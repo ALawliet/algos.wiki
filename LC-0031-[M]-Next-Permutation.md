@@ -21,18 +21,18 @@ class Solution:
         Do not return anything, modify nums in-place instead.
         """
         n = len(nums)
-        i = j = n - 1
+        i = j = n - 1 # start from the right end
 
-        # 1. Find longest non-increasing (descending) suffix from right
+        # 1. Find start of longest non-increasing (descending) suffix from right
         while i > 0 and not nums[i-1] < nums[i]:
             i -= 1
 
-        # ended up at the start, all nums are already in descending order, finish early
+        # ended up at 0, all nums are already in descending order, finish early
         if i == 0:
             nums.reverse()
             return
 
-        # 2. Identify pivot = the furthest ascending position from left or 1 behind the suffix
+        # 2. Identify pivot = the furthest ascending position from left or (easier) 1 behind the suffix
         p = i - 1
 
         # 3. Find rightmost successor (ascending) to pivot in the suffix
@@ -43,7 +43,8 @@ class Solution:
         nums.swap(j, p)
 
         # 5. Reverse the suffix
-        l, r = p + 1, n - 1
+        l = p + 1
+        r = n - 1
         while l < r:
             nums.swap(l, r)
             l += 1 ; r -= 1
