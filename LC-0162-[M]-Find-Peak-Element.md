@@ -12,7 +12,7 @@ class Solution:
     def findPeakElement(self, A: List[int]) -> int:
         n = len(A)
         L = 0
-        R = n - 1 # to check [m+1]
+        R = n - 1 # -1 to check [m+1]
         while L < R:
             m = (L + R) // 2
             dnslope = A[m] > A[m+1] # \
