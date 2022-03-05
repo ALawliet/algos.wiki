@@ -52,8 +52,8 @@ amount +1 to include making 0
             if amt - denom >= 0: # very important if ranging from 1!
               T[amt] = min(T[amt], T[amt-denom] + 1)
             
-        if T[-1] == math.inf: return -1
-        return T[-1]
+        return T[-1] if T[-1] < math.inf else -1
+
 ```
 
 ```python
@@ -75,8 +75,7 @@ class Solution():
             return minCoins
         
         res = minCoinsToMake(amount)
-        if res == math.inf: return -1
-        return res
+        return res if res < math.inf else -1
 ```
 
 ```python
