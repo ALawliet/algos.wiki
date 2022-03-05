@@ -27,7 +27,7 @@ class Solution:
         while r > 0 and not nums[r-1] < nums[r]:
             r -= 1
 
-        # ended up at 0, all nums are already in descending order, just reverse and finish early
+        # ended up at 0, all nums are already in descending order, just reverse to ascending and finish early
         if r == 0:
             nums.reverse()
             return
