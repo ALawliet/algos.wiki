@@ -78,3 +78,23 @@ class Solution():
         if res == math.inf: return -1
         return res
 ```
+
+```python
+class Solution:
+    def coinChange(self, coins: List[int], amount: int) -> int:
+        @lru_cache(maxsize=amount)
+        def branch(amount):
+            min_count = sys.maxsize
+
+            if amount < 0: return -1
+            if amount == 0: return 0
+            
+            for coin in coins:
+                count = branch(amount - coin)
+                if 0 <= count < min_count:
+                    min_count = count + 1
+                    
+            return min_count if min_count < sys.maxsize else -1
+    
+        return branch(amount)
+```
