@@ -27,7 +27,7 @@ class Solution:
         while i > 0 and not nums[i-1] < nums[i]:
             i -= 1
 
-        # all nums are already in descending order, finish early
+        # ended up at the start, all nums are already in descending order, finish early
         if i == 0:
             nums.reverse()
             return
@@ -42,8 +42,8 @@ class Solution:
         # 4. Swap with pivot
         nums.swap(j, p)
 
-        l, r = p + 1, n - 1
         # 5. Reverse the suffix
+        l, r = p + 1, n - 1
         while l < r:
             nums.swap(l, r)
             l += 1 ; r -= 1
