@@ -42,7 +42,7 @@ class Solution:
         # 4. Swap with pivot
         nums.swap(j, p)
 
-        # 5. Reverse the suffix
+        # 5. Reverse the suffix (after the pivot to the end)
         l = p + 1
         r = n - 1
         while l < r:
