@@ -31,16 +31,14 @@ amount +1 to include making 0
 
 ```python
     def short(self, coins: List[int], amount: int) -> int:
-        n = amount
-        T = [math.inf] * (n+1)
+        T = [math.inf] * (amount + 1)
         T[0] = 0
 
-        for denom in coins:
-          for amt in range(denom, n+1):
-              T[amt] = min(T[amt], T[amt-denom] + 1)
+        for c in coins:
+          for a in range(c, amount + 1):
+              T[a] = min(T[a], T[a - c] + 1)
             
-        if T[-1] == math.inf: return -1
-        return T[-1]
+        return T[-1] if T[-1] < math.inf else -1
 ```
 
 ```python
