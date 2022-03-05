@@ -21,32 +21,33 @@ class Solution:
         Do not return anything, modify nums in-place instead.
         """
         n = len(nums)
-        i = j = n - 1 # start from the right end
+        r = n - 1 # start from the right end
 
         # 1. Find start of longest non-increasing (descending) suffix from right
-        while i > 0 and not nums[i-1] < nums[i]:
-            i -= 1
+        while r > 0 and not nums[r-1] < nums[r]:
+            r -= 1
 
         # ended up at 0, all nums are already in descending order, finish early
-        if i == 0:
+        if r == 0:
             nums.reverse()
             return
 
         # 2. Identify pivot = the furthest ascending position from left or (easier) 1 behind the suffix
-        p = i - 1
+        p = r - 1
 
+        r = n - 1
         # 3. Find rightmost successor (ascending) to pivot in the suffix
-        while not nums[j] > nums[p]:
-            j -= 1
+        while not nums[r] > nums[p]:
+            r -= 1
 
         # 4. Swap with pivot
-        nums.swap(j, p)
+        nums[r], nums[p], = nums[p], nums[r] # swap r, p
 
         # 5. Reverse the suffix (after the pivot to the end)
         l = p + 1
         r = n - 1
         while l < r:
-            nums.swap(l, r)
+            nums[l], nums[r] = nums[r], nums[l] # swap l, r
             l += 1 ; r -= 1
 ```
 
