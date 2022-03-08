@@ -10,9 +10,10 @@ class Solution:
         r = len(A) - 1
         
         while l <= r:
-            if A[l] + A[r] > target:
+            S = A[l] + A[r] 
+            if S > target: # it's too big so shrink the right to get a smaller sum
                 r -= 1
-            else:
+            else: # it has room so move up to extend the subsequence
                 res += pow(2, r - l, toobigmod) # wow it has 3 args to mod at the end
                 l += 1
                 
