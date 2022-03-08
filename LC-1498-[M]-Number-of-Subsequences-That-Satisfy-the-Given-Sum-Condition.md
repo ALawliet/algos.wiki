@@ -1,3 +1,24 @@
+similar to two-sum
+```python
+class Solution:
+    def numSubseq(self, A, target):
+        A.sort()
+        res = 0
+        toobigmod = 10**9 + 7
+        
+        l = 0
+        r = len(A) - 1
+        
+        while l <= r:
+            if A[l] + A[r] > target:
+                r -= 1
+            else:
+                res += pow(2, r - l, toobigmod) # wow it has 3 args to mod at the end
+                l += 1
+                
+        return res % toobigmod
+```
+
 ```python
 class Solution:
     def numSubseq(self, nums: List[int], target: int) -> int:
