@@ -1,6 +1,6 @@
 ```python
 class Solution:
-    def carPooling2(self, trips: List[List[int]], capacity: int) -> bool: # O(nlogn)
+    def carPooling2(self, trips: List[List[int]], capacity: int) -> bool: # O(nlogn), kind of like meeting rooms
         lst = []
         for people, st, end in trips:
             lst.append( (st,people,1) )
