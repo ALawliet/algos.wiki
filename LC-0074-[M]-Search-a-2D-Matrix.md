@@ -28,6 +28,7 @@ class Solution:
                 r = m - 1
             else:
                 return True
+
         return False
     # O(log(m*n))
 ```
