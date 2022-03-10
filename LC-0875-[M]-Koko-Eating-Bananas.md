@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=U2SozAs9RzA&ab_channel=NeetCode
+
 ```python
 class Solution:
     def minEatingSpeed(self, piles: List[int], h: int) -> int:
