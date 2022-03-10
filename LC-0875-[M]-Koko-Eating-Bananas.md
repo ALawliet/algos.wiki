@@ -1,6 +1,7 @@
 ```python
 class Solution:
     def minEatingSpeed(self, piles: List[int], h: int) -> int:
+        # define the search space for k, at most it is the requirement to eat the last pile
         l = 1
         r = max(piles)
         res = r
