@@ -10,14 +10,14 @@ class Solution:
         if not r1 or not r2:
             return not r1 and not r2
         
-        # both not null, check if equal
+        # both root nodes not null, check if equal
         if r1.val != r2.val:
             return False
         
-        # both are equal, check flip equivalent subtrees
+        # both root nodes are equal, check if subtrees are equal
         isEqual = self.flipEquiv(r1.left, r2.left) and self.flipEquiv(r1.right, r2.right)
         
-        # else not equal, try flipping subtrees
+        # subtrees not equal, try flipping subtrees
         flippable = self.flipEquiv(r1.left, r2.right) and self.flipEquiv(r1.right, r2.left)
         
         return isEqual or flippable
