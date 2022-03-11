@@ -8,9 +8,11 @@ class Solution:
         
         def children(lock):
             res = []
-            for i in range(4):
+            for i in range(4): # for each of all 4 numbers
+                # increment it
                 digit = str((int(lock[i]) + 1) % 10)
                 res.append(lock[:i] + digit + lock[i+1:])
+                # or decrement it
                 digit = str((int(lock[i]) - 1) % 10)
                 res.append(lock[:i] + digit + lock[i+1:])
             return res
@@ -21,6 +23,7 @@ class Solution:
         
         while Q:
             lock, turns = Q.popleft()
+
             if lock == target:
                 return turns
             
