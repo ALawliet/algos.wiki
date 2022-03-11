@@ -15,10 +15,10 @@ class Solution:
             return False
         
         # both root nodes are equal, check if subtrees are equal
-        isEqual = self.flipEquiv(r1.left, r2.left) and self.flipEquiv(r1.right, r2.right)
+        equal = self.flipEquiv(r1.left, r2.left) and self.flipEquiv(r1.right, r2.right)
         
         # subtrees not equal, try flipping subtrees
         flippable = self.flipEquiv(r1.left, r2.right) and self.flipEquiv(r1.right, r2.left)
         
-        return isEqual or flippable
+        return equal or flippable
 ```
