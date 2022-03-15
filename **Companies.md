@@ -16,3 +16,8 @@
 * https://www.teamblind.com/post/Best-place-to-coast-VYhQo18P
 * https://www.teamblind.com/post/Best-Companies-that-pay-500k-for-Staff-Engineers-uUSB8cX5
 * https://www.teamblind.com/post/mega-poll--ddia-important-chapters-for-design-interviews-zhgJwXGS
+* https://www.teamblind.com/post/Companies-that-pay-300k-for-5-YOE-remote-sAs7jrFH
+* https://www.teamblind.com/post/Which-companies-are-offering-300K-for-E5-band-with-permanent-remote-MGCEZobG
+* https://www.teamblind.com/post/Which-companies-pay-300k-for-remote-c6s1rK0k
+* https://www.teamblind.com/post/300k-Remote-or-400k-Bay-JOOKpuN0
+* https://www.teamblind.com/post/Best-city-in-US-to-work-remote-and-pay-300k-for-a-2500-sq-ft-home-CZb8ZRQh
