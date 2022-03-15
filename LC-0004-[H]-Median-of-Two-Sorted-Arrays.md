@@ -14,7 +14,7 @@ class Solution:
         
         while True:
             i = (l + r) // 2 # A
-            j = half - i - 2 # B
+            j = half - i - 2 # B, -2 for the 2 infinity sides
             
             Aleft = A[i] if i >= 0 else float('-inf')
             Aright = A[i + 1] if (i + 1) < len(A) else float('inf')
@@ -27,9 +27,10 @@ class Solution:
                 if total % 2:
                     return min(Aright, Bright)
                 # even
-                return (max(Aleft, Bleft) + min(Aright, Bright)) / 2
-            elif Aleft > Bright:
-                r = i - 1
-            else:
+                else:
+                    return (max(Aleft, Bleft) + min(Aright, Bright)) / 2
+            elif Aleft < Bright:
                 l = i + 1
+            elif Aleft > Bright:
+                r = j - 1
 ```
