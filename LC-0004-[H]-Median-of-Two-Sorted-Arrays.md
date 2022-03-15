@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=q6IEA26hvXc&ab_channel=NeetCode
+
 ```python
 class Solution:
     def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
@@ -32,5 +34,5 @@ class Solution:
             elif Aleft < Bright:
                 l = i + 1
             elif Aleft > Bright:
-                r = j - 1
+                r = i - 1
 ```
