@@ -21,3 +21,4 @@
 * https://www.teamblind.com/post/Which-companies-pay-300k-for-remote-c6s1rK0k
 * https://www.teamblind.com/post/300k-Remote-or-400k-Bay-JOOKpuN0
 * https://www.teamblind.com/post/Best-city-in-US-to-work-remote-and-pay-300k-for-a-2500-sq-ft-home-CZb8ZRQh
+* https://www.teamblind.com/post/remote-first-company-that-pays--300k-XXJYamX2
