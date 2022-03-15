@@ -1,5 +1,5 @@
 - G: favors DP, strings, graphs, trees
-- F: favors graphs, usually 2 medium/easy, DP "banned"
+- F: favors graphs, usually 2 medium/easy perfect and fast 15-20 mins each, DP "banned"
 - N: varies by team, usually no LC but they can
 - Dropbox: concurrency
 
