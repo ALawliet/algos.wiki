@@ -4,10 +4,10 @@ class Solution:
         def sumOfSquares(n):
             output = 0
             while n:
-                digit = n % 10
+                digit = n % 10 # 19 -> 9 
                 digit = digit ** 2
                 output += digit
-                n = n // 10
+                n = n // 10 # 19 -> 1
             return output
         
         visited = set()
