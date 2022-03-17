@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=zx5Sw9130L0&t=519s&ab_channel=NeetCode
+
 ```python
 class Solution:
     def largestRectangleArea(self, heights: List[int]) -> int:
