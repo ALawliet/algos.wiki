@@ -12,7 +12,7 @@ class Solution:
             
         nums = sorted(nums, key=cmp_to_key(compare))
         
-        # [0,0]
+        # [0,0] # convert to int and then back to str to handle '000'
         
         return str(int(''.join(nums)))
 ```
