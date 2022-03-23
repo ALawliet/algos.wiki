@@ -1,6 +1,7 @@
 ```python
 class Solution:
     def containsDuplicate(self, nums: List[int]) -> bool:
+        # O(n), O(n)
         num_to_freq = defaultdict(int)
         
         for x in nums:
@@ -11,6 +12,7 @@ class Solution:
         return False
 
     def containsDuplicate(self, nums: List[int]) -> bool:
+        # O(n), O(n)
         counter = Counter(nums)
         num_is_dupe = map(lambda freq: freq > 1, counter.values())
         return any(num_is_dupe)
