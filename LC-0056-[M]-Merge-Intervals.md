@@ -1,4 +1,4 @@
-sort by starts, check the last res, merge the ends
+sort by starts, check cur start against last res end, merge the ends
 
 ```python
 res[-1][1] = max(res[-1][1], x[1])
