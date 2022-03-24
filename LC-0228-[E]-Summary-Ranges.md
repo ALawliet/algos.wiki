@@ -8,5 +8,5 @@ class Solution:
             else:
                 res.append([x,x])
         print(res)
-        return [str(a)+'->'+str(b) if a!=b else str(a) for a,b in res]
+        return [f'{str(a)}->{str(b)}' if a!=b else str(a) for a,b in res]
 ```
