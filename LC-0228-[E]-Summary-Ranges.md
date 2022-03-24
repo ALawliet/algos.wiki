@@ -7,6 +7,5 @@ class Solution:
                 res[-1][1] = x
             else:
                 res.append([x,x])
-        print(res)
         return [f'{str(a)}->{str(b)}' if a!=b else str(a) for a,b in res]
 ```
