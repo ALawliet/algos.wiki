@@ -28,3 +28,32 @@ class Solution:
         
         return [dfs(a, b) for a, b in queries]
 ```
+
+```python
+class Solution(object):
+    def calcEquation(self, equations, values, queries):
+        G = defaultdict(dict)
+        for (a, b), v in zip(equations, values):
+            G[a][b] = v
+            G[b][a] = 1/v
+            
+        def bfs(a, b):
+            if not (a in G and b in G):
+                return -1.0
+            
+            Q = [ (a, 1.0) ]
+            visited = set()
+            
+            for a, v in Q:
+                if a == b: 
+                    return v
+                
+                visited.add(a)
+                
+                for c in G[a]:
+                    if c not in visited: 
+                        Q.append( (c, G[a][c]*v) )
+            return -1.0
+        
+        return [bfs(a, b) for a, b in queries]
+```
