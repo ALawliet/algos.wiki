@@ -16,13 +16,14 @@ class Solution:
 
         arr.sort()
 
+        n = len(arr)
+
         # the median is arr[len(arr)//2] when len(arr) is odd
         # or may be arr[len(arr)//2] and arr[len(arr)//2-1] when len(arr) is even.
-        m_odd = arr[len(arr) // 2]
-        m_even = arr[len(arr) // 2 - 1]
+        m_odd = arr[n // 2]
+        m_even = arr[n // 2 - 1]
 
         def num_ops_to_target(target, x):
-            """Get the total number of operations to transform all grid elements to the target value."""
             ans = 0
             for r in range(n_rows):
                 for c in range(n_cols):
