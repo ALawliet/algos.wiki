@@ -30,10 +30,11 @@ class Solution:
             for r in range(n_rows):
                 for c in range(n_cols):
                     # if remainder is not 0, then it cannot be made the target
-                    if abs(grid[r][c] - target) % x != 0: 
+                    quotient, remainder = divmod(abs(grid[r][c] - target), x)
+                    if remainder != 0: 
                         return -1
                     else:
-                        ans += abs(grid[r][c] - target) // x
+                        ans += quotient
             return ans
 
         return min(
