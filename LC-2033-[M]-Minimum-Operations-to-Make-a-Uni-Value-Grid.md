@@ -1,4 +1,6 @@
-i had the sort + median intuition 
+i had the sort + median intuition
+
+then if remainder is not 0, then it cannot be made the target
 
 ```python
 class Solution:
@@ -27,7 +29,8 @@ class Solution:
             ans = 0
             for r in range(n_rows):
                 for c in range(n_cols):
-                    if abs(grid[r][c] - target) % x != 0:
+                    # if remainder is not 0, then it cannot be made the target
+                    if abs(grid[r][c] - target) % x != 0: 
                         return -1
                     else:
                         ans += abs(grid[r][c] - target) // x
