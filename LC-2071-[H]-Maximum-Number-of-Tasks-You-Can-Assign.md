@@ -1,73 +1,61 @@
 ```python
-from sortedcontainers import SortedList
-
 class Solution:
-    def maxTaskAssign2(self, tasks: List[int], workers: List[int], pills: int, strength: int) -> int:     
-        tasks.sort()
-        workers.sort()
+    def maximalPathQuality(self, values: List[int], edges: List[List[int]], maxTime: int) -> int:
+        n = len(values)
+        G = [[] for _ in range(n)]
         
-        def valid(k):
-            _workers = workers[-k:] # k strongest workers
-            _tasks = SortedList(tasks[:k]) # for k smallest tasks
-            remain_pills = pills
-            
-            for worker in _workers:
-                task = _tasks[0]
-                if worker >= task:
-                    # the worker can finish the min task without pill, just move on
-                    _tasks.pop(0)
-                elif worker + strength >= task and remain_pills:
-                    # the worker cannot finish the min task without pill, but can solve it with pill
-                    # remove the max task that the strengthened worker can finish instead
-                    remove_task_idx = _tasks.bisect_right(worker + strength)
-                    _tasks.pop(remove_task_idx - 1)
-                    remain_pills -= 1
-                else:
-                    return False
-            return True
+        for u, v, w in edges:
+            G[u].append((v, w)) ; G[v].append((u, w))
         
-        # binary search each answer median => k
-        l = 0
-        r = min(len(workers), len(tasks))
-        while l < r:
-            m = (l + r + 1) // 2
-            if valid(m):
-                l = m
-            else:
-                r = m - 1
-        return l
+        self.res = 0
+        seen = {0}
+        
+        def dfs(node, quality, time):
+            if node == 0:
+                self.res = max(self.res, quality)
+                
+            for nbr, nbr_time in G[node]:
+                new_time = time + nbr_time
+                
+                if new_time > maxTime: continue
+                    
+                visited = nbr in seen
+                seen.add(nbr)
+                dfs(nbr, quality + (0 if visited else values[nbr]), new_time)
+                if not visited: seen.remove(nbr)
+        
+        dfs(0, values[0], 0)
+        return self.res
     
-    def maxTaskAssign(self, tasks: List[int], workers: List[int], pills: int, strength: int) -> int:
-        def canDo(k):
-            _workers = workers[-k:]
-            tries = pills
+    def maximalPathQuality3(self, values, E, maxTime):
+        G = defaultdict(list)
+        for x, y, w in E:
+            G[x].append((y, w))
+            G[y].append((x, w))
+            
+        def dfs(node, visited, gain, cost):
+            if node == 0: self.ans = max(self.ans, gain)
+            for neib, w in G[node]:
+                if w <= cost:
+                    # | to add unique elements into the seen set, without actually changing the seen set, as later we may backtrack from this path
+                    dfs(neib, visited | set([neib]), gain + (neib not in visited) * values[neib], cost - w)
 
-            # biggest task to weakest worker
-            for t in tasks[:k][::-1]:
-                idx = bisect_left(_workers, t)
-                if idx < len(_workers):
-                    # we can give it to the weakest worker without the pull
-                    _workers.pop(idx)
-                elif tries > 0:
-                    # we give it to the weakest worker with the pill
-                    idx = bisect_left(_workers, t - strength)
-                    if idx < len(_workers):
-                        _workers.pop(idx)
-                        tries -= 1
-                else:
-                    return False
-            return len(_workers) == 0
+        self.ans = 0
+        dfs(0, set([0]), values[0], maxTime)
+        return self.ans
+    
+    def maximalPathQuality2(self, A, edges, maxTime):
+            G = defaultdict(dict)
+            
+            for i, j, t in edges:
+                G[i][j] = G[j][i] = t
 
-        tasks = sorted(tasks)
-        workers = sorted(workers)
-        
-        l = 0
-        r = min(len(workers), len(tasks)) + 1
-        while l + 1 < r:
-            m = (l + r) // 2
-            if canDo(m):
-                l = m
-            else:
-                r = m
-        return l
+            def dfs(i, seen, time):
+                res = sum(A[j] for j in seen) if i == 0 else 0
+                for j in G[i]:
+                    if time >= G[i][j]:
+                        res = max(res, dfs(j, seen | {j}, time - G[i][j]))
+                return res
+
+            return dfs(0, {0}, maxTime)
 ```
