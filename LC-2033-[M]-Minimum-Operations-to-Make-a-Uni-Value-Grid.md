@@ -1,0 +1,39 @@
+i had the sort + median intuition 
+
+```python
+class Solution:
+    def minOperations(self, grid: List[List[int]], x: int) -> int:
+        n_rows = len(grid)
+        n_cols = len(grid[0])
+
+        # handle the edge case
+        if n_rows == 1 and n_cols == 1: return 0
+
+        # transform grid to array, easier to operate
+        arr = [] 
+        for i in range(n_rows):
+            arr += grid[i]
+
+        arr.sort()
+
+        # the median is arr[len(arr)//2] when len(arr) is odd
+        # or may be arr[len(arr)//2] and arr[len(arr)//2-1] when len(arr) is even.
+        m_odd = arr[len(arr) // 2]
+        m_even = arr[len(arr) // 2 - 1]
+
+        def num_ops_to_target(target, x):
+            """Get the total number of operations to transform all grid elements to the target value."""
+            ans = 0
+            for r in range(n_rows):
+                for c in range(n_cols):
+                    if abs(grid[r][c] - target) % x != 0:
+                        return -1
+                    else:
+                        ans += abs(grid[r][c] - target) // x
+            return ans
+
+        return min(
+            num_ops_to_target(m_odd, x),
+            num_ops_to_target(m_even, x)
+        )
+```
