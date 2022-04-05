@@ -1,3 +1,15 @@
+```
+For each pivot point, figure out the the difference between left and right sums, and count each difference in a hash map right.
+
+If we do not change anything, our answer will be the count of zero differences.
+
+Now, what happens if we change num[i] to k?
+
+All differences to the left of i will increase by nums[i] - k.
+All differences starting from i will decrease by nums[i] - k.
+Now, we go left-to-right, move differences from right to left, and track max partitions if we change the current number.
+```
+
 ```python
 class Solution:
     def waysToPartition(self, nums: List[int], k: int) -> int:
