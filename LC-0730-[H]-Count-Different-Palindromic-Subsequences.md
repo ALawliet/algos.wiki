@@ -17,7 +17,7 @@ class Solution:
                     while l <= r and S[r] != S[j]: r -= 1
                         
                     # d[box]d
-                    dp[i][j] = 2 * dp[i+1][j-1]
+                    dp[i][j] = dp[i+1][j-1] * 2
                     
                     # the more duplicates there are in the box, the less we count it to avoid the duplicates
                     if l > r:
