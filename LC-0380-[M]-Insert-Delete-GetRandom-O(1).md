@@ -21,6 +21,7 @@ class RandomizedSet:
     
 
     def remove(self, val: int) -> bool:
+        # take the last value, move it into the index we're removing from, then pop that last value (to maintain getRandom() equal probability) 
         if val in self.pos:
             pos = self.pos[val] # find pos to remove
             last = self.nums[-1] # get last value
