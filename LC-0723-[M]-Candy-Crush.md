@@ -1,5 +1,10 @@
 https://www.youtube.com/watch?v=p4jExm5Zf6Q&ab_channel=babybear4812
 
+* check 3 in a row
+* keep done/stable state
+* tag with - numbers
+* gravity down is like move zeroes
+
 ```python
 class Solution:
     def candyCrush(self, board: List[List[int]]) -> List[List[int]]:
