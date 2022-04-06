@@ -18,10 +18,13 @@ class RandomizedCollection:
         if self.hashmap[val]:
             lastElement = self.list[-1]
             index = self.hashmap[val].pop()
+
             self.list[index] = lastElement
             self.hashmap[lastElement].add(index)
+
             self.hashmap[lastElement].discard(len(self.list) - 1)
             self.list.pop()
+
             return True
         return False
         
