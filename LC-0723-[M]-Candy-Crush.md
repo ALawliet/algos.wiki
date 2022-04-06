@@ -43,8 +43,8 @@ class Solution:
                 idx = len(board) - 1
                 for r in range(len(board) - 1, -1, -1): # bottom up
                     if board[r][c] > 0:
-                        board[idx][c] = board[r][c] # move up to down
-                        idx -= 1
+                        board[idx][c] = board[r][c] # crush down
+                        idx -= 1 # move up
 
                 # put zeroes in for missing prices
                 for r in range(idx, -1, -1):
