@@ -41,9 +41,9 @@ class Solution:
             for c in range(len(board[0])):
                 # move all positive numbers down
                 idx = len(board) - 1
-                for r in range(len(board) - 1, -1, -1):
+                for r in range(len(board) - 1, -1, -1): # bottom up
                     if board[r][c] > 0:
-                        board[idx][c] = board[r][c]
+                        board[idx][c] = board[r][c] # move up to down
                         idx -= 1
 
                 # put zeroes in for missing prices
