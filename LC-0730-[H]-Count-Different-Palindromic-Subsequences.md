@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=x3OxiEc523Y&ab_channel=happygirlzt
+
 ```python
 class Solution:
     def countPalindromicSubsequences(self, S: str) -> int:
