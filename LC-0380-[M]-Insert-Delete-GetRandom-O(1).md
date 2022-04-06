@@ -37,7 +37,7 @@ class RandomizedSet:
         
 
     def getRandom(self) -> int:
-        pos = randint(0, len(self.nums) - 1)
+        pos = randint(0, len(self.nums) - 1) # random.choice(self.nums)
         return self.nums[pos]
         
 
