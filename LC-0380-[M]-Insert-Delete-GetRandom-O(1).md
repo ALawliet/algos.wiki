@@ -2,12 +2,14 @@ https://www.youtube.com/watch?v=j4KwhBziOpg&ab_channel=NeetCode
 
 implement a set
 
+the complexity comes from needing to remove from the middle of the list (so we use a hashmap with positions instead of a hashset) and the getRandom() which requires equal probability 
+
 ```python
 class RandomizedSet:
 
     def __init__(self):
         self.nums = []
-        self.pos = {}
+        self.pos = {} # value to index
         
 
     def insert(self, val: int) -> bool:
