@@ -40,11 +40,11 @@ class Solution:
         if not done:
             for c in range(len(board[0])):
                 # move all positive numbers down
-                idx = len(board) - 1
+                idx = len(board) - 1 # first replacement
                 for r in range(len(board) - 1, -1, -1): # bottom up
                     if board[r][c] > 0:
                         board[idx][c] = board[r][c] # crush down
-                        idx -= 1 # move up
+                        idx -= 1 # move up (everything below here needs to stay because it's dropped, but we work up)
 
                 # put zeroes in for missing prices
                 for r in range(idx, -1, -1):
