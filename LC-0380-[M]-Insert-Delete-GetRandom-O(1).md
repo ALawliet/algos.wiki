@@ -2,7 +2,7 @@ https://www.youtube.com/watch?v=j4KwhBziOpg&ab_channel=NeetCode
 
 implement a set
 
-the complexity comes from needing to remove from the middle of the list (so we use a hashmap with positions instead of a hashset) and the getRandom() which requires equal probability 
+the difficulty comes from needing to remove from the middle of the list (so we use a hashmap with positions instead of a hashset) and the getRandom() which requires equal probability 
 
 ```python
 class RandomizedSet:
