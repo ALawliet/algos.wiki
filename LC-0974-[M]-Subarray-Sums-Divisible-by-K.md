@@ -1,6 +1,14 @@
 After solving enough of these problems, it's not really a thing you need to come up with. When you hear "subarray sum", the first thing that comes to mind is prefix sum. Of course it might not help in every problem, but it's natural that it comes to mind.
-Once you think about prefix sums, you instantly interpret "For how many subarrays is the sum divisible by K?" as "For how many pairs i<j is prefixsum[j]-prefixsum[i] divisible by K?"
+Once you think about prefix sums, you instantly interpret
+
+"For how many subarrays is the sum divisible by K?" as
+
+"subarrays is the sum" => "subarray sums" => pairs i<j of prefixsum[j]-prefixsum[i]
+
+"For how many pairs i<j is prefixsum[j]-prefixsum[i] divisible by K?"
+
 If you know your basic number theory, when you see "prefixsum[j]-prefixsum[i] is divisible by K", you might read that as "prefixsum[j] % K = prefixsum[i] % K" (assuming positive modulos)
+
 So all in all, without really even trying to think, I just almost immediately read the problem as
 
 "For how many pairs i<j is prefixsum[i] % K = prefixsum[j] % K?"
