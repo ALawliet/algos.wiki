@@ -1,5 +1,24 @@
 understand LC 0209 [M] Minimum Size Subarray Sum first
 
+then https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/discuss/189039/Detailed-intuition-behind-Deque-solution
+
+```python
+def shortestSubarray(self, A, K):
+        N = len(A)
+        B = [0] * (N + 1)
+        for i in range(N):
+            B[i + 1] = B[i] + A[i]
+        d = deque()
+        res = N + 1
+        for i in range(N + 1):
+            while d and B[i] - B[d[0]] >= K:
+                res = min(res, i - d.popleft())
+            while d and B[i] <= B[d[-1]]:
+                d.pop()
+            d.append(i)
+        return res if res <= N else -1
+```
+
 ```python
 class Solution:
     def shortestSubarray(self, A: List[int], K: int) -> int:
