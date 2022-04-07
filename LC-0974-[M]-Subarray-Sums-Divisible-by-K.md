@@ -19,7 +19,7 @@ And that sounds like much more straightforward question than the original proble
 class Solution:
     def subarraysDivByK(self, nums: List[int], k: int) -> int:
         prefixsum = 0
-        ans = 0
+        count = 0
         d = {0:1} # prefix sum to freq, put a 0 in front to make it easier with edge case
         
         for j, x in enumerate(nums):
@@ -27,10 +27,10 @@ class Solution:
             i = prefixsum % k
             
             if i in d:
-                ans += d[i]
+                count += d[i]
                 d[i] += 1
             else:
                 d[i] = 1
         
-        return ans 
+        return count 
 ```
