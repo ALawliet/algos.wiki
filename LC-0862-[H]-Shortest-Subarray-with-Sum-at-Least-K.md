@@ -2,6 +2,10 @@ understand LC 0209 [M] Minimum Size Subarray Sum first
 
 then https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/discuss/189039/Detailed-intuition-behind-Deque-solution
 
+- we use prefix sum because the index can jump
+- we use a deque() to enhance the sliding window technique to pop from the front
+
+
 ```python
 def shortestSubarray(self, A, K):
         N = len(A)
