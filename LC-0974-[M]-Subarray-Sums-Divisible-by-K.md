@@ -12,7 +12,7 @@ class Solution:
     def subarraysDivByK(self, nums: List[int], k: int) -> int:
         prefixsum = 0
         ans = 0
-        d = {0:1} # prefix sum to freq
+        d = {0:1} # prefix sum to freq, put a 0 in front to make it easier with edge case
         
         for num in nums:
             prefixsum += num
