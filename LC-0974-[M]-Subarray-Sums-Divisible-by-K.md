@@ -22,15 +22,15 @@ class Solution:
         ans = 0
         d = {0:1} # prefix sum to freq, put a 0 in front to make it easier with edge case
         
-        for num in nums:
-            prefixsum += num
-            key = prefixsum % k
+        for j, x in enumerate(nums):
+            prefixsum += x
+            i = prefixsum % k
             
-            if key in d:
-                ans += d[key]
-                d[key] += 1
+            if i in d:
+                ans += d[i]
+                d[i] += 1
             else:
-                d[key] = 1
+                d[i] = 1
         
         return ans 
 ```
