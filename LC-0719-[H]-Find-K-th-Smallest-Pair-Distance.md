@@ -19,7 +19,7 @@ class Solution:
         l = 0
         r = nums[-1] # nums[-1] - nums[0], max(nums) - min(nums)
         while l < r:
-            m = (l + r ) // 2
+            m = (l + r) // 2
             if not enough(m):
                 l = m + 1
             else:
