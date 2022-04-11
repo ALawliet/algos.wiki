@@ -17,7 +17,7 @@ class Solution:
         # leftmost binary search
         n = len(nums)
         l = 0
-        r = nums[-1] 
+        r = nums[-1] # nums[-1] - nums[0], max(nums) - min(nums)
         while l < r:
             m = (l + r ) // 2
             if not enough(m):
