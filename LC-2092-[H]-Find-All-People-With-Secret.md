@@ -1,7 +1,7 @@
 ```python
 class Solution:
     def findAllPeople(self, n: int, meetings: List[List[int]], firstPerson: int) -> List[int]:
-        knows_secret = {0, firstPerson}
+        knows_secret = {0, firstPerson} # acts as visited set
         
         time = lambda x: x[2] # x, y, [time]
         meetings_sorted_by_time = sorted(meetings, key=time)
@@ -16,7 +16,7 @@ class Solution:
                 if x in knows_secret: Q.add(x)
                 if y in knows_secret: Q.add(y)
                     
-            # in the loop
+            # in the loop: BFS each group
             Q = deque(Q)
             while Q:
                 x = Q.popleft()
