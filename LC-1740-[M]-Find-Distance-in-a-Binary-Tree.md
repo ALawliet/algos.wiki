@@ -19,16 +19,16 @@ class Solution:
         def postorder(node):
             if not node or node.val == p or node.val == q:
                 return node
-            left = postorder(node.left)
-            right = postorder(node.right)
-            if left and right:
+            L = postorder(node.left)
+            R = postorder(node.right)
+            if L and R:
                 return node
             else:
-                return left or right
+                return L or R
             
         def dist(node, target):
             if not node:
-                return float('inf') # initial min
+                return sys.maxsize # initial min
             if node.val == target:
                 return 0
             return min(dist(node.left, target), dist(node.right, target)) + 1
