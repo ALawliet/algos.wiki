@@ -1,7 +1,4 @@
 ```python
-from collections import defaultdict
-
-
 class MagicDictionary(object):
     """
     section complexity
@@ -49,4 +46,53 @@ class MagicDictionary(object):
     def candidates(self, word):
         for i in range(len(word)):
             yield word[:i] + '*' + word[i+1:] # yield an iterator
+```
+
+```python
+class TrieNode:
+    def __init__(self, char):
+        self.char = char
+        self.children = {}
+        self.is_end = False
+        
+class MagicDictionary:
+
+    def __init__(self):
+        """
+        Initialize your data structure here.
+        """
+        self.trie = TrieNode("#")
+
+    def add_word(self, word):
+        root = self.trie
+        
+        for char in word:
+            if char not in root.children:
+                root.children[char] = TrieNode(char)
+            
+            root = root.children[char]
+        
+        root.is_end = True
+        
+    def buildDict(self, dictionary: List[str]) -> None:
+        for word in dictionary:
+            self.add_word(word)
+            
+    def search(self, searchWord: str) -> bool:
+        return self.dfs(self.trie, searchWord, 1)
+    
+    def dfs(self, node, word, modifications):
+        if modifications < 0:
+            return False
+        
+        if not word:
+            return not modifications and node.is_end
+        
+        for child in node.children:
+            if child == word[0]:
+                if self.dfs(node.children[word[0]], word[1:], modifications):
+                    return True
+            else:
+                if self.dfs(node.children[child], word[1:], modifications - 1):
+                    return True 
 ```
