@@ -1,4 +1,4 @@
-the diameter is the longest path between any 2 nodes 
+the diameter is the longest path between any 2 nodes. it is a classic post-order problem because we need to go down the L and R subtrees to calculate the heights before we can the diameter
 
 https://leetcode.com/problems/tree-diameter/discuss/973584/Generalization-of-four-other-tree-problems.-Reuse-your-knowledge
 
