@@ -82,7 +82,7 @@ class MagicDictionary:
         return self.dfs(self.trie, searchWord, 1)
     
     def dfs(self, node, word, modifications):
-        if modifications < 0:
+        if modifications < 0: # modifications we have left to use, -1 means we can't
             return False
         
         if not word:
