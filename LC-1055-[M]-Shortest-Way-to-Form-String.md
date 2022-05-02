@@ -6,10 +6,12 @@ class Solution:
     def shortestWay(self, source: str, target: str) -> int:
         matches = 0
         t = 0
-        s = 0
-        match_so_far = False
 
         while t < len(target):
+            # this has to go here to reset
+            s = 0
+            match_so_far = False
+
             while s < len(source) and t < len(target):
                 if source[s] == target[t]: # char match
                     s += 1
