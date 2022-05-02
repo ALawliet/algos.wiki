@@ -20,7 +20,7 @@ class Solution:
                 else:
                     s += 1
                     
-            # looped through all chars by now
+            # looped through all chars in s by now to build t
             if match_so_far == True: # full match
                 matches += 1
             else: # got to the end and couldn't match
