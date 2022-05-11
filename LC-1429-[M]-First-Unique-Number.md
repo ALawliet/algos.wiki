@@ -20,7 +20,6 @@ class FirstUnique:
         return self.head.next.val if self.head.next else -1
 
     def add(self, value: int) -> None:
-        n = value
         if value not in self.map:
             node = DLL(value)
             self.map[value] = node
@@ -29,7 +28,7 @@ class FirstUnique:
             self.cur = self.cur.next
         else:
             # if it already exists/is repeated, then remove it 
-            node = self.map[n]
+            node = self.map[value]
             if node == self.cur:
                 self.cur = self.cur.prev
             if node.next:
