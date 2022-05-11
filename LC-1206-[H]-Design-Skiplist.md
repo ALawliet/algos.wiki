@@ -53,7 +53,7 @@ class Skiplist:
     def add(self, num: int) -> None:
         res = self._iter(num)
         prev = None
-        for level in range(len(res) - 1 , -1, -1): # add starting from the bottom
+        for level in range(len(res) - 1, -1, -1): # add starting from the bottom
             node = Node(num) # we reuse the same num when we grow the level
             node.next, node.down = res[level].next, prev
             res[level].next = node
