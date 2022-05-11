@@ -15,56 +15,56 @@ If you erase a node, erase all such node in all levels.
 ```python
 class Node:
     def __init__(self,val):
-        self.val=val
-        self.next=None
-        self.down=None
+        self.val = val
+        self.next = None
+        self.down = None
 
 class Skiplist:
     # build the lists starting from the top and going down
     def __init__(self):
-        self.levels=[] # a list of the starting sentinel nodes
-        prev=None
+        self.levels = [] # a list of the starting sentinel nodes
+        prev = None
         for level in range(16):
-            node=Node(-math.inf) # sentinel/dummy node
+            node = Node(-math.inf) # sentinel/dummy node
             self.levels.append(node)
             if prev:
-                prev.down=node
-            prev=node
+                prev.down = node
+            prev = node
 			
-    def _iter(self,val):
-        res=[]
-        level=self.levels[0] # start at the first level, the top level
+    def _iter(self, val):
+        res = []
+        level = self.levels[0] # start at the first level, the top level
         while level:
-            while level.next and level.next.val<val: # we can keep going right if the value is bigger
-                level=level.next
+            while level.next and level.next.val < val: # we can keep going right if the value is bigger
+                level = level.next
             # we exhausted the level, now we need to go down
             res.append(level)
-            level=level.down
+            level = level.down
         return res
 		
     def search(self, target: int) -> bool:
-        last=self._iter(target)[-1] # the last level that we checked
-        return last.next and last.next.val==target # we're always checking next because we started at the sentinel 
+        last = self._iter(target)[-1] # the last level that we checked
+        return last.next and last.next.val == target # we're always checking next because we started at the sentinel 
 		
     def add(self, num: int) -> None:
-        res=self._iter(num)
-        prev=None
-        for i in range(len(res)-1,-1,-1): # add starting from the bottom
-            node=Node(num) # we reuse the same node num when we grow the level
-            node.next,node.down=res[i].next,prev
-            res[i].next=node
-            prev=node
-            rand=random.random() # a random value from 0 to 1
-            if rand>0.5: # flip a coin
+        res = self._iter(num)
+        prev = None
+        for level in range(len(res) - 1 , -1, -1): # add starting from the bottom
+            node = Node(num) # we reuse the same num when we grow the level
+            node.next, node.down = res[level].next, prev
+            res[level].next = node
+            prev = node
+            rand = random.random() # a random value from 0 to 1
+            if rand > 0.5: # flip a coin
                 break
 				
     def erase(self, num: int) -> bool:
-        found=False
-        res=self._iter(num)
-        for i in range(len(res)):
-            if res[i].next and res[i].next.val==num: # same as search
-                res[i].next=res[i].next.next # skip over it like usual when deleting from a linked list
-                found=True
+        found = False
+        res = self._iter(num)
+        for level in range(len(res)):
+            if res[level].next and res[level].next.val == num: # same as search
+                res[level].next = res[level].next.next # skip over it like usual when deleting from a linked list
+                found = True
         return found
 ```
 
