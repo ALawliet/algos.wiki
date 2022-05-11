@@ -15,14 +15,18 @@ If you erase a node, erase all such node in all levels.
 ```python
 class Node:
     def __init__(self,val):
+        # normal LL 
         self.val = val
         self.next = None
+
+        # skip list
         self.down = None
 
 class Skiplist:
     # build the lists starting from the top and going down
     def __init__(self):
         self.levels = [] # a list of the starting sentinel nodes
+
         prev = None
         for level in range(16):
             node = Node(-math.inf) # sentinel/dummy node
