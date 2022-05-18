@@ -41,6 +41,7 @@ class MaxStack:
         # print(maxNum)
         b = []
 
+        # pop them off the stack until we find the maxNum, so they come in reverse: O(n)
         while self.stack[-1][0] != maxNum:
             # print(self.stack.pop()[0])
             b.append(self.stack.pop()[0])
