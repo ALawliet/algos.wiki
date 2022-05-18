@@ -18,6 +18,10 @@ Me: (No it is 80 lines, I saw LCer said we cannot write 80 lines in the intervie
 Note: we cannot use the built-in LinkedList in Java, it is indeed double linked list, but the delete operation takes O(n) time, Because it does not have interaction with TreeMap element. Element in LinkedList is wrapped in Node which is a private inner class in LinkedList. We cannot directly play with the Node. Refer: http://hg.openjdk.java.net/jdk7/jdk7/jdk/file/9b8c96f96a0f/src/share/classes/java/util/LinkedList.java. So we have to implement one ourselves, and expose the Node class.
 ```
 
+```
+We can use a TreeMap mapping values to a list of nodes to answer this question. TreeMap can find the largest value, insert values, and delete values, all in O(\log N)O(logN) time.
+```
+
 ```python
 class MaxStack:
     def __init__(self):
