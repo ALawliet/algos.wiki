@@ -24,9 +24,8 @@ class MaxStack:
         self.stack = []
 
     def push(self, x: 'int') -> 'None':  
-        # self.stack.append([x, max(self.peekMax(), x) if self.stack else x])
-        m = max(x, max(self.peekMax(), x) if self.stack else x)
-        self.stack.append([x, m])
+        maxNum = max(x, self.peekMax()) if self.stack else x
+        self.stack.append([x, maxNum])
 
     def pop(self) -> 'int':
         return self.stack.pop()[0]
