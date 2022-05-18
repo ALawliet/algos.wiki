@@ -19,7 +19,7 @@ Note: we cannot use the built-in LinkedList in Java, it is indeed double linked 
 ```
 
 ```
-We can use a TreeMap mapping values to a list of nodes to answer this question. TreeMap can find the largest value, insert values, and delete values, all in O(\log N)O(logN) time.
+We can use a TreeMap mapping values to a list of nodes to answer this question. TreeMap can find the largest value, insert values, and delete values, all in O(logN) time.
 ```
 
 ```python
