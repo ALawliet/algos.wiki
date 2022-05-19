@@ -18,8 +18,8 @@ class Solution:
             
         # increment both left and right until right is null
         while right:
-            left = left.next
             right = right.next
+            left = left.next
             
         # delete by skipping over one
         left.next = left.next.next
