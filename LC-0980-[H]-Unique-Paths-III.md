@@ -19,8 +19,8 @@ class Solution:
                     num_empty += 1
 
         def dfs(r, c, num_remain):
-            if not ( (0 <= r < ROWS and 0 <= c < COLS) and (A[r][c] >= 0) ): return # not (in bounds) and (walkable or start or end)
-                                                          # not (A[r][c] < 0)
+            if not ( (0 <= r < ROWS and 0 <= c < COLS) and (A[r][c] >= 0) ): return # (in bounds) and (walkable=0 or start=1 or end=2)
+                                                          # not (A[r][c] < 0) # obstacle=-1 or visited=-2
 
             if A[r][c] == 2: # ending square
                 if num_remain == 0:
