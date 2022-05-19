@@ -77,10 +77,10 @@ class Solution:
         
         arr.sort()
         quads = []
-        for i in range(0, n - (4-1)):
+        for i in range(0, n - (4-1)): # 4sum, new
             if i > 0 and arr[i] == arr[i-1]: continue
 
-            for j in range(i+1, n - (4-2)): # new 
+            for j in range(i+1, n - (3-1)): # 3sum 
               if j > i+1 and arr[j] == arr[j - 1]: continue # new, check past left bound which is i+1
 
               search_pairs(i, j) # same as 3Sum but add j
