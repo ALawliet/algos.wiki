@@ -26,10 +26,9 @@ class Solution:
             # goal
             if node.val == startValue:
                 lcaToStart = path
-                if lcaToDest: break
             if node.val == destValue:
                 lcaToDest = path
-                if lcaToStart: break
+            if lcaToStart and lcaToDest: break
                     
             if node.left:
                 Q.append( (node.left, path+'L') )
