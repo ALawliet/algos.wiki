@@ -23,7 +23,7 @@ class Solution:
             
         # delete by skipping over one
         left.next = left.next.next
-        # l
+        # l    n
         # 1 -> 2 -> 3
         return dum.next
 ```
