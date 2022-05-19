@@ -20,6 +20,7 @@ class Solution:
 
         def dfs(r, c, num_remain):
             if not ( (0 <= r < ROWS and 0 <= c < COLS) and (A[r][c] >= 0) ): return # not (in bounds) and (walkable or start or end)
+                                                          # not (A[r][c] < 0)
 
             if A[r][c] == 2: # ending square
                 if num_remain == 0:
