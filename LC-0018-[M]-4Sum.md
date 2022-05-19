@@ -101,6 +101,7 @@ class Solution:
                         continue
                     kSum(k - 1, i + 1, target - nums[i], quad + [nums[i]])
             else:
+                # at this point, target remains after the first 2 numbers subtracted, so find the last 2 numbers (l, r)
                 # base case, two sum II
                 l, r = start, len(nums) - 1
                 while l < r:
