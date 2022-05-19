@@ -1,4 +1,4 @@
-
+DFS because we need to visit all the cells, backtrack because we need to mark them visited and then undo it for each iteration of the 4 directions
 
 ```python
 class Solution:
