@@ -3,6 +3,13 @@ prereq: [3sum](https://github.com/codewithsenpai/algos/wiki/LC-0015-%5BM%5D-3Sum
 
 the difference from 3Sum is to include j we have to add another loop and addend
 
+```
+# O(n^3)
+for # 1
+  for # 2
+    while l < r # 3, 4 (2Sum II)
+```
+
 ```python
 class Solution:
     def fourSum(self, arr: List[int], target: int) -> List[List[int]]:
