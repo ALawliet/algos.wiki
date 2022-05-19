@@ -19,3 +19,21 @@ class Solution:
             s = group
         return s
 ```
+
+```python
+def countAndSay(self, n):
+    res = '1'
+    for _ in range(n-1):
+        prev = res
+        res = ''
+        j = 0
+        while j < len(prev):
+            cur = prev[j]
+            count = 1
+            j += 1
+            while j < len(prev) and prev[j] == cur:
+                count += 1
+                j += 1
+            res += str(count) + cur
+    return res
+```
