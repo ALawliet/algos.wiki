@@ -110,9 +110,11 @@ class Solution:
                         r -= 1
                     else:
                         res.append(quad + [nums[l], nums[r]])
-                        l += 1
-                        while l < r and nums[l] == nums[l-1]:
-                            l += 1
+                        # l += 1
+                        # while l < r and nums[l] == nums[l-1]: l += 1
+                        while l < r and nums[l] == nums[l+1]: l += 1 
+                        while l < r and nums[r] == nums[r-1]: r -= 1
+                        l += 1 ; r -= 1
 
         kSum(4, 0, target, [])
         return res
