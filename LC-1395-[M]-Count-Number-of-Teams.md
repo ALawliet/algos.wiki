@@ -15,6 +15,7 @@ As you can see, summing the combinations for both alternatives gives us the form
 ```
 
 ```python
+# O(n^2)
 class Solution:
     def numTeams(self, rating: List[int]) -> int:
         asc = dsc = 0
@@ -38,4 +39,27 @@ class Solution:
             dsc += lg * rl
 
         return asc + dsc
+```
+
+sortedlist kind of like how a balanced binary search tree or red-black tree or BIT fenwick tree can add and search in logn time
+```python
+# Version B:  O(n^2) solution with (primitive) nested loops for building our 4 counting variables.
+class Solution:
+    def numTeams(self, A):
+        L = len(A)
+        result = 0
+        for j in range(1,L-1):
+            x, lo_L, lo_R, hi_L, hi_R = A[j], 0, 0, 0, 0
+            for i in range(j):
+                if A[i]<x:
+                    lo_L += 1
+                else:
+                    hi_L += 1
+            for k in range(j+1,L):
+                if A[k]<x:
+                    lo_R += 1
+                else:
+                    hi_R += 1
+            result += lo_L*hi_R + hi_L*lo_R
+        return result
 ```
