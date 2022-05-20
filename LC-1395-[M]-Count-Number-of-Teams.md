@@ -43,23 +43,23 @@ class Solution:
 
 sortedlist kind of like how a balanced binary search tree or red-black tree or BIT fenwick tree can add and search in logn time
 ```python
-# Version B:  O(n^2) solution with (primitive) nested loops for building our 4 counting variables.
+# Version A:  [Top Speed] O(n log n) solution using SortedLists to calculate our 4 counting variables in Log(n) time.
+from sortedcontainers import SortedList
 class Solution:
+    def count_low_high(self,sl,x):
+        lo =           sl.bisect_left(x)
+        hi = len(sl) - lo
+        return lo, hi
+    
     def numTeams(self, A):
-        L = len(A)
         result = 0
-        for j in range(1,L-1):
-            x, lo_L, lo_R, hi_L, hi_R = A[j], 0, 0, 0, 0
-            for i in range(j):
-                if A[i]<x:
-                    lo_L += 1
-                else:
-                    hi_L += 1
-            for k in range(j+1,L):
-                if A[k]<x:
-                    lo_R += 1
-                else:
-                    hi_R += 1
-            result += lo_L*hi_R + hi_L*lo_R
+        left   = SortedList()
+        right  = SortedList(A)
+        for x in A:
+            right.remove(x)
+            lo_L, hi_L  =  self.count_low_high(left ,x)
+            lo_R, hi_R  =  self.count_low_high(right,x)
+            result     +=  lo_L*hi_R + hi_L*lo_R
+            left .add(x)
         return result
 ```
