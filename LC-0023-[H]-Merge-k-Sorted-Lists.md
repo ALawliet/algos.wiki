@@ -22,8 +22,8 @@ class Solution:
 ```
 
 ```python
+# mergesort: O(nlogn)
 class Solution:
-    # mergesort: O(nlogn)
     def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
         if not lists: return 
         if len(lists) == 1: return lists[0]
