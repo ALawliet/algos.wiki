@@ -22,29 +22,30 @@ class Solution:
 ```
 
 ```python
-# mergesort: O(nlogn)
-def mergeKLists(self, lists):
-    if not lists: return 
-    if len(lists) == 1: return lists[0]
-    m = len(lists) // 2
-    l = self.mergeKLists(lists[:m])
-    r = self.mergeKLists(lists[m:])
-    return self.merge(l, r)
+class Solution:
+    # mergesort: O(nlogn)
+    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
+        if not lists: return 
+        if len(lists) == 1: return lists[0]
+        m = len(lists) // 2
+        l = self.mergeKLists(lists[:m])
+        r = self.mergeKLists(lists[m:])
+        return self.merge(l, r)
 
-def merge(self, l, r): # merge 2 sorted lists
-    dum = ListNode(-1)
-    cur = dum
+    def merge(self, l, r): # merge 2 sorted lists
+        dum = ListNode(-1)
+        cur = dum
 
-    while l and r:
-        if l.val < r.val:
-            cur.next = l
-            l = l.next
-        else:
-            cur.next = r
-            r = r.next
-        cur = cur.next
+        while l and r:
+            if l.val < r.val:
+                cur.next = l
+                l = l.next
+            else:
+                cur.next = r
+                r = r.next
+            cur = cur.next
 
-    cur.next = l or r
+        cur.next = l or r
 
-    return dum.next
+        return dum.next
 ```
