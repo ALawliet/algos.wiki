@@ -6,6 +6,16 @@ for every rating = pivot = x we can build
   number of ascending combinations = left side less than x * right side greater than x
   number of descending combinations = left side greater than x * right side less than x
 
+```
+PS. Detailed explanation of the formula lower_left * higher_right + higher_left * lower_right :
+
+The formula comes from the fact that we need to create triplets with the form a<b<c ora>b>c. Since b can be regarded as the pivotal point dividing the sequence, we notice that we can form triplets by choosing:
+
+For a<b<c, choose any number a (to the left) lower than b, and any number c to the right which is higher. The total number of combinations for this case is lower_left*higher_right.
+For a>b>c, reverse the previous process. Choose any number a to the left higher than b, and any subsequent number c which is lower. This creates a total number of combinations higher_left*lower_right.
+As you can see, summing the combinations for both alternatives gives us the formula total = lower_left*higher_right + higher_left*lower_right. The rest of the code is just book-keeping, and choosing good Data Structures to handle the problem easily.
+```
+
 ```python
 class Solution:
     def numTeams(self, rating: List[int]) -> int:
