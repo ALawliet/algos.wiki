@@ -1,4 +1,5 @@
 ```python
+# O(nlogk)
 from queue import PriorityQueue
 
 class Solution:
@@ -21,6 +22,7 @@ class Solution:
 ```
 
 ```python
+# mergesort: O(nlogn)
 def mergeKLists(self, lists):
     if not lists: return 
     if len(lists) == 1: return lists[0]
