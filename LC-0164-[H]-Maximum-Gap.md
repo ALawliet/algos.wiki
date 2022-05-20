@@ -8,6 +8,10 @@ for people reading this, maybe this would help understanding how it works: basic
 so making the buckets smaller doesn't affect the correctness. for safety we might just as well use (max-min)/2N
 ```
 
+```
+I'd also like to think of it as an average, (hi - lo)/(n - 1) gives the average of each gap and the max diff must >= the average like [@DBabichev](https://leetcode.com/DBabichev) mentioned in the post, they can't all be lower than the average.
+```
+
 ```python
 class Solution:
     def maximumGap(self, nums: List[int]) -> int:
