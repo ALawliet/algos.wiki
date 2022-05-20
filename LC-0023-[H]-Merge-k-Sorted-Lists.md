@@ -31,7 +31,7 @@ def mergeKLists(self, lists):
     r = self.mergeKLists(lists[m:])
     return self.merge(l, r)
 
-def merge(self, l, r):
+def merge(self, l, r): # merge 2 sorted
     dum = ListNode(-1)
     cur = dum
 
