@@ -7,6 +7,24 @@ if back == word then the word itself is a palindrome.
 We want to skip this case because we know the list of words are unique, otherwise we would double count the number palindrome pairs
 ```
 
+```
+Better explained with an example :
+
+Consider the word "abandon" - with prefix aba - now if you could find the reverse of the suffix(ndon) = "nodn" in rest of your word list, it'd do the trick:
+
+nodn + aba + ndon = nodnabandon - which happens to be a palindrome.
+
+But lets say you had the word "london" - no matter if you have "nodn",
+
+nodn + lo + ndon ---> Not happening ! :D
+```
+
+```
+First if checks for isPalindrome(suffix reversed + prefix + suffix);
+
+Second if checks for isPalindrome(prefix + suffix + prefix reversed).
+```
+
 ```python
 class Solution:
     def palindromePairs(self, words: List[str]) -> List[List[int]]:
