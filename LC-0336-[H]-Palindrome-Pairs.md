@@ -2,6 +2,11 @@
 Time complexity of this solution is O(n * w^2) n being length of the list, w being the average word length. It is not better or worse than O(n^2), if the average word length is very long this solution is very slow, but with very long list and every word is very short this is a much better solution.
 ```
 
+```
+if back == word then the word itself is a palindrome.
+We want to skip this case because we know the list of words are unique, otherwise we would double count the number palindrome pairs
+```
+
 ```python
 class Solution:
     def palindromePairs(self, words: List[str]) -> List[List[int]]:
