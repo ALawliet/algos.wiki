@@ -1,3 +1,5 @@
+we want the 0s to the right 
+
 ```python
 class Solution:
     def moveZeroes(self, nums: List[int]) -> None:
