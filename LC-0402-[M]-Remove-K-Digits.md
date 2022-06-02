@@ -1,3 +1,5 @@
+increasing monotonic stack
+
 ```python
 class Solution:
     def removeKdigits(self, num: str, k: int) -> str:
