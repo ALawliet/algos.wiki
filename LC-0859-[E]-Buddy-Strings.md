@@ -34,7 +34,7 @@ class Solution:
 ```
 
 1. if length differs or set of characters differ, return False directly
-1. if A and B are equal, returns if we have at least 1 repetitive character in the list
+1. if A and B are equal, returns if we have at least 1 repetitive character in the list so swap the duplicate
 1. if two list have more than 2 indices with different characters, return false
 1. In the end check if the swap can happen
 ```python
