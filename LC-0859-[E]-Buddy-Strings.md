@@ -1,7 +1,7 @@
 1. if length differs or set of characters differ, return False directly
 2. if A and B are equal, returns if we have at least 1 repetitive character in the list, so we just swap the duplicate
-3. if two list have more than 2 indices with different characters (2 differences), return False
-4. In the end check if the swap can happen with the 1 difference
+3. if two list have more than 2 indices with different characters (more than 2 differences), return False
+4. In the end check if the swap can happen with the exactly 2 differences because this must be the 2 indices to swap
 
 ```python
 def buddyStrings(self, A, B):
