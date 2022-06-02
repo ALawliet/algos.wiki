@@ -2,15 +2,19 @@
 class Solution:
     def getHint(self, secret, guess):
         bulls = 0
+
         secret_char_to_count = defaultdict(int)
         guess_char_to_count = defaultdict(int)
+
         for x, y in zip(secret, guess):
             if x == y:
                 bulls += 1
             else:
                 secret_char_to_count[x] += 1
                 guess_char_to_count[y] += 1
+
         cows = sum(min(secret_char_to_count[c], guess_char_to_count[c]) for c in secret_char_to_count)
+
         return f'{bulls}A{cows}B'
 ```
 
