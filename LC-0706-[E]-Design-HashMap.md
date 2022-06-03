@@ -57,7 +57,9 @@ class MyHashMap(object):
                     return 
                 
                 # 3. If there is different keys with same hash index then we come out of the loop and
-                if curr_node.next == None: break
+                if curr_node.next == None:
+                    break
+
                 curr_node = curr_node.next 
                 
             # add the new node to curr .next node.
