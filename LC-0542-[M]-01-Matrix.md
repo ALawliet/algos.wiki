@@ -6,8 +6,8 @@ DIRS = [[-1,0], [1,0], [0,-1], [0,1]]
 class Solution:
     def updateMatrix(self, matrix):
         # So this problem asks us to find the minimum distance of 0  from every cell with value 1, 
-        # BFS should ring in your mind and instead of our single-source BFS, we 
-        # Apply multiple source BFS.
+        # BFS should ring in your mind and instead of our single-source BFS and multiple invocations, we 
+        # Apply multiple source BFS with a single invocation.
 
         ROWS, COLS = len(matrix), len(matrix[0])
 
