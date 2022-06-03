@@ -1,6 +1,6 @@
 ```python
 # This class node contains a constructor with key, value, next properties of a hash table.
-class Node():
+class ListNode():
     def __init__(self, key, value):
         self.key = key
         self.value = value
@@ -40,7 +40,7 @@ class MyHashMap(object):
         # There are three(3) conditions to consider:
         # 1. If there is no key, value pair existing in the index, then create a new node to the index in hash table. 
         if self.hash_table[index] == None:
-            self.hash_table[index] = Node(key, value)
+            self.hash_table[index] = ListNode(key, value)
             
         # If the key present in the index, then    
         else:
@@ -61,7 +61,7 @@ class MyHashMap(object):
                 curr_node = curr_node.next 
                 
             # add the new node to curr .next node.
-            curr_node.next = Node(key, value)
+            curr_node.next = ListNode(key, value)
         
 
     def get(self, key):
