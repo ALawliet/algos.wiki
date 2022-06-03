@@ -12,7 +12,6 @@ class Solution:
         Q = deque()
 
         res = [[-1 for _ in range(COLS)] for _ in range(ROWS)]
-        print(res)
 
         for r in range(ROWS):
             for c in range(COLS):
