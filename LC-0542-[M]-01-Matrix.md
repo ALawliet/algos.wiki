@@ -1,3 +1,5 @@
+https://leetcode.com/problems/01-matrix/discuss/363902/BFS-python-explained-and-commneted-(two-approaches)
+
 ```python
 DIRS = [[-1,0], [1,0], [0,-1], [0,1]]
 
