@@ -1,6 +1,6 @@
 ```python
 # This class node contains a constructor with key, value, next properties of a hash table.
-class ListNode():
+class Node():
     def __init__(self, key, value):
         self.key = key
         self.value = value
@@ -40,7 +40,7 @@ class MyHashMap(object):
         # There are three(3) conditions to consider:
         # 1. If there is no key, value pair existing in the index, then create a new node to the index in hash table. 
         if self.hash_table[index] == None:
-            self.hash_table[index] = ListNode(key, value)
+            self.hash_table[index] = Node(key, value)
             
         # If the key present in the index, then    
         else:
@@ -59,11 +59,11 @@ class MyHashMap(object):
                 # 3. If there is different keys with same hash index then we come out of the loop and
                 if curr_node.next == None:
                     break
-
+                    
                 curr_node = curr_node.next 
                 
             # add the new node to curr .next node.
-            curr_node.next = ListNode(key, value)
+            curr_node.next = Node(key, value)
         
 
     def get(self, key):
@@ -86,8 +86,7 @@ class MyHashMap(object):
                 return curr_node.value
             
             # 2. If the key is not same then iterate through the list by incrementing the current node.
-            else:
-                curr_node= curr_node.next
+            curr_node= curr_node.next
         
         # If there is no key present in the hashtable as requested, return -1.
         return -1
@@ -104,29 +103,30 @@ class MyHashMap(object):
         if self.hash_table[index]== None:
             return
         
-        curr_node = prev_node = self.hash_table[index]
+        curr_node = self.hash_table[index]
         
         # To remove the key there are 3 conditions:
         # 1. if the curr_node key matches with the key then update the hashtable index
         if curr_node.key == key:
             self.hash_table[index] = curr_node.next
-        else:
+            return
+        
+        prev_node = curr_node
             
-            # Update the curr_ node to next
+        # Update the curr_ node to next
+        curr_node = curr_node.next
+
+        while curr_node:
+
+            # 2. If the curr node has the same key, update the pointer of prev to current.next. 
+            # Break the condition and come out of the loop or else it will run infinitely. 
+            if curr_node.key == key:
+                prev_node.next = curr_node.next
+                break
+
+            # 3. If the key is not found, update the node in the bin.
+            prev_node = prev_node.next
             curr_node = curr_node.next
-            
-            while curr_node:
-                
-                # 2. If the curr node has the same key, update the pointer of prev to current.next. 
-                # Break the condition and come out of the loop or else it will run infinitely. 
-                if curr_node.key == key:
-                    prev_node.next = curr_node.next
-                    break
-                
-                # 3. If the key is not found, update the node in the bin.
-                else:
-                    prev_node = prev_node.next
-                    curr_node = curr_node.next
   
 
 # Your MyHashMap object will be instantiated and called as such:
