@@ -1,5 +1,5 @@
 ```python
-DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+DIRS = [[-1,0], [1,0], [0,-1], [0,1]]
 
 class Solution:
     def updateMatrix(self, matrix):
