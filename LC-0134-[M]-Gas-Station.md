@@ -1,6 +1,4 @@
-```
 if we run out of fuel say at some i'th gas station, all the gas station between ith and starting point are bad starting point as well. because if we cannot make it from i'th gas station with a surplus, we never can make it with 0 starting tank.
-```
 
 ```python
 class Solution:
