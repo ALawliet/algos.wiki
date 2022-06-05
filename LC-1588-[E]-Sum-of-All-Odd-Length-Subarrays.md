@@ -1,4 +1,4 @@
-this is not an easy problem to get the optimal O(n) solution...
+this is NOT an easy problem to get the optimal O(n) solution... it's a math trick
 
 https://www.youtube.com/watch?v=J5IIH35EBVE&ab_channel=NateSantti
 
