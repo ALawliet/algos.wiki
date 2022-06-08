@@ -4,7 +4,7 @@ class Solution:
         G = {i: set() for i in range(n)}
 
         for u, v in edges:
-            G[u].add(v) ; G[v].add(u) # undirected: u->v, v->u
+            G[u].add(v) ; G[v].add(u) # undirected: u<->v
             
         def dfs(u):
             visited.add(u)
@@ -14,10 +14,10 @@ class Solution:
                     
         visited = set()
         num_components = 0
-        for u in range(n):
-            if u not in visited:
+        for i in range(n):
+            if i not in visited:
                 num_components += 1
-                dfs(u)
+                dfs(i)
         return num_components
 ```
 
