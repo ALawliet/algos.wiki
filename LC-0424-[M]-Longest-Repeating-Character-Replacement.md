@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=gqXU1UyA8pk&ab_channel=NeetCode
+
 ```python
 class Solution:
     def characterReplacement(self, s: str, k: int) -> int:
