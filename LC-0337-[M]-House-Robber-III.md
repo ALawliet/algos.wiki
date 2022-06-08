@@ -7,7 +7,6 @@
 #         self.right = right
 class Solution:
     def rob(self, root: Optional[TreeNode]) -> int:
-        # return pair: [withRoot, withoutRoot]
         def postorder(root):
             if not root:
                 return [0, 0]
