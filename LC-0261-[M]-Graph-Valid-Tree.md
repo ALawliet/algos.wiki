@@ -1,16 +1,16 @@
 ```python
 class Solution:
     def validTree(self, n: int, edges: List[List[int]]) -> bool:
-        G = {i: set() for i in range(n)} # i is a vertex
+        G = {i: set() for i in range(n)} # i is a vertex and we store its set of neighbors as adj list
         for a, b in edges:
             G[a].add(b) ; G[b].add(a) # undirected: if a is connected to b, then b is also connected to a (a<->b)
         
         visited = set()
         parent = dict()
 
-        def bfs_detected_cycle_cross_edge(v):
-            Q = deque([v])
-            visited.add(v)
+        def bfs_detected_cycle_cross_edge(i):
+            Q = deque([i])
+            visited.add(i)
             
             while Q:
                 node = Q.popleft()
