@@ -1,8 +1,8 @@
 1) first value is preorder is always the root
 
-but WE CANNOT JUST USE PREORDER, because the 2nd value in preorder is not guaranteed to be the left node because it might not have a left node. What is guaranteed is in preorder = [root, [leftSubTreeValues], [rightSubTreeValues]]. A node's left subtree values come before its right subtree values in preorder traversal if looking at it in array form.
+but WE CANNOT JUST USE PREORDER, because the 2nd value in preorder is not guaranteed to be the left node because it might not have a left node. What is guaranteed is in preorder = `[root, [leftSubTreeValues], [rightSubTreeValues]]`. A node's left subtree values come before its right subtree values in preorder traversal if looking at it in array form.
 
-2) so if we lookup the root in inorder, we know [[leftSubTreeValues], root, [rightSubTreeValues]] and can correctly construct the left and right subarrays
+2) so if we lookup the root in inorder, we know `[[leftSubTreeValues], root, [rightSubTreeValues]]` and can correctly construct the left and right subarrays
 
 3) this tells us how we partition the preorder to actually create the subtrees
 
