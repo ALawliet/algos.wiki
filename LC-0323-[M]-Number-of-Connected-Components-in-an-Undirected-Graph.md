@@ -2,9 +2,10 @@
 class Solution:
     def countComponents(self, n: int, edges: List[List[int]]) -> int:
         G = {i: set() for i in range(n)}
-
         for u, v in edges:
-            G[u].add(v) ; G[v].add(u) # undirected: u<->v
+            G[u].add(v) ; G[v].add(u)
+
+        visited = set()
             
         def dfs(u):
             visited.add(u)
@@ -12,7 +13,6 @@ class Solution:
                 if v not in visited:
                     dfs(v)
                     
-        visited = set()
         num_components = 0
         for i in range(n):
             if i not in visited:
