@@ -9,11 +9,12 @@ https://www.youtube.com/watch?v=RyBM56RIWrM&ab_channel=NeetCode
 ```python
 class Solution:
     def countBits(self, n: int) -> List[int]:
+        offset = 1 # this will help to track highest pow(2,n) so far = most significant bit value ex: 1,2,4,8,16...
+
         T = [0] * (n + 1)
-        offset = 1 # this will help to track pow(2,n) most significant bit value ex: 1,2,4,8,16...
         
         for i in range(1, n + 1):
-            if offset * 2 == i:
+            if offset * 2 == i: # reach a new power of 2 = most significant bit
                 offset = i
             T[i] = 1 + T[i - offset]
             
