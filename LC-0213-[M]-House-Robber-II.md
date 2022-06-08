@@ -11,4 +11,5 @@ class Solution:
         # if we choose, then we cannot take -1 or 1, so we start at 2 up to -1 (excluding the last)
         # if we do not choose 0, then we can choose from 1 to end (including the last and having it circle around)
         return max(nums[0] + houserobber1(nums[2:-1]), houserobber1(nums[1:]))
+        # return max(nums[0], houserobber1(nums[1:]), houserobber1(nums[:-1])) # this seems less intuitive
 ```
