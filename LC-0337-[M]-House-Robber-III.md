@@ -11,13 +11,13 @@ class Solution:
             if not root:
                 return [0, 0]
         
-            leftPair = postorder(root.left)
-            rightPair = postorder(root.right)
+            L = postorder(root.left) # left subtree's [with_root, without_root] pair
+            R = postorder(root.right) # right subtree's [with_root, without_root] pair
             
-            withRoot = root.val + leftPair[1] + rightPair[1] # we can't take adjacent
-            withoutRoot = max(leftPair)  + max(rightPair) # we have options to skip and choose
+            with_root = root.val + L[1] + R[1] # we can't take adjacent, only withoutRoot
+            without_root = max(L) + max(R) # we have options to skip and choose, withRoot or withoutRoot
             
-            return [withRoot, withoutRoot]
+            return [with_root, without_root]
         
         return max(postorder(root))
 ```
