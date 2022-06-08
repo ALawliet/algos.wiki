@@ -51,8 +51,6 @@ in an undirected graph:
 - DFS does not have cross edges because there cannot be an edge from a node in one branch to another branch (cause it goes down instead of across)
 
 ```python
-from queue import Queue
-
 class Solution:
     def validTree(self, n: int, edges: List[List[int]]) -> bool:
         # the edges are not the neighbors but the connections
@@ -65,19 +63,18 @@ class Solution:
         print(G)
         
         def bfs(v):
-            Q = Queue()
-            Q.put(v)
+            Q = deque([v])
             visited.add(v)
 
-            while not Q.empty():
-                node = Q.get()
+            while Q:
+                node = Q.popleft()
 
                 for neighbor in G[node]:
                     if neighbor not in visited:
                         # TREE EDGE
                         visited.add(neighbor)
                         parent[neighbor] = node 
-                        Q.put(neighbor)
+                        Q.append(neighbor)
                     else:
                         if neighbor != parent[node]:
                             # CROSS EDGE = cycle detected
