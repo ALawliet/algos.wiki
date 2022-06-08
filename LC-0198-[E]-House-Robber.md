@@ -53,6 +53,15 @@ class Solution:
         return T[-1]
 ```
 
+```python
+class Solution:
+    def rob(self, nums):
+        i1, i2 = 0, 0 # [i-1], [i-2]
+        for num in nums:
+            i1, i2 = i2, max(i1 + num, i2)
+        return i2
+```
+
 ```java
 /* the order is: prev2, prev1, num  */
 public int rob(int[] nums) {
