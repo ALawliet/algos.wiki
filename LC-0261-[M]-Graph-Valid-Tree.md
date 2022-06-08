@@ -1,36 +1,36 @@
 ```python
-from queue import Queue
-
 class Solution:
     def validTree(self, n: int, edges: List[List[int]]) -> bool:
-        G = {v: set() for v in range(n)}
-        for v1, v2 in edges:
-            G[v1].add(v2) ; G[v2].add(v1) # undirected: if v1 is connected to v2, then v2 is also connected to v1 (v1<>v2)
+        G = {i: set() for i in range(n)} # i is a vertex
+        for a, b in edges:
+            G[a].add(b) ; G[b].add(a) # undirected: if a is connected to b, then b is also connected to a (a<->b)
         
         visited = set()
         parent = dict()
 
-        def bfs_detect_cycle_cross_edge(v):
-            Q = Queue()
-            Q.put(v)
+        def bfs_detected_cycle_cross_edge(v):
+            Q = deque([v])
             visited.add(v)
-            while not Q.empty():
-                node = Q.get()
+            
+            while Q:
+                node = Q.popleft()
+                
                 for neighbor in G[node]:
                     if neighbor not in visited:
                         visited.add(neighbor)
                         parent[neighbor] = node
-                        Q.put(neighbor)
-                    else:
-                        if neighbor != parent[node]: return True
+                        Q.append(neighbor)
+                    else: # neighbor in visited
+                        if neighbor != parent[node]: return True # is a cross edge
+                        
             return False
         
         num_components = 0
-        for v in range(n):
-            if v not in visited:
+        for i in range(n):
+            if i not in visited:
                 num_components += 1
                 if num_components > 1: return False
-                if bfs_detect_cycle_cross_edge(v): return False
+                if bfs_detected_cycle_cross_edge(i): return False
         return True
 ```
 
