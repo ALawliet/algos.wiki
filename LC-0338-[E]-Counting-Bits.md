@@ -1,3 +1,5 @@
+a bit is just a power of 2
+
 https://www.youtube.com/watch?v=RyBM56RIWrM&ab_channel=NeetCode
 
 ![](https://assets.leetcode.com/users/images/d45924a5-11cd-4bba-a19e-e621b2e14109_1646226591.2280958.jpeg)
