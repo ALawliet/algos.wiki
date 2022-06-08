@@ -1,11 +1,48 @@
 it's valid if we don't detect a cycle, so BFS => no cross edge or DFS => no back edge
 
+after reviewing this multiple times, the DFS seems simpler than BFS
+
+```python
+class Solution:
+    def validTree(self, n: int, edges: List[List[int]]) -> bool:
+        G = {i: set() for i in range(n)}
+        for u, v in edges:
+            G[u].add(v) ; G[v].add(u)
+            
+        visited = set()
+        parent = dict()
+        
+        def dfs(u): # has cycle
+            visited.add(u)
+
+            for v in G[u]:
+                if v not in visited:
+                    parent[v] = u
+                    if dfs(v):
+                        return True
+                else:
+                    if v != parent[u]:
+                        return True
+                    
+            return False
+        
+        num_components = 0
+        for i in range(n):
+            if i not in visited:
+                num_components += 1
+                if num_components > 1:
+                    return False
+                if dfs(i):
+                    return False
+        return True
+```
+
 ```python
 class Solution:
     def validTree(self, n: int, edges: List[List[int]]) -> bool:
         G = {i: set() for i in range(n)} # i is a vertex and we store its set of neighbors as adj list
-        for a, b in edges:
-            G[a].add(b) ; G[b].add(a) # undirected: if a is connected to b, then b is also connected to a (a<->b)
+        for u, v in edges:
+            G[u].add(v) ; G[v].add(u) # undirected: if u is connected to v, then v is also connected to u (u<->v)
         
         visited = set()
         parent = dict()
