@@ -1,3 +1,5 @@
+it's valid if we don't detect a cycle, so BFS => no cross edge or DFS => no back edge
+
 ```python
 class Solution:
     def validTree(self, n: int, edges: List[List[int]]) -> bool:
