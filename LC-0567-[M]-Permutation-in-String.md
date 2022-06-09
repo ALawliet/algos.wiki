@@ -1,6 +1,60 @@
 ```python
 class Solution:
     def checkInclusion(self, s1: str, s2: str) -> bool:
+        freq = Counter(s1) # the count remaining that wasn't matched
+        w = len(s1)
+        match_combo = 0
+
+        for r in range(len(s2)):
+            if s2[r] in freq: 
+                cr = s2[r]
+                freq[cr] -= 1 # 1st
+                if freq[cr] == 0: match_combo += 1 # 2nd
+                    
+            l = r - w
+            if r >= w: # valid window
+                if s2[l] in freq: 
+                    cl = s2[l]
+                    if freq[cl] == 0: match_combo -= 1 # 2nd
+                    freq[cl] += 1 # 1st
+
+            if match_combo == len(freq):
+                return True
+
+        return False
+```
+
+```python
+class Solution:
+    def checkInclusion(self, s1: str, s2: str) -> bool:
+        freq = Counter(s1)
+        w = len(s1)
+        match_combo = 0
+        
+        for r in range(len(s2)):
+            if s2[r] in freq:
+                cr = s2[r]
+                if not freq[cr]: match_combo -= 1
+                freq[cr] -= 1
+                if not freq[cr]: match_combo += 1
+                    
+            l = r - w
+            if r >= w:
+                if s2[l] in freq:
+                    cl = s2[l]
+                    if not freq[cl]: match_combo -= 1
+                    freq[cl] += 1
+                    if not freq[cl]: match_combo += 1
+
+            if match_combo == len(freq):
+                return True
+
+        return False
+```
+
+```python
+class Solution:
+    def checkInclusion(self, s1: str, s2: str) -> bool:
         freq1 = Counter(s1)
         freq2 = Counter(s2[:len(s1)])
         if freq2 == freq1: return True
@@ -8,7 +62,7 @@ class Solution:
         for r in range(len(s1), len(s2)):
             freq2[s2[r]] += 1
             freq2[s2[l]] -= 1
-            if freq2[s2[l]] == 0: del freq2[s2[l]]
+            if freq2[s2[l]] == 0: freq2.pop(s2[l])
             l += 1
             if freq2 == freq1: return True
         return False
