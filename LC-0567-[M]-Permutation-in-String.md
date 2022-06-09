@@ -1,4 +1,4 @@
-if s1 (the shorter string) is a permutation in s2 (the longer string)
+if s1 (shorter string) is a permutation (anagram) in s2 (longer string)
 
 freq hashmap is the s1 chars found so far in s2, so when freq_s1[s2_c] == 0, then we have a match for that char
 
