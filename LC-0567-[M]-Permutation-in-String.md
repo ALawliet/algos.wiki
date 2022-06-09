@@ -1,3 +1,7 @@
+if s1 (the shorter string) is a permutation in s2 (the longer string)
+
+freq hashmap is the s1 chars found so far in s2, so when freq_s1[s2_c] == 0, then we have a match for that char
+
 ```python
 class Solution:
     def checkInclusion(self, s1: str, s2: str) -> bool:
@@ -8,14 +12,14 @@ class Solution:
         for r in range(len(s2)):
             if s2[r] in freq: 
                 cr = s2[r]
-                freq[cr] -= 1 # 1st
+                freq[cr] -= 1 # (do) 1st
                 if freq[cr] == 0: match_combo += 1 # 2nd
                     
             l = r - w
-            if r >= w: # valid window
+            if r >= w: # r > w - 1, window bigger than s1, start sliding
                 if s2[l] in freq: 
                     cl = s2[l]
-                    if freq[cl] == 0: match_combo -= 1 # 2nd
+                    if freq[cl] == 0: match_combo -= 1 # (undo reverse) 2nd
                     freq[cl] += 1 # 1st
 
             if match_combo == len(freq):
