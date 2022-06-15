@@ -7,7 +7,7 @@ class Solution:
         ROWS, COLS = len(board), len(board[0])
         
         def capture(r, c):
-            if (r < 0 or c < 0 or r == ROWS or c == COLS) or board[r][c] != "O": return
+            if r < 0 or c < 0 or r == ROWS or c == COLS or board[r][c] != 'O': return
             board[r][c] = 'T'
             capture(r + 1, c)
             capture(r - 1, c)
