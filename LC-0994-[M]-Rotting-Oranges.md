@@ -17,7 +17,7 @@ class Solution:
                     Q.append([r,c])
                     
         DIRS = [[0,1],[0,-1],[1,0],[-1,0]]
-        while Q and fresh > 0:
+        while Q and fresh > 0: # no fresh is another condition which ends the problem
             for i in range(len(Q)): 
                 # add adjacent oranges as well so we need this for loop execute exactly len(Q) times at start
                 r, c = Q.popleft()
