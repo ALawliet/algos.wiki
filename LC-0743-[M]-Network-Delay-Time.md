@@ -1,6 +1,6 @@
 Djikstra's is similar to Prim's MST which is just BFS + priority queue
 
-O(Elogv)
+O(E * logv)
 
 ```python
 class Solution:
