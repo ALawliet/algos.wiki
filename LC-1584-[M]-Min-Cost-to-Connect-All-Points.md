@@ -1,3 +1,7 @@
+adjacency matrix, searching -> O(V^2)
+
+binary heap and adjacency list -> O(VlogV + ElogV) = O(n2 * logn)
+
 ```python
 class Solution:
     def minCostConnectPoints(self, points: List[List[int]]) -> int:
@@ -10,7 +14,7 @@ class Solution:
             x1, y1 = points[i]
             for j in range(i+1, N):
                 x2, y2 = points[j]
-                dist = abs(x1 - x2) + abs(y1 - y2) # manhattan dist
+                dist = abs(x1 - x2) + abs(y1 - y2) # Manhattan dist
                 adj[i].append([dist, j]) ; adj[j].append([dist, i])
                 
         # Prim's: O(n2 * logn)
