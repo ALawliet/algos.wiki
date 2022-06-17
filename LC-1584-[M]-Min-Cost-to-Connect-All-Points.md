@@ -1,3 +1,5 @@
+Prim's is kinda just like BFS + priority queue 
+
 adjacency matrix, searching -> O(V^2)
 
 binary heap and adjacency list -> O(VlogV + ElogV) = O(n2 * logn)
