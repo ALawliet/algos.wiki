@@ -20,7 +20,7 @@ class Solution:
         for denom in coins:
             for a in range(1, amount + 1):
                 if denom <= a:
-                  T[a] += T[a-denom]
+                  T[a] += T[a - denom]
                 
         return T[-1]
 ```
