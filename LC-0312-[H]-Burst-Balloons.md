@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=VFskby7lUbw&ab_channel=NeetCode
+
 ```python
 class Solution:
     def maxCoins(self, nums: List[int]) -> int:
