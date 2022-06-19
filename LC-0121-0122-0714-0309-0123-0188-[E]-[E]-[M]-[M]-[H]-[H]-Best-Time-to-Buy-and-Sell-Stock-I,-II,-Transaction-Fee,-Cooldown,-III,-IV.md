@@ -96,6 +96,9 @@ class Solution:
 ```
 
 ## cooldown
+
+draw a decision tree
+
 ```python
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
