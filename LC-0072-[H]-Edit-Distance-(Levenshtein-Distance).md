@@ -1,25 +1,24 @@
 ```python
 class Solution:
     def minDistance(self, word1: str, word2: str) -> int:
-        rows = len(word1)
-        cols = len(word2)
+        ROWS = len(word1)
+        COLS = len(word2)
 
         # a 2d array of word1 and word2 with +1 padding for the empty string
         # each cell represents the subproblem of the substrings at [i][j] and solves the min edit distance so far
-        T = [ [0 for c in range (cols + 1)] for r in range(rows + 1) ]
+        T = [ [0 for c in range (COLS + 1)] for r in range(ROWS + 1) ]
         
         # if we compare the empty string and [i][0] or [0][j], it's a +1 insert every time, so we can pre-fill with the index
-        for r in range(rows + 1):
+        for r in range(ROWS + 1):
             T[r][0] = r
-        for c in range(cols + 1):
+        for c in range(COLS + 1):
             T[0][c] = c
                     
-        for r in range(1, rows + 1):
-            for c in range(1, cols + 1):
+        for r in range(1, ROWS + 1):
+            for c in range(1, COLS + 1):
                 # [match|replace][insert]
                 # [delete]
-                match   = T[r-1][c-1]
-                replace = T[r-1][c-1] ; insert = T[r][c-1]
+                match = replace = T[r-1][c-1] ; insert = T[r][c-1]
                 delete  = T[r-1][c]
                 
                 # -1 cause padding
