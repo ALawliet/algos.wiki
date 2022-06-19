@@ -1,3 +1,14 @@
+replace forces a match so they both move both pointers but replace costs 1 operation whereas match does not
+
+```
+if w1[i] == w2[j]: # no operation
+  (i+1, j+1)
+else: # +1 operation
+  insert: (i, j+1)
+  delete: (i+1, j)
+  replace: (i+1, j+1)
+```
+
 ```python
 class Solution:
     def minDistance(self, word1: str, word2: str) -> int:
