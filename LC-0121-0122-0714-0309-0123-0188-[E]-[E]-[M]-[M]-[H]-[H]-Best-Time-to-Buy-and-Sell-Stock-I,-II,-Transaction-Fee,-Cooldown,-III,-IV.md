@@ -111,7 +111,38 @@ class Solution:
             
         return max(sold, reset)
 ```
-![](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/Figures/309/309_state_machine.png)
+
+```python
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        # O(n), O(n)
+        # State: Buying or Selling?
+        # If Buy -> i + 1
+        # If Sell -> i + 2 (includes +1 cooldown)
+        # If Cooldown -> i + 1
+        
+        dp = {} # key=(i, canbuy) val=max_profit
+        
+        def dfs(i, canbuy):
+            if i >= len(prices):
+                return 0
+            if (i, canbuy) in dp:
+                return dp[(i, canbuy)]
+            
+            cooldown = dfs(i + 1, canbuy) # we have a choice of cooldown at every decision
+            
+            if canbuy:
+                buy = dfs(i + 1, False) - prices[i] # we can't buy again right after buying, we have to sell
+                dp[(i, canbuy)] = max(buy, cooldown)
+            else:
+                sell = dfs(i + 2, True) + prices[i] # we can buy again after we sell +1 cooldown
+                dp[(i, canbuy)] = max(sell, cooldown)
+                
+            return dp[(i, canbuy)]
+        
+        return dfs(0, True) # we can buy on the first day
+```
+
 ```python
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
@@ -127,6 +158,8 @@ class Solution:
         
         return T_ik0
 ```
+
+![](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/Figures/309/309_state_machine.png)
 
 ## III: k = 2
 ```python
