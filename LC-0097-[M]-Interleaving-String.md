@@ -7,7 +7,7 @@ class Solution:
         ROWS = len(s2)
         COLS = len(s1)
 
-        T = [ [0 for c in range(cols + 1)] for r in range(rows + 1) ]
+        T = [ [0 for c in range(COLS + 1)] for r in range(ROWS + 1) ]
         
         T[0][0] = 1
 
