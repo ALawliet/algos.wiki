@@ -17,7 +17,7 @@ class Solution:
             choose_s1 = i < len(s1) and s1[i] == s3[i+j] and dfs(i+1, j)
             choose_s2 = j < len(s2) and s2[j] == s3[i+j] and dfs(i, j+1)
             
-#             if choose_s1 or choose_s2:
+#             if (choose_s1 or choose_s2):
 #                 dp[(i,j)] = True
 #             else:
 #                 dp[(i,j)] = False
