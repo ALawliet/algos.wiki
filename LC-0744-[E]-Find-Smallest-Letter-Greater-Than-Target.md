@@ -1,6 +1,6 @@
 if the letters are sorted, then the smallest letter greater than target is just the first letter greater than target (rightmost binary search)
 
-it can also be done using normal or leftmost binary search, but that is more confusing
+it can also be done using normal or leftmost binary search, but that is more confusing, so stick to rightmost
 
 there is an edge case where the index can be n, so return 0 in this case because it "loops around"
 
