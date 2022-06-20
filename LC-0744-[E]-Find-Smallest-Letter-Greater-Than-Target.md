@@ -1,4 +1,4 @@
-if the letters are sorted, then the smallest letter greater than target is just the first letter greater than target 
+if the letters are sorted, then the smallest letter greater than target is just the first letter greater than target (rightmost binary search)
 
 ```python
 class Solution:
@@ -15,6 +15,21 @@ class Solution:
             else:
                 L = mid + 1
         return ans
+```
+
+```python
+class Solution:
+    def nextGreatestLetter(self, letters: List[str], target: str) -> str:
+        n = len(letters)
+        l = 0
+        r = n
+        while l < r:
+            m = (l + r) // 2
+            if letters[m] > target:
+                r = m
+            else:
+                l = m + 1                
+        return letters[l % n]
 ```
 
 ```java
@@ -64,4 +79,13 @@ class Solution(object):
     def nextGreatestLetter(self, A, T):
         l = bisect.bisect(A, T)
         return A[l % len(A)]
+```
+
+best solution
+```python
+class Solution:
+    def nextGreatestLetter(self, letters: List[str], target: str) -> str:
+        pos = bisect.bisect_right(letters, target)
+        # return letters[0] if pos == len(letters) else letters[pos]
+        return letters[pos % len(letters)]
 ```
