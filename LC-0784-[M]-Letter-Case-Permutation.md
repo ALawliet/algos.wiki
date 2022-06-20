@@ -1,5 +1,23 @@
 ```python
 class Solution:
+    def letterCasePermutation(self, s: str) -> List[str]:
+        def dfs(i, path):
+            if i == len(s):
+                res.append(path)
+            else:
+                if s[i].isalpha():
+                    dfs(i + 1, path + s[i].upper())
+                    dfs(i + 1, path + s[i].lower())
+                elif s[i].isdigit():
+                    dfs(i + 1, path + s[i])
+        
+        res = []
+        dfs(0, '')
+        return res
+```
+
+```python
+class Solution:
     def letterCasePermutation(self, S: str) -> List[str]:
         def helper(idx, soFar):
             if idx == len(S):
