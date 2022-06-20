@@ -4,6 +4,8 @@ it can also be done using normal or leftmost binary search, but that is more con
 
 but instead of returning r - 1 in rightmost binary search, we just return l
 
+The binary search loop while (lo < hi) terminates when lo becomes equal to hi, so l and r will be the same anyway
+
 there is an edge case where the returned index can be n, so return 0 in this case because it "loops around"
 
 ```python
