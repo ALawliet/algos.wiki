@@ -15,6 +15,7 @@ T: O(n!)
 ```
 
 ---
+I
 
 ```python
 class Solution:
@@ -23,18 +24,17 @@ class Solution:
             if not nums:
                 permutations.append(path)
             else:
-                for i in range(len(nums)):
-                    cur = nums[i]
+                for i, x in enumerate(nums):
                     prefix, suffix = nums[:i], nums[i+1:]
                     rest = prefix + suffix
-                    branch(path + [cur], rest)
+                    branch(path + [x], rest)
 
         permutations = []
         branch([], nums)
         return permutations
 ```
 
-same level seen cache to get rid of duplicates (a global cache won't work because it will throw out valid permutations)
+same level seen cache to get rid of duplicates on the same level (a global cache won't work because it will throw out valid permutations across all levels)
 
 ```python
 class Solution:
@@ -53,6 +53,9 @@ class Solution:
         branch([], nums)
         return permutations 
 ```
+
+---
+II
 
 ```python
 def permuteUnique(self, nums):
