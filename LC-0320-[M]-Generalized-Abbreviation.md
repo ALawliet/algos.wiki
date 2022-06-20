@@ -8,7 +8,7 @@ class Solution:
         for x in path:
           if x == '_':
             count += 1
-          elif x.isalpha():
+          elif x.isalpha(): # abbreviation _ and letter cannot be adjacent so if else works
             if count:
               res += str(count)
               count = 0
