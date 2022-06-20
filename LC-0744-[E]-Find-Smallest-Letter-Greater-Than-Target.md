@@ -2,7 +2,9 @@ if the letters are sorted, then the smallest letter greater than target is just 
 
 it can also be done using normal or leftmost binary search, but that is more confusing, so stick to rightmost
 
-there is an edge case where the index can be n, so return 0 in this case because it "loops around"
+but instead of returning r - 1 in rightmost binary search, we just return l
+
+there is an edge case where the returned index can be n, so return 0 in this case because it "loops around"
 
 ```python
 class Solution:
