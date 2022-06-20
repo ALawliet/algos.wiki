@@ -34,11 +34,10 @@ class Solution:
         return permutations
 ```
 
-__
+---
 II
 
 same level seen cache to get rid of duplicates on the same level (a global cache won't work because it will throw out valid permutations across all levels)
-
 ```python
 class Solution:
     def permuteUnique(self, nums: List[int]) -> List[List[int]]:
