@@ -2,6 +2,8 @@ a combination is a subsets problem because order doesn't matter for both
 
 so this problem is similar to generate **Subsets** but with more conditions
 
+I
+---
 ```
 I: The same number may be chosen from candidates an unlimited number of times. Two combinations are unique if the frequency of at least one of the chosen numbers is different.
 ```
@@ -45,6 +47,8 @@ class Solution:
         return coll
 ```
 
+II
+---
 ```
 II: Each number in candidates may only be used once in the combination.
 ```
@@ -96,6 +100,9 @@ class Solution:
         helper(target, 0, [])
         return coll
 ```
+
+III
+---
 
 ```python
 class Solution:
