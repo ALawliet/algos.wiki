@@ -107,6 +107,24 @@ III
 ```python
 class Solution:
     def combinationSum3(self, k: int, n: int) -> List[List[int]]:
+        def dfs(target, i, path):
+            if target == 0:
+              if len(path) == k:
+                res.append(path)
+            elif target < 0:
+                return
+            elif target > 0:
+                for i in range(i, 10):
+                    dfs(target - i, i + 1, path + [i])
+        
+        res = []
+        dfs(n, 1, [])
+        return res
+```
+
+```python
+class Solution:
+    def combinationSum3(self, k: int, n: int) -> List[List[int]]:
         def helper(target, idx, path):
             if target == 0:
               if len(path) == k:
