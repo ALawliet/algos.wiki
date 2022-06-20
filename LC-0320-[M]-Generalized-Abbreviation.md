@@ -1,4 +1,38 @@
 ```python
+class Solution:
+    def generateAbbreviations(self, word: str) -> List[str]:
+      def abbreviate(path):
+        res = ''
+        
+        count = 0
+        for x in path:
+          if x == '_':
+            count += 1
+          elif x.isalpha():
+            if count:
+              res += str(count)
+              count = 0
+            res += x
+            
+        # one more for last char is count with no letters remaining
+        if count:
+          res += str(count)
+        
+        return res
+
+      def dfs(i, path):
+        if i == len(word):
+          res.append(abbreviate(path))
+        else:
+            dfs(i + 1, path + word[i])
+            dfs(i + 1, path + '_')
+
+      res = []
+      dfs(0, '')
+      return res
+```
+
+```python
 class Solution(object):
     def generateAbbreviations(self, word):
         def helper(idx, soFar, count):
