@@ -1,3 +1,5 @@
+it's the exact same as Spiral Matrix (I) except you initialize the output at first cause you know the size already and then insert directly into the indexes
+
 ```python
 class Solution:
     def generateMatrix(self, n: int) -> List[List[int]]:
