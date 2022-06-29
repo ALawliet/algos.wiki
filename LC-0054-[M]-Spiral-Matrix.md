@@ -4,8 +4,11 @@ https://www.youtube.com/watch?v=BJnMZNwUk1M&ab_channel=NeetCode
 class Solution:
     def spiralOrder(self, matrix: List[List[int]]) -> List[int]:
         res = []
-        left, right = 0, len(matrix[0])
-        top, bottom = 0, len(matrix)
+
+        left = 0
+        right = len(matrix[0]
+        top = 0
+        bottom = len(matrix)
         
         while left < right and top < bottom:
             # get every i in the top row
@@ -18,10 +21,11 @@ class Solution:
                 res.append(matrix[i][right - 1])
             right -= 1 
             
-            # all horizontal or all vertical edge case
+            # edge case: if all horizontal or all vertical we are done
             if not (left < right and top < bottom):
                 break
                 
+            # get every i in the bot row
             for i in range(right - 1, left - 1, -1):
                 res.append(matrix[bottom - 1][i])
             bottom -= 1
