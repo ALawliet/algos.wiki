@@ -1,4 +1,11 @@
 ```python
+if x == y:
+    T[r][c] = T[r-1][c-1] + 1
+else:
+    T[r][c] = max(T[r-1][c], T[r][c-1])
+```
+
+```python
 class Solution:
     def minDistance(self, word1: str, word2: str) -> int:
         ROWS = len(word1)
