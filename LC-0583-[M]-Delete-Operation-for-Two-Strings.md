@@ -1,11 +1,17 @@
 the number of deletions is equal to the number of places where both strings are different. So simply find the longest common subsequence(alphabets common in both in the same order) and subtract it from both the strings to find the elements that have to be deleted
 
 ```python
-# LCS
 if x == y:
     T[r][c] = T[r-1][c-1] + 1
 else:
     T[r][c] = max(T[r-1][c], T[r][c-1])
+#
+T[r][c] = T[r-1][c-1] + 1 if x == y else max(T[r-1][c], T[r][c-1])
+#
+Tr[c][c] = max(
+    T[r-1][c-1] + (x == y), T[r-1][c],
+    T[r][c-1],
+)
 ```
 
 ```python
