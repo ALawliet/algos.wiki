@@ -1,3 +1,12 @@
+Algo
+For node 0, 1, ..., n-1, we define a matrix self.dp[][] whose i, jth element indicates the ith node's 2^j parent. Here, i = 0, 1, ..., n-1 and j = 0, 1, ..., int(log2(n)). An important recursive relationship is that
+
+self.dp[i][j] = self.dp[self.dp[i][j-1]][j-1].
+
+In other words, ith node's 2^j parent is ith node's 2^(j-1) parent's 2^(j-1) parent. In this way, lookup is guarenteed to complete in O(logN) time. Note that it takes O(NlogN) to build self.dp.
+
+Time complexity O(NlogN) to pre-processing the tree and O(logN) for each equery thereafter.
+
 ```python
 class TreeAncestor:
 
@@ -7,7 +16,8 @@ class TreeAncestor:
         # dp[num][pow2]
         for j in range(LOG): # pow2 = LOG
             for v in range(n): # num = v
-                if j == 0: self.up[v][0] = parent[v] #2^0 parent
+                if j == 0:
+                    self.up[v][0] = parent[v] #2^0 parent
                 elif self.up[v][j-1] != -1: # binary jumps
                     self.up[v][j] = self.up[ self.up[v][j-1] ][j-1]
         
