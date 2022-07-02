@@ -15,7 +15,7 @@ class Solution:
                 nc = c + dc
                 
                 if 0 <= nr < len(image) and 0 <= nc < len(image[0]):
-                    if image[nr][nc] != NEW_COLOR: # in visited
+                    if image[nr][nc] != NEW_COLOR: # not in visited
                         if image[nr][nc] == START_COLOR:
                             dfs(nr, nc)
         
