@@ -22,7 +22,7 @@ class Solution:
               val = val*26 + temp
           return val
     
-```
+'''
 >>> ord('a')
 97
 >>> ord('A')
@@ -39,5 +39,5 @@ ans = ans + 2 * 10**3
 ans = 2539
 
 for base 26 we do the same but use 26 instead of 10
-```
+'''
 ```
