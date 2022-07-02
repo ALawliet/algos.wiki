@@ -1,3 +1,5 @@
+To translate a letter to a number we use the Python method ord which returns the Unicode code of the letter. By subtracting the code by 64, we can map letters to the numbers from 1 to 26.
+
 ```python
 class Solution:
     def titleToNumber(self, columnTitle: str) -> int:
