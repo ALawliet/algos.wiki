@@ -1,3 +1,5 @@
+https://youtu.be/oib-XsjFa-M
+
 Algo
 For node 0, 1, ..., n-1, we define a matrix self.dp[][] whose i, jth element indicates the ith node's 2^j parent. Here, i = 0, 1, ..., n-1 and j = 0, 1, ..., int(log2(n)). An important recursive relationship is that
 
