@@ -8,7 +8,6 @@ Example: timestamp = 301 and t = 1. Valid Range: [1 to 300], [2 to 301], [3,303]
 Poor scalability of the solution since we store all timestamps.
 
 ```python
-from collections import deque
 class HitCounter(object):
     def __init__(self):
         """
@@ -43,7 +42,6 @@ Use a dictionary instead and prune the dictionary.
 Atleast in the dictionary solution, same timestamps will not be repeated. But the dictionary can grow unbounded.
 
 ```python
-from collections import defaultdict
 class HitCounter(object):
     def __init__(self):
         """
@@ -121,4 +119,69 @@ class HitCounter(object):
             if timestamp - t < 300:
                 cnt += c
         return cnt
+```
+
+```python
+class HitCounter:
+
+def __init__(self):
+    """
+    Initialize your data structure here.
+    """
+    self.counter = {i:[0, i+1] for i in range(300)}
+    
+
+def hit(self, timestamp):
+    """
+    Record a hit.
+    @param timestamp - The current timestamp (in seconds granularity).
+    :type timestamp: int
+    :rtype: void
+    """
+    # ts = 301 means (301-1)%300
+    idx = int((timestamp - 1)%300)
+    if self.counter[idx][1] == timestamp:
+        self.counter[idx][0] += 1
+    else:
+        self.counter[idx][1] = timestamp
+        self.counter[idx][0] = 1            
+                   
+
+def getHits(self, timestamp):
+    """
+    Return the number of hits in the past 5 minutes.
+    @param timestamp - The current timestamp (in seconds granularity).
+    :type timestamp: int
+    :rtype: int
+    """
+    cnt = 0
+    for x in self.counter:
+        c,t = self.counter[x][0],self.counter[x][1]
+        if timestamp - t < 300:
+            cnt += c
+    return cnt
+```
+
+```python
+class HitCounter:
+
+    def __init__(self):
+        """
+        Initialize your data structure here.
+        """
+        self.hits = defaultdict(list)
+
+    def hit(self, timestamp: int) -> None:
+        """
+        Record a hit.
+        @param timestamp - The current timestamp (in seconds granularity).
+        """
+        self.hits[timestamp + 300].append(timestamp)
+
+    def getHits(self, timestamp: int) -> int:
+        """
+        Return the number of hits in the past 5 minutes.
+        @param timestamp - The current timestamp (in seconds granularity).
+        """
+        return sum(len(self.hits[i]) for i in self.hits if timestamp < i)
 ```
