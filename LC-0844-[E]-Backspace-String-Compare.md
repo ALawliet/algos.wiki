@@ -46,7 +46,7 @@ class Solution(object):
         return char, r
 ```
 
-```
+```python
 class Solution:
     def backspaceCompare(self, s: str, t: str) -> bool:
 
