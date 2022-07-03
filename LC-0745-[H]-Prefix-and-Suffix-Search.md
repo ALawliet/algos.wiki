@@ -29,9 +29,9 @@ class WordFilter(object):
         self.dic = {}
         for weight, word in enumerate(words):
             n = len(word)
-            for i in range(1, n + 1):
-                for j in range(n):
-                    self.dic[word[:i]+"#"+word[j:]] = weight
+            for p in range(1, n + 1): # prefix like this because of exclusive index
+                for s in range(n):
+                    self.dic[word[:p]+'#'+word[s:]] = weight
         
 
     def f(self, prefix, suffix):
