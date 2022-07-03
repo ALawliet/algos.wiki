@@ -66,4 +66,11 @@ class FileSystem(object):
         cur = self.root
         for token in path.split('/'):
             if token: cur = cur.setdefault(token)
+                
+    def addContentToFile(self, filePath, content):
+        self.mkdir(filePath)
+        self.fileinfo[filePath] += content
+
+    def readContentFromFile(self, filePath):
+        return self.fileinfo[filePath]
 ```
