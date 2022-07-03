@@ -1,3 +1,5 @@
+https://leetcode.com/problems/maximal-square/discuss/600149/Python-Thinking-Process-Diagrams-DP-Approach
+
 ```python
 class Solution:
     def maximalSquare(self, matrix: List[List[str]]) -> int:
