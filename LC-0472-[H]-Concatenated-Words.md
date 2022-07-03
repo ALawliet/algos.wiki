@@ -1,5 +1,6 @@
-similar to Word Break problems
+similar to Word Break DP problems: https://leetcode.com/problems/concatenated-words/discuss/836924/Python-Template-Word-Break-I-Word-Break-II-Concatenated-Words
 
+or simple DFS
 ```python
 class Solution:
     def findAllConcatenatedWordsInADict(self, words: List[str]) -> List[str]:
