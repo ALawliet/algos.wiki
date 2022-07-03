@@ -20,7 +20,7 @@ O(n), O(1)
 class Solution(object):
     def backspaceCompare(self, S1, S2):
         r1 = len(S1) - 1 
-        r2 = len (S2) - 1
+        r2 = len(S2) - 1
         
         while r1 >= 0 or r2 >= 0:
             char1 = char2 = ""
