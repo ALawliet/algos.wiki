@@ -1,6 +1,24 @@
 here note the final solution is not at [-1] but the max of the DP table
 
 ```python
+class Solution:
+    def lengthOfLIS(self, nums: List[int]) -> int:        
+        @cache
+        def dp(r):
+            res = 1
+            for l in range(r):
+                if nums[r] > nums[l]:
+                    res = max(res, dp(l) + 1)
+            return res
+        
+        n = len(nums)
+        res = 1
+        for r in range(n):
+            res = max(res, dp(r))
+        return res
+```
+
+```python
 class Solution():
     def lengthOfLIS(self, nums):
         n = len(nums)
