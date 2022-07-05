@@ -1,3 +1,32 @@
+the binary search solution is recommended and optimal
+```python
+# O(nlogn) solution with binary search
+class Solution:
+    def lengthOfLIS(self, nums: List[int]) -> int:        
+        def binarySearch(A, x):
+            l = 0
+            r = len(A) - 1
+            while l <= r:
+                m = (l + r) // 2
+                if A[m] == x:
+                    return m
+                elif A[m] < x:
+                    l = m + 1
+                elif A[m] > x:
+                    r = m - 1
+            return l
+        
+        res = []
+        for x in nums:
+            # l = binarySearch(res, x)
+            l = bisect_left(res, x)
+            if l == len(res):
+                res.append(x)
+            else:
+                res[l] = x
+        return len(res)
+```
+
 here note the final solution is not at [-1] but the max of the DP table
 
 ```python
@@ -67,32 +96,4 @@ class Solution:
                     LIS[i] = max(LIS[i], 1 + LIS[j])
         
         return max(LIS)
-```
-
-```python
-# O(nlogn) solution with binary search
-class Solution:
-    def lengthOfLIS(self, nums: List[int]) -> int:        
-        def binarySearch(A, x):
-            l = 0
-            r = len(A) - 1
-            while l <= r:
-                m = (l + r) // 2
-                if A[m] == x:
-                    return m
-                elif A[m] < x:
-                    l = m + 1
-                elif A[m] > x:
-                    r = m - 1
-            return l
-        
-        res = []
-        for x in nums:
-            # l = binarySearch(res, x)
-            l = bisect_left(res, x)
-            if l == len(res):
-                res.append(x)
-            else:
-                res[l] = x
-        return len(res)
 ```
