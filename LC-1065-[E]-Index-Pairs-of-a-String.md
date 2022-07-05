@@ -1,20 +1,3 @@
-naive solution (MLE)
-```python
-class Solution:
-    def indexPairs(self, text: str, words: List[str]) -> List[List[int]]:
-        res = []
-        
-        for word in words:
-            i = 0
-            while text.find(word,i) != -1:
-                j = text.find(word,i)
-                res.append( [j, j+len(word)-1] )
-                i = j+len(word)-1
-            
-        res.sort()
-        return res
-```
-
 ```python
 class TrieNode:
     def __init__(self):
@@ -87,4 +70,58 @@ class Solution:
           res.append([i, j-1])
         
     return res
+```
+
+Let n = len(text), m = len(words), k = maximal length of each word in words.
+
+Solution 1: time complexity O(n * m * k) + O(m log m) (Beat 93.62%)
+
+```python
+    def indexPairs(self, text: str, words: List[str]) -> List[List[int]]:
+        res = []
+        n = len(text)
+        for i in range(n):
+            for w in words:
+                j = i + len(w) - 1
+                if j < n and text[i:j+1] == w:
+                    res.append([i, j])
+        res.sort()
+        return res
+```
+Solution 2: Trie search, time complexity: build a trie O(m *k), search in the trie O(n * k) (Beat 58.66%)
+
+```python
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.isEnd = False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
+        
+    def insert(self, word):
+        node = self.root
+        for char in word:
+            if char not in node.children:
+                node.children[char] = TrieNode()
+            node = node.children[char]
+        node.isEnd = True
+
+class Solution:
+    def indexPairs(self, text, words):
+        trie = Trie()
+        for word in words:
+            trie.insert(word)
+        res = []
+        n = len(text)
+        for i in range(n):
+            j = i
+            node = trie.root
+            while j < n and text[j] in node.children:
+                node = node.children[text[j]]
+                if node.isEnd:
+                    res.append([i, j])
+                j += 1
+        return res
 ```
