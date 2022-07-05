@@ -111,8 +111,10 @@ class Trie:
 class Solution:
     def indexPairs(self, text, words):
         trie = Trie()
+
         for word in words:
             trie.insert(word)
+
         res = []
         n = len(text)
         for i in range(n):
