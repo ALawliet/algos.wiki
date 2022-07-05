@@ -71,26 +71,28 @@ class Solution:
 
 ```python
 # O(nlogn) solution with binary search
-def lengthOfLIS(self, nums):
-
-        def binarySearch(sub, val):
-            lo, hi = 0, len(sub)-1
-            while(lo <= hi):
-                mid = lo + (hi - lo)//2
-                if sub[mid] < val:
-                    lo = mid + 1
-                elif val < sub[mid]:
-                    hi = mid - 1
-                else:
-                    return mid
-            return lo
+class Solution:
+    def lengthOfLIS(self, nums: List[int]) -> int:        
+        def binarySearch(A, x):
+            l = 0
+            r = len(A) - 1
+            while l <= r:
+                m = (l + r) // 2
+                if A[m] == x:
+                    return m
+                elif A[m] < x:
+                    l = m + 1
+                elif A[m] > x:
+                    r = m - 1
+            return l
         
-        sub = []
-        for val in nums:
-            pos = binarySearch(sub, val)
-            if pos == len(sub):
-                sub.append(val)
+        res = []
+        for x in nums:
+            # l = binarySearch(res, x)
+            l = bisect_left(res, x)
+            if l == len(res):
+                res.append(x)
             else:
-                sub[pos] = val
-        return len(sub)
+                res[l] = x
+        return len(res)
 ```
