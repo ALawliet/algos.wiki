@@ -8,6 +8,8 @@ class Solution:
         hi = ROWS*COLS - 1
         while lo <= hi:
             m = (lo + hi) // 2
+            # r = m // COLS
+            # c = m % COLS
             r, c = divmod(m, COLS)
             
             if target == matrix[r][c]:
