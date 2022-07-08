@@ -1,4 +1,5 @@
-Problem
+Problem: Longest Subarray With 2 Elements
+
 "Start from any index, we can collect at most two types of fruits. What is the maximum amount"
 
 Translation
