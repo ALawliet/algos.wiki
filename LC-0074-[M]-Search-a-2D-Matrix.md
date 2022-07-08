@@ -5,14 +5,14 @@ class Solution:
         if r >= len(matrix): return False
         c = bisect_left(matrix[r], target) # search for column
         return matrix[r][c] == target
-```
 
-```python
 class Solution:
     def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
         r = bisect_left(matrix, target, key=lambda row: row[-1])  # or key=itemgetter(-1) search for row
         return r < len(matrix) and matrix[r][bisect_left(matrix[r], target)] == target # search for column
+```
 
+```python
 class Solution:
     def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
         ROWS = len(matrix)
