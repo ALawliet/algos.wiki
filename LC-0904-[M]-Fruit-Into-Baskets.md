@@ -1,9 +1,8 @@
 Problem: Longest Subarray With 2 Elements
 
-"Start from any index, we can collect at most two types of fruits. What is the maximum amount"
+Problem: "Start from any index, we can collect at most two types of fruits. What is the maximum amount"
 
-Translation
-Find out the longest length of subarrays with at most 2 different numbers?
+Translation: Find out the longest length of subarrays with at most 2 different numbers
 
 ```python
 class Solution:
