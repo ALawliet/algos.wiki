@@ -1,5 +1,28 @@
 ```python
 class Solution:
+    def searchMatrix(self, matrix: List[List[int]], target: int):
+        ROWS = len(matrix)
+        COLS = len(matrix[0])
+        
+        lo = 0
+        hi = ROWS*COLS - 1
+        while lo <= hi:
+            m = (lo + hi) // 2
+            r = m // COLS
+            c = m % COLS
+            
+            if matrix[r][c] == target:
+                return True
+            elif target > matrix[r][c]:
+                lo = m + 1
+            elif target < matrix[r][c]:
+                hi = m - 1
+                
+        return False
+```
+
+```python
+class Solution:
     def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
         r = bisect_left(matrix, target, key=lambda row: row[-1])  # or key=itemgetter(-1) search for row
         if r >= len(matrix): return False
