@@ -8,10 +8,9 @@ class Solution:
         hi = ROWS*COLS - 1
         while lo <= hi:
             m = (lo + hi) // 2
-            r = m // COLS
-            c = m % COLS
+            r, c = divmod(m, COLS)
             
-            if matrix[r][c] == target:
+            if target == matrix[r][c]:
                 return True
             elif target > matrix[r][c]:
                 lo = m + 1
