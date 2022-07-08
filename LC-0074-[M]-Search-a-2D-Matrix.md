@@ -1,6 +1,21 @@
 ```python
 class Solution:
     def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
+        r = bisect_left(matrix, target, key=lambda row: row[-1])  # or key=itemgetter(-1)
+        return r < len(matrix) and matrix[r][bisect_left(matrix[r], target)] == target
+
+class Solution:
+    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
+        n = len(matrix[0])
+        def get(idx: int) -> int:
+            r, c = divmod(idx, n)
+            return matrix[r][c]
+        return get(bisect_left(range(len(matrix)*n-1), target, key=get)) == target
+```
+
+```python
+class Solution:
+    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
         ROWS, COLS = len(matrix), len(matrix[0])
         
         # binary search to find the row
