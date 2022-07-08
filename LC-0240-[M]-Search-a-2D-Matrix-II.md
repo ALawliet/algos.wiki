@@ -8,9 +8,9 @@ class Solution:
             return False
                 
         for row in matrix:	
-			# range check
+            # range check
             if row[0] <= target <= row[-1]:
-				# launch binary search on current possible row
+		# launch binary search on current possible row
                 l, r = 0, COLS-1
                 while l <= r:
                     m = (l + r) // 2
