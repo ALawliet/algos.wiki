@@ -19,7 +19,7 @@ So, we already know that we can take at most N_k courses among first k + 1 cours
 ```python
 class Solution:
     def scheduleCourse(self, A):
-        max_heap = []
+        max_heap = [] # biggest duration courses
         start = 0
 
         A.sort(key=lambda x: x[1]) # sort by end
@@ -29,5 +29,6 @@ class Solution:
             heappush(max_heap, -t)
             while start > end:
                 start += heappop(max_heap)
-        return len(max_heap)
+
+        return len(max_heap) # most smallest duration courses
 ```
