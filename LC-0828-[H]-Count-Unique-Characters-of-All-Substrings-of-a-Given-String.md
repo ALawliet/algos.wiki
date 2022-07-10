@@ -5,6 +5,17 @@ If there is no "i" in this substring, e.g., append "A" to "B", substring changes
 If there is one "i" in this substring, e.g. append "A" to "AB", substring changes from "AB" to "ABA", the substring UNIQ value changes from 2 to 1. We minus 1 to this kind of substrings.
 If there is more than one "i" in this substring, e.g. append "A" to "ABAB", substring changes from "ABAB" to "ABABA", the substring UNIQ value doesn't change. We do nothing to this kind of substrings.
 So for each new "i", we only care how many same char before it, and what are the indexes of these chars. Actually we only need to know 2 same chars before it. Because situations more than 2 chars can be handled the same as 2 chars.
+```python
+    def uniqueLetterString(self, S: str) -> int:
+        res=[0]*(len(S)+1)
+        idxs=[[-1,-1]]*26
+        for i,c in enumerate(S):
+            code=ord(c)-ord('A')
+            first,second=idxs[code]
+            res[i+1]=1+res[i]+(i-1-second)-(second-first)
+            idxs[code]=[second,i]
+        return sum(res)%(10**9+7)
+```
 
 ```python
 class Solution:
@@ -21,16 +32,6 @@ class Solution:
             dp[i] = dp[i - 1] + (i - last_idx) - (last_idx - second_last_idx)
             freq[code] = [last_idx, i]
         return sum(dp)
-    
-    def uniqueLetterString(self, S: str) -> int:
-        res=[0]*(len(S)+1)
-        idxs=[[-1,-1]]*26
-        for i,c in enumerate(S):
-            code=ord(c)-ord('A')
-            first,second=idxs[code]
-            res[i+1]=1+res[i]+(i-1-second)-(second-first)
-            idxs[code]=[second,i]
-        return sum(res)%(10**9+7)
     
     def uniqueLetterString(self, S):
         index = {c: [-1, -1] for c in ascii_uppercase}
@@ -91,4 +92,5 @@ i = 4, ch = B, substring = ABCBB, BCBB, CBB, BB, B. It increase one unique char 
             map2[ch] = map1[ch]
             map1[ch] = i
             res += cur
+        return res
 ```
