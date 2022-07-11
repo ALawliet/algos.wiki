@@ -1,3 +1,5 @@
+instead of levels and level lists, it's a levels and level dict
+
 - think in BFS but adapted to cols by storing a tuple of the (node, offset)
 - use a dict at levels `col=>[val]` and another dict `col=>[levels of vals]`
 - sort by node val in same col, then sort by col order instead of level-order
