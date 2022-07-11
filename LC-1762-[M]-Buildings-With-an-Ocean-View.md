@@ -2,6 +2,8 @@
 - go backwards from right to left to check if any other buildings to the left can see above the last building with an ocean view which has the max height
 - since we iterated backwards we should use a deque to append to the front to get the correct order
 
+where res is the list of of indexes of buildings that can see the ocean on the right
+
 ```python
 class Solution:
     def findBuildings(self, heights: List[int]) -> List[int]:
