@@ -67,8 +67,8 @@ class Solution:
 class Solution:
     def findBuildings(self, heights: List[int]) -> List[int]:
         res = deque([n-1])
-        for i in range(n-2, -1, -1):
-            if heights[i] > heights[res[0]]: # leftmost
-                res.appendleft(i)
+        for r in range(n-2, -1, -1):
+            if heights[r] > heights[res[0]]: # leftmost
+                res.appendleft(r)
         return res
 ```
