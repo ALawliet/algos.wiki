@@ -33,7 +33,7 @@ class Solution:
                 col_to_levels[c] += level # no need to sort so if two nodes have same col, smaller value comes first
                 # col_to_levels[c].extend(level)
                 
-        return [col_to_levels[c] for col in sorted(col_to_levels)] # sort so they print left to right by col key instead of level-order
+        return [col_to_levels[c] for c in sorted(col_to_levels)] # sort so they print left to right by col key instead of level-order
 ```
 
 ---
