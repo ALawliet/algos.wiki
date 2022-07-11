@@ -10,7 +10,7 @@ gotcha:
 ```python
 class SparseVector:
     def __init__(self, nums: List[int]):
-        self.nums = nums
+        self.nums = nums # just so we can use later
         self.nonzeros = set()
         for i, x in enumerate(nums):
             if x != 0:
@@ -18,12 +18,12 @@ class SparseVector:
         # print(self.nonzeros)
 
     # Return the dotProduct of two sparse vectors
-    def dotProduct(self, vec: 'SparseVector') -> int:
+    def dotProduct(self, vec: 'SparseVector') -> int: # other
         dot = 0
         for i in self.nonzeros:
             for j in vec.nonzeros:
                 if i == j:
-                    dot += (self.nums[i] * vec.nums[i])
+                    dot += (self.nums[i] * vec.nums[j])
         return dot
 ```
 
