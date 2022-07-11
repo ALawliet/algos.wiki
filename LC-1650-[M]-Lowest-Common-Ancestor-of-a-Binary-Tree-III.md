@@ -26,7 +26,7 @@ class Solution2:
         
         traverse_up(p) # build p_set
         # return traverse_up(p) or traverse_up(q), traverse_up(p) and traverse_up(q) 
-        return traverse_up(q) # will return lowest node that was also found in p
+        return traverse_up(q) # will return lowest node (first one found) that was also found in p
     
 # trick: find the intersection of a linked list both paths at the same time: O(n) time (but faster), O(1) space
 # move to next while you can, then switch to the other pointer
