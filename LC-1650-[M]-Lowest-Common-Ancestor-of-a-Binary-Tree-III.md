@@ -15,19 +15,22 @@ class Node:
 """
 
 # recursive set method one path at a time: O(n) time, O(n) space
-class Solution2:
+class Solution:
     def lowestCommonAncestor(self, p, q):
-        p_set = set()
+        p_path = set()
         def traverse_up(node):
-            if not node or node in p_set:
+            if not node or node in p_path:
                 return node
-            p_set.add(node)
+            p_path.add(node)
             return traverse_up(node.parent)
         
         traverse_up(p) # build p_set
-        # return traverse_up(p) or traverse_up(q), traverse_up(p) and traverse_up(q) 
         return traverse_up(q) # will return lowest node (first one found) that was also found in p
-    
+
+        # return traverse_up(p) or traverse_up(q) 
+```
+
+```python
 # trick: find the intersection of a linked list both paths at the same time: O(n) time (but faster), O(1) space
 # move to next while you can, then switch to the other pointer
 class Solution:
