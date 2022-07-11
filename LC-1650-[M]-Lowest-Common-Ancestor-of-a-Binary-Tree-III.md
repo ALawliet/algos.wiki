@@ -36,5 +36,5 @@ class Solution:
         while _p != _q:
             _p = _p.parent if _p.parent else q
             _q = _q.parent if _q.parent else p
-        return _q # or _p
+        return _q # or _p (they are the same)
 ```
