@@ -5,18 +5,19 @@
 ```python
 class Solution:
     def findBuildings(self, heights: List[int]) -> List[int]:
+        # init with the last
         tallest = heights[-1]
-        res = deque([len(heights)-1])
+        res = deque([ len(heights)-1 ])
         # print(res)
-        for i in range(len(heights) - 2, -1, -1):
-            # print(i, heights[i])
-            if heights[i] <= tallest: # just do heights[i] > tallest... 
+
+        for r in range(len(heights) - 2, -1, -1): # loop reverse from 2nd to last
+            # print(r, heights[r])
+            if heights[r] <= tallest: # just do heights[i] > tallest... 
                 continue
-            else:
-                res.appendleft(i)
-                tallest = heights[i]
+            else: # we found a taller building on the left
+                res.appendleft(r)
+                tallest = heights[r]
         return res
-            
 ```
 
 ```python
