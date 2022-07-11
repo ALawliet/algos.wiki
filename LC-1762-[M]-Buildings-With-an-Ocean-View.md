@@ -4,6 +4,8 @@
 
 where res is the list of of indexes of buildings that can see the ocean on the right, and we add to it when there are no buildings taller than it from the right 
 
+the key observation if that if there is a building taller than cur to the right, it blocks that cur building and everything to its left
+
 ```python
 class Solution:
     def findBuildings(self, heights: List[int]) -> List[int]:
