@@ -66,9 +66,10 @@ class Solution:
 ```python
 class Solution:
     def findBuildings(self, heights: List[int]) -> List[int]:
-        res = deque([n-1])
+        n = len(heights)
+        i_see_ocean = deque([n-1])
         for r in range(n-2, -1, -1):
-            if heights[r] > heights[res[0]]: # leftmost
-                res.appendleft(r)
-        return res
+            if heights[r] > heights[i_see_ocean[0]]: # leftmost
+                i_see_ocean.appendleft(r)
+        return i_see_ocean
 ```
