@@ -59,6 +59,7 @@ class Solution:
         return res
 ```
 
+we don't actually need to 2 variables res and tallest/maxHeight we can get rid of the tallest variable because the leftmost of the res = res[0] will always hold the tallest blocker so far
 ```python
 class Solution:
     def findBuildings(self, heights: List[int]) -> List[int]:
