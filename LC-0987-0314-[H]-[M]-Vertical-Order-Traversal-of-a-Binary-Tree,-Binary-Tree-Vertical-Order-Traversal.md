@@ -17,23 +17,23 @@ class Solution:
             col_to_level = defaultdict(list)
             
             for _ in range(len(Q)):
-                node, col = Q.popleft()
+                node, c = Q.popleft()
                 
-                col_to_level[col].append(node.val)
+                col_to_level[c].append(node.val)
                 
                 if node.left:
-                    Q.append( (node.left, col-1) )
+                    Q.append( (node.left,  c-1) )
                 if node.right:
-                    Q.append( (node.right, col+1) )
+                    Q.append( (node.right, c+1) )
             # *** BFS ***
                     
             # update the result after every BFS
             # keep in that mind that you can have more than one node under the same col e.g. if \x/
-            for col, nodes in col_to_level.items():
-                col_to_levels[col] += nodes # no need to sort so if two nodes have same col, smaller value comes first
-                # col_to_levels[col].extend(nodes)
+            for c, level in col_to_level.items():
+                col_to_levels[c] += level # no need to sort so if two nodes have same col, smaller value comes first
+                # col_to_levels[c].extend(level)
                 
-        return [col_to_levels[col] for col in sorted(col_to_levels)] # sort so they print left to right by col key instead of level-order
+        return [col_to_levels[c] for col in sorted(col_to_levels)] # sort so they print left to right by col key instead of level-order
 ```
 
 ---
