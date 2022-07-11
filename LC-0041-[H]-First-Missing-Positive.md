@@ -16,7 +16,6 @@ class Solution:
         return len(nums) + 1
 ```
 
-```python
 holy sht this nums[nums[i]%n]+=n is brilliant. It stores information about nums[i] and still keep the information of nums[nums[i]].
 Thanks for sharing this trick.
 
