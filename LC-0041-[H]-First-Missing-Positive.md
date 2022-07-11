@@ -109,4 +109,3 @@ def firstMissingPositive(self, nums: List[int]) -> int:
         
         return n + 1
 ```
-```
