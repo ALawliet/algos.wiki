@@ -25,11 +25,11 @@ class Solution:
     def helper(self, num):
         res = ''
 
-        for i, word in zip(ints, words):
+        for i, word in zip(ints, words): # check possible dividers from largest to smallest
             if num >= i:
                 quotient, remainder = divmod(num, i)
 
-                if i >= 100:
+                if i >= 100: # numbers over 100 have more words
                     res += self.helper(quotient) + ' '
                     
                 res += word + ' ' + self.helper(remainder)
