@@ -4,7 +4,7 @@ class Solution:
         i, j = 0, 0
         while i < len(word) and j < len(abbr):
             if abbr[j].isalpha():
-                if word[i] !=  abbr[j]:
+                if word[i] != abbr[j]:
                     return False
                 i += 1
                 j += 1
