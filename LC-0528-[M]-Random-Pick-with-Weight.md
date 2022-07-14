@@ -106,6 +106,6 @@ class Solution:
             
     def pickIndex(self):
         x = self.prefixsums[-1] * random.random() # totalsum * 0-1 decimal
-        l = bisect.bisect(self.prefixsums, x) # binary search left => l
-        return l
+        r = bisect_right(self.prefixsums, x) # first larger than target
+        return r
 ```
