@@ -1,7 +1,9 @@
 ```python
 class Solution:
     def validWordAbbreviation(self, word: str, abbr: str) -> bool:
-        w, a = 0, 0
+        w = 0
+        a = 0
+
         while w < len(word) and a < len(abbr):
             if abbr[a].isalpha():
                 if word[w] != abbr[a]:
