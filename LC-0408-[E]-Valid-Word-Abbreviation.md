@@ -12,18 +12,18 @@ class Solution:
                 a += 1
 
             else: # abbr[a].isdigit()
-                # edge case
+                # leading 0 edge case
                 if abbr[a] == '0':
                     return False
 
                 # count the number of skips with a
-                skipNum = ''
+                numSkipsStr = ''
                 while a < len(abbr) and abbr[a].isdigit():
-                    skipNum += abbr[a]
+                    numSkipsStr += abbr[a]
                     a += 1
 
-                # add the skips to word w
-                w += int(skipNum)
+                # add the skips to word pointer
+                w += int(numSkipsStr)
 
         return w == len(word) and a == len(abbr)
 ```
