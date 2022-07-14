@@ -25,5 +25,5 @@ class Solution:
                 # add the skips to word pointer
                 w += int(numSkipsStr)
 
-        return w == len(word) and a == len(abbr)
+        return w == len(word) and a == len(abbr) # reached the end of both word and abbrev
 ```
