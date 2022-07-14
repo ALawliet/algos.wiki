@@ -20,12 +20,14 @@ class Solution:
 
             # If the current component is a '..', then
             # we pop an entry from the stack if it's non-empty
-            if token == '..':
-                if stack:
-                    stack.pop()
-            elif token == '.' or not token:
+            if not token or token == '.': # // or /./
                 # A no-op for a '.' or an empty string
                 continue
+
+            elif token == '..':
+                if stack:
+                    stack.pop()
+
             else:
                 # Finally, a legitimate directory name, so we add it
                 # to our stack
