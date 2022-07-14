@@ -18,6 +18,13 @@ else:
     res += word + ' ' + self.helper(remainder)
 ```
 
+```python
+if i >= 100: # numbers over 100 have more words
+    res += f'{self.helper(quotient)}' '{word}' '{self.helper(remainder)}'
+else:
+    res += f'{word}' '{self.helper(remainder)}'
+```
+
 ---
 
 ```python
