@@ -11,6 +11,13 @@ r(div)+' ' + word+' ' + r(mod)
 ^ if i >= 100
 ```
 
+```python
+if i >= 100: # numbers over 100 have more words
+    res += self.helper(quotient) + ' ' + word + ' ' + self.helper(remainder)
+else:
+    res += word + ' ' + self.helper(remainder)
+```
+
 ---
 
 ```python
@@ -34,7 +41,7 @@ class Solution:
                     
                 res += word + ' ' + self.helper(remainder)
 
-                break # just use the first that num divides into
+                break # just use the first largest i that num divides into
 
         return res.strip()
 ```
