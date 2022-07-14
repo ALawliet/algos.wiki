@@ -1,7 +1,7 @@
 - the probability of picking index i is `w[i] / sum(w)`
 - calculate the prefix sums and cum sum
 - randomly select a target by multiplying the cum sum with the input length
-- find the first prefix sum larger than target (binary search leftmost is faster than linear search)
+- find the first prefix sum larger than target (binary search rightmost is faster than linear search)
 
 ---
 
