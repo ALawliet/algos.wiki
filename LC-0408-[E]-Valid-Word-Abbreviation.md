@@ -8,6 +8,7 @@ class Solution:
                     return False
                 w += 1
                 a += 1
+
             else: # abbr[a].isdigit()
                 # edge case
                 if abbr[a] == '0':
