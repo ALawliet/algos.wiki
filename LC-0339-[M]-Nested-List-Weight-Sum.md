@@ -6,7 +6,7 @@ class Solution:
         def dfs(item, depth):
             if item.isInteger():
                 self.res += item.getInteger() * depth
-            else:
+            else: # is list
                 for x in item.getList():
                     dfs(x, depth+1)
                 
