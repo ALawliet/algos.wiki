@@ -14,8 +14,8 @@ class Solution:
         def preorder(node):
             if not node: return
             if low <= node.val <= high: self.out += node.val
-            if node.val > low:  dfs(node.left)
-            if node.val < high: dfs(node.right)
+            if node.val > low:  preorder(node.left)
+            if node.val < high: preorder(node.right)
                 
         self.out = 0
         preorder(root)
