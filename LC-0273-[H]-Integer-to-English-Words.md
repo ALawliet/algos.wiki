@@ -20,9 +20,9 @@ else:
 
 ```python
 if i >= 100: # numbers over 100 have more words
-    res += f'{self.helper(quotient)}' '{word}' '{self.helper(remainder)}'
+    res += f'{self.helper(quotient)} {word} {self.helper(remainder)}'
 else:
-    res += f'{word}' '{self.helper(remainder)}'
+    res += f'{word} {self.helper(remainder)}'
 ```
 
 ---
