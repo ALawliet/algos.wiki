@@ -31,6 +31,6 @@ class Solution:
                 # to our stack
                 stack.append(token)
 
-        # Stitch together all the directory names together
+        # Stitch together all the directory names together and prepend a /
         return '/' + '/'.join(stack)
 ```
