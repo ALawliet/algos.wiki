@@ -76,7 +76,7 @@ class Solution:
                 # print(stack) # debug
                 # reset
                 num = 0
-                prev_op = s[i]
+                prev_op = x
 
             if i == len(s) - 1: # if we're at the end, we still need to add the last op we calculated
                 ops[prev_op](num)
