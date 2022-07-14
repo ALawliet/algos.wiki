@@ -27,10 +27,10 @@ class Solution:
 
         for i, word in zip(ints, words):
             if num >= i:
-                div, remainder = divmod(num, i)
+                quotient, remainder = divmod(num, i)
 
                 if i >= 100:
-                    res += self.helper(div) + ' '
+                    res += self.helper(quotient) + ' '
                     
                 res += word + ' ' + self.helper(remainder)
 
