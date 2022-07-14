@@ -1,20 +1,26 @@
 ```python
 class Solution:
     def validWordAbbreviation(self, word: str, abbr: str) -> bool:
-        i, j = 0, 0
-        while i < len(word) and j < len(abbr):
-            if abbr[j].isalpha():
-                if word[i] != abbr[j]:
+        w, a = 0, 0
+        while w < len(word) and a < len(abbr):
+            if abbr[a].isalpha():
+                if word[w] != abbr[a]:
                     return False
-                i += 1
-                j += 1
-            else: # abbr[j].isdigit()
-                if abbr[j] == '0':
+                w += 1
+                a += 1
+            else: # abbr[a].isdigit()
+                # edge case
+                if abbr[a] == '0':
                     return False
-                skip = ''
-                while j < len(abbr) and abbr[j].isdigit():
-                    skip += abbr[j]
-                    j += 1
-                i += int(skip)
-        return i == len(word) and j == len(abbr)
+
+                # count the number of skips with a
+                skipNum = ''
+                while a < len(abbr) and abbr[a].isdigit():
+                    skipNum += abbr[a]
+                    a += 1
+
+                # add the skips to word w
+                w += int(skipNum)
+
+        return w == len(word) and a == len(abbr)
 ```
