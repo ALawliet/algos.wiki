@@ -15,7 +15,7 @@ class Solution:
             if c in counter:
                 freq = counter[c]
                 res += c*freq
-                counter.pop(c) # del counter[c] # weird step where you remove it completely on first encounter
+                counter.pop(c) # del counter[c] # weird step where you remove it completely on first encounter (oh because we already consumed all the freq)
                 
         # then it's in already ordered above so we can just dump the remaining
         for c, freq in counter.items():
