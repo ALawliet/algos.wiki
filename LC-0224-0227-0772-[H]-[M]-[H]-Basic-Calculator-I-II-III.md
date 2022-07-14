@@ -68,7 +68,7 @@ class Solution:
             # print(i, x) # debug
 
             if x.isdigit():
-                num *= 10 # handle tens places
+                num *= 10 # handle tens places as we build out the current number with x
                 num += int(x) # add the actual number
                 # print(i, x, num) # debug
             elif x in ops:
