@@ -10,6 +10,20 @@ if x < hi, you have room to go higher (right)
 
 ```python
 class Solution:
+    def rangeSumBST(self, root, low, high):
+        def preorder(node):
+            if not node: return
+            if low <= node.val <= high: self.out += node.val
+            if node.val > low:  dfs(node.left)
+            if node.val < high: dfs(node.right)
+                
+        self.out = 0
+        preorder(root)
+        return self.out
+```
+
+```python
+class Solution:
     def rangeSumBST(self, root: TreeNode, lo: int, hi: int) -> int:   
         def inorder(root):
             if not root: return
