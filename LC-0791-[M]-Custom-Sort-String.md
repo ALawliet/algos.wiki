@@ -1,3 +1,7 @@
+we want to permute a string, a permutation has same chars and number of chars, so we can use a hashmap
+
+we want an ordering, so we handle the ordered chars first
+
 ```
 T: O(order + string)
 S: O(string)
