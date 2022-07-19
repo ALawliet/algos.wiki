@@ -11,17 +11,17 @@ gotcha:
 class SparseVector:
     def __init__(self, nums: List[int]):
         self.nums = nums # just so we can use later
-        self.nonzeros = set()
+        self.nonzero_indexes = set()
         for i, x in enumerate(nums):
             if x != 0:
-                self.nonzeros.add(i)
-        # print(self.nonzeros)
+                self.nonzero_indexes.add(i)
+        # print(self.nonzero_indexes)
 
     # Return the dotProduct of two sparse vectors
     def dotProduct(self, vec: 'SparseVector') -> int: # other
         dot = 0
-        for i in self.nonzeros:
-            for j in vec.nonzeros:
+        for i in self.nonzero_indexes:
+            for j in vec.nonzero_indexes:
                 if i == j:
                     dot += (self.nums[i] * vec.nums[j])
         return dot
