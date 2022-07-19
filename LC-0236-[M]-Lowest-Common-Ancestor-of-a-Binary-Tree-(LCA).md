@@ -8,6 +8,23 @@ https://www.youtube.com/watch?v=py3R23aAPCA&t=607s&ab_channel=BackToBackSWE
 
 constraint: p and q always exist
 
+
+```python
+class Solution:
+    def postorder(self, x, p, q):
+        if not x: return None
+        
+        if x in (p, q):
+            return x
+
+        L = self.postorder(x.left, p, q)
+        R = self.postorder(x.right, p, q)
+
+        if L and R:
+            return x
+        return L or R
+```
+
 ```python
 class Solution:
     def lowestCommonAncestor(self, x, p, q):
