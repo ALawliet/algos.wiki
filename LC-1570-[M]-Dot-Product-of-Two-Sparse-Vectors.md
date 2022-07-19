@@ -7,6 +7,25 @@ gotcha:
 
 ---
 
+optimal
+```python
+class SparseVector:
+    def __init__(self, nums: List[int]):
+        self.nonzeros_i_to_x = {}
+        for i, x in enumerate(nums):
+            if x != 0:
+                self.nonzeros_i_to_x[i] = x
+
+    def dotProduct(self, other: 'SparseVector') -> int:
+        dot = 0
+        # iterate through each non-zero element in this sparse vector
+        # update the dot product if the corresponding index has a non-zero value in the other vector
+        for i, x in self.nonzeros_i_to_x.items():
+            if i in other.nonzeros_i_to_x:
+                res += (x * other.nonzeros[i])
+        return dot
+```
+
 ```python
 class SparseVector:
     def __init__(self, nums: List[int]):
@@ -46,25 +65,6 @@ class SparseVector:
             product += (self.nums[i] * vec.nums[i])
         return product
 ```
-
-```python
-class SparseVector:
-    def __init__(self, nums: List[int]):
-        self.nonzeros = {}
-        for i, x in enumerate(nums):
-            if x != 0:
-                self.nonzeros[i] = x
-
-    def dotProduct(self, other: 'SparseVector') -> int:
-        res = 0
-        # iterate through each non-zero element in this sparse vector
-        # update the dot product if the corresponding index has a non-zero value in the other vector
-        for i, x in self.nonzeros.items():
-            if i in other.nonzeros:
-                res += (x * other.nonzeros[i])
-        return res
-```
-
 
 just no...
 ```python
