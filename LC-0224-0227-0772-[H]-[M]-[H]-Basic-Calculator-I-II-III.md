@@ -50,10 +50,10 @@ if it were 3/2 it would be 1 because we want to truncate the postive answer towa
 
 ```python
 ops = {
-    '+': lambda x: stack.append(x),
-    '-': lambda x: stack.append(-x),
-    '*': lambda x: stack.append(stack.pop() * x),
-    '/': lambda x: stack.append(math.trunc(stack.pop() / x)) # int() also works
+    '+': lambda x: stack.append( x ),
+    '-': lambda x: stack.append( -x ),
+    '*': lambda x: stack.append( stack.pop()*x ),
+    '/': lambda x: stack.append( int( stack.pop()/x ) ) # math.trunc() also works
 }
 ```
 
