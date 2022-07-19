@@ -32,10 +32,14 @@ class Solution:
             # update the result after every BFS
             # keep in that mind that you can have more than one node under the same col e.g. if \x/
             for c, level in col_to_level.items():
-                col_to_levels[c] += level # no need to sort so if two nodes have same col, smaller value comes first
-                # col_to_levels[c].extend(level)
+                # col_to_levels[c] += level # no need to sort so if two nodes have same col, smaller value comes first
+                col_to_levels[c].extend(level)
                 
-        return [col_to_levels[c] for c in sorted(col_to_levels)] # sort so they print left to right by col key instead of level-order
+        # return [col_to_levels[c] for c in sorted(col_to_levels)] # sort so they print left to right by col key instead of level-order
+        res = []
+        for c, level in sorted(col_to_levels.items()):
+            res.append(level)
+        return res
 ```
 
 ---
