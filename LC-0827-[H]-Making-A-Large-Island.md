@@ -23,10 +23,10 @@ DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
 
 class Solution(object):
     def largestIsland(self, grid):
-        n_rows, n_cols = len(grid),len(grid[0])
+        ROWS, COLS = len(grid),len(grid[0])
         
         def dfs(r, c, color):
-            if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] == 1:
+            if 0 <= r < ROWS and 0 <= c < COLS and grid[r][c] == 1:
                 grid[r][c] = color
                 return 1 + dfs(r+1,c,color) + dfs(r-1,c,color) + dfs(r,c+1,color) + dfs(r,c-1,color)
             else:
@@ -34,24 +34,24 @@ class Solution(object):
         
         color_to_area = {}
         color = 1
-        for r in range(n_rows):
-            for c in range(n_cols):
-                if grid[r][c] == 1:
+        for r in range(ROWS):
+            for c in range(COLS):
+                if grid[r][c] == 1: # color islands
                     color += 1
                     color_to_area[color] = dfs(r, c, color)
 
-        color_to_area[0] = 0
+        color_to_area[0] = 0 # edge case prevent no values
         max_area = max(color_to_area.values())
 
         def get_color(r, c):
-            if 0 <= r < n_rows and 0 <= c < n_cols and grid[r][c] > 1:
+            if 0 <= r < ROWS and 0 <= c < COLS and grid[r][c] > 1:
                 return grid[r][c]
             else:
                 return 0
 
-        for r in range(n_rows):
-            for c in range(n_cols):
-                if grid[r][c] == 0:
+        for r in range(ROWS):
+            for c in range(COLS):
+                if grid[r][c] == 0: # swappable
                     color_set = set([
                         get_color(r+1,c),
                         get_color(r-1,c),
