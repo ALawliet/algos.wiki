@@ -71,6 +71,7 @@ class Solution:
                 num *= 10 # handle tens places as we build out the current number with x
                 num += int(x) # add the actual number
                 # print(i, x, num) # debug
+
             elif x in ops:
                 ops[prev_op](num) # op is actually the previous op and num is already calculated, we just push it on the stack
                 # print(stack) # debug
