@@ -3,6 +3,8 @@
 - it's simpler to think of this as just an inorder traversal, without leaves, while keeping track of a predecessor, starting off with a dummy
 - focus on the 1<->2 relationship to grasp the rest of the problem
 
+in-order cause we want it in 1<->2<->3
+
 ---
 
 ```python
