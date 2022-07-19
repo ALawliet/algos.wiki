@@ -13,7 +13,9 @@ class Solution:
     def rangeSumBST(self, root, low, high):
         def preorder(node):
             if not node: return
+
             if low <= node.val <= high: self.out += node.val
+
             if node.val > low:  preorder(node.left)
             if node.val < high: preorder(node.right)
                 
