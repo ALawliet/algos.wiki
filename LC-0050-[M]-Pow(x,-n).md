@@ -6,7 +6,7 @@
 1. negative = `1/x^-n`
   - `2^-2 = 1/2^2 = 1/4 = 0.25`
 2. positive even = `A * A = x^n`
-   - `A * A = x^n`
+  - `A * A = x^n`
   - `4^2 = 4^2/2 * 4^2/2 = 4 * 4`
 3. positive odd = `A * A * x = x^(n-1) * x = x^n`
   - `A * A = x^n-1`
