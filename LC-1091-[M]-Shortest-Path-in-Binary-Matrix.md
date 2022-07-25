@@ -14,7 +14,7 @@ class Solution:
         while Q:
           r, c, dist = Q.popleft()
         
-          if r == ROWS - 1 and COLS == n - 1:
+          if r == ROWS - 1 and n == COLS - 1:
             return dist
         
           for dr, dc in DIRS: 
@@ -22,7 +22,7 @@ class Solution:
             nc = c + dc
             if 0 <= nr < ROWS and 0 <= nc < COLS:
               if (nr, nc) not in visited and grid[nr][nc] == 0:
-                seen.add( (nr, nc) )
+                visited.add( (nr, nc) )
                 Q.append( (nr, nc, dist + 1) )
                 
         return -1
