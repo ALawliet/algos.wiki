@@ -21,15 +21,16 @@ class Solution:
                 if i > 0 and s[i-1] != 'e': return False # sign must come after e, must be like 'e+7', 'e-1'
 
             elif char == '.' : # not dot and not e
-                if dot or e: return False # digit must come before ., can't be '..' or 'e.'
+                if dot or e: return False # digit must come before ., can't be consec '..' or after 'e.'
                 dot = True
 
             elif char == 'e': # not e and digit
-                if e or not digit: return False # can't be like 'ee', must be like '1e'
+                if e or not digit: return False # can't be like consec 'ee', must be like '1e'
                 e = True # set next e
                 digit = False # consume prev digit
 
-            # if we get here it must be a digit or not
+            # if we get past here it must either be a digit or not
+
             elif char.isdigit():
                 digit = True
 
