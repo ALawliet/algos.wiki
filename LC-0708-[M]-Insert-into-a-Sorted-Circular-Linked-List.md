@@ -13,7 +13,7 @@ class Solution:
         cur = head 
         
         while True:
-            print(cur.val)
+            #print(cur.val)
             
             cur_lte_nxt = cur.val <= cur.next.val
             cur_gt_nxt = cur.val > cur.next.val
@@ -33,7 +33,7 @@ class Solution:
             if cur.next is head:
                 break
             cur = cur.next
-        print(cur.val)
+        #print(cur.val)
                 
         ins.next = cur.next
         cur.next = ins 
