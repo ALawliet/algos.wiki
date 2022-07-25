@@ -11,7 +11,7 @@ class Solution:
 
         prev, curr = head, head.next # 2 pointers
         
-        while prev.next != head: # at end right before loop
+        while prev.next != head: # stop when prev at tail right before loop
             # Case1: 1 <- Node(2) <- 3 (insert at middle, single case)
             if prev.val <= node.val <= curr.val:
                 break
