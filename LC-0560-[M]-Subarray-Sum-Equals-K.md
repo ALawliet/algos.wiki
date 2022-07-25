@@ -12,8 +12,8 @@ S: O(n)
 subarraysum[L..R] = pref[R] - pref[L-1]
 pref[R] - pref[L-1] = k
 pref[L-1] = pref[R] - k
-need = pref[R] - k
-ans += countPref[need]
+need = pref[R] - k # found a valid subarray = k using pref[L-1]
+ans += countPref[need] # count how many times that occurred 
 countPref[pref]++
 ```
 ---
