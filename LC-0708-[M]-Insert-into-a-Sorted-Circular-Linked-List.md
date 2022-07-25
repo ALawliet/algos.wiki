@@ -21,7 +21,7 @@ class Solution:
             
             # insert end, <= AND
             if cur_lte_nxt and (cur_lte_ins and ins_lte_nxt):
-                print('end')
+                #print('end')
                 break
 
             # insert middle, > OR
