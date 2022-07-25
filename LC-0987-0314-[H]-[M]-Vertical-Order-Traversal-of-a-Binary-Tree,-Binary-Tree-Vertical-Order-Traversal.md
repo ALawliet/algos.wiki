@@ -6,6 +6,7 @@ instead of levels and level lists, it's a levels and level dict
 
 ---
 
+Medium
 ```python
 class Solution:
     def verticalOrder(self, root: TreeNode) -> List[List[int]]:
@@ -37,7 +38,44 @@ class Solution:
                 
         # return [col_to_levels[c] for c in sorted(col_to_levels)] # sort so they print left to right by col key instead of level-order
         res = []
-        for c, level in sorted(col_to_levels.items()):
+        for c, level in sorted(col_to_levels.items()): # sort by col key
+            res.append(level)
+        return res
+```
+
+Hard
+```
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def verticalTraversal(self, root: Optional[TreeNode]) -> List[List[int]]:
+        if not root: return 
+        
+        col_to_levels = defaultdict(list)
+        
+        Q = deque([ (root, 0) ])
+        while Q:
+            col_to_level = defaultdict(list)
+            
+            for _ in range(len(Q)):
+                node, c = Q.popleft()
+                
+                col_to_level[c].append(node.val)
+                
+                if node.left:
+                    Q.append( (node.left,  c-1) )
+                if node.right:
+                    Q.append( (node.right, c+1) )
+
+            for c, level in col_to_level.items():
+                col_to_levels[c].extend(sorted(level)) # sort across the level too
+                
+        res = []
+        for c, level in sorted(col_to_levels.items()): # sort by col keys
             res.append(level)
         return res
 ```
