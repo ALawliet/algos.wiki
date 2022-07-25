@@ -8,7 +8,7 @@ T: O(n)
 S: O(n)
 ```
 
-```
+```python
 subarraysum[L..R] = pref[R] - pref[L-1]
 pref[R] - pref[L-1] = k
 pref[L-1] = pref[R] - k
