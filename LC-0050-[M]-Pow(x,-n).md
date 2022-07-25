@@ -41,12 +41,13 @@ class Solution:
             return self.myPow(1 / x, -n)
         
         elif n > 0:
-            A = self.myPow(x, n // 2)
+            half = self.myPow(x, n // 2)
+            whole = half * half
             
             if n % 2 == 0:
-                return A * A
+                return whole
             else:
-                return A * A * x
+                return whole * x
 ```
 
 ```python
