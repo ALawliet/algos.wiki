@@ -8,7 +8,7 @@ class Solution:
         if grid[0][0] or grid[n-1][n-1]:
           return -1
     
-        Q = deque([(0, 0, 1)]) # indice, dist
+        Q = deque([(0, 0, 1)]) # r, c, dist
         seen = set([0, 0])
         
         while Q:
