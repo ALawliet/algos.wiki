@@ -7,6 +7,15 @@
 T: O(n)
 S: O(n)
 ```
+
+```
+subarraysum[L..R] = pref[R] - pref[L-1]
+pref[R] - pref[L-1] = k
+pref[L-1] = pref[R] - k
+need = pref[R] - k
+ans += countPref[need]
+countPref[pref]++
+```
 ---
 
 ```python
