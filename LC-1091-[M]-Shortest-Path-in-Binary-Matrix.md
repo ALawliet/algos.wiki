@@ -3,7 +3,7 @@ DIRS = [[1,0], [-1,0], [0,1], [0,-1], [-1,-1], [1,1], [1,-1], [-1,1]]
 
 class Solution:
     def shortestPathBinaryMatrix(self, grid: List[List[int]]) -> int:
-        ROWS, COLS = len(grid)
+        ROWS = COLS = len(grid)
         
         if grid[0][0] or grid[ROWS-1][COLS-1]:
           return -1
