@@ -9,22 +9,22 @@ class Solution:
             node.next = node
             return node
 
-        prev, curr = head, head.next # 2 pointers
+        cur, nxt = head, head.next # 2 pointers
         
-        while prev.next != head: # stop when prev at tail right before loop
+        while cur.next != head: # stop when prev at tail right before loop
             # Case1: 1 <- Node(2) <- 3 (insert at middle, single case)
-            if prev.val <= node.val <= curr.val:
+            if cur.val <= node.val <= nxt.val:
                 break
             
-            # Case2: 3 -> 1, 3 -> Node(4) -> 1, 3 -> Node(0) -> 1 (insert at end, 3 cases)
-            if prev.val > curr.val and (node.val > prev.val or node.val < curr.val):
+            # Case2: 3 -> 1 and (3 -> Node(4) -> 1 or 3 -> Node(0) -> 1) (insert at end, 3 cases)
+            if cur.val > nxt.val and (node.val > cur.val or node.val < nxt.val):
                 break
             
-            prev, curr = prev.next, curr.next
+            cur, nxt = cur.next, nxt.next
 
-        # Insert node. (in between prev and curr)
-        node.next = curr
-        prev.next = node           
+        # Insert node. (in between cur and nxt)
+        node.next = nxt
+        cur.next = node           
         
         return head
 ```
