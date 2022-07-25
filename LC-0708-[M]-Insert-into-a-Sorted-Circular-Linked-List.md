@@ -13,19 +13,27 @@ class Solution:
         cur = head 
         
         while True:
+            print(cur.val)
+            
+            cur_lte_nxt = cur.val <= cur.next.val
+            cur_gt_nxt = cur.val > cur.next.val
+            cur_lte_ins = cur.val <= insertVal ; ins_lte_nxt = insertVal <= cur.next.val
+            
             # insert end, <= AND
-            if (cur.val <= cur.next.val) and (cur.val <= insertVal and insertVal <= cur.next.val):
+            if cur_lte_nxt and (cur_lte_ins and ins_lte_nxt):
+                print('end')
                 break
 
             # insert middle, > OR
-            elif (cur.val > cur.next.val) and (cur.val <= insertVal or insertVal <= cur.next.val):
+            elif cur_gt_nxt and (cur_lte_ins or ins_lte_nxt):
+                # print('mid')
                 break
                 
             # exhausted
             if cur.next is head:
                 break
-                
             cur = cur.next
+        print(cur.val)
                 
         ins.next = cur.next
         cur.next = ins 
