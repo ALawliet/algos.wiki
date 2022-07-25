@@ -9,7 +9,7 @@ class Solution:
           return -1
     
         Q = deque([ (0, 0, 1) ]) # r, c, dist
-        visited = set([0, 0])
+        visited = set( [0, 0] )
         
         while Q:
           r, c, dist = Q.popleft()
