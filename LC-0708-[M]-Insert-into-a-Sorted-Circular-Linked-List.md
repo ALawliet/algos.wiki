@@ -3,6 +3,35 @@ the description says "ascending" but it's not 1-2-3-4 it's more like 3-4-1-2 so 
 ```python
 class Solution:
     def insert(self, head: 'Node', insertVal: int) -> 'Node':
+        node = Node(insertVal)  
+        
+        if not head:
+            node.next = node
+            return node
+
+        prev, curr = head, head.next # 2 pointers
+        
+        while prev.next != head:
+            # Case1: 1 <- Node(2) <- 3 (insert at middle, single case)
+            if prev.val <= node.val <= curr.val:
+                break
+            
+            # Case2: 3 -> 1, 3 -> Node(4) -> 1, 3 -> Node(0) -> 1 (insert at end, 3 cases)
+            if prev.val > curr.val and (node.val > prev.val or node.val < curr.val):
+                break
+            
+            prev, curr = prev.next, curr.next
+
+        # Insert node. (in between prev and curr)
+        node.next = curr
+        prev.next = node           
+        
+        return head
+```
+
+```python
+class Solution:
+    def insert(self, head: 'Node', insertVal: int) -> 'Node':
         ins = Node(insertVal, head)
         
         # empty list
