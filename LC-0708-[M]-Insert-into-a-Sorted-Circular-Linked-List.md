@@ -23,8 +23,8 @@ class Solution:
             cur, nxt = cur.next, nxt.next
 
         # Insert node. (in between cur and nxt)
-        node.next = nxt
-        cur.next = node           
+        cur.next = node
+        node.next = nxt           
         
         return head
 ```
