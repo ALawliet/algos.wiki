@@ -1,6 +1,12 @@
-math trick (running sum remainder k) and a hashmap
+math trick (running sum remainder k) and a hashmap and sliding window
 
-remainder => index
+remainder => last index seen = l
+
+cur calculate the prefix sum remainder of input array A
+seen will record the first occurrence of the remainder.
+If we have seen the same remainder before,
+it means the subarray sum if a multiple of k
+then also check if it is at least 2 indexes away
 
 ---
 
@@ -9,16 +15,16 @@ must set `d[0] = -1` for edge cases like `[2,4,3], [0,1]`
 ```python
 class Solution:
     def checkSubarraySum(self, nums: List[int], k: int) -> bool:    
-        d = {0: -1}
+        rem_to_seen = {0: -1}
         
-        cumsum = 0
+        runsum = 0
         for r, num in enumerate(nums):
-            cumsum += num
+            runsum += num
             
-            rem = cumsum % k
+            rem = runsum % k
           
             if rem in d:
-                l = d[rem]
+                l = rem_to_seen[rem]
                 if r - l >= 2:
                     return True
             else:
