@@ -1,5 +1,7 @@
 math trick (running sum remainder k) and a hashmap
 
+remainder => index
+
 ---
 
 must set `d[0] = -1` for edge cases like `[2,4,3], [0,1]`
