@@ -2,16 +2,16 @@
 class MovingAverage(object):
 
     def __init__(self, size):
-        self.q = deque()
+        self.dq = deque()
         self.maxlen = size
-        self.cumsum = 0
+        self.total = 0
 
     def next(self, val):
-        self.q.append(val)
-        if len(self.q) > self.maxlen:
-            self.cumsum -= self.q.popleft()
-        self.cumsum += val
-        return self.cumsum / len(self.q)
+        self.dq.append(val)
+        if len(self.dq) > self.maxlen:
+            self.total -= self.q.popleft()
+        self.total += val
+        return self.total/ len(self.dq)
 ```
 
 ```python
