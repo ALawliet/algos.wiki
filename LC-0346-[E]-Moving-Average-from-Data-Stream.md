@@ -11,7 +11,7 @@ class MovingAverage(object):
         if len(self.dq) > self.maxlen:
             self.total -= self.q.popleft()
         self.total += val
-        return self.total/ len(self.dq)
+        return self.total / len(self.dq)
 ```
 
 ```python
