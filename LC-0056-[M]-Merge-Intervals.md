@@ -7,9 +7,9 @@ res[-1][1] = max(res[-1][1], x[1])
 
 # or
 
-last = res.pop()
-merged = [last[0], max(last[1], x[1])] # extend end
-res.append(merged)
+last_interval = res.pop()
+merged_interval = [last_interval[0], max(last_interval[1], cur_interval[1])] # extend end
+res.append(merged_interval)
 ```
 
 ```python
