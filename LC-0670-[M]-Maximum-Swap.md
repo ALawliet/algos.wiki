@@ -8,16 +8,18 @@ class Solution:
         :rtype: int
         """
         num = [int(x) for x in str(num)]
-        max_j = len(num) - 1
+        max_index_so_far = len(num) - 1
         a = b = 0
         
-        for j in range(len(num) - 1, -1, -1):
-            if num[j] > num[max_j]: # find rightmost max
-                max_j = j
-            elif num[j] < num[max_j]: # else update swaps
-                a = j
-                b = max_j
+        for r in range(len(num) - 1, -1, -1):
+            if num[r] > num[max_index_so_far]: # find rightmost max
+                max_index_so_far = r
+            elif num[r] < num[max_index_so_far]: # else update swaps
+                a = r
+                b = max_index_so_far
+            # == there is no point in updating to swap
                 
+        # now we have the rightmost max, and the leftmost smaller than it 
         num[a], num[b] = num[b], num[a] # swap once
         
         return int(''.join([str(x) for x in num]))
