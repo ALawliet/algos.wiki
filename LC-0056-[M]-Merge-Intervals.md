@@ -17,11 +17,11 @@ class Solution:
 
         intervals.sort(key=lambda x: x[0])
 
-        for x in intervals:
-            if res and x[0] <= res[-1][1]:
-                res[-1][1] = max(res[-1][1], x[1]) # max end
+        for se in intervals:
+            if res and se[0] <= res[-1][1]: # cur start is before last end (overlap)
+                res[-1][1] = max(res[-1][1], se[1]) # last end is stretched to max of cur end or last end
             else:
-                res.append(x)
+                res.append(se)
 
         return res
 ```
