@@ -66,6 +66,61 @@ class MovingAverage:
         return self.window_sum / n
 ```
 
+```python
+class MyCircularQueue:
+
+    def __init__(self, k: int):
+        self.q = [0] * k
+        self.headIndex = 0
+        self.n = 0
+        self.k = self.capacity = k
+        
+
+    def enQueue(self, value: int) -> bool:
+        if self.n == self.k:
+            self.deQueue()
+        nextHeadIndex = (self.headIndex + self.n) % self.k
+        self.q[nextHeadIndex] = value # set the value at next available spot
+        self.n += 1
+        return True
+        
+
+    def deQueue(self) -> bool:
+        nextHeadIndex = (self.headIndex + 1) % self.k
+        self.headIndex = nextHeadIndex # just move the head forward
+        self.n -= 1
+        return True
+        
+
+    def Front(self) -> int: # where is the current head?
+        if not self.n:
+            return -1
+        return self.q[self.headIndex]
+        
+
+    def Rear(self) -> int: # where is the current tail?
+        if not self.n:
+            return -1
+        tailIndex = (self.headIndex + self.n - 1) % self.k
+        return self.q[tailIndex]
+        
+
+    def isEmpty(self) -> bool:
+        return not self.n
+        
+
+    def isFull(self) -> bool:
+        return self.n == self.k
+
+class MovingAverage:
+    def __init__(self, size: int):
+        self.queue = MyCircularQueue(size)
+
+    def next(self, val: int) -> float:
+        self.queue.enQueue(val)
+        return sum(self.queue.q) / self.queue.n
+```
+
 don't be dumb:
 ```python
 from collections import deque
