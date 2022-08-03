@@ -1,3 +1,5 @@
+merge (OVERLAPPING) intervals
+
 sort by starts, check cur start against last res end, merge the ends
 
 ```python
