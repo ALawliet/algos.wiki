@@ -10,7 +10,6 @@ class Solution:
         while l <= r:
             if (s[l], s[r]) not in pairs:
                 return False
-            l += 1
-            r -= 1
+            l += 1 ; r -= 1
         return True
 ```
