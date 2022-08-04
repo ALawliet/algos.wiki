@@ -12,19 +12,19 @@ class Solution:
     def isValidPalindrome(self, s: str, k: int) -> bool:
         n = len(s)
         T = [[0] * (n + 1) for _ in range(n + 1)] 
+
         for r in range(n + 1): 
             for c in range(n + 1):
                 
                 # if one of them is empty we have to delete the entire other
-                if not r or not c:
+                if not r or not c: # if r == 0 then c, if c == 0 then r
                     T[r][c] = r or c 
                     
-                
                 # if last character is the same then no need to delete any of these last 2
-                elif s[r-1] == s[n-c]: # reversed
+                elif s[r-1] == s[n-c]: # reversed rs[c-1]
                     T[r][c] = T[r-1][c-1] 
                     
-                # if last characters are not the same then delete either or
+                # if last characters are not the same then delete either or to get min
                 else: 
                     T[r][c] = 1 + min(T[r-1][c], T[r][c-1])
         # print(T)
