@@ -40,7 +40,7 @@ class Solution:
             # c.next = c.next.next
             # c = c.next
             
-            _c.next = copy.next.next
+            _c.next = _c.next.next
             _c = _c.next
         # c.next = c.next.next
         
