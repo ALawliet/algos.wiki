@@ -1,8 +1,7 @@
 ![](https://raw.githubusercontent.com/hot13399/leetcode-graphic-answer/master/138.%20Copy%20List%20with%20Random%20Pointer.jpg)
 
+T: O(n), S: O(1)
 ```python
-T: O(n)
-S: O(1)
 """
 # Definition for a Node.
 class Node:
@@ -47,9 +46,8 @@ class Solution:
         return copyHead
 ```
 
+T: O(n), S: O(n)
 ```python
-T: O(n)
-S: O(n)
 """
 # Definition for a Node.
 class Node:
@@ -63,13 +61,13 @@ class Solution:
     # @param head, a RandomListNode
     # @return a RandomListNode
     def copyRandomList(self, head):
-        dic = collections.defaultdict(lambda: Node(0))
-        dic[None] = None
-        n = head
-        while n:
-            dic[n].val = n.val
-            dic[n].next = dic[n.next]
-            dic[n].random = dic[n.random]
-            n = n.next
-        return dic[head]
+        d = defaultdict(lambda: Node(0))
+        d[None] = None
+        c = head
+        while c:
+            d[c].val = c.val
+            d[c].next = d[c.next]
+            d[c].random = d[c.random]
+            c = c.next
+        return d[head]
 ```
