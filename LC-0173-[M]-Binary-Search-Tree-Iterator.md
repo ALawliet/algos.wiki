@@ -1,5 +1,5 @@
 inorder traversal with a stack
-1. take the left node and keep going left until you can't
+1. take the left node and keep going left until you can't (because that's what inorder traversal does)
 2. then pop a node take the right node and keep going left with that
 
 ---
