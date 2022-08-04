@@ -28,32 +28,34 @@ There are solution, using quickselect with O(n) complexity in average, but I thi
 Complexity: time complexity is O(n), because we first iterate over nums once and create buckets, then we flatten list of lists with total number of elements O(n) and finally we return last k elements. Space complexity is also O(n).
 
 ```python
-print(buckets)
+print(buckets) # returns a list of lists
 [[], [3], [2], [1], [], [], []]
 
-print(*buckets)
+print(*buckets) # returns an iterator of lists
 [] [3] [2] [1] [] [] []
 
 print(chain(*buckets))
 <itertools.chain object at 0x7f5af1513550>
 
-print(list(chain(*buckets)))
+print(list(chain(*buckets))) # chaining an iterator gets rid of empty lists
 [3, 2, 1]
 
 filled_buckets = []
 for l in buckets:
-    if l:
-        filled_buckets += l # filled_buckets.extend(l), add each item
+    if l: # is not empty
+        filled_buckets += l # filled_buckets.extend(l), add each item without the list
 ```
 
 ```python
 class Solution:
     def topKFrequent(self, nums, k):
         buckets = [[] for _ in range(len(nums) + 1)]
+
         for num, freq in Counter(nums).items():
             buckets[freq].append(num) 
+
         filled_buckets = list(chain(*buckets))
-        return filled_buckets[::-1][:k]
+        return filled_buckets[::-1][:k] # reversed up to k
 ```
 
 quickselect: O(n) average
