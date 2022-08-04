@@ -5,13 +5,13 @@ A matrix is Toeplitz if every diagonal from top-left to bottom-right has the sam
 ```python
 class Solution:
     def isToeplitzMatrix(self, matrix: List[List[int]]) -> bool:
-        n_rows = len(matrix)
-        n_cols = len(matrix[0])
+        ROWS = len(matrix)
+        COLS = len(matrix[0])
         
-        for r in range(n_rows):
-            for c in range(n_cols):
+        for r in range(ROWS):
+            for c in range(COLS):
                 nr, nc = r + 1, c + 1 # next diag
-                if 0 <= nr < n_rows and 0 <= nc < n_cols:
+                if 0 <= nr < ROWS and 0 <= nc < COLS:
                     if matrix[nr][nc] != matrix[r][c]:
                         return False
                     
