@@ -1,6 +1,6 @@
 the key parts are:
 - having to build a solution matrix
-- what it contains: `[total travel distance, buildings reached]`
+- what it contains: `[total travel distance, buildings reached]` and we pop these off a min heap
 - pruning step: `matrix[nr][nc][1] == buildings_reached` we only want to check buildings with the highest number reached so far
 
 ```python
