@@ -5,8 +5,8 @@ class Solution:
             return False
         
         pairs = set([('0','0'), ('1','1'), ('6','9'), ('8','8'), ('9','6')])
-        l, r = 0, len(s) - 1
-        
+
+        l, r = 0, len(s) - 1        
         while l <= r:
             if (s[l], s[r]) not in pairs:
                 return False
