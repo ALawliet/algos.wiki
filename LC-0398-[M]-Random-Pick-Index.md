@@ -6,6 +6,7 @@ i=3, reservoir=[0,1], we have a 1/1 * 1/2 = 1/2 chance to select other, 1/2 chan
 i=4, reservoir=[0,1,2], we have a 1/1 * 1/2 * 2/3 = 1/3 chance to select other, a 1/3 chance to select 0
 ```
 
+think about it as if the target is 3 and the sample is all 3s, maintain the probability as we discover targets (in this case, all of them) and it grows
 ```
 0 1 2 (indices)
 3 3 3 (values)
@@ -27,7 +28,7 @@ class Solution:
         res = None
         chance = 0 # chance to occur
         for i in range(len(self.nums)):
-            if self.nums[i] == target:
+            if self.nums[i] == target: # from the target sample size
                 chance += 1 # with possible duplicates 
                 roll = random.randint(1, chance) # maintain chance as sample size grows
                 if roll == chance:
