@@ -5,7 +5,7 @@ For example, nums = [1,1,1,2,2,2,2,2] is represented by the run-length encoded a
 ```python
 class Solution:
     def findRLEArray(self, encoded1: List[List[int]], encoded2: List[List[int]]) -> List[List[int]]:
-        product_encoded = []
+        res = []
 
         e1_index = 0
         e2_index = 0
@@ -16,7 +16,7 @@ class Solution:
             e2_val, e2_freq = encoded2[e2_index]
 
             product_val = e1_val * e2_val
-            product_freq = min(e1_freq, e2_freq)
+            product_freq = min(e1_freq, e2_freq) # choose the smaller freq
 
             # in-place subtract the freqs
             encoded1[e1_index][1] -= product_freq
@@ -27,12 +27,12 @@ class Solution:
             if encoded2[e2_index][1] == 0: e2_index += 1
 
             # we can check the last product cause it's in order
-            if not product_encoded or product_encoded[-1][0] != product_val:
+            if not res or res[-1][0] != product_val: # last val in answer matches recent val used
                 # new value and add it to the list
-                product_encoded.append([product_val, product_freq])
+                product_encoded.res( [product_val, product_freq] )
             else:
                 # old value and just count it
-                product_encoded[-1][1] += product_freq
+                res[-1][1] += product_freq
 
-        return product_encoded
+        return res
 ```
