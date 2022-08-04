@@ -19,10 +19,10 @@ class Solution:
         # 1) make a ' copy next to each original
         c = head
         while c:
-            next = c.next # temp
+            oldnext = c.next # temp
             c.next = Node(c.val)
-            c.next.next = next
-            c = next
+            c.next.next = oldnext
+            c = oldnext
         
         # 2) assign the random pointers for the copies using the originals
         c = head
