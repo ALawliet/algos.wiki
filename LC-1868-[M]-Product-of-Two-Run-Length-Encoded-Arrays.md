@@ -11,6 +11,7 @@ class Solution:
         e2_index = 0
 
         while e1_index < len(encoded1) and e2_index < len(encoded2):
+            # [0] = val, [1] = freq
             e1_val, e1_freq = encoded1[e1_index]
             e2_val, e2_freq = encoded2[e2_index]
 
