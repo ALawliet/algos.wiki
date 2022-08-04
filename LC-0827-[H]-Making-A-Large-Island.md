@@ -8,7 +8,7 @@ use colors to track different DFS paths without them interfering with each other
 
 1. find the area of each color with a number of islands/DFS approach on the islands and store in hash table that also handles OOB
 2. write a helper function to get the color of a cell that also handles OOB
-3. DFS on the no islands and see check merging them with a colored island
+3. DFS on the gaps and see check merging them with a colored island creates a greater max area color
 
 ```
 O(n^2)
