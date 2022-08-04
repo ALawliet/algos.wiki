@@ -25,15 +25,15 @@ class Solution:
         self.nums = nums
 
     def pick(self, target):
-        res = None
+        index = None
         chance = 0 # chance to occur
         for i in range(len(self.nums)):
             if self.nums[i] == target: # from the target sample size
                 chance += 1 # with possible duplicates 
                 roll = random.randint(1, chance) # maintain chance as sample size grows
                 if roll == chance:
-                    res = i
-        return res
+                    index = i
+        return index
 
 
 # Your Solution object will be instantiated and called as such:
