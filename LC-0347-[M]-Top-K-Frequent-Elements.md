@@ -17,7 +17,7 @@ class Solution:
 
 bucket sort: O(n)
 
-There are solution, using quickselect with O(n) complexity in average, but I think they are overcomplicated: actually, there is O(n) solution, using bucket sort. The idea, is that frequency of any element can not be more than n. So, the plan is the following:
+There are solution, using quickselect with O(n) complexity in average, but I think they are overcomplicated: actually, there is O(n) solution, using bucket sort. **The idea, is that frequency of any element can not be more than n**. So, the plan is the following:
 
     Create list of empty lists for bucktes: for frequencies 1, 2, ..., n.
     Use Counter to count frequencies of elements in nums
@@ -37,7 +37,7 @@ print(*buckets) # returns an iterator of lists
 print(chain(*buckets))
 <itertools.chain object at 0x7f5af1513550>
 
-print(list(chain(*buckets))) # chaining an iterator gets rid of empty lists
+print(list(chain(*buckets))) # chaining an iterator gets rid of empty lists and extends the items into one list
 [3, 2, 1]
 
 filled_buckets = []
@@ -49,7 +49,7 @@ for l in buckets:
 ```python
 class Solution:
     def topKFrequent(self, nums, k):
-        buckets = [[] for _ in range(len(nums) + 1)]
+        buckets = [[] for _ in range(len(nums) + 1)] # n + 1 buckets
 
         for num, freq in Counter(nums).items():
             buckets[freq].append(num) 
