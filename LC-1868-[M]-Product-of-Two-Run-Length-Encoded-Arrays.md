@@ -1,4 +1,6 @@
+```
 For example, nums = [1,1,1,2,2,2,2,2] is represented by the run-length encoded array encoded = [[1,3],[2,5]]. Another way to read this is "three 1's followed by five 2's".
+```
 
 ```python
 class Solution:
