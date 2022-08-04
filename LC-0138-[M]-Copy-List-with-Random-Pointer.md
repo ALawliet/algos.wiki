@@ -31,17 +31,11 @@ class Solution:
             c = c.next.next
             
         # 3) split off the copy
-
-        # c = head
         copyHead = head.next
         _c = copyHead
         while _c.next: # we're starting at the 2nd and want to go 1 past the last so check .next
-            # c.next = c.next.next
-            # c = c.next
-            
-            _c.next = _c.next.next
+            _c.next = _c.next.next # skip over to the next copy
             _c = _c.next
-        # c.next = c.next.next
         
         return copyHead
 ```
