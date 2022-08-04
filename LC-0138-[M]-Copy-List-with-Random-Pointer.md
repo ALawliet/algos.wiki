@@ -27,8 +27,8 @@ class Solution:
         # 2) assign the random pointers for the copies using the originals
         c = head
         while c:
-            if c.random:
-                c.next.random = c.random.next
+            if c.random: # original has random
+                c.next.random = c.random.next # copy random = original random copy
             c = c.next.next
             
         # 3) split off the copy
