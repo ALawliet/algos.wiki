@@ -4,7 +4,7 @@ prereq: minimum remove to make valid parens
 
 - check valid by counting parens
 - BFS backtracking to generate next level that consists of nodes with a parens removed with a set to prevent duplicates
-- return the answer when we have any level that has a valid node (cause it is the minimum to remove, that level will also contain the rest of the valid nodes and therefore the answer)
+- return the answer when we have any level that has a valid node (cause it is the minimum to remove, that level will also contain the rest of the valid nodes with the same length (can't be more than that) and therefore the answer)
 
 ```
 Regarding the time complexity, I think one way we can think about the search space is as a power subset of the original string. So it includes all possible substrings from 0 character to N(number of chars in the input string) characters. So the possibilities are 2^n. (we either pick a character or don't pick it) For each subset we check if it is a valid string so it becomes n*(2^n)
