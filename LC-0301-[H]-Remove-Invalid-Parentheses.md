@@ -64,12 +64,12 @@ class Solution:
             for _ in range(len(Q)):
                 s = Q.popleft()
                 
-                if is_valid(s):
+                if is_valid(s): # queue contains the highest = minimum level that is valid
                     level.append(s)
                 else:
                     for i in range(len(s)):
                         prefix, suffix = s[:i], s[i+1:]
-                        rest = prefix + suffix
+                        rest = prefix + suffix # exclude 1 char a time
                         if rest not in visited:
                             Q.append(rest)
                             visited.add(rest)
