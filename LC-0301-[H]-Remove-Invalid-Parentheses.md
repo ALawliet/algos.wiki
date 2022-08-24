@@ -4,7 +4,7 @@ prereq: minimum remove to make valid parens
 
 - check valid by counting parens
 - BFS backtracking to generate next level that consists of nodes with a parens removed with a set to prevent duplicates
-- return the answer when we have any level that has a valid node (cause it is the minimum to remove, that level will also contain the rest of the valid nodes with the same length (can't be more than that) and therefore the answer)
+- return the answer when we find any level that has a valid node (cause it is the highest level = minimum to remove, that level will also contain the rest of the valid nodes with the same length (can't be shorter strings than that) that we need to check)
 
 ![](https://jelly-yu.gitbooks.io/technical/content/leetcode/SharedImage.png)
 
