@@ -1,4 +1,7 @@
 this has weird case cases for `r` and `return l - 1`
+
+Your goal is to obtain k ribbons of all the same positive integer length. You are allowed to throw away any excess ribbon as a result of cutting.
+
 ```python
 class Solution(object):
     def maxLength(self, ribbons: List[int], k: int) -> int:
