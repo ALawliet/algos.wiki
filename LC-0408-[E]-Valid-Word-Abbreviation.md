@@ -17,13 +17,13 @@ class Solution:
                     return False
 
                 # count the number of skips with a
-                numSkipsStr = ''
+                num_skips_a_str = ''
                 while a < len(abbr) and abbr[a].isdigit():
-                    numSkipsStr += abbr[a]
+                    num_skips_a_str += abbr[a]
                     a += 1
 
                 # add the skips to word pointer
-                w += int(numSkipsStr)
+                w += int(num_skips_a_str)
 
         return w == len(word) and a == len(abbr) # reached the end of both word and abbrev
 ```
