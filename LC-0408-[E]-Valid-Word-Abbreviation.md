@@ -1,3 +1,5 @@
+A string can be abbreviated by replacing any number of non-adjacent, non-empty substrings with their lengths. The lengths should not have leading zeros.
+
 ```python
 class Solution:
     def validWordAbbreviation(self, word: str, abbr: str) -> bool:
