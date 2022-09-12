@@ -18,7 +18,7 @@ class Solution:
                 if abbr[a] == '0':
                     return False
 
-                # count the number of skips with a
+                # count the number of consecutive skips with a, store the number as a str, then convert it to int later
                 num_skips_a_str = ''
                 while a < len(abbr) and abbr[a].isdigit():
                     num_skips_a_str += abbr[a]
