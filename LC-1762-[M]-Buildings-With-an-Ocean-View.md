@@ -45,12 +45,14 @@ we don't actually need to 2 variables res and tallest/maxHeight we can get rid o
 class Solution:
     def findBuildings(self, heights: List[int]) -> List[int]:
         n = len(heights)
-        res = deque([n-1])
-        r = n - 2
+        res = deque( [n-1] )
+
+        r = n-2
         while r >= 0:
             if heights[r] > heights[res[0]]: # leftmost
                 res.appendleft(r)
             r -= 1
+
         return res
 ```
 
