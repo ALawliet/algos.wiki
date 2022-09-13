@@ -44,15 +44,15 @@ class Solution:
                 if s[i] == s[j]:
                     i += 1 ; j -= 1
                 else:
-                    return False
+                    return False #
             return True
 
-        n = len(s)
-        i, j = 0, n - 1
+        n = len(s) #
+        i, j = 0, n - 1 #
         while i < j:
             if s[i] == s[j]:
                 i += 1 ; j -= 1
             else:
-                return isValid(i+1, j) or isValid(i, j-1)
+                return isValid(i+1, j) or isValid(i, j-1) #
         return True
 ```
