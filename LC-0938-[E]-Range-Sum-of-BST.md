@@ -2,7 +2,7 @@ in-order or pre-order works the same
 
 ```
 lo < x
-lo <= x <= hi
+lo <= x <= hi (this is the most important check to add to the result)
 x < hi
 ```
 
