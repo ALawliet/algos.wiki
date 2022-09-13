@@ -6,7 +6,7 @@ class Solution:
         node = Node(insertVal)  
         
         if not head:
-            node.next = node # just loop it back towards itself
+            node.next = node # just loop it back to itself
             return node
 
         cur, nxt = head, head.next # 2 pointers
