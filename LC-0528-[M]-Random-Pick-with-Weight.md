@@ -30,7 +30,7 @@ Thus the prefixSum is able to implement this.
 
 ---
 
-Alternate example to understand the solution:
+**Alternate example to understand the solution:**
 
 So lets relate this problem with a problem of dividing a cake in a party such that the person with highest weight has better chance to pick a slice.(proportional to his weight)
 
@@ -41,6 +41,7 @@ They decided that lets cut cake in 1 pound slices(25 slices total) and whoever w
 
 To find out how to pick randomly and to figure out who will pick first, they first did a cumulative sum of their weights
 
+```
 1->1
 3-> 1 + 3 = 4
 5-> 4 + 5 = 9
@@ -48,6 +49,7 @@ To find out how to pick randomly and to figure out who will pick first, they fir
 9-> 9 + 16 = 25
 
 =1,4,9,16,25
+```
 
 And then asked the server to pick a random number out of 25 for them. The random number represents a slice.
 So it can be 17 out of 25 or 6 out of 25.
