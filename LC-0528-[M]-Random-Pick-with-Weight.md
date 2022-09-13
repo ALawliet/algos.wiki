@@ -42,11 +42,11 @@ They decided that lets cut cake in 1 pound slices(25 slices total) and whoever w
 To find out how to pick randomly and to figure out who will pick first, they first did a cumulative sum of their weights
 
 ```
-1->1
-3-> 1 + 3 = 4
-5-> 4 + 5 = 9
-7-> 7 + 9 = 16
-9-> 9 + 16 = 25
+1->1 (1, 1 slice)
+3-> 1 + 3 = 4 (2-4, 3 slices)
+5-> 4 + 5 = 9 (5-9, 5 slices)
+7-> 7 + 9 = 16 (10-16, 7 slices)
+9-> 9 + 16 = 25 (17-25, 9 slices)
 
 =1,4,9,16,25
 ```
