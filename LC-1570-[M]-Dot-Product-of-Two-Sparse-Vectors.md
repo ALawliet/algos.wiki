@@ -17,13 +17,13 @@ class SparseVector:
                 self.nonzeros_i_to_x[i] = x
 
     def dotProduct(self, other: 'SparseVector') -> int:
-        dot = 0
+        res = 0
         # iterate through each non-zero element in this sparse vector
         # update the dot product if the corresponding index has a non-zero value in the other vector
         for i, x in self.nonzeros_i_to_x.items():
             if i in other.nonzeros_i_to_x:
                 res += (x * other.nonzeros[i])
-        return dot
+        return res
 ```
 
 ```python
