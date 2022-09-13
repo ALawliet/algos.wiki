@@ -96,7 +96,7 @@ class Solution:
         stack = []
         num, op = 0, '+'
         
-        i = 0
+        i = 0 # we need to use a while loop here to track and manage i
         while i < len(s):
             # handle the usual
             if s[i].isdigit():
@@ -107,7 +107,6 @@ class Solution:
                 num, op = 0, s[i]
 
             # handle groups
-
             elif s[i] == '(':                                   # for BC I and BC III
                 num, j = self.calculate(s[i+1:])
                 i += j # the recursive call returns and we move i past the grouped expression: (i+j)
