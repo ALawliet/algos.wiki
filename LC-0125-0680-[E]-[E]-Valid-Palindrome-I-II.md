@@ -39,7 +39,7 @@ II
 ```python
 class Solution:
     def validPalindrome(self, s: str) -> bool:
-        def isValid(i, j):
+        def valid(i, j):
             while i < j:
                 if s[i] == s[j]:
                     i += 1 ; j -= 1
@@ -53,6 +53,6 @@ class Solution:
             if s[i] == s[j]:
                 i += 1 ; j -= 1
             else:
-                return isValid(i+1, j) or isValid(i, j-1) #
+                return valid(i+1, j) or valid(i, j-1) #
         return True
 ```
