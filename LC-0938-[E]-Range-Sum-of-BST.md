@@ -15,16 +15,16 @@ class Solution:
             if not x: return
 
             if low <= x.val <= high:
-                self.out += x.val
+                self.res += x.val
 
             if x.val > low:
                 preorder(x.left)
             if x.val < high:
                 preorder(x.right)
                 
-        self.out = 0
+        self.res = 0
         preorder(root)
-        return self.out
+        return self.res
 ```
 
 ```python
@@ -37,14 +37,14 @@ class Solution:
             inorder(x.left)
 
             if lo <= x.val <= hi:
-                self.sum += x.val 
+                self.res += x.val 
 
             # if x.val < hi:
             inorder(x.right)  
         
-        self.sum = 0
+        self.res = 0
         inorder(root)
-        return self.sum
+        return self.res
 ```
 
 ```python
