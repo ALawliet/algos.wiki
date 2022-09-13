@@ -1,5 +1,9 @@
 DFS
 
+![](https://assets.leetcode.com/uploads/2021/01/14/nestedlistweightsumex1.png)
+
+![](https://assets.leetcode.com/uploads/2021/01/14/nestedlistweightsumex2.png)
+
 ```python
 class Solution:
     def depthSum(self, nestedList: List[NestedInteger]) -> int:
