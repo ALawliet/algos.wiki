@@ -51,7 +51,7 @@ class Solution:
                 else:
                     # if our stack is empty then we can't pop so make  current char as ''
                     split_str[i]=""
-        for i in stack:
+        for i in stack: # the invalid parens
             split_str[i]=""
         return '' .join(split_str)
 ```
