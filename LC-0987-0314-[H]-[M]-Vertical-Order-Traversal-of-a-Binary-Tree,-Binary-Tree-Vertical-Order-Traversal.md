@@ -5,8 +5,7 @@ instead of levels and level lists, it's a levels and level dict
 - sort by node val in same col, then sort by col order instead of level-order
 
 ---
-
-Medium
+314 | Binary Tree Vertical Order Traversal | Medium
 ```python
 class Solution:
     def verticalOrder(self, root: TreeNode) -> List[List[int]]:
@@ -43,7 +42,7 @@ class Solution:
         return res
 ```
 
-Hard
+987 | Vertical Order Traversal of a Binary Tree | Hard
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
