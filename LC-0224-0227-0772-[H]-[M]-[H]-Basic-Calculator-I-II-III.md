@@ -12,7 +12,7 @@ so best to study III because it works for I + II + III
 
 ---
 
-int division should truncate (NOT floor) towards 0: use int() or math.trunc() (`//` breaks with negative numbers)
+**int division should truncate (NOT floor) towards 0**: use int() or math.trunc() (`//` breaks with negative numbers)
 ```
 >>> -3/2
 -1.5
