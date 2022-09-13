@@ -3,7 +3,7 @@ I: +- and ()
 II: +-*/
 III: +-*/ and () 
 ```
-so best to study III because it works for I + II + III
+**so best to study III because it works for I + II + III**
 
 - num = num*10 + int(s[i]) to handle tenths place
 - for addition/subtraction, just loop and add/subtract
