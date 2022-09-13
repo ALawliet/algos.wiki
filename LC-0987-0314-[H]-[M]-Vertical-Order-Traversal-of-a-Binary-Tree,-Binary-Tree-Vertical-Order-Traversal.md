@@ -71,7 +71,7 @@ class Solution:
                     Q.append( (node.right, c+1) )
 
             for c, level in col_to_level.items():
-                col_to_levels[c].extend(sorted(level)) # sort across the level too
+                col_to_levels[c].extend( sorted(level) ) # sort across the level too
                 
         res = []
         for c, level in sorted(col_to_levels.items()): # sort by col keys
