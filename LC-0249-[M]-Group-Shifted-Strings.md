@@ -3,7 +3,7 @@ hashmap where the key is the shifted string and the values are the original stri
 Your input
 ["abc","bcd","acef","xyz","az","ba","a","z"]
 stdout
-(24, 1, 1) (97-99)%26, (98-97)%26, (98-97)%24
+(24, 1, 1) (97-99)%26, (98-97)%26, (98-97)%26
 (24, 1, 1)
 (21, 2, 2, 1)
 (24, 1, 1)
