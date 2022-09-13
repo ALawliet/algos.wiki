@@ -87,6 +87,9 @@ class Solution:
 
 ## III - works for all 3
 introduce `j` as the end pointer for a grouped expression
+
+the recursion of the overall function can return either just the answer `sum(stack)` or the group too `sum(stack), j`
+
 ```python
 class Solution:
     def calculate(self, s: str) -> int:
@@ -95,11 +98,15 @@ class Solution:
         
         i = 0
         while i < len(s):
+            # handle the usual
             if s[i].isdigit():
                 num = num*10 + int(s[i])
+
             elif s[i] in ops:
                 ops[op](num)
                 num, op = 0, s[i]
+
+            # handle groups
 
             elif s[i] == '(':                                   # for BC I and BC III
                 num, j = self.calculate(s[i+1:])
