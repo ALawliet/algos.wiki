@@ -2,6 +2,8 @@
 - check palindrome with lowercase
 - iterate pointers
 ---
+
+I
 ```python
 class Solution:
     def isPalindrome(self, s: str) -> bool:
@@ -33,6 +35,7 @@ gotchas:
 - we can return because we check it is a palindrome after deleting AT MOST ONE character from it
 - we create a helper function instead of recursing on the main one because it doesn't accept i, j 
 
+II
 ```python
 class Solution:
     def validPalindrome(self, s: str) -> bool:
