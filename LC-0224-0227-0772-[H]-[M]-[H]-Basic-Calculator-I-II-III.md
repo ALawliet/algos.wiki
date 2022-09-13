@@ -112,7 +112,7 @@ class Solution:
                 i += j # the recursive call returns and we move i past the grouped expression: (i+j)
             elif s[i] == ')':                                   # for BC I and BC III
                 ops[op](num)
-                j = i + 1 # j represents the end of the grouped expression after it is parsed because we moved i then add the +1 for ): )
+                j = i+1 # j represents the end of the grouped expression after it is parsed because we moved i then add the +1 for ): )
                 return sum(stack), j
 
             i += 1
