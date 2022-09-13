@@ -72,7 +72,7 @@ class Solution:
                 num += int(x) # add the actual number
                 # print(i, x, num) # debug
 
-            elif x in ops:
+            elif x in ops: # else doesn't work because there can be ' '
                 ops[prev_op](num) # op is actually the previous op and num is already calculated, we just push it on the stack
                 # print(stack) # debug
                 # reset
