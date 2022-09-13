@@ -1,4 +1,5 @@
-doesn't have to be in-order but it's nice because:
+in-order or pre-order works the same
+
 ```
 lo < x
 lo <= x <= hi
@@ -17,10 +18,11 @@ class Solution:
             if low <= x.val <= high:
                 self.res += x.val
 
-            if x.val > low:
-                preorder(x.left)
-            if x.val < high:
-                preorder(x.right)
+            # if x.val > low:
+            preorder(x.left)
+
+            # if x.val < high:
+            preorder(x.right)
                 
         self.res = 0
         preorder(root)
