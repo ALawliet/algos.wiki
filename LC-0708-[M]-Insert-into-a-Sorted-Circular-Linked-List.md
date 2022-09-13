@@ -12,12 +12,13 @@ class Solution:
         cur, nxt = head, head.next # 2 pointers
         
         while cur.next != head: # stop when prev at tail right before loop
-            # Case1 [1,(2),3]: 1 <- Node(2) <- 3 (insert at middle, single case)
+            # Case1 [1 <= (2) <= 3]: 1 <- Node(2) <- 3 (insert at middle, single case)
             if cur.val <= node.val <= nxt.val:
                 break
             
-            # Case2 [3,(),1]: 3 -> 1 and (3 -> Node(4) -> 1 or 3 -> Node(0) -> 1) (insert at end, 3 cases)
-            if cur.val > nxt.val and (node.val > cur.val or node.val < nxt.val):
+            # Case2 [3 < () or () < 1]: 3 -> 1 and (3 -> Node(4) -> 1 or 3 -> Node(0) -> 1) (insert at end, 3 cases)
+            # if cur.val > nxt.val and (node.val > cur.val or node.val < nxt.val):
+            if cur.val > nxt.val and (cur.val < node.val or node.val < nxt.val):
                 break
             
             cur, nxt = cur.next, nxt.next # move both pointers
