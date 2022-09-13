@@ -30,7 +30,7 @@ class Solution:
                 else:
                     r.append(i) # invalid
         
-        lonely = set(l + r) # you don't really need a set but it speeds up time
+        lonely = set(l + r) # you don't really need a set but it speeds up time, list is ok 
 
         return [x for i, x in enumerate(s) if i not in lonely]
 ```
