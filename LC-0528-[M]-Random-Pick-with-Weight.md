@@ -85,7 +85,7 @@ for weight in w:
 ```python
 T = self.prefixsums[-1] * random.random() # totalsum * 0-1 decimal
 
-# binary search left
+# bisect == bisect_right, but in this case since the element exists, then bisect == bisect_right == bisect_left
 l = bisect.bisect(self.prefixsums, T)
 
 n = len(self.prefixsums)
@@ -107,7 +107,8 @@ class Solution:
         self.prefixsums = list(accumulate(w))
             
     def pickIndex(self):
-        x = self.prefixsums[-1] * random.random() # totalsum * 0-1 decimal
+        totalsum = self.prefixsums[-1]
+        x = totalsum * random.random() # totalsum * 0-1 decimal
         r = bisect_right(self.prefixsums, x) # first larger than target
         return r
 ```
