@@ -11,8 +11,8 @@ class Solution:
             if item.isInteger():
                 self.res += item.getInteger() * depth
             else: # is list
-                for x in item.getList():
-                    dfs(x, depth+1)
+                for nestedItem in item.getList():
+                    dfs(nestedItem, depth + 1)
                 
         self.res = 0
         for item in nestedList:
