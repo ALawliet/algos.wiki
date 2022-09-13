@@ -37,12 +37,31 @@ z + 1 = a
 ```python
 class Solution:
     def groupStrings(self, strings: List[str]) -> List[List[str]]:
+        d = defaultdict(list)
+        
+        for o in strings:
+            shifted = ''
+            
+            for i in range(len(o)):
+                x, p = o[i], o[i-1]
+                diff = ord(x) - ord(p)
+                diff %= 26
+                shifted += str(diff)
+                
+            d[shifted].append(o)
+            
+        return d.values()
+```
+
+```python
+class Solution:
+    def groupStrings(self, strings: List[str]) -> List[List[str]]:
         shifted_to_original = defaultdict(list)
 
         for original in strings:
             shifted = ''
 
-            for i in range(len(s)):
+            for i in range(len(original)):
                 cur, circ_prev = original[i], original[i-1] # if 'abc', then 'ac', 'ba', 'cb'
                 circ_diff = (ord(cur) - ord(circ_prev)) % 26
                 shifted += str(circ_diff)
