@@ -1,23 +1,26 @@
 doesn't have to be in-order but it's nice because:
 ```
-x > lo
+lo < x
 lo <= x <= hi
 x < hi
 ```
 
-if x > lo, you have room to go lower (left)
-if x < hi, you have room to go higher (right)
+if lo < x, you have room to go lower (left) until it no longer holds
+if x < hi, you have room to go higher (right) until it no longer holds
 
 ```python
 class Solution:
     def rangeSumBST(self, root, low, high):
-        def preorder(node):
-            if not node: return
+        def preorder(x):
+            if not x: return
 
-            if low <= node.val <= high: self.out += node.val
+            if low <= x.val <= high:
+                self.out += x.val
 
-            if node.val > low:  preorder(node.left)
-            if node.val < high: preorder(node.right)
+            if x.val > low:
+                preorder(x.left)
+            if x.val < high:
+                preorder(x.right)
                 
         self.out = 0
         preorder(root)
@@ -27,17 +30,17 @@ class Solution:
 ```python
 class Solution:
     def rangeSumBST(self, root: TreeNode, lo: int, hi: int) -> int:   
-        def inorder(root):
-            if not root: return
+        def inorder(x):
+            if not x: return
             
-            # if root.val > lo:
-            inorder(root.left)
+            # if x.val > lo:
+            inorder(x.left)
 
-            if lo <= root.val <= hi:
-                self.sum += root.val 
+            if lo <= x.val <= hi:
+                self.sum += x.val 
 
-            # if root.val < hi:
-            inorder(root.right)  
+            # if x.val < hi:
+            inorder(x.right)  
         
         self.sum = 0
         inorder(root)
