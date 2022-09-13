@@ -94,7 +94,7 @@ the recursion of the overall function can return either just the answer `sum(sta
 class Solution:
     def calculate(self, s: str) -> int:
         stack = []
-        num, op = 0, '+'
+        num, prev_op = 0, '+'
         
         i = 0 # we need to use a while loop here to track and manage i
         while i < len(s):
@@ -103,21 +103,21 @@ class Solution:
                 num = num*10 + int(s[i])
 
             elif s[i] in ops:
-                ops[op](num)
-                num, op = 0, s[i]
+                ops[prev_op](num)
+                num, prev_op = 0, s[i]
 
             # handle groups
             elif s[i] == '(':                                   # for BC I and BC III
                 num, j = self.calculate(s[i+1:])
                 i += j # the recursive call returns and we move i past the grouped expression: (i+j)
             elif s[i] == ')':                                   # for BC I and BC III
-                ops[op](num)
+                ops[prev_op](num)
                 j = i+1 # j represents the end of the grouped expression after it is parsed because we moved i then add the +1 for ): )
                 return sum(stack), j
 
             i += 1
 
-        ops[op](num) # still need to do last operation
+        ops[prev_op](num) # still need to do last operation
         return sum(stack)
 ```
 
