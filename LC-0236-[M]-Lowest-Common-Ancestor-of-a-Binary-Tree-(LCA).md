@@ -14,18 +14,17 @@ class Solution:
     def postorder(self, x, p, q):
         if not x: return None
         
-        if x in (p, q):
-            return x
+        if x in [p, q]: return x
 
         L = self.postorder(x.left, p, q)
         R = self.postorder(x.right, p, q)
-
-        if L and R:
-            return x
-        return L or R
+        
+        return x if (L and R) else (L or R) 
 ```
 ```python
-return x if (L and R) else (L or R)
+if L and R:
+    return x
+return L or R
 ```
 
 ```python
