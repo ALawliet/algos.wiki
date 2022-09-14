@@ -1,3 +1,5 @@
+this problem looks like BS. don't even bother and just give up?
+
 ```python
 class Solution:
     def possiblyEquals(self, s1: str, s2: str) -> bool:
