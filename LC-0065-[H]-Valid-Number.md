@@ -1,9 +1,9 @@
 this problem just sucks with too many edge cases, need to just memorize
 ```
-"459277e38+"
-"3."
-"."
-"0e"
+"459277e38+" false
+"3." true
+"." false
+"0e" false
 ```
 
 We use three flags: met_dot, met_e, met_digit, mark if we have met ., e or any digit so far. First we strip the string, then go through each char and make sure:
