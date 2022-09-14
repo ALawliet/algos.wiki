@@ -8,6 +8,7 @@
   - `2^-2 = 1/2^2 = 1/4 = 0.25`
 
 `A = x^n/2` <--- half
+
 `A * A` <--- whole
 
 2. positive even (n) = `A * A = x^n` <--- whole
