@@ -17,5 +17,6 @@ class Solution(object):
         if not lo < root.val < hi:
             return False
         
-        return self.isValidBST(root.left, lo, min(root.val, hi)) and self.isValidBST(root.right, max(lo, root.val), hi)
+        return self.isValidBST(root.left, lo, min(root.val, hi)) and \
+               self.isValidBST(root.right, max(lo, root.val), hi)
 ```
