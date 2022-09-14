@@ -26,12 +26,6 @@ for i in range(9):
   if board[i][c] == num: return False # already in row, row is invalid
   if board[r][i] == num: return False # already in col, col is invalid
   if board[3 * (r//3) + i//3][3 * (c//3) + i%3] == num: return False
-
-# this is a longer but clearer way of writing out each box check
-for i in range(3):
-  for j in range(3):
-    if board[3 * (r//3) + i][3 * (c//3) + j] == num: return False
-      return True
 ```
 
 ```python3
