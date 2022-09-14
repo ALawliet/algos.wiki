@@ -12,7 +12,7 @@ We use three flags: met_dot, met_e, met_digit, mark if we have met ., e or any d
 ```python
 class Solution:
     def isNumber(self, s: str) -> bool:
-        dot = e = digit = False # store the last met
+        dot = e = digit = False # store the last previously met
         for i, char in enumerate(s):
             # check the for 'e' types
             if char == 'E': char = char.lower()
@@ -23,6 +23,7 @@ class Solution:
             elif char == '.' : # not dot and not e
                 if dot or e: return False # digit must come before ., can't be consec '..' or after 'e.'
                 dot = True
+                # e = False # not needed, but makes sense
 
             elif char == 'e': # not e and digit
                 if e or not digit: return False # can't be like consec 'ee', must be like '1e'
