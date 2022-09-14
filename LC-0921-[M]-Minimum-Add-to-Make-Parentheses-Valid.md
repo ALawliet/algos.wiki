@@ -1,4 +1,4 @@
-same algo as minimum remove to make parens valid except no need to map out the string, just count the number of invalids, so also don't even need a set for duplicate invalid indexes
+same algo as minimum remove to make parens valid except no need to map out the string without the invalids, just count the number of invalids, so also don't even need a set for duplicate invalid indexes
 
 ```python
 class Solution:
