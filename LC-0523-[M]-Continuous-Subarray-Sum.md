@@ -12,6 +12,15 @@ then also check if it is at least 2 indexes away
 
 must set `d[0] = -1` for edge cases like `[2,4,3], [0,1]`
 
+```
+Another way of thinking of this is for the corner case that we have 2 elements at the start of the array.
+For example,
+[2, 3] and k = 5
+we won't find curr_sum (5) % 5 ==0 in dic
+
+Another solution could be adding a 0 at the start of the array to fix this issue
+```
+
 ```python
 class Solution:
     def checkSubarraySum(self, nums: List[int], k: int) -> bool:    
