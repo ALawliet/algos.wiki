@@ -14,16 +14,15 @@ class Solution:
         while Q:
           r, c, dist = Q.popleft()
         
-          if r == ROWS - 1 and n == COLS - 1:
+          if r == ROWS - 1 and c == COLS - 1:
             return dist
         
           for dr, dc in DIRS: 
-            nr = r + dr
-            nc = c + dc
+            nr, nc = r + dr, c + dc
             if 0 <= nr < ROWS and 0 <= nc < COLS:
               if (nr, nc) not in visited and grid[nr][nc] == 0:
-                visited.add( (nr, nc) )
                 Q.append( (nr, nc, dist + 1) )
+                visited.add( (nr, nc) )
                 
         return -1
 ```
