@@ -1,8 +1,8 @@
 the BST property is 
 ```
 L < x < R
-where as you go down L, the next must have a (min, max) of (-inf, parent)
-where as you down R, the next must have a (min, max) of (parent, +inf)
+where as you go down L, the next must have a (min, max) of (-inf, max parent)
+where as you down R, the next must have a (min, max) of (min parent, +inf)
 so we need a recursive function that manages (x, min, max)
 ```
 
