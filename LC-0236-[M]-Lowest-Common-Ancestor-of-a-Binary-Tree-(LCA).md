@@ -24,6 +24,9 @@ class Solution:
             return x
         return L or R
 ```
+```
+return x if (L and R) else (L or R)
+```
 
 ```python
 class Solution:
