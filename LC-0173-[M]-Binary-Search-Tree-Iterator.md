@@ -1,3 +1,5 @@
+push all left
+
 inorder traversal with a stack
 1. take the left node and keep going left until you can't (because that's what inorder traversal does)
 2. then pop a node take the right node and keep going left with that
@@ -7,16 +9,17 @@ inorder traversal with a stack
 ```python
 class BSTIterator:
 
-    def __init__(self, root: TreeNode):
-        self.stack = []
-
-        self.push_all_left(root)
-
 
     def push_all_left(self, node):
         while node:
             self.stack.append(node)
             node = node.left
+
+
+    def __init__(self, root: TreeNode):
+        self.stack = []
+
+        self.push_all_left(root)
         
 
     def next(self) -> int:
