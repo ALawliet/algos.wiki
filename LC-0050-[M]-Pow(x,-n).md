@@ -35,19 +35,19 @@ x^(2*n) = x^4 = 16 : we do not have to multiply x by another n times
 ```python
 class Solution:
     def myPow(self, x: float, n: int) -> float:
-        if n == 0:
+        if n == 0: # 0
             return 1
         
-        elif n < 0:
+        elif n < 0: # negative
             return self.myPow(1 / x, -n)
         
-        elif n > 0:
+        elif n > 0: # positive
             half = self.myPow(x, n // 2)
             whole = half * half
             
-            if n % 2 == 0:
+            if n % 2 == 0: # even
                 return whole
-            else:
+            else: # odd
                 return whole * x
 ```
 
