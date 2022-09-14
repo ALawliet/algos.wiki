@@ -15,9 +15,9 @@ so 2nd num of subgrid 2 is [3*0+1][3*1+1] = [0][4]
 so 3rd num of subgrid 2 is [3*0+2][3*1+2] = [0][5]
 so 4th num of subgrid 2 is [3*0+1][3*1+0] = [1][3]
 
-so 1st num of subgrid 2 is [3*0+0][3*1+0] = [0][3] diag
-so 2nd num of subgrid 2 is [3*0+1][3*1+1] = [1][4] diag
-so 3rd num of subgrid 2 is [3*0+2][3*1+2] = [2][5] diag
+so 1st num of subgrid 2 is [3*0+0][3*1+0] = [0][3] top left diag
+so 2nd num of subgrid 2 is [3*0+1][3*1+1] = [1][4] middle diag
+so 3rd num of subgrid 2 is [3*0+2][3*1+2] = [2][5] bottom right diag
 so 4th num of subgrid 2 is [3*0+1][3*1+0] = [1][3] down
 ```
 
