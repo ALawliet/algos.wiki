@@ -73,7 +73,7 @@ class Solution:
 ```
 
 ```python
-# to simplify the if-else
+# to remove the if-else (get or)setdefault
 l = rem_to_firstindex.setdefault(rem, r)
 ```
 
