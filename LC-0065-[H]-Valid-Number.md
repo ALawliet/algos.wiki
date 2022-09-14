@@ -1,3 +1,10 @@
+this problem just sucks with too many edge cases, need to just memorize
+```
+"459277e38+"
+"3."
+"."
+```
+
 We use three flags: met_dot, met_e, met_digit, mark if we have met ., e or any digit so far. First we strip the string, then go through each char and make sure:
 
 - If char is + or -, then prev char (if there is one) must be e
@@ -13,12 +20,13 @@ We use three flags: met_dot, met_e, met_digit, mark if we have met ., e or any d
 class Solution:
     def isNumber(self, s: str) -> bool:
         dot = e = digit = False # store the last previously met
+
         for i, x in enumerate(s):
             # check the for 'e' types
             if x == 'E': x = x.lower()
 
             if x in '+-':
-                if i > 0 and s[i-1] != 'e': return False # sign must come after e, must be like 'e+7', 'e-1'
+                if i > 0 and s[i-1] != 'e': return False # sign must come right after e, must be like 'e+7', 'e-1', so need to check [i-1]
 
             elif x == '.' : # not dot and not e
                 if dot or e: return False # digit must come before ., can't be consec '..' or after 'e.'
