@@ -13,6 +13,7 @@
 
 2. positive even (n) = `A * A = x^n` <--- whole
 `4^2 = 4^2/2 * 4^2/2 = 4 * 4`
+
 3. positive odd (n-1) = `A * A * x = x^(n-1) * x = x^n` <--- whole * x
 `4^1 = 4^0/2 * 4^0/2 * 4 = 1 * 1 * 4`
   
