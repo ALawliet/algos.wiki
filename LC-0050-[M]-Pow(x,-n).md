@@ -11,13 +11,13 @@
 
 `A * A (whole)`
 
-2. positive even (n) (whole) =
+2. positive even (n) = (whole)
 ```
 A * A = x^n
 4^2 = 4^2/2 * 4^2/2 = 4 * 4
 ```
 
-3. positive odd (n-1) (whole * x) = 
+3. positive odd (n-1) = (whole * x) 
 ```
 A * A * x = x^(n-1) * x = x^n
 4^1 = 4^0/2 * 4^0/2 * 4 = 1 * 1 * 4
