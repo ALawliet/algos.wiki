@@ -42,21 +42,21 @@ same level will be checked and no shorter strings will be generated for the next
 ```python
 class Solution:
     def removeInvalidParentheses(self, s: str) -> List[str]:
-        def is_valid(s):
-            l = []
-            r = []
+        def valid(s):
+            l = 0
+            r = 0
             for p in s:
                 if p == '(':
-                    l.append(p)
+                    l += 1
                 elif p == ')':
                     if l:
-                        l.pop()
+                        l -= 1
                     else:
-                        r.append(p)
-            return len(l + r) == 0
+                        r += 1
+            return l + r == 0
 
-        Q = deque([s])
-        visited = set([s])
+        Q = deque( [s] )
+        visited = set( [s] )
                 
         while Q:
             level = [] # we only have to use the first valid level
@@ -64,7 +64,7 @@ class Solution:
             for _ in range(len(Q)):
                 s = Q.popleft()
                 
-                if is_valid(s): # queue contains the highest = minimum level that is valid
+                if valid(s): # queue contains the highest = minimum level that is valid
                     level.append(s)
                 else:
                     for i in range(len(s)):
