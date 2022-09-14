@@ -8,8 +8,8 @@ class Solution:
         if grid[0][0] or grid[ROWS-1][COLS-1]:
           return -1
     
-        Q = deque([ (0, 0, 1) ]) # r, c, dist
-        visited = set( [0, 0] )
+        Q = deque([ (0, 0, 1) ]) # (r, c, dist)
+        visited = set( [0, 0] ) # [r, c]
         
         while Q:
           r, c, dist = Q.popleft()
