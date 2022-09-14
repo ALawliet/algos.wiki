@@ -26,7 +26,7 @@ for i in range(9):
     if board[i][c] == num: return False # already in row, row is invalid
     if board[r][i] == num: return False # already in col, col is invalid
     div, mod = divmod(i, 3)
-    if board[3*(r//3) + div][3*(c//3) + mod] == num: return False
+    if board[3*(r//3) + div][3*(c//3) + mod] == num: return False # already in box, box is invalid
 return True
 ```
 
@@ -45,7 +45,7 @@ class Solution:
             for r in range(9):
                 for c in range(9):
                     if board[r][c] == '.':
-                        for num in range(1, 9+1):
+                        for num in range(1, 9+1): # try numbers 1-9
                             num = str(num)
                             if valid(r, c, num):
                                 board[r][c] = num # choose
