@@ -37,7 +37,7 @@ for i in range(3):
 ```python3
 class Solution:
     def solveSudoku(self, board: List[List[str]]) -> None:
-        def valid(r, c, num):
+        def valid(r, c, num): # row is valid, col is valid, box is valid
             for i in range(9):
                 if board[i][c] == num: return False # already in row, row is invalid
                 if board[r][i] == num: return False # already in col, col is invalid
