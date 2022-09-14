@@ -3,6 +3,7 @@ this problem just sucks with too many edge cases, need to just memorize
 "459277e38+"
 "3."
 "."
+"0e"
 ```
 
 We use three flags: met_dot, met_e, met_digit, mark if we have met ., e or any digit so far. First we strip the string, then go through each char and make sure:
@@ -36,7 +37,7 @@ class Solution:
             elif x == 'e': # not e and digit
                 if e or not digit: return False # can't be like consec 'ee', must be like '1e'
                 e = True # set next e
-                digit = False # consume prev digit
+                digit = False # consume prev digit like '0e'
 
             # if we get past here it must either be a digit or not
 
