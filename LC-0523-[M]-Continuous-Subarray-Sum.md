@@ -8,6 +8,11 @@ If we have seen the same remainder before,
 it means the subarray sum if a multiple of k
 then also check if it is at least 2 indexes away
 
+```
+Can someone explain how space complexity is O(min(k,n))
+there could be only up to k key-value pairs.
+```
+
 ---
 
 must set `d[0] = -1` for edge cases like `[2,4,3], [0,1]`
