@@ -74,7 +74,7 @@ class Solution:
                             Q.append(rest)
                             visited.add(rest)
                             
-            if level: return level # we only have to use the first valid level
+            if level: return level # we only have to use the first valid level because the following levels are no longer the minimum
 ```
 
 ```python
