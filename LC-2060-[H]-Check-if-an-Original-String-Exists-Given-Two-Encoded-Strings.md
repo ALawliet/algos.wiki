@@ -13,20 +13,20 @@ class Solution:
 
             if i < len(s1) and s1[i].isdigit():
                 k = i
-                val = 0
+                num = 0
                 while k < len(s1) and s1[k].isdigit():
-                    val = val*10 + int(s1[k])
+                    num = num*10 + int(s1[k])
                     k += 1
-                    if dfs(k, j, diff - val):
+                    if dfs(k, j, diff - num):
                         return True
 
             elif j < len(s2) and s2[j].isdigit():
                 k = j
-                val = 0
+                num = 0
                 while k < len(s2) and s2[k].isdigit():
-                    val = val*10 + int(s2[k])
+                    num = num*10 + int(s2[k])
                     k += 1
-                    if dfs(i, k, diff + val):
+                    if dfs(i, k, diff + num):
                         return True
 
             elif diff == 0:
