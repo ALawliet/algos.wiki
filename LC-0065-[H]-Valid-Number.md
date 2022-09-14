@@ -13,26 +13,26 @@ We use three flags: met_dot, met_e, met_digit, mark if we have met ., e or any d
 class Solution:
     def isNumber(self, s: str) -> bool:
         dot = e = digit = False # store the last previously met
-        for i, char in enumerate(s):
+        for i, x in enumerate(s):
             # check the for 'e' types
-            if char == 'E': char = char.lower()
+            if x == 'E': x = x.lower()
 
-            if char in '+-':
+            if x in '+-':
                 if i > 0 and s[i-1] != 'e': return False # sign must come after e, must be like 'e+7', 'e-1'
 
-            elif char == '.' : # not dot and not e
+            elif x == '.' : # not dot and not e
                 if dot or e: return False # digit must come before ., can't be consec '..' or after 'e.'
                 dot = True
                 # e = False # not needed, but makes sense
 
-            elif char == 'e': # not e and digit
+            elif x == 'e': # not e and digit
                 if e or not digit: return False # can't be like consec 'ee', must be like '1e'
                 e = True # set next e
                 digit = False # consume prev digit
 
             # if we get past here it must either be a digit or not
 
-            elif char.isdigit():
+            elif x.isdigit():
                 digit = True
 
             else:
