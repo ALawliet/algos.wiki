@@ -1,3 +1,5 @@
+sliding window deque
+
 ```python
 class MovingAverage(object):
 
@@ -18,11 +20,11 @@ class MovingAverage(object):
 class MovingAverage(object):
 
     def __init__(self, size):
-        self.q = deque(maxlen=size) # maxlen will popleft() for us
+        self.dq = deque(maxlen=size) # maxlen will popleft() for us
 
     def next(self, val):
-        self.q.append(val)
-        return sum(self.q) / len(self.q)
+        self.dq.append(val)
+        return sum(self.dq) / len(self.dq)
 ```
 
 ```python
