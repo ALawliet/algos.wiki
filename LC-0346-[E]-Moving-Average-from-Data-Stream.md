@@ -1,4 +1,4 @@
-sliding window deque
+sliding window (deque with max size)
 
 ```python
 class MovingAverage(object):
