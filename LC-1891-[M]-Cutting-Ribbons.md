@@ -58,3 +58,29 @@ class Solution:
 So when the loop exits, you know that end will be less than start. That's what I observed with this binary search template too.
 Yes, to expand more, I thought about this as - the while loop's condition is start <= end. So when the loop exits, you know that end will be less than start. We want to return the smaller value to ensure that you are cutting the ribbons as close to the optimal length as possible, but definitely not longer (since then you won't get a valid cut and achieve k pieces).
 ```
+
+```python
+class Solution:
+    def maxLength(self, ribbons: List[int], k: int) -> int:
+        total = sum(ribbons)
+        if k > total:
+            return 0
+        
+        lo, hi = 1, min(total // k, max(ribbons))
+        
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if sum(x // mid for x in ribbons) >= k:
+                lo = mid
+            else:
+                hi = mid - 1
+        
+        return lo
+```
+```
+The trick lies in the fact that when lo = hi - 1 and the value >= k, we will stuck in low = mid, i.e. an infinite loop.
+
+However, with (lo + hi + 1) // 2, no matter it is >= k or < k, we don't have infinite loop. And also (lo + hi + 1) // 2 and (lo + hi) // 2 both returns the middle number with no difference regarding the binary search itself.
+
+think about when you have only 2 elements left to compare to e.g. [5,3] where 5 and 3 represent total possible ribbons that can be achieved for some consecutive numbers. If k = 4, you would want the result to be the num of 5 because 3 ribbons won't cut it (pun intended). So you compare the higher number (+1) and then set hi = mid-1, which will leave you with 5.
+```
