@@ -78,7 +78,7 @@ think about when you have only 2 elements left to compare to e.g. [5,3] where 5 
 
 If you write the binary search as
 
-```
+```python
 while l < r:
 	m = l + (r - l) // 2
 	if self.can_cut_k_ribbons_with_length_x(ribbons, k, m):
