@@ -53,3 +53,8 @@ class Solution:
                 end = mid -1
         return end
 ```
+
+```
+So when the loop exits, you know that end will be less than start. That's what I observed with this binary search template too.
+Yes, to expand more, I thought about this as - the while loop's condition is start <= end. So when the loop exits, you know that end will be less than start. We want to return the smaller value to ensure that you are cutting the ribbons as close to the optimal length as possible, but definitely not longer (since then you won't get a valid cut and achieve k pieces).
+```
