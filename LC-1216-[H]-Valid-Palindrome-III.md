@@ -26,7 +26,7 @@ class Solution:
                     
                 # if last characters are not the same then delete either or to get min
                 else: 
-                    T[r][c] = 1 + min(T[r-1][c], T[r][c-1])
+                    T[r][c] = min(T[r-1][c], T[r][c-1]) + 1
         # print(T)
         # the distance == total number of deletions in one string + total number of deletions in the other
         # implies it has to be <= 2 * k
