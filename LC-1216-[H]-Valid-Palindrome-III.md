@@ -21,7 +21,7 @@ class Solution:
                     T[r][c] = r or c 
                     
                 # if last character is the same then no need to delete any of these last 2
-                elif s[r-1] == s[n-c]: # reversed rs[c-1]
+                elif s[r-1] == s[n-c]: # reversed s[c-1]
                     T[r][c] = T[r-1][c-1] 
                     
                 # if last characters are not the same then delete either or to get min
