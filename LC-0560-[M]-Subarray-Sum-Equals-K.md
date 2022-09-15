@@ -23,6 +23,22 @@ countPref[pref]++
 ```python
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
+        d = defaultdict(int)
+        d[0] = 1
+        
+        pref = ans = 0
+        
+        for num in nums:
+            pref += num
+            ans += d[pref - k]
+            d[pref] += 1
+            
+        return ans
+```
+
+```python
+class Solution:
+    def subarraySum(self, nums: List[int], k: int) -> int:
         prefixsum_to_freq = defaultdict(int)
         prefixsum_to_freq[0] = 1 # there is 1 cont subarray whose sum is 0: the empty list
 
