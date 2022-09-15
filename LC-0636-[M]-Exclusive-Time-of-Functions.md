@@ -36,7 +36,7 @@ class Solution:
                 
                 if stack: # decrement last 
                     k_id, _ = stack[-1] # k(...), k is unrelated to r or l, but remains the last exclusive_time window was claimed
-                    exclusive_time[k_id] -= execution_time # k
+                    exclusive_time[k_id] -= execution_time # k, slide the left part of window up
                     
         return exclusive_time
 ```
