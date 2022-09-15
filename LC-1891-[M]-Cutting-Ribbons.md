@@ -15,9 +15,9 @@ class Solution(object):
             while l < r: 
                 m = (l + r) // 2
                 cuts = sum([r // m for r in ribbons])
-                if not cuts < k: # too many
+                if not cuts < k: # too many cuts, we need bigger cuts
                     l = m + 1
-                else: # too little
+                else: # too little cuts, we need smaller cuts
                     r = m
             return l - 1
             
