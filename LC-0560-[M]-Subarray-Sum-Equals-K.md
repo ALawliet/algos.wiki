@@ -1,3 +1,5 @@
+https://www.youtube.com/watch?v=N0_816yrFrY
+
 (NOT a recursion/backtracking problem but a hashmap!)
 - the TRICK is if prefixsum(j)-prefixsum(i)=k, then there is a difference of k from i to j, so if we previously found key: prefixsum(i,j)-k, then there were value: # of prefixsum subarrays = k up to j
 - so store a hash table of prefixsum to frequency that prefixsum occurred
