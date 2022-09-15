@@ -19,13 +19,16 @@ class Solution:
             
             inorder(node.left)
             
+
             if not self.head: # create a starting point by just putting down the node
                 self.head = node
             else: # add the node to the tail end
                 node.left = self.tail
                 self.tail.right = node
-            self.tail = node # set the node just added as the new tail
+
+            self.tail = node # set the new node that was just added as the new tail
                     
+
             inorder(node.right)
                     
         if not root: return
