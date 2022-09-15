@@ -84,3 +84,16 @@ However, with (lo + hi + 1) // 2, no matter it is >= k or < k, we don't have inf
 
 think about when you have only 2 elements left to compare to e.g. [5,3] where 5 and 3 represent total possible ribbons that can be achieved for some consecutive numbers. If k = 4, you would want the result to be the num of 5 because 3 ribbons won't cut it (pun intended). So you compare the higher number (+1) and then set hi = mid-1, which will leave you with 5.
 ```
+
+If you write the binary search as
+
+```
+while l < r:
+	m = l + (r - l) // 2
+	if self.can_cut_k_ribbons_with_length_x(ribbons, k, m):
+		l = m
+	else:
+		r = m - 1
+return l
+```
+because we start l = 1, When r - l == 1, the loop will be stuck. The solution is to change the condition to l <= r, l = m + 1. When you exit the loop, l will be one larger than r. You can simply return the r or l - 1.
