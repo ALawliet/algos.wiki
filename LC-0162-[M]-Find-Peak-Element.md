@@ -15,8 +15,8 @@ class Solution:
         R = n - 1 # -1 to check [m+1]
         while L < R:
             m = (L + R) // 2
-            dnslope = A[m] > A[m+1] # \
-            if not dnslope:
+            down_slope = A[m] > A[m+1] # \
+            if not down_slope:
                 L = m + 1
             else:
                 R = m 
