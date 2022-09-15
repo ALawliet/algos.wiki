@@ -51,7 +51,7 @@ class Solution:
             else:
             # If lesser than k, then there could be a value lesser than the mid that could satisfy the condition
                 end = mid -1
-        return end
+        return end # end must be < start, so we return this for the optimal cut, start would be bigger than the correct solution
 ```
 
 ```
