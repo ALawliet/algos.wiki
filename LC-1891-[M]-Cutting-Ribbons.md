@@ -19,16 +19,7 @@ class Solution(object):
                     l = m + 1
                 else: # too little cuts, we need smaller cuts
                     r = m
-            return l - 1 # because we started l = 1
-            
-            # while l < r: 
-            #     m = (l + r) // 2
-            #     cuts = sum([r // m for r in ribbons])
-            #     if not cuts >= k: # too many
-            #         r = m
-            #     else: # too little
-            #         l = m + 1
-            # return r - 1
+            return l - 1 # because we start l and r +1
 ```
 
 ```python
