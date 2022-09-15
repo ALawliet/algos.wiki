@@ -16,7 +16,7 @@ class Solution:
             for j in range(l, r):
                 if A[j] <= pivot:
                     A[i], A[j] = A[j], A[i] # swap ij
-                    i += 1
+                    i += 1 # inc i pointer
 
             A[i], A[r] = A[r], A[i] # swap ir, outside of the for loop
             return i
