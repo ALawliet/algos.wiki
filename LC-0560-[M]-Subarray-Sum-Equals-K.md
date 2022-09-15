@@ -13,7 +13,7 @@ S: O(n)
 ```python
 subarraysum[L..R] = pref[R] - pref[L-1]
 pref[R] - pref[L-1] = k
-pref[L-1] = pref[R] - k
+pref[L-1] = pref[R] - k # algebra
 need = pref[R] - k # found a valid subarray = k using pref[L-1]
 ans += countPref[need] # count how many times that occurred from then until now
 countPref[pref]++
