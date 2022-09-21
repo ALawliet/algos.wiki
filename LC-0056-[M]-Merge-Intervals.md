@@ -17,13 +17,13 @@ class Solution:
     def merge(self, intervals: List[List[int]]) -> List[List[int]]:
         res = []
 
-        intervals.sort(key=lambda x: x[0])
+        intervals.sort(key=lambda start_end: start_end[0])
 
-        for se in intervals:
-            if res and se[0] <= res[-1][1]: # cur start is before last end (overlap)
-                res[-1][1] = max(res[-1][1], se[1]) # last end is stretched to max of cur end or last end
+        for start_end in intervals:
+            if res and start_end[0] <= res[-1][1]:         # cur start is before last end (overlap)
+                res[-1][1] = max(res[-1][1], start_end[1]) # last end is stretched to max of cur end or last end
             else:
-                res.append(se)
+                res.append(start_end)
 
         return res
 ```
