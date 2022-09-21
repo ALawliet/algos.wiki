@@ -58,14 +58,14 @@ class Solution:
                 for r in range(l, len(num)): # don't restart from 0, start from the progressed idx
                     cur = num[l:r+1] # check 2 digit numbers e.g. '1' vs. '10'
                     
-                    if num[l] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
+                    if num[l] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+ 05'
 
                     if l == 0: # first number just put it down
                         op = int(cur) ;                 helper(f'{cur}', r+1, op, op)
                     else:
-                        op = +int(cur) ;                helper(f'{path}+{cur}', r+1, soFar + op, op)
-                        op = -int(cur) ;                helper(f'{path}-{cur}', r+1, soFar + op, op)
-                        op = int(prev_op) * int(cur) ;  helper(f'{path}*{cur}', r+1, (soFar - prev_op) + op, op)
+                        op = +int(cur) ;                helper(f'{path}+{cur}', r+1, soFar + op, op) # + 
+                        op = -int(cur) ;                helper(f'{path}-{cur}', r+1, soFar + op, op) # - 
+                        op = int(prev_op) * int(cur) ;  helper(f'{path}*{cur}', r+1, (soFar - prev_op) + op, op) # *
                 
         res = []
         helper('', 0, 0, 0)
