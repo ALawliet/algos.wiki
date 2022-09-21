@@ -10,7 +10,7 @@ class Solution:
         def preorder(node, pathSum):
             if not node: return 0
             
-            pathSum = 10 * pathSum + node.val
+            pathSum = pathSum*10 + node.val
             
             if not node.left and not node.right:
                 return pathSum
