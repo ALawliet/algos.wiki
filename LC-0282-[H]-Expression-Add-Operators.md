@@ -1,6 +1,6 @@
 - "try everything" -> backtracking
 - 4 branches at each level for each operation
-- multiplication case needs to track the prev result and undo it due to order of operations
+- **multiplication case needs to track the prev result and undo it due to order of operations**
 ```
 10 + 2 * 4 = (10 + 2) * 4 = 48 (wrong)
 10 + 2 * 4 = (10 + 2 - +2) + (2 * 4) = 18 (right)
@@ -37,10 +37,10 @@ class Solution:
                     if l == 0: # first number just put it down
                         branch(f'{cur}', r+1, op, op)
                     else:
-                        branch(f'{path}+{cur}', r+1, soFar +op,+op)
-                        branch(f'{path}-{cur}', r+1, soFar -op,-op)
+                        branch(f'{path}+{cur}', r+1, soFar+op, +op)
+                        branch(f'{path}-{cur}', r+1, soFar-op, -op)
 
-                        branch(f'{path}*{cur}', r+1, (soFar - prev_op) +(prev_op*op),+(prev_op*op))
+                        branch(f'{path}*{cur}', r+1, (soFar-prev_op)+(prev_op*op), +(prev_op*op))
                 
         res = []
         branch('', 0, 0, 0)
