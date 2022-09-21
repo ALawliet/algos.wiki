@@ -19,11 +19,12 @@ class Solution:
 
         intervals.sort(key=lambda start_end: start_end[0])
 
-        for start_end in intervals:
-            if res and start_end[0] <= res[-1][1]:         # cur start is before last end (overlap)
-                res[-1][1] = max(res[-1][1], start_end[1]) # last end is stretched to max of cur end or last end
+        for x in intervals:
+            start, end = x
+            if res and start <= res[-1][1]:         # cur start is before last end (overlap)
+                res[-1][1] = max(res[-1][1], end) # last end is stretched to max of cur end or last end
             else:
-                res.append(start_end)
+                res.append(x)
 
         return res
 ```
