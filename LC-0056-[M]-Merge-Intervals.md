@@ -17,7 +17,7 @@ class Solution:
     def merge(self, intervals: List[List[int]]) -> List[List[int]]:
         res = []
 
-        intervals.sort(key=lambda start_end: start_end[0])
+        intervals.sort(key=lambda x: x[0])
 
         for x in intervals:
             start, end = x
