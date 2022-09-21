@@ -37,7 +37,7 @@ class Solution:
     def helper(self, node, pathSum):
         if node is None:
             return 0
-        pathSum = 10 * pathSum + node.val
+        pathSum = pathSum*10 + node.val
         if node.left is None and node.right is None:
             return pathSum
         return self.helper(node.left, pathSum) + self.helper(node.right, pathSum)
