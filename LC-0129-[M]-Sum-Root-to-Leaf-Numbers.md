@@ -15,8 +15,8 @@ class Solution:
             if not node.left and not node.right:
                 return pathSum
             
-            L = preorder(node.left, pathSum)
-            R = preorder(node.right, pathSum)
+            L = preorder(node.left, pathSum)  # left path subtree
+            R = preorder(node.right, pathSum) # right path subtree
             
             return L + R
         
