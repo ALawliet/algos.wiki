@@ -21,7 +21,7 @@ class Solution:
 
         for x in intervals:
             start, end = x
-            if res and start <= res[-1][1]:         # cur start is before last end (overlap)
+            if res and start <= res[-1][1]:       # cur start is before last end (overlap)
                 res[-1][1] = max(res[-1][1], end) # last end is stretched to max of cur end or last end
             else:
                 res.append(x)
