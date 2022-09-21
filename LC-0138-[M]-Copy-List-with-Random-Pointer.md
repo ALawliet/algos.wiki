@@ -18,23 +18,23 @@ class Solution:
         # 1) make a ' copy next to each original
         c = head
         while c:
-            oldnext = c.next # temp
-            c.next = Node(c.val)
-            c.next.next = oldnext
-            c = oldnext
+            oldnext = c.next # temp (2)
+            c.next = Node(c.val) # (1->1`)
+            c.next.next = oldnext # (1->1`->2)
+            c = oldnext # (2)
         
-        # 2) assign the random pointers for the copies using the originals
+        # 2) assign the random pointers for the clones using the originals
         c = head
-        while c:
+        while c: # all nodes
             if c.random: # original has random
-                c.next.random = c.random.next # copy random = original random copy
+                c.next.random = c.random.next # clone's random = current random's clone
             c = c.next.next
             
         # 3) split off the copy
-        copyHead = head.next
-        _c = copyHead
-        while _c.next: # we're starting at the 2nd and want to go 1 past the last so check .next
-            _c.next = _c.next.next # skip over to the next copy
+        cloneHead = head.next
+        _c = cloneHead # clone pointer
+        while _c.next: # we're starting at the 2nd and want to go 1 past the last to the last clone so check .next
+            _c.next = _c.next.next # skip over the next current to the next clone
             _c = _c.next
         
         return copyHead
