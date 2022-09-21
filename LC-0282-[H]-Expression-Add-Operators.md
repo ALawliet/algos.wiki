@@ -1,6 +1,7 @@
 - "try everything" -> backtracking
 - 4 branches at each level for each operation
 - **multiplication case needs to track the prev result and undo it due to order of operations**
+ - leading 0 edge case
 ```
 10 + 2 * 4 = (10 + 2) * 4 = 48 (wrong)
 10 + 2 * 4 = (10 + 2 - +2) + (2 * 4) = 18 (right)
@@ -58,7 +59,7 @@ class Solution:
                 for r in range(l, len(num)): # don't restart from 0, start from the progressed idx
                     cur = num[l:r+1] # check 2 digit numbers e.g. '1' vs. '10'
                     
-                    if num[l] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+ 05'
+                    if num[l] == '0' and len(cur) >= 2: break # exclude paths with leading 0 e.g. '+05'
 
                     if l == 0: # first number just put it down
                         op = int(cur) ;                 helper(f'{cur}', r+1, op, op)
