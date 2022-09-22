@@ -8,7 +8,7 @@ move backward: turnRight, turnRight, move; orientation (x + 2) % 4 (v)
 move left: turnRight, turnRight, turnRight, move; orientation (x + 3) % 4 (<)
 ```
 
-this `new_d = (d + i) % 4` is required because it is not a regular DFS, it is a DFS that uses right-hand rule so we always turn right/clockwise, the order is important
+this `new_d = (d + i) % 4` is required because it is not a regular DFS, it is a DFS that uses right-hand rule so we always turn to the next right/clockwise, the order is important
 
 ```python
 # going clockwise : 0: 'up', 1: 'right', 2: 'down', 3: 'left'
