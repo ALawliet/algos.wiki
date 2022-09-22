@@ -14,7 +14,7 @@ class Solution:
         for r in range(len(num) - 1, -1, -1):
             if num[r] > num[max_index_so_far]: # find rightmost max
                 max_index_so_far = r
-            elif num[r] < num[max_index_so_far]: # else update swaps
+            else: # elif num[r] < num[max_index_so_far]: # else update swaps
                 a = r
                 b = max_index_so_far
             # == there is no point in updating to swap
