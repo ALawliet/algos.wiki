@@ -1,4 +1,8 @@
 ```python
+[Counter({'w': 1, 'i': 1, 't': 1, 'h': 1}), Counter({'e': 2, 'x': 1, 'a': 1, 'm': 1, 'p': 1, 'l': 1}), Counter({'c': 2, 'e': 2, 's': 1, 'i': 1, 'n': 1})]
+```
+
+```python
 class Solution:
     def minStickers(self, stickers: List[str], target: str) -> int:
         # O(n * 2^n) where 2^n is subsets and n is the number of stickers
