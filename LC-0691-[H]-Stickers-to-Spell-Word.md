@@ -1,3 +1,6 @@
+Return the minimum number of stickers that you need to spell out target. If the task is impossible, return -1.
+(so we need to try different combinations of stickers and find the optimal)
+
 ```python
 ["with","example","science"]
 "thehat"
