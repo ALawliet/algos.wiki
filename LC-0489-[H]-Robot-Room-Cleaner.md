@@ -36,7 +36,7 @@ class Solution(object):
                     backtrack(nrc, nd)
                     go_back()
 
-                # there is an obstacle right in front - turn the robot following chosen direction : clockwise
+                # could not move(): there is an obstacle right in front - turn the robot following chosen direction : clockwise
                 robot.turnRight()
     
         visited = set()
