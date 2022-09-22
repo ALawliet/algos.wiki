@@ -32,7 +32,7 @@ class Solution(object):
                 nd = (d + i) % 4
                 nrc = (rc[0] + DIRS[nd][0], rc[1] + DIRS[nd][1])
                 
-                if not nrc in visited and robot.move():
+                if nrc not in visited and robot.move():
                     backtrack(nrc, nd)
                     go_back()
 
