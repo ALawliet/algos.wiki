@@ -34,10 +34,10 @@ class Solution:
             # if t == '':
             #     return 0
             
-            res = 1 if stick else 0 # stickers used so far
+            res = 1 if stick else 0 # stickers used so far, whether we used the one passed in, and after {} we only pass if first char remainT in s
             
             remainT = ''
-            # exhaust the sticker
+            # exhaust the current sticker passed in
             for c in t:
                 if c in stick and stick[c] > 0: # target has char in sticker
                     # used a char from sticker, decrement
@@ -49,7 +49,7 @@ class Solution:
             if remainT:
                 used = float('inf') # how many more stickers do we need to complete this remaining portion of the string
                 
-                for s in stickCount: # go through every sticker
+                for s in stickCount: # go through every other sticker where the first character matches
                     if remainT[0] not in s:
                         continue
                     # we only want to recurse if the sticker choice at least has the first char remaining
@@ -60,6 +60,6 @@ class Solution:
 
             return res
             
-        res = dfs(target, {})
+        res = dfs(target, {}) # start with an empty sticker
         return res if res != float('inf') else -1
 ```
