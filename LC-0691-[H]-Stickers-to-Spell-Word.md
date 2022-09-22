@@ -36,7 +36,7 @@ class Solution:
             remainT = ''
             # exhaust the sticker
             for c in t:
-                if c in stick and stick[c] > 0:
+                if c in stick and stick[c] > 0: # target has char in sticker
                     # used a char from sticker, decrement
                     stick[c] -= 1
                 else:
@@ -44,7 +44,7 @@ class Solution:
                     remainT += c
                     
             if remainT:
-                used = float('inf') # how many more stickers do we need to complete this remaining portfion of the string
+                used = float('inf') # how many more stickers do we need to complete this remaining portion of the string
                 
                 for s in stickCount: # go through every sticker
                     if remainT[0] not in s:
