@@ -1,6 +1,8 @@
 prereq: [median data stream](https://github.com/codewithsenpai/algos/wiki/LC-0295-%5BH%5D-Find-Median-from-Data-Stream)
 ***
 
+heappushpop - push item on the heap, then pop and return the smallest item from the heap
+
 ```python
 import heapq
 from collections import defaultdict
@@ -15,6 +17,7 @@ class Solution:
                 heapq.heappush(hi, -heapq.heappushpop(lo, -nums[i]))
             else:
                 heapq.heappush(lo, -heapq.heappushpop(hi, nums[i]))
+
         ans = [float(hi[0])] if k & 1 else [(hi[0] - lo[0]) / 2.0]
         to_remove = defaultdict(int)
         for i in range(k, len(nums)): # right bound of window
