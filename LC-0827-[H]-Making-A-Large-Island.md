@@ -42,7 +42,7 @@ class Solution(object):
                     color += 1
                     color_to_area[color] = dfs(r, c, color)
 
-        color_to_area[0] = 0 # edge case prevent no values
+        color_to_area[0] = 0 # edge case prevent no values empty sequence like [[0,0],[0,0]]
         max_area = max(color_to_area.values())
 
         def get_color(r, c):
