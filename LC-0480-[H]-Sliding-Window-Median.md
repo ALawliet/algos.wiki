@@ -7,6 +7,12 @@ heappushpop: push item on the heap, then pop and return the smallest item from t
 
 The lazy deletion technique means that when items need to be removed, it just records the items but does not actually remove them. Actual deletions only happen when the top of the heap is queried and the real top of the heap is blocked by items that should have been removed. Only at that time are those removed items actually popped out of the heap. This technique ensures that items are always removed from the top of the heap, hence the O(log(size of heap)) time complexity for removing a item at any position. However, when using this technique, the overall time complexity for the whole problem is O(nlog(size of heap)) where size of heap is not always k because in the worst case scenario the size of heap can be n. An illustration of the time complexity is shown below following the coding part.
 
+```
+lo contains half elements
+hi contains half (if even) or half + 1 (if odd) elements
+```
+
+
 ```python
 class Solution:
     def medianSlidingWindow(self, nums: List[int], k: int) -> List[float]:
@@ -26,7 +32,7 @@ class Solution:
             heappush(lo, -heappushpop(hi, nums[i])) # always push to lo
 
             out_num = nums[i-k] # number at left of sliding window
-            if out_num > -lo[0]: # is greater than max heap
+            if out_num > -lo[0]: # is greater than top of max heap
                heappush(hi, -heappop(lo)) # rebalance: move it from lo to hi 
             to_remove[out_num] += 1
 
