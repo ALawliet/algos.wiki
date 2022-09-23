@@ -54,7 +54,7 @@ class Solution(object):
         for r in range(ROWS):
             for c in range(COLS):
                 if grid[r][c] == 0: # swappable
-                    color_set = set([
+                    color_set = set([ # we use a set cause we could have the same color in multiple directions
                         get_color(r+1,c),
                         get_color(r-1,c),
                         get_color(r,c+1),
