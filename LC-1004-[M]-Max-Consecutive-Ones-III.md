@@ -1,5 +1,7 @@
 consecutive => sliding window
 
+you can flip at most k 0's
+
 ```python
 class Solution:
     def longestOnes(self, A: List[int], k: int) -> int:
