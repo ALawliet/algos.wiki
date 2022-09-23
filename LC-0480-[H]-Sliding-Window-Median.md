@@ -3,6 +3,8 @@ prereq: [median data stream](https://github.com/codewithsenpai/algos/wiki/LC-029
 
 heappushpop: push item on the heap, then pop and return the smallest item from the heap
 
+![](https://miro.medium.com/max/1400/1*3aupzblN4442N0vmDR8SJQ.png)
+
 ```python
 class Solution:
     def medianSlidingWindow(self, nums: List[int], k: int) -> List[float]:
@@ -21,10 +23,11 @@ class Solution:
         for i in range(k, len(nums)): # right bound of window
             heappush(lo, -heappushpop(hi, nums[i])) # always push to lo
 
-            out_num = nums[i-k]
-            if out_num > -lo[0]:
-               heappush(hi, -heappop(lo))
+            out_num = nums[i-k] # number at left of sliding window
+            if out_num > -lo[0]: # is greater than max heap
+               heappush(hi, -heappop(lo)) # move it from lo to hi
             to_remove[out_num] += 1
+
             while lo and to_remove[-lo[0]]:
                 to_remove[-lo[0]] -= 1
                 heappop(lo)
