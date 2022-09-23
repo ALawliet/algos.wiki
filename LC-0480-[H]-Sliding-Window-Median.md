@@ -13,15 +13,16 @@ class Solution:
         lo = [] # max heap
         hi = [] # min heap
         for i in range(k):
-            if len(lo) == len(hi):
+            if len(lo) == len(hi): # hi is always either equal or 1 greater than lo
                 heapq.heappush(hi, -heapq.heappushpop(lo, -nums[i]))
-            else:
+            else: # just push to lo 
                 heapq.heappush(lo, -heapq.heappushpop(hi, nums[i]))
 
         ans = [float(hi[0])] if k & 1 else [(hi[0] - lo[0]) / 2.0]
         to_remove = defaultdict(int)
         for i in range(k, len(nums)): # right bound of window
             heapq.heappush(lo, -heapq.heappushpop(hi, nums[i])) # always push to lo
+
             out_num = nums[i-k]
             if out_num > -lo[0]:
                 heapq.heappush(hi, -heapq.heappop(lo))
@@ -32,6 +33,7 @@ class Solution:
             while to_remove[hi[0]]:
                 to_remove[hi[0]] -= 1
                 heapq.heappop(hi)
+
             if k % 2:
                 ans.append(float(hi[0]))
             else:
