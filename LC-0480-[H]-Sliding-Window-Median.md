@@ -26,7 +26,7 @@ class Solution:
             else: # just push to lo 
                 heappush(lo, -heappushpop(hi, nums[i]))
 
-        ans = [float(hi[0])] if k & 1 else [(hi[0] - lo[0]) / 2.0]
+        ans = [float(hi[0])] if k & 1 else [(hi[0] + -lo[0]) / 2.0]
         to_remove = defaultdict(int)
         for i in range(k, len(nums)): # right bound of window
             heappush(lo, -heappushpop(hi, nums[i])) # always push to lo
@@ -36,17 +36,18 @@ class Solution:
                heappush(hi, -heappop(lo)) # rebalance: move it from lo to hi 
             to_remove[out_num] += 1
 
+            # invalidate lo first, then high, and deal with duplicates, and invalidate elements that fell out of the window
             while lo and to_remove[-lo[0]]:
-                to_remove[-lo[0]] -= 1
+                to_remove[-lo[0]] -= 1 # top of max heap
                 heappop(lo)
-            while to_remove[hi[0]]:
-                to_remove[hi[0]] -= 1
+            while to_remove[hi[0]]: # hi always has at least 1, lo could be empty
+                to_remove[hi[0]] -= 1 # bot of min heap
                 heappop(hi)
 
             if k % 2:
                 ans.append(float(hi[0]))
             else:
-                ans.append((hi[0] - lo[0]) / 2.0)
+                ans.append((hi[0] + -lo[0]) / 2.0)
         return ans
 ```
 
