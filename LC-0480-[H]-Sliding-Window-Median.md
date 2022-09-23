@@ -1,7 +1,7 @@
 prereq: [median data stream](https://github.com/codewithsenpai/algos/wiki/LC-0295-%5BH%5D-Find-Median-from-Data-Stream)
 ***
 
-heappushpop - push item on the heap, then pop and return the smallest item from the heap
+heappushpop: push item on the heap, then pop and return the smallest item from the heap
 
 ```python
 import heapq
