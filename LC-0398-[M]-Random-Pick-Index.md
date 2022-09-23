@@ -10,13 +10,13 @@ think about it as if the target is 3 and the sample is all 3s, maintain the prob
 ```
 0 1 2 (indices)
 3 3 3 (values)
+```
 
 step 1: select the first sample "3" (index 0), the probability to select this sample is 1/1 and the probability that this selected item will remain in the reservior is 1/3 (other 2 samples could replace it), setting the resulting probablity to 1/1 * 1/3 -> 1/3
 
 step 2: select out of the first two samples "3 3" (index 0, index 1), the probability to select the second sample is 1/2 and the probability that it will remain in the reservior is 2/3 (other 1 sample could replace it), setting the resulting probablity to 1/2 * 2/3 -> 1/3
 
 step 3: select out of the first three samples "3 3 3" (index 0, index 1, index 2), the probability to select the third sample is 1/3 and the probability that it will remain in the reservior is 3/3 or simply 1.0 (none other samples could replace it), setting the resulting probablity to 1/3 * 1 -> 1/3
-```
 
 ```python
 class Solution:
