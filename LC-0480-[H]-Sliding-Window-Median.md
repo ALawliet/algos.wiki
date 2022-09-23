@@ -4,8 +4,6 @@ prereq: [median data stream](https://github.com/codewithsenpai/algos/wiki/LC-029
 heappushpop: push item on the heap, then pop and return the smallest item from the heap
 
 ```python
-import heapq
-from collections import defaultdict
 class Solution:
     def medianSlidingWindow(self, nums: List[int], k: int) -> List[float]:
         if not nums or not k:
@@ -14,25 +12,25 @@ class Solution:
         hi = [] # min heap
         for i in range(k):
             if len(lo) == len(hi): # hi is always either equal or 1 greater than lo
-                heapq.heappush(hi, -heapq.heappushpop(lo, -nums[i]))
+                heappush(hi, -heappushpop(lo, -nums[i]))
             else: # just push to lo 
-                heapq.heappush(lo, -heapq.heappushpop(hi, nums[i]))
+                heappush(lo, -heappushpop(hi, nums[i]))
 
         ans = [float(hi[0])] if k & 1 else [(hi[0] - lo[0]) / 2.0]
         to_remove = defaultdict(int)
         for i in range(k, len(nums)): # right bound of window
-            heapq.heappush(lo, -heapq.heappushpop(hi, nums[i])) # always push to lo
+            heappush(lo, -heappushpop(hi, nums[i])) # always push to lo
 
             out_num = nums[i-k]
             if out_num > -lo[0]:
-                heapq.heappush(hi, -heapq.heappop(lo))
+               heappush(hi, -heappop(lo))
             to_remove[out_num] += 1
             while lo and to_remove[-lo[0]]:
                 to_remove[-lo[0]] -= 1
-                heapq.heappop(lo)
+                heappop(lo)
             while to_remove[hi[0]]:
                 to_remove[hi[0]] -= 1
-                heapq.heappop(hi)
+                heappop(hi)
 
             if k % 2:
                 ans.append(float(hi[0]))
