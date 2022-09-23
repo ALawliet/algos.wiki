@@ -10,6 +10,8 @@ use colors to track different DFS paths without them interfering with each other
 2. write a helper function to get the color of a cell that also handles OOB
 3. DFS on the gaps and see check merging them with a colored island creates a greater max area color
 
+we count new colors with numbers above 1 so we can use 0 as the initial/empty color
+
 ```
 O(n^2)
 ```
