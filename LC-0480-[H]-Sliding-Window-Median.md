@@ -3,6 +3,7 @@ prereq: [median data stream](https://github.com/codewithsenpai/algos/wiki/LC-029
 
 heappushpop: push item on the heap, then pop and return the smallest item from the heap
 
+![](https://miro.medium.com/max/720/1*1rEJc3AJhggctvkOsY4XNw.png)
 ![](https://miro.medium.com/max/1400/1*3aupzblN4442N0vmDR8SJQ.png)
 
 The lazy deletion technique means that when items need to be removed, it just records the items but does not actually remove them. Actual deletions only happen when the top of the heap is queried and the real top of the heap is blocked by items that should have been removed. Only at that time are those removed items actually popped out of the heap. This technique ensures that items are always removed from the top of the heap, hence the O(log(size of heap)) time complexity for removing a item at any position. However, when using this technique, the overall time complexity for the whole problem is O(nlog(size of heap)) where size of heap is not always k because in the worst case scenario the size of heap can be n. An illustration of the time complexity is shown below following the coding part.
@@ -49,6 +50,86 @@ class Solution:
             else:
                 ans.append((hi[0] + -lo[0]) / 2.0)
         return ans
+```
+
+```python
+from heapq import heappush, heappop
+
+class Solution:
+    def medianSlidingWindow(self, nums: List[int], k: int) -> List[float]:
+        result = []
+        max_heap, min_heap = [], []
+        removed_set = set()
+        self.max_heap_size, self.min_heap_size = 0, 0
+
+        for i, num in enumerate(nums):
+            self._add_number(max_heap, min_heap, num, i, removed_set)
+
+            if i < k - 1:
+                continue 
+            
+            if i > k - 1:
+                self._delete_number(max_heap, min_heap, removed_set, nums[i - k], i - k)
+            
+            self._balance(max_heap, min_heap, removed_set)
+            self._pop_removed_items(max_heap, min_heap, removed_set)
+            if self.max_heap_size == self.min_heap_size + 1:
+                median = -max_heap[0][0]
+            else:
+                median = (-max_heap[0][0] + min_heap[0][0]) / 2
+            result.append(median)
+        
+        return result 
+    
+
+    def _add_number(self, max_heap, min_heap, number, index, removed_set):
+        self._pop_removed_items(max_heap, min_heap, removed_set)
+        if not max_heap or (number, index) <= (-max_heap[0][0], -max_heap[0][1]):
+            heappush(max_heap, (-number, -index))
+            self.max_heap_size += 1
+        else:
+            heappush(min_heap, (number, index))
+            self.min_heap_size += 1 
+    
+
+    def _delete_number(self, max_heap, min_heap, removed_set, number, index):
+        # it's guaranteed that max_heap is not empty
+        self._pop_removed_items(max_heap, min_heap, removed_set)
+        if (number, index) <= (-max_heap[0][0], -max_heap[0][1]):
+            removed_set.add((-number, -index))
+            self.max_heap_size -= 1 
+        else:
+            removed_set.add((number, index))
+            self.min_heap_size -= 1 
+    
+
+    def _balance(self, max_heap, min_heap, removed_set):
+        # at most one iteration in one of the while loops will be executed
+        while self.max_heap_size > self.min_heap_size + 1:
+            self._pop_removed_items(max_heap, min_heap, removed_set)
+
+            negative_number, negative_index = heappop(max_heap)
+            self.max_heap_size -= 1
+
+            heappush(min_heap, (-negative_number, -negative_index))
+            self.min_heap_size += 1 
+
+        while self.max_heap_size < self.min_heap_size:
+            self._pop_removed_items(max_heap, min_heap, removed_set)
+
+            number, index = heappop(min_heap)
+            self.min_heap_size -= 1 
+
+            heappush(max_heap, (-number, -index))
+            self.max_heap_size += 1 
+    
+
+    def _pop_removed_items(self, max_heap, min_heap, removed_set):
+        while max_heap and max_heap[0] in removed_set:
+            heappop(max_heap)
+        
+        while min_heap and min_heap[0] in removed_set:
+            heappop(min_heap)
 ```
 
 I was confused by the official solution and many of the top posts. This problem shouldn't be that hard! I ended up using the same template as in Question 295 and passed all tests on my first attempt. The key is using two heaps (just like 295) and keeping track of just two things - the element to include and the element to remove. Below is my Python solution:
