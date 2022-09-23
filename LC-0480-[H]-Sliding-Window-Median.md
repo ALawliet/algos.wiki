@@ -52,6 +52,7 @@ class Solution:
         return ans
 ```
 
+https://thewayofnada.medium.com/a-very-thorough-solution-to-sliding-window-median-and-some-heap-magics-5091a3ed1cdc
 ```python
 from heapq import heappush, heappop
 
