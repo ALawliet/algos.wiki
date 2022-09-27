@@ -28,7 +28,7 @@ class Solution:
 ```
 
 ```python
-l = bisect.bisect_left(missing, k)
+l = bisect_left(missing, k)
 
 l, r = 0, n - 1
 while l < r:
