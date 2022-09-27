@@ -23,24 +23,24 @@ class Solution:
         n = len(nums)
         r = n - 1 # start from the right end
 
-        # 1. Find start of longest non-increasing (descending) suffix from right \
+        # 1. Find start of longest non-increasing (decreasing) suffix from right \
         while r > 0 and not nums[r-1] < nums[r]:
             r -= 1
 
-        # ended up at 0, all nums are already in descending order, just reverse to ascending and finish early /
+        # ended up at 0, all nums are already in decreasing order, just reverse to increasing and finish early /
         if r == 0:
             nums.reverse()
             return
 
-        # 2. Identify pivot = the furthest ascending position from left or (easier) 1 behind the suffix p\
+        # 2. Identify pivot = the furthest increasing position from left or (easier) 1 behind the suffix p\
         p = r - 1
 
         r = n - 1
-        # 3. Find rightmost successor (ascending) to pivot in the suffix p...o
+        # 3. Find rightmost successor (increasing) to pivot in the suffix p...o
         while not nums[r] > nums[p]:
             r -= 1
 
-        # 4. Swap with pivot
+        # 4. Swap rightmost successor with pivot
         nums[r], nums[p], = nums[p], nums[r] # swap r, p
 
         # 5. Reverse the suffix (after the pivot to the end)
