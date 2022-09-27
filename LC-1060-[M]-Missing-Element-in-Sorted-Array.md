@@ -34,7 +34,7 @@ l, r = 0, n - 1
 while l < r:
     m = (l + r) // 2
             
-    if not k <= missing[m]:
+    if not k <= missing_at[m]:
         l = m + 1
     else:
         r = m
