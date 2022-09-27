@@ -10,20 +10,21 @@ Explanation: The first missing number is 5.
 class Solution:
     def missingElement(self, nums: List[int], k: int) -> int:
         # how many numbers missing until i        
-        missing = [(nums[i] - nums[0] - i) for i in range(len(nums))]
-        print(missing)
+        missing_at = [(nums[i] - nums[0] - i) for i in range(len(nums))]
+        print(missing_at)
         
         n = len(nums)
         
         # k > last missing count so the missing numbers are created at the end
-        if k > missing[-1]:
-            return nums[-1] + k - missing[-1]
+        if k > missing_at[-1]:
+            return nums[-1] + k - missing_at[-1] # -1
         
-        # leftmost binary search
-        l = bisect.bisect_left(missing, k)
-                
-        # similar to return above but based on l (-1 because k is not 0-indexed)
-        return nums[l-1] + k - missing[l-1]
+        # k <= missing_at[-1] # the kth missing number is before the last element
+        else:
+            # leftmost binary search
+            lm = bisect_left(missing_at, k)
+            # similar to return above but based on l (-1 because k is not 0-indexed)
+            return nums[lm-1] + k - missing_at[lm-1] # l-1
 ```
 
 ```python
@@ -33,7 +34,7 @@ l, r = 0, n - 1
 while l < r:
     m = (l + r) // 2
             
-    if missing[m] < k:
+    if not k <= missing[m]:
         l = m + 1
     else:
         r = m
