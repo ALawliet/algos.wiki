@@ -1,5 +1,11 @@
 https://www.youtube.com/watch?v=lla6QlAF4HQ&ab_channel=babybear4812
 
+this is how you do diags, see how the 2x loops add +2 for 2*2=4 diags
+```python
+for r in range(x-1, x+2):
+    for c in range(y-1, y+2):
+```
+
 ```python
 class Solution:
     def updateBoard(self, board: List[List[str]], click: List[int]) -> List[List[str]]:
