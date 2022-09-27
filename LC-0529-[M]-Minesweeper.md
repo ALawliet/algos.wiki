@@ -29,7 +29,10 @@ class Solution:
                             self.updateBoard(board, [r, c])
 
         return board
-    
+```
+
+```
+class Solution:
     def updateBoard2(self, board, click):
         """
         :type board: List[List[str]]
