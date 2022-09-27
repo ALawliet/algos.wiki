@@ -7,6 +7,14 @@ for r in range(x-1, x+2):
 ```
 
 ```python
+'M' represents an unrevealed mine,
+'E' represents an unrevealed empty square,
+'B' represents a revealed blank square that has no adjacent mines (i.e., above, below, left, right, and all 4 diagonals),
+digit ('1' to '8') represents how many mines are adjacent to this revealed square, and
+'X' represents a revealed mine.
+```
+
+```python
 class Solution:
     def updateBoard(self, board: List[List[str]], click: List[int]) -> List[List[str]]:
         def getAdjacentMines(x, y):
