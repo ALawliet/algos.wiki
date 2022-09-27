@@ -31,7 +31,7 @@ class Solution:
         return board
 ```
 
-```
+```python
 class Solution:
     def updateBoard2(self, board, click):
         """
