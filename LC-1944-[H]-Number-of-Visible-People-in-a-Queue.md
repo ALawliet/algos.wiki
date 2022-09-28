@@ -1,3 +1,5 @@
+same as Next Greater Element
+
 Explanation
 We maintain a decreasing mono stack,
 (I stored the index of elements)
