@@ -39,7 +39,7 @@ class Solution:
         def dfs(i, emails):
             visited[i] = True
             acc = accounts[i]
-            for _, email in enumerate(account[1:]):
+            for _, email in enumerate(acc[1:]):
                 emails.add(email)
                 for neighbor in email_to_accounts[email]:
                     if not visited[neighbor]:
