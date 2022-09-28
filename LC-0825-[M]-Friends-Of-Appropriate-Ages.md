@@ -24,8 +24,8 @@ class Solution:
         ages.sort()
         count = 0
         for A in range(len(ages)):
-            l = bisect.bisect(ages, 0.5 * ages[A] + 7)
-            r = bisect.bisect(ages, ages[A])
+            l = bisect(ages, 0.5 * ages[A] + 7)
+            r = bisect(ages, ages[A])
             count += max(r - l - 1, 0) # you cannot have negative count
         return count
 ```
