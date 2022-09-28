@@ -5,17 +5,17 @@ class Solution:
         count = [0] * n
         visible_right = []
         
-        for i in range(n-1, -1, -1):
-            # if i is taller than the person(s) on their right, they block that person(s) for all the remaining on the left
-            while visible_right and heights[i] > visible_right[-1]:
+        for r in range(n-1, -1, -1):
+            # if r is taller than the person(s) on their right, they block that person(s) for all the remaining on the left
+            while visible_right and heights[r] > visible_right[-1]:
                 visible_right.pop() # remove the shorter person(s) for the remaining on the left cause they are blocked
-                count[i] += 1 # i can see the shorter person(s)
+                count[r] += 1 # i can see the shorter person(s)
                 
             # they can always see the immediate person on the right whether taller/shorter as long as there is one
             if visible_right:
-                count[i] += 1
+                count[r] += 1
                 
-            visible_right.append(heights[i])
+            visible_right.append(heights[r])
             
         return count
 ```
