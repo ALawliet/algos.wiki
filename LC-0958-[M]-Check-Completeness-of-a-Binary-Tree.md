@@ -12,6 +12,8 @@ completeness = left-justified -> last node position is equal to len of nodes
 
 use `while level < len(Q):` instead of `while Q: node = Q.popleft()`so we can skip the last level and check it at the end
 
+![](https://www.techiedelight.com/wp-content/uploads/Complete-Binary-Trees.png)
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
