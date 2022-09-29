@@ -2,6 +2,8 @@ same as Next Greater Element
 
 ![](https://1865312850-files.gitbook.io/~/files/v0/b/gitbook-legacy-files/o/assets%2F-M7JACxIEuMBezDCzfss%2Fsync%2F13f678caa2a50dd3fd5e35fb8c2be1697ce3ec7e.png?generation=1606637564004674&alt=media)
 
+![](https://assets.leetcode.com/users/images/802233cc-6bd5-4f3b-aecd-9b9a89490995_1627309114.2908642.png)
+
 Explanation
 We maintain a decreasing mono stack,
 (I stored the index of elements)
