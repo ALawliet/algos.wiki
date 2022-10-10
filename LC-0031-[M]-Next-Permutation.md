@@ -24,7 +24,7 @@ class Solution:
         r = n - 1 # start from the right end
 
         # 1. Find start of longest non-increasing (decreasing) suffix from right \
-        while r > 0 and not nums[r-1] < nums[r]:
+        while r > 0 and not nums[r-1] < nums[r]: # nums[r-1] >= nums[r]
             r -= 1
 
         # ended up at 0, all nums are already in decreasing order, just reverse to increasing and finish early /
