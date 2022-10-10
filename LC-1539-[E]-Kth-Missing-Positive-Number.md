@@ -3,12 +3,13 @@
 ```python
 class Solution:
     def findKthPositive(self, A: List[int], k: int) -> int:
+        n = len(A)
         l = 0
-        r = len(A)
+        r = n
         while l < r:
             m = (l + r) // 2
-            numMissingPositives = A[m] - m - 1
-            if numMissingPositives < k:
+            numMissPos = A[m] - m - 1
+            if numMissPos < k:
                 l = m + 1
             else:
                 r = m
