@@ -37,7 +37,7 @@ class Solution:
 
         r = n - 1
         # 3. Find rightmost successor (increasing) to pivot in the suffix p...o
-        while not nums[r] > nums[p]:
+        while not nums[r] > nums[p]: # while nums[r] <= nums[p]
             r -= 1
 
         # 4. Swap rightmost successor with pivot
