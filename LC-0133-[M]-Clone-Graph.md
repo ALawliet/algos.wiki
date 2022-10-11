@@ -13,11 +13,11 @@ class Solution:
             u = Q.popleft()
             
             for v in u.neighbors:
-                if v not in node_to_clone:
+                if v not in node_to_clone: # only clone and queue if it is not already visited
                     node_to_clone[v] = Node(v.val, [])
                     Q.append(v)
                     
-                node_to_clone[u].neighbors.append(node_to_clone[v]) # needs to go out here
+                node_to_clone[u].neighbors.append(node_to_clone[v]) # needs to go out here so it always happens
                 
         return node_to_clone[node]
 ```
