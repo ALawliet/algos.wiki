@@ -1,6 +1,6 @@
-- overlap is the max of starts and min of ends
-- check we're comparing a lower start to a higher end before appending to result
-- move past the interval with lower end because it could only have intersected with the other interval with higher end i.e. we already used that intersection for this pair
+- intersection == overlap is the max of starts and min of ends
+- check we're comparing a lower start to a higher or equal end (a valid interval) before appending to result
+- increment move past the interval with lower end because it could only have intersected with the other interval with higher end i.e. we already used that intersection for this pair
 
 ---
 
