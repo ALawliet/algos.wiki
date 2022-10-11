@@ -36,8 +36,7 @@ class Solution:
                     return False
                 else:
                     break # just have to check first pair of chars, then break to next word
-            else:
-                # we exhausted all the characters in the shorter word with == and no failures
+            else: # we exhausted all the characters in the shorter word with == and no failures
                 # now len of w1 must be shorter or at least the same
                 if not len(w1) <= len(w2):
                     return False
