@@ -7,9 +7,9 @@
 #         self.right = right
 class Solution:
     def longestConsecutive(self, root):
-            self.longest = 0
-            self.preorder(root, 0, 0)
-            return self.longest
+        self.longest = 0
+        self.preorder(root, 0, 0)
+        return self.longest
 
     def preorder(self, root, count, target):
         if not root:
