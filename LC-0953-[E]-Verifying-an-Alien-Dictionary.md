@@ -35,7 +35,7 @@ class Solution:
                 if not d[c1] < d[c2]: 
                     return False
                 else:
-                    break # to next word
+                    break # just have to check first pair of chars, then break to next word
             else:
                 # we exhausted all the characters in the shorter word with no failures
                 # now len of w1 must be shorter or at least the same
