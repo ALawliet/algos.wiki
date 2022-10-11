@@ -8,20 +8,21 @@
 class Solution:
     def longestConsecutive(self, root):
         self.longest = 0
-        self.preorder(root, 0, 0)
-        return self.longest
-
-    def preorder(self, root, count, target):
-        if not root:
-            return
         
-        if root.val == target:
-            count += 1
-        else:
-            count = 1
+        def preorder(root, count, target):
+            if not root:
+                return
 
-        self.longest = max(self.longest, count)
+            if root.val == target:
+                count += 1
+            else:
+                count = 1
 
-        self.preorder(root.left, count, root.val+1)
-        self.preorder(root.right, count, root.val+1)
+            self.longest = max(self.longest, count)
+
+            preorder(root.left, count, root.val+1)
+            preorder(root.right, count, root.val+1)
+        
+        preorder(root, 0, 0)
+        return self.longest
 ```
