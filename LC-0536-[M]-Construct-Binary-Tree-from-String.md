@@ -1,5 +1,10 @@
 kind of feels like valid parens problem
 
+```
+Input: s = "4(2(3)(1))(6(5))"
+Output: [4,2,6,3,1,5]
+```
+
 ```python
 # Definition for a binary tree node.
 # class TreeNode:
