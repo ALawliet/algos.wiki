@@ -1,3 +1,5 @@
+The above solution times out because we were performing repeated calculations over and over unnecessarily. The result for a given parameters sum, i (can we achieve subset sum = sum starting from i index?) will always be the same. So once we have calculated it, we don't need to repeat the whole calculation again when it is called from another recursive branch. Instead we can save the result for this state and return it whenever we called again.
+
 ```python
 class Solution:
     def canPartition(self, nums: List[int]) -> bool:
