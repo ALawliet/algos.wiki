@@ -27,14 +27,14 @@ class Solution:
 ```python
 class Solution:
     def canPartition(self, nums) -> bool:
-        S = sum(nums)
-        if S % 2 != 0: # can't be halved equally
+        S = sum(nums) # total sum
+        if S % 2 != 0: # total sum can't be halved equally
             return False
-        S = S // 2 # half sum
+        S = S // 2 # half sum for equal subset
 
         @cache
         def helper(s, i): # sum so far, current index
-            if s == S:
+            if s == S: # sum so far is equal to the half sum
                 return True
             if i == len(nums):
                 return False
