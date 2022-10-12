@@ -23,3 +23,20 @@ class Solution:
             
         return target in dp
 ```
+
+```python
+def canPartition(self, nums) -> bool:
+    S = sum(nums)
+    if S % 2 != 0: # can't be halved equally
+        return False
+    S = S // 2 # half sum
+
+    @cache
+    def helper(s, i): # sum so far, current index
+        if s == S:
+            return True
+        if i >= len(nums):
+            return False
+        return helper(s, i + 1) or helper(s + nums[i], i + 1) # exclude or include
+    return helper(0, 0)
+```
