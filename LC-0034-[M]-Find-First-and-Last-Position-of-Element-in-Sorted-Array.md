@@ -65,7 +65,7 @@ class Solution:
 
         l = binarySearchLeft(nums, target)
         r_1 = binarySearchRight(nums, target)
-        return [l, r_1] if l < r_1+1 else [-1, -1]
+        return [l, r_1] if l <= r_1 else [-1, -1]
 ```
 
 ```python
