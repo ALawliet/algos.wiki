@@ -61,11 +61,11 @@ class Solution:
                     r = m 
                 else:
                     l = m + 1
-            return r
+            return r - 1
 
         l = binarySearchLeft(nums, target)
-        r = binarySearchRight(nums, target)
-        return [l, r-1] if l < r else [-1, -1]
+        r_1 = binarySearchRight(nums, target)
+        return [l, r_1] if l < r else [-1, -1]
 ```
 
 ```python
