@@ -1,5 +1,5 @@
 1. inorder traversal to convert to sorted array
-2. convert sorted array to BST
+2. binary search to convert sorted array to BST
 
 ```python
 class Solution:
