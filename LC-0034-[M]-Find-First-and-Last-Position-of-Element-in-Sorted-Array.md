@@ -6,7 +6,7 @@ to make it even fast, you can also pass the binary search left index into the bi
 class Solution:
     def searchRange(self, A: List[int], T: int) -> List[int]:
         l = bisect_left(A, T)
-        r = bisect_right(A, T, l)
+        r = bisect_right(A, T, l) # passing l is an optimization
         return [l, r-1] if l < r else [-1, -1]
 ```
 
