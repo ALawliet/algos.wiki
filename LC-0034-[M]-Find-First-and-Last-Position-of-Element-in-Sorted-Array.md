@@ -68,13 +68,17 @@ class Solution:
         return [l, r_1] if l <= r_1 else [-1, -1]
 ```
 
+i think this method is too confusing
 ```python
 class Solution:
     def searchRange(self, A: List[int], T: int) -> List[int]:
         def first_pos(a, x):
             n = len(a)
+            L = 0
+            R = n - 1
+
             ans = n # first >= x, smallest value greater than
-            L, R = 0, n - 1
+
             while L <= R:
                 m = (L + R) // 2
                 if a[m] < x:
