@@ -32,7 +32,7 @@ function binary_search_rightmost(A, n, T):
 class Solution:
     def searchRange(self, A: List[int], T: int) -> List[int]:
         l = bisect_left(A, T)
-        r = bisect_right(A, T, l) # passing l is an optimization
+        r = bisect_right(A, T, l) # passing l at the end is an optimization
         return [l, r-1] if l < r else [-1, -1]
 ```
 
