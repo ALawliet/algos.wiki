@@ -15,7 +15,8 @@ class Solution:
     def searchRange(self, nums: List[int], target: int) -> List[int]:
         def binarySearchLeft(A, T):
             n = len(A)
-            l, r = 0, n
+            l = 0
+            r = n
             while l < r:
                 m = (l + r) // 2
                 if A[m] < T:
@@ -26,7 +27,8 @@ class Solution:
 
         def binarySearchRight(A, T):
             n = len(A)
-            l, r = 0, n
+            l = 0
+            r = n
             while l < r:
                 m = (l + r) // 2
                 if A[m] > T:
@@ -35,7 +37,8 @@ class Solution:
                     l = m + 1
             return r
 
-        l, r = binarySearchLeft(nums, target), binarySearchRight(nums, target)
+        l = binarySearchLeft(nums, target)
+        r = binarySearchRight(nums, target)
         return [l, r-1] if l < r else [-1, -1]
 ```
 
