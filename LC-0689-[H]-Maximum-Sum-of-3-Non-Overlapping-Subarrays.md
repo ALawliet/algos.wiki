@@ -61,9 +61,9 @@ max_of_3, loc_of_3 = 23, [0,3,5]
 ```
 Given an integer array nums and an integer k, find three non-overlapping subarrays of length k with maximum sum and return them.
 
-
 ```
 
+```python
 class Solution:
     def maxSumOfThreeSubarrays(self, nums: List[int], k: int) -> List[int]:
         m = 3 # num windows
