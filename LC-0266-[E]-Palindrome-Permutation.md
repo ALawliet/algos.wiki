@@ -5,12 +5,12 @@ class Solution:
     def canPermutePalindrome(self, s: str) -> bool:
         # return sum(v % 2 for v in collections.Counter(s).values()) < 2
 
-        counter = Counter(s)
+        c_to_freq = Counter(s)
         
         odd = 0
         
-        for count in counter.values():
-            if count % 2:
+        for freq in c_to_freq.values():
+            if freq % 2:
                 odd += 1
             
             if odd > 1:
