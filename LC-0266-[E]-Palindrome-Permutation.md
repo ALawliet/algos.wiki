@@ -1,3 +1,5 @@
+a palindrome can't have more than 1 char with odd frequency
+
 ```python
 class Solution:
     def canPermutePalindrome(self, s: str) -> bool:
