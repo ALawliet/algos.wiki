@@ -1,11 +1,11 @@
 ```python
 class Solution:
     def findDiagonalOrder(self, nums: List[List[int]]) -> List[int]:
-        n_rows = len(nums)
+        ROWS = len(nums)
         
         v = []
         
-        for r in range(n_rows):
+        for r in range(ROWS):
             for c in range(len(nums[r])):
                 diag = r + c
                 v.append( (diag, c, nums[r][c]) )
