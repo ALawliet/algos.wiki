@@ -13,7 +13,7 @@ class Solution:
         # print(v)
         v.sort() # sort by r + c the diag, then col
         # print(v)
-        ans = list(r[2] for r in v)
+        ans = list(r[2] for r in v) # return out the actual values
         return ans
                 
 '''
