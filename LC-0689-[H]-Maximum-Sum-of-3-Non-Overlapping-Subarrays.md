@@ -1,3 +1,5 @@
+(the last solution is best and easiest)
+
 https://www.youtube.com/watch?v=sSjz_Cf4Bkw&t=327s&ab_channel=HappyCoding
 
 how to find the max of 1 subarray? => sliding window
