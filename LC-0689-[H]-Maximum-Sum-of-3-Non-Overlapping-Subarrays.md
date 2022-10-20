@@ -63,6 +63,7 @@ max_of_3, loc_of_3 = 23, [0,3,5]
 Given an integer array nums and an integer k, find three non-overlapping subarrays of length k with maximum sum and return them.
 ```
 
+https://www.youtube.com/watch?v=r_uJ9Vlqaqs
 ```
 1. precompute fast sum lookups
 2. store max of 1, 2, 3 sums to their windows and update
