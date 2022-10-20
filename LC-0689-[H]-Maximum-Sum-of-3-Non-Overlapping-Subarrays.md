@@ -52,7 +52,7 @@ class Solution:
  0 1 2 3 4 5 6 7
 [1,2,1,2,6,7,5,1], 2
    [3] [8] [12]
-max sum => indexes
+max sum => indexes of that window
 max_of_1, loc_of_1 = 3, [0]
 max_of_2, loc_of_2 = 11, [0,3]
 max_of_3, loc_of_3 = 23, [0,3,5]
@@ -61,6 +61,11 @@ max_of_3, loc_of_3 = 23, [0,3,5]
 
 ```
 Given an integer array nums and an integer k, find three non-overlapping subarrays of length k with maximum sum and return them.
+```
+
+```
+1. precompute fast sum lookups
+2. store max of 1, 2, 3 sums to their windows and update
 ```
 
 ```python
