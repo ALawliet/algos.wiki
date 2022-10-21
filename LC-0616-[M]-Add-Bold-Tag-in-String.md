@@ -1,3 +1,5 @@
+keep a boolean array sized to the length of the string, mark every [i] that needs to be bolded as True, then just iterate and implement
+
 ```python
 class Solution:
     def addBoldTag(self, s: str, dict: List[str]) -> str:
