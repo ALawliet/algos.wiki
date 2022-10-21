@@ -56,13 +56,13 @@ class Solution2(object):
         if not root:
             return None, 0
 
-        L_n, L_h = self.postorder(root.left)
-        R_n, L_h = self.postorder(root.right)
+        L, L_height = self.postorder(root.left)
+        R, R_height = self.postorder(root.right)
         
-        if L_h > R_h:
-            return L_n, L_h + 1
-        elif R_h > L_h:
-            return R_h, R_h + 1
+        if L_height > R_height:
+            return L, L_height + 1
+        elif R_height > L_height:
+            return R, R_height + 1
         else:
-            return root, L_h + 1
+            return root, L_height + 1
 ```
