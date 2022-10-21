@@ -27,3 +27,27 @@ class Solution:
         postorder(root, 0)
         return self.lca
 ```
+
+```python
+class Solution2(object):
+    def lcaDeepestLeaves(self, root):
+        """
+        :type root: TreeNode
+        :rtype: TreeNode
+        """
+        return self.postorder(root)[0]
+        
+    def postorder(self, root):
+        if not root:
+            return None, 0
+
+        n1, l1 = self.postorder(root.left)
+        n2, l2 = self.postorder(root.right)
+        
+        if l1 > l2:
+            return n1, l1 + 1
+        elif l2 > l1:
+            return n2, l2 + 1
+        else:
+            return root, l1 + 1
+```
