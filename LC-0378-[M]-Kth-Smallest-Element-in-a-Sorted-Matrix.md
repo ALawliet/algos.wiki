@@ -10,14 +10,15 @@ class Solution:
         l, r = matrix[0][0], matrix[-1][-1] # top-left, bot-right
         while l < r:
             m = (l + r) // 2
-            bisect_row_sum = sum(bisect.bisect(row, m) for row in matrix)
+            bisect_row_sum = sum(bisect_right(row, m) for row in matrix)
             # print(m, bisect_row_sum)
-            if bisect_row_sum < k:
+            if not bisect_row_sum >= k: 
                 l = m + 1
             else:
                 r = m
         return l
 ```
+
 ```python
 # T: O(n^2*logn), S: O(n)
 class Solution(object):
