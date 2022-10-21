@@ -3,6 +3,12 @@
 
 ---
 
+Since each of the rows in matrix are already sorted, we can understand the problem as finding the kth smallest element from amongst M sorted rows.
+
+We binary search to find the smallest ans in range [minOfMatrix..maxOfMatrix] such that countLessOrEqual(ans) >= k, where countLessOrEqual(x) is the number of elements less than or equal to x.
+
+---
+
 ```python
 # T: O(nlogn), S: O(1)
 class Solution:
