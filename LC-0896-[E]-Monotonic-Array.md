@@ -1,3 +1,5 @@
+is it either an increasing or decreasing monotonic array?
+
 ```python
 class Solution:
     def isMonotonic(self, A: List[int]) -> bool:
