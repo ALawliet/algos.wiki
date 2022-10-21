@@ -5,8 +5,10 @@ class Solution:
         
         for r in range(k, len(nums)): # rest windows from k to end
             total += nums[r] # add right
+
             l = r - k
             total -= nums[l] # subtract left
+
             max_total = max(max_total, total)
         
         return max_total / k
