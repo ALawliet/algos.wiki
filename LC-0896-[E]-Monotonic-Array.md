@@ -1,5 +1,7 @@
 is it either an increasing or decreasing monotonic array?
 
+n-1 so we can track i+1
+
 ```python
 class Solution:
     def isMonotonic(self, A: List[int]) -> bool:
