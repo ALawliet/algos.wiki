@@ -14,7 +14,7 @@ class Solution:
           cur = cur.next
             
       cur = dum
-      while not Q.empty(): # Q.qsize() > 0
+      while Q.qsize(): # > 0, not Q.empty()
         cur.next = ListNode(Q.get())
         cur = cur.next
       
