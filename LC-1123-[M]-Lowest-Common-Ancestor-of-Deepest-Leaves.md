@@ -38,7 +38,7 @@ class Solution:
 
 ```
 Solution 1: Get Subtree Height and LCA
-helper function return the subtree height and lca and at the same time.
+helper function return the lca, subtree height at the same time.
 null node will return depth 0,
 leaves will return depth 1.
 ```
@@ -52,17 +52,17 @@ class Solution2(object):
         """
         return self.postorder(root)[0]
         
-    def postorder(self, root):
+    def postorder(self, root): # returns lca, subtree height
         if not root:
             return None, 0
 
-        n1, l1 = self.postorder(root.left)
-        n2, l2 = self.postorder(root.right)
+        L_n, L_h = self.postorder(root.left)
+        R_n, L_h = self.postorder(root.right)
         
-        if l1 > l2:
-            return n1, l1 + 1
-        elif l2 > l1:
-            return n2, l2 + 1
+        if L_h > R_h:
+            return L_n, L_h + 1
+        elif R_h > L_h:
+            return R_h, R_h + 1
         else:
-            return root, l1 + 1
+            return root, L_h + 1
 ```
