@@ -17,8 +17,7 @@ not visited:
   low[v] > dis[u]: is critical connection
 visited:
   low[u] = min(low[u], disc[v])
-
-
+```
 
 https://www.youtube.com/watch?v=thLQYBlz2DM&ab_channel=GeeksforGeeks
 
