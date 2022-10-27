@@ -20,10 +20,8 @@ class Solution:
             if not x:
                 return [None, 0]
             
-            L = postorder(x.left, p, q)
-            R = postorder(x.right, p, q)
-            Lx, Lcount = L
-            Rx, Rcount = R
+            Lx, Lcount = postorder(x.left, p, q)
+            Rx, Rcount = postorder(x.right, p, q)
             
             if x == p or x == q:
                 return [x, Lcount + Rcount + 1]
@@ -32,13 +30,13 @@ class Solution:
                 return [x, 2]
             
             if Lx:
-                return L
+                return Lx, Lcount
             else:
-                return R
+                return Rx, Rcount
         
         x, count = postorder(root, p, q)
         if count < 2:
             return None
-        else: # count == 2
+        elif count == 2: # count == 2
             return x
 ```
