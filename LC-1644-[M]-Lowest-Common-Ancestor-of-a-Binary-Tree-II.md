@@ -39,5 +39,6 @@ class Solution:
         x, count = postorder(root, p, q)
         if count < 2:
             return None
-        return x
+        else: # count == 2
+            return x
 ```
