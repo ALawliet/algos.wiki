@@ -1,6 +1,6 @@
 https://www.youtube.com/watch?v=thLQYBlz2DM&ab_channel=GeeksforGeeks
 
-https://www.youtube.com/watch?v=erlX-1MJlv8&ab_channel=CrisaG.
+https://www.youtube.com/watch?v=erlX-1MJlv8&ab_channel=CrisaG
 
 ```python
     def criticalConnections(self, n: int, connections: List[List[int]]) -> List[List[int]]:
