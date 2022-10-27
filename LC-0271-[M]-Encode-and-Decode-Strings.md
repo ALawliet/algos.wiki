@@ -5,7 +5,8 @@ class Codec:
         """
         res = ''
         for s in strs:
-            res += str(len(s)) + '#' + s
+            res += f'{len(s)}#{s}'
+        # print(res)
         return res
         
 
@@ -18,9 +19,9 @@ class Codec:
             j = i
             while s[j] != '#':
                 j += 1
-            length = int(s[i:j])
-            res.append(s[j+1:j+1+length])
-            i = j + 1 + length
+            length = int(s[i : j])
+            res.append(s[j+1 : j+1+length])
+            i = j+1+length
         return res
         
 
