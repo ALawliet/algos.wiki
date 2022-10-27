@@ -22,6 +22,7 @@ class Solution:
             
             for v in G[u]:
                 if v == parent: continue
+
                 if v not in visited: # it can't be a backedge
                     dfs(v, u)
                     low[u] = min(low[u], low[v])
