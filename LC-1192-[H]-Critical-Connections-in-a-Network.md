@@ -43,6 +43,7 @@ class Solution:
         def dfs(u, parent):
             visited.add(u)
             self.time += 1
+
             dis[u] = low[u] = self.time
             
             for v in G[u]:
