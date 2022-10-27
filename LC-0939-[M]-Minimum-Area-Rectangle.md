@@ -19,15 +19,15 @@ We calculate the area of this rectangle. If this area is smaller than the minimu
 class Solution:
     def minAreaRect(self, points: List[List[int]]) -> int:
         min_area = sys.maxsize
-        points_table = set()
+        points_set = set()
         
         for x, y in points:
-            points_table.add( (x, y) )
+            points_set.add( (x, y) )
             
         for x1, y1 in points: # 1st point
             for x2, y2 in points: # 2nd point
-                if x2 > x1 and y2 > y1: # skip dupes
-                    if (x1, y2) in points_table and (x2, y1) in points_table: # 3rd and 4th points valid
+                if x2 > x1 and y2 > y1: # to skip dupes for 1st and 2nd points
+                    if (x1, y2) in points_set and (x2, y1) in points_set: # alternate x,y for 3rd and 4th points are valid if in set
                         area = (x2 - x1) * (y2 - y1) # abs is not necessary
                         # if area:
                         min_area = min(area, min_area)
