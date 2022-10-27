@@ -2,6 +2,8 @@
 
 a bridge is an edge in an undirected graph which when removed disconnects the graph
 
+where an unvisited nodes has low[v] > dis[u], which means that v has no connectivity to earlier nodes than u
+
 ```
 use DFS
 while we visit each node assign discovery time disc and value low
@@ -52,7 +54,7 @@ class Solution:
                     low[u] = min(low[u], low[v]) # update low with low
                 
                     # bridge at start of cycle (cause it's not in visited), not a backedge
-                    if dis[u] < low[v]: # check low to dis
+                    if low[v] > dis[u]: # check low to dis
                         critical_connections.append( [u, v] )
                 else:
                     # if neighbor has been visited, and it is not parent, it is backedge
