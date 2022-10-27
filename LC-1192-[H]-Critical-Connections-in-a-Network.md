@@ -1,6 +1,30 @@
+"find the bridges in the graph"
+
+a bridge is an edge in an undirected graph which when removed disconnects the graph
+
+```
+use DFS
+while we visit each node assign discovery time disc and value low
+disc - the time when node is visited
+low - whether there's some other early node (based on that disk) that can be visited by the subtree rooted with that node (the lowest low when visited or the lowest disk)
+```
+
+need to compare the low values of both nodes to update the information of connectivity to the lowest node possible
+
+```
+not visited:
+  low[u] = min(low[u], low[v])
+  low[v] > dis[u]: is critical connection
+visited:
+  low[u] = min(low[u], disc[v])
+
+
+
 https://www.youtube.com/watch?v=thLQYBlz2DM&ab_channel=GeeksforGeeks
 
 https://www.youtube.com/watch?v=erlX-1MJlv8&ab_channel=CrisaG
+
+if `dis[u] < low[v]` this means that v is not connected to any earlier node than u
 
 ```python
 class Solution:
@@ -25,17 +49,18 @@ class Solution:
 
                 if v not in visited: # it can't be a backedge
                     dfs(v, u)
-                    low[u] = min(low[u], low[v])
+
+                    low[u] = min(low[u], low[v]) # update low with low
                 
-                    # bridge at start of cycle, not a backedge
-                    if low[v] > dis[u]:
+                    # bridge at start of cycle (cause it's not in visited), not a backedge
+                    if dis[u] < low[v]: # check low to dis
                         critical_connections.append( [u, v] )
                 else:
                     # if neighbor has been visited, and it is not parent, it is backedge
                     # if visited check it is backedge
                     # if it is is a backedge, we have a way to get back, graph not disconnected
                     # if v != parent:
-                    low[u] = min(low[u], dis[v])
+                    low[u] = min(low[u], dis[v]) # update low to dis
                     
         dfs(0, None)
         
