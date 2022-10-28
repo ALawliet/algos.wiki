@@ -17,11 +17,8 @@ pineapple -> pen -> apple -> (all other substrs) ''
 ```python
 class Solution(object):
     def wordBreak(self, s, wordDict):
-        memo = {}
-    
+        @cache
         def branch(s):
-            if s in memo: return memo[s]
-
             sentences = []
             for word in wordDict:
                 if s.startswith(word):
@@ -32,8 +29,6 @@ class Solution(object):
                         suffix_sentences = branch(suffix)
                         for sentence in suffix_sentences:
                             sentences.append(word + ' ' + sentence)
-
-            memo[s] = sentences
             return sentences
         
         if not s: return []
