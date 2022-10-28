@@ -11,7 +11,7 @@ class Solution:
             for w in weights:
                 total += w
                 if total > capacity:
-                    total = w # reset to the last weight that we couldn't fit
+                    total = w # set to the last weight that we couldn't fit for the first item in the next container
                     days += 1
                     if days > D:
                         return False
