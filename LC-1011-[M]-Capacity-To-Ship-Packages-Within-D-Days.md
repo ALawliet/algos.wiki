@@ -6,10 +6,10 @@ class Solution:
         def big_enough(capacity):
             days = 1
             total = 0
-            for weight in weights:
-                total += weight
+            for w in weights:
+                total += w
                 if total > capacity:
-                    total = weight # reset to the last weight that we couldn't fit
+                    total = w # reset to the last weight that we couldn't fit
                     days += 1
                     if days > D:
                         return False
