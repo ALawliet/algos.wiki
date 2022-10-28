@@ -1,5 +1,7 @@
 like first bad version with leftmost binary search except you come up with the condition for `big_enough(m)` and pay attention to the search space `l, r = max(weights), sum(weights)`
 
+ship packages within `D` days
+
 ```python
 class Solution:
     def shipWithinDays(self, weights: List[int], D: int) -> int:
