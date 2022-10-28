@@ -28,5 +28,7 @@ class Solution:
                     r = m
             return l
         
-        return binarysearch_left(max(weights), sum(weights))
+        l = max(weights)
+        r = sum(weights)
+        return binarysearch_left(l, r)
 ```
