@@ -18,7 +18,7 @@ pineapple -> pen -> apple -> (all other substrs) ''
 class Solution(object):
     def wordBreak(self, s, wordDict):
         @cache
-        def branch(s):
+        def branch(s): # DFS word break
             sentences = []
             for word in wordDict:
                 if s.startswith(word):
