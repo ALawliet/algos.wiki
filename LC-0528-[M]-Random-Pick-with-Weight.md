@@ -6,7 +6,8 @@
 ---
 
 ```
-For example, if w = [1, 3], the probability of picking index 0 is 1 / (1 + 3) = 0.25 (i.e., 25%), and the probability of picking index 1 is 3 / (1 + 3) = 0.75 (i.e., 75%).
+For example, if w = [1, 3], the probability of picking index 0 is 1 / (1 + 3) = 0.25 (i.e., 25%),
+and the probability of picking index 1 is 3 / (1 + 3) = 0.75 (i.e., 75%).
 ```
 
 Explanation of why prefixSum works:
