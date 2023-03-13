@@ -30,10 +30,10 @@ class Solution:
                 else:
                     r.append(i) # invalid
         
-        # lonely = set(l + r) # you don't really need a set but it speeds up time, list is ok 
-        lonely = l + r
+        # unpaired = set(l + r) # you don't really need a set but it speeds up time, list is ok 
+        unpaired = l + r
 
-        return [x for i, x in enumerate(s) if i not in lonely]
+        return [x for i, x in enumerate(s) if i not in unpaired]
 ```
 
 ```python
