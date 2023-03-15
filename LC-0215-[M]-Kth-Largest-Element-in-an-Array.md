@@ -25,17 +25,17 @@ class Solution:
 
         # looks just like binary search except the median and found case
         N = len(A)
-        x = N - k
+        T = N - k
         
         l = 0
         r = N - 1
         while l <= r:
             p = partition(l, r)
-            if p == x:
+            if p == T:
                 return A[p]
-            elif p < x:
+            elif p < T:
                 l = p + 1
-            elif p > x:
+            elif p > T:
                 r = p - 1
         return -1
 ```
