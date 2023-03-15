@@ -24,11 +24,11 @@ class Solution:
         shuffle(A)
 
         # looks just like binary search except the median and found case
-        n = len(A)
+        N = len(A)
         T = n - k
         
         l = 0
-        r = n - 1
+        r = N - 1
         while l <= r:
             p = partition(l, r)
             if p == T:
