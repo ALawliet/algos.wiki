@@ -103,7 +103,7 @@ class Solution(object):
       :rtype: bool
       """
       #define a DFA
-      state = [{}, 
+      state = [{}, # 0
               {'blank': 1, 'sign': 2, 'digit':3, '.':4}, #q1
               {'digit':3, '.':4}, #q2
               {'digit':3, '.':5, 'e':6, 'blank':9}, #q3
@@ -113,18 +113,22 @@ class Solution(object):
               {'digit':8}, #q7
               {'digit':8, 'blank':9}, #q8
               {'blank':9}] #q9
+
       q = 1 # current state
+
       for c in s:
           if '0' <= c <= '9':
               c = 'digit'
           if c == ' ':
               c = 'blank'
-          if c in ['+', '-']:
+          if c in ['+','-']:
               c = 'sign'
           if c not in state[q].keys():
               return False
           q = state[q][c]
-      if q not in [3,5,8,9]:
+
+      if q not in [3,5,8,9]: # ending states with 2 circles
           return False
+
       return True
 ```
