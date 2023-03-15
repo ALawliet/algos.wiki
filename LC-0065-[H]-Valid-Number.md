@@ -119,12 +119,14 @@ class Solution(object):
       for c in s:
           if '0' <= c <= '9':
               c = 'digit'
-          if c == ' ':
+          elif c == ' ':
               c = 'blank'
-          if c in ['+','-']:
+          elif c in ['+','-']:
               c = 'sign'
-          if c not in state[q].keys():
+
+          if c not in state[q].keys(): # no next state
               return False
+
           q = state[q][c]
 
       if q not in [3,5,8,9]: # ending states with 2 circles
