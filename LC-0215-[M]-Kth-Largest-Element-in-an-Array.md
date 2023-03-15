@@ -25,7 +25,7 @@ class Solution:
 
         # looks just like binary search except the median and found case
         N = len(A)
-        T = n - k
+        T = N - k
         
         l = 0
         r = N - 1
