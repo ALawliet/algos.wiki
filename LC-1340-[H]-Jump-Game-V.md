@@ -1,6 +1,8 @@
 * build a graph of all possible jumps based on the rules that it is lower and within distance
 * DFS to find the longest path
 
+more of a Medium problem
+
 ```python
 class Solution:
     def maxJumps(self, arr: List[int], d: int) -> int:
