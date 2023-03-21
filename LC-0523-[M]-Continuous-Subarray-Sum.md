@@ -3,10 +3,10 @@ math trick (running sum remainder k) and a hashmap and sliding window
 remainder => last index seen = l
 
 cur calculate the prefix sum remainder of input array A
-seen will record the first occurrence of the remainder.
-If we have seen the same remainder before,
-it means the subarray sum if a multiple of k
-then also check if it is at least 2 indexes away
+seen will record the first occurrence of the remainder `r`.
+If we have seen the same remainder before `l`,
+it means the subarray sum `A[l:r+1]` if a multiple of k
+then also check if it is at least 2 indexes away `r-l >= 2`
 
 ```
 Can someone explain how space complexity is O(min(k,n))
