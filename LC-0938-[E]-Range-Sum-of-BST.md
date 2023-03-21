@@ -6,8 +6,11 @@ lo <= x <= hi (this is the most important check to add to the result)
 x < hi
 ```
 
+```
+inorder
 if lo < x, you have room to go lower (left) until it no longer holds
 if x < hi, you have room to go higher (right) until it no longer holds
+```
 
 ```python
 class Solution:
