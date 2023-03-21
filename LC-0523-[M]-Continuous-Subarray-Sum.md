@@ -129,3 +129,22 @@ Thus,
 sum_i - sum_j = (m - n) *k
 
 so many traps here : k can be 0, element of the array can be 0, and also a single element is not allowed, at least two continuous elements ..👨🏻‍💻
+
+```
+To be honest, I was quite confused when I first saw the most voted answers and struggled a long time to understand why we should have the line map.put(0, -1); after initializing our hash map to store sum % k and the current index in the input array as key-value pairs.
+
+But thanks to this great post (the solution for #437 Path Sum III: https://leetcode.com/problems/path-sum-iii/solution/), which explains thoroughly how prefix sum works, I came up with this version which corresponds with the "two cases" discussed in that very post. The only difference is that instead of storing the prefix sum at each index into hash map, we are storing the prefix sum mod by k, and we have one restriction that the subarray size should be greater than 1.
+
+So similarly, our code now looks like this:
+
+Things we need to do
+initialize hash map
+initialize prefixSum variable 
+a for-loop to iterate over input array {
+    add up the current element to prefixSum, mod by k
+	discuss case 1 { found : return true }
+	discuss case 2 { found : return true }
+	store the current mod value into hash map if no answer is found, continue the for-loop
+}
+return false if we exhaust all possible cases
+```
