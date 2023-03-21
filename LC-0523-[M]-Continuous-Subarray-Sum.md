@@ -29,7 +29,7 @@ Another solution could be adding a 0 at the start of the array to fix this issue
 ```python
 class Solution:
     def checkSubarraySum(self, nums: List[int], k: int) -> bool:    
-        d = {0: -1}
+        d = {0: -1} # rem_to_index
         
         runsum = 0
         for r, num in enumerate(nums):
