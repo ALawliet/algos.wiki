@@ -1,6 +1,6 @@
 merge (OVERLAPPING) intervals
 
-sort by starts, check cur start against last res end, keep the last start, merge the further end
+sort by starts, check if cur start comes before last end = overlap, merged interval is [last start, max(last end, cur end]
 
 ```python
 res[-1][1] = max(res[-1][1], x[1])
