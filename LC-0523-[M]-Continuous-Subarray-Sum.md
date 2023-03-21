@@ -1,4 +1,5 @@
 math trick (running sum remainder k) and a hashmap and sliding window
+
 remainder theorem (a+(n*x))%x is same as (a%x) For e.g. in case of the array [23,2,6,4,7] the running (prefix) sum is [23,25,31,35,42] and the remainders of k=(6) are [5,1,1,5,0]. We got remainder 5 at index 0 and at index 3. That means, in between these two indexes we must have added a number (12) which is multiple of the k. Hope this clarifies your doubt :)
 
 
