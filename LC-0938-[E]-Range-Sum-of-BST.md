@@ -35,7 +35,7 @@ class Solution:
         def inorder(x):
             if not x: return
             
-            # if x.val > lo:
+            # if lo < x.val:
             inorder(x.left)
 
             if lo <= x.val <= hi:
