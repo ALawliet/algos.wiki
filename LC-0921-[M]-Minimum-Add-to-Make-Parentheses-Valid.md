@@ -15,7 +15,7 @@ class Solution:
                 else:
                     r += 1
         
-        lonely = l + r
+        unpaired = l + r
         
-        return lonely
+        return unpaired
 ```
