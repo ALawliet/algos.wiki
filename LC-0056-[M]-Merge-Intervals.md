@@ -1,6 +1,6 @@
 merge (OVERLAPPING) intervals
 
-sort by starts, check cur start against last res end, merge the ends
+sort by starts, check cur start against last res end, keep the last start, merge the further end
 
 ```python
 res[-1][1] = max(res[-1][1], x[1])
@@ -8,7 +8,7 @@ res[-1][1] = max(res[-1][1], x[1])
 # or
 
 last_interval = res.pop()
-merged_interval = [last_interval[0], max(last_interval[1], cur_interval[1])] # extend end
+merged_interval = [last_interval[0], max(last_interval[1], cur_interval[1])] # keep start, extend end
 res.append(merged_interval)
 ```
 
@@ -17,12 +17,13 @@ class Solution:
     def merge(self, intervals: List[List[int]]) -> List[List[int]]:
         res = []
 
-        intervals.sort(key=lambda x: x[0])
+        intervals.sort(key=lambda x: x[0]) # sort by starts
 
         for x in intervals:
             start, end = x
-            if res and start <= res[-1][1]:       # cur start is before last end (overlap)
-                res[-1][1] = max(res[-1][1], end) # last end is stretched to max of cur end or last end
+            if res and start <= res[-1][1]:       # cur start is before last end (is overlap)
+                # keep the last start
+                res[-1][1] = max(res[-1][1], end) # but last end is stretched to max(last end, cur end)
             else:
                 res.append(x)
 
