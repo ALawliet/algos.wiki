@@ -18,7 +18,7 @@ class Solution:
         return any(num_is_dupe)
 ```
 
-```
+```python3
 class Solution:
     def containsDuplicate(self, nums: List[int]) -> bool:
         s = set() 
