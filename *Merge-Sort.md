@@ -9,6 +9,7 @@ def mergesort(A, l, r):
 def merge(A, l, m, r):
     L = A[l:m+1]
     R = A[m+1:]
+
     i = 0
     j = 0
     k = p
@@ -20,6 +21,7 @@ def merge(A, l, m, r):
             A[k] = R[j]
             j += 1
         k += 1
+
     if i < len(L):
         A[k:r+1] = L[i:]
     if j < len(R):
