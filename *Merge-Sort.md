@@ -1,14 +1,14 @@
 ```python
-def mergesort(A, p, r):
-    if p < r:
-        q = (p+r) // 2
-        mergesort(A, p, q)
-        mergesort(A, q+1, r)
-        merge(A, p, q, r)
+def mergesort(A, l, r):
+    if l < r:
+        m = (l+r) // 2
+        mergesort(A, l, m)
+        mergesort(A, m+1, r)
+        merge(A, l, m, r)
 
-def merge(A, p, q, r):
-    L = A[p:q+1]
-    R = A[q+1:r+1]
+def merge(A, l, m, r):
+    L = A[l:m+1]
+    R = A[m+1:]
     i = 0
     j = 0
     k = p
@@ -22,6 +22,8 @@ def merge(A, p, q, r):
         k += 1
     if i < len(L):
         A[k:r+1] = L[i:]
+    if j < len(R):
+        A[k:r+1] = R[j:]
 ```
 
 ```python
